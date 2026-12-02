@@ -64,7 +64,7 @@ House voltage is one bank, many places. That is **not** a second battery.
 
 **Signal K pattern for multi-point house voltage (recommended):**
 
-```
+```text
 electrical.batteries.house.voltage          ← “best” or primary (e.g. saloon or BMS)
 electrical.batteries.house.voltage.port     ← sense at port node
 electrical.batteries.house.voltage.starboard
@@ -415,4 +415,5 @@ New domain, no existing fit (not `electrical`/`propulsion`/`system`). Single dev
 | `anchor_tension_pct_capacity` | Anchor Load Cell % of Rated Capacity | — (diagnostic, load-cell-specific, not a boat-wide concept) |
 
 SK/N2K bridging is not implemented yet — device isn't flashed. Update this table instead of adding a parallel one when that happens.
+
 - INDEX Read-Next: naming → this file.

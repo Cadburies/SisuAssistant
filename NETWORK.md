@@ -19,7 +19,7 @@ Related: `Technical Specifications.md`, `MarineBoard/Technical Specs.md`, `.ai_c
 2. **Phones/laptops** stay on **Sisu** (Wi‑Fi 7) and open **HA** without joining Sisu-IoT — and still see live IoT.  
 3. **HA Green** on **192.168.0.x** Ethernet next to **TNAS 192.168.0.21**.  
 4. **ESPs** on **192.168.10.x** (Sisu-IoT).  
-5. **MQTT kernel** on HA Green; **Signal K + Grafana** on TerraMaster F8 (Ethernet). 
+5. **MQTT kernel** on HA Green; **Signal K + Grafana** on TerraMaster F8 (Ethernet).
 6. **NMEA 2000 / SeaTalkNG** for helm (e.g. Veratron OL43), independent of Wi‑Fi.
 
 ---
@@ -227,6 +227,7 @@ If HA cannot ping/connect to `192.168.10.x`, rule **#2** (or isolation off) is s
 - Use “IoT = internet only” templates  
 - Enable AP/client isolation on Sisu-IoT  
 - Port-forward 8123/1883 to the public internet
+
 ### 4.4 What NOT to do on GL-BE9300
 
 | Avoid | Why |
@@ -504,6 +505,7 @@ ESP Wi‑Fi: `wifi_ssid: "Sisu-IoT"` only.
 ## 11. Implementation checklist
 
 ### GL-BE9300
+
 - [ ] SSIDs: **Sisu**, **Sisu-IoT** (2.4 GHz), **Sisu-Guest** (isolated)  
 - [ ] LAN `192.168.0.0/24`, IoT `192.168.10.0/24`  
 - [ ] Firewall allows in §4.3 (especially **HA → 192.168.10.0/24**)  
@@ -512,6 +514,7 @@ ESP Wi‑Fi: `wifi_ssid: "Sisu-IoT"` only.
 - [ ] HA Green + F8 on **LAN ports**, not WAN  
 
 ### Verification & services
+
 - [ ] Phone on **Sisu**: HA UI loads; ESP entities online  
 - [ ] HA MQTT → `192.168.0.20` (`core_mosquitto` + `logins:`)  
 - [ ] F8 Docker: Signal K + Influx + Grafana (MQTT kernel stays on Green)  

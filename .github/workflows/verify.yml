@@ -30,6 +30,7 @@ jobs:
         run: |
           pip install --quiet esphome pyyaml
           npm ci --prefix sisu-nav/web
+          npm install --global markdownlint-cli2@0.14.0   # pinned in scripts/markdown-lint.sh too
       - name: Placeholder secrets
         run: |
           cp homeassistant/secrets.yaml.example homeassistant/secrets.yaml

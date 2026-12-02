@@ -20,7 +20,7 @@ Issue **#44**. Follow-ons: ingest (#45), HA names (#46), Influx/Grafana views (#
 
 NMEA half is live (#45 / #51 / #57): local add-on `local_sisu_nmea_ingest` on HA Green (`nmea_wind_daemon.py`) dual-listens YDWG+DataHub, merges per signal, publishes `sisu/v1/<domain>/<qty>` JSON `{value, source, stale_s, value_si}`. Recreate: `./scripts/ha-kernel-mqtt.sh`. Victron / Spectra / ESP / internet still join later.
 
-```
+```text
 YDWG → DataHub → Victron MQTT → Spectra WS → ESP API → internet
                     ↓  per-signal merge + source= + stale=
               sisu-ingest  (grow nmea_wind_daemon)

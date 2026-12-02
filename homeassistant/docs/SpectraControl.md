@@ -20,7 +20,7 @@ CLI: `status` · `cmd START\|STOP\|FLUSH\|CANCEL\|HELP` · `autorun [n] [liters\
 
 ## Navigation (confirmed)
 
-```
+```text
 4 Home
  ├─ BUTTON0  FLUSH     → FWF (home labels / overlay)
  ├─ BUTTON1  START     → 37 SELECT RUN MODE

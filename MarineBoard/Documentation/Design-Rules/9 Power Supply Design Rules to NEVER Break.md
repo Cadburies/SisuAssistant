@@ -1,5 +1,4 @@
-https://youtu.be/Hzm4ajEsNsg?si=dUdClexQCsTLiaiD
-
+<https://youtu.be/Hzm4ajEsNsg?si=dUdClexQCsTLiaiD>
 
 0:000 secondsYour power supply feeds every other circuit in your product. So when it goes wrong, well, everything else goes down
 0:077 secondswith it. Pick the wrong regulator and a battery that should last a year can be dead in about a week. Ignore peak
@@ -121,5 +120,3 @@ https://youtu.be/Hzm4ajEsNsg?si=dUdClexQCsTLiaiD
 15:0715 minutes, 7 secondslike an expert to look over your power supply design before you order boards, whether that's your regulator layout or your battery charging circuit, you can
 15:1615 minutes, 16 secondsget help from me and other experienced engineers inside my hardware academy.
 15:2015 minutes, 20 secondsAnd if you found this video helpful, then watch my video on the nine schematic rules that you should never break next since a lot of power supply mistakes start right on the schematic.
-
-

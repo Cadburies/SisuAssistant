@@ -1,4 +1,4 @@
-https://youtu.be/TZdKkc8Xju8?si=_apY02oo0EWUhcUL
+<https://youtu.be/TZdKkc8Xju8?si=_apY02oo0EWUhcUL>
 
 0:00
 If you learned electronics through kits
@@ -613,9 +613,6 @@ types belong nowhere near a commercial
 12:21
 product.
 
-
-
-
 In this video, former Texas Instruments design engineer John Teel outlines seven essential protection circuits that developers must include before shipping any electronic product to the public. He emphasizes that prototypes often lack these safeguards, which are necessary to prevent damage from user error, environmental factors, or internal failures.
 The seven critical protection circuits:
 Reverse Polarity Protection (1:06 - 2:32): Prevents damage if a user plugs in an adapter with the wrong polarity or inserts batteries backward. Teel recommends using a P-channel MOSFET for high-side switching to minimize power loss.
@@ -625,8 +622,6 @@ Overvoltage and Input Transient Protection (6:08 - 7:52): Protects against susta
 Inductive Kickback Protection (7:53 - 8:56): Prevents high-voltage spikes from relays, motors, or solenoids when they are switched off. This is fixed by placing a flyback diode across the coil.
 Battery Protection (8:57 - 10:26): Critical for lithium-ion battery safety to prevent overcharging, over-discharging, and short circuits. Teel suggests using pre-protected cells and a dedicated charger IC.
 Watchdog and Brown-out Protection (10:27 - 12:25): The only free protection, as it is built into the microcontroller. It prevents the device from locking up and protects firmware from corruption during power dips.
-
-
 
 How do eFuses differ from traditional fuses?
 Why is watch dog protection considered free?
@@ -644,8 +639,6 @@ Inductive Kickback Protection (7:53-8:56): Prevents high-voltage spikes caused b
 Battery Protection (8:57-10:26): Critical for lithium-ion safety. Teel advises using pre-protected cells (which include internal safety circuitry) and a dedicated charger IC to prevent overcharging, over-discharging, and fire risks.
 Watchdog and Brown-out Protection (10:27-12:25): The only free, software-implemented protection. It uses the microcontroller's internal watchdog timer to reset the device if it locks up and a brown-out detector to prevent firmware corruption during power dips.
 
-
-
 Best practices for PCB layout
 Simple explanation of these circuits?
 
@@ -657,8 +650,6 @@ Overvoltage Protection (6:08-7:52): Prevents damage if a user plugs in the wrong
 Inductive Kickback Protection (7:53-8:56): Prevents coils (like motors or relays) from firing damaging voltage spikes back into the circuit when turned off. A simple flyback diode provides a safe path for that energy.
 Battery Protection (8:57-10:26): Critical for lithium-ion safety. Using pre-protected battery cells and a dedicated charger IC prevents fire, swelling, and permanent cell damage.
 Watchdog/Brown-out Protection (10:27-12:25): The only free, software-based protection. A watchdog timer resets the device if it freezes, and a brown-out detector prevents firmware corruption during power dips.
-
-
 
 How does a P-channel MOSFET work?
 Why are PTC fuses called resettable?
@@ -690,7 +681,7 @@ Capacitance: For high-speed data lines (like USB), select a low-capacitance TVS 
 How to select a Surge Diode - TI.com
 
 ti.com
- 
+
 Types of TVS Diodes & TVS Diode Selection Parameters - Topdiode
 topdiodes.com
  TVS Diode: How It Works, Types, Ratings, and Selection - Fly-Wing
@@ -709,9 +700,6 @@ digikey.com
 ultralibrarian.com
  How to choose the right TVS diode for ESD protection?
 stackexchange.com
- 
-
-
 
 How does a flyback diode differ?
 Explain PTC fuse vs eFuse differences
@@ -737,16 +725,13 @@ Cost: PTCs are simple, inexpensive passive components, while eFuses are active I
 What are the advantages of using eFuse ICs over glass fuses and ...
 
 semicon-storage.com
- 
+
 eFuse vs. PTC Fuse: Key Differences Explained | RF Wireless World
 rfwireless-world.com
  eFuse vs. PTC Fuse: Differences, Performance, and How to Choose
 ariat-tech.com
  eeworldonline.com
 eeworldonline.com
- 
-
-
 
 When should I use a one-time fuse?
 How does inrush current impact fuse selection?
@@ -769,14 +754,11 @@ If you need to establish a steady voltage reference or regulate a power rail, a 
 Differences between TVS diode and Zener diodes, in diagrams and ...
 
 stackexchange.com
- 
+
 Difference between TVS Diodes and Zener Diodes (1)
 semicon-storage.com
  Zener Diode vs TVS Diode: Key Differences Explained - Flywing Tech
 flywing-tech.com
- 
-
-
 
 What are common circuit protection components
 Explain how Zener diodes regulate voltage
@@ -786,8 +768,6 @@ For optimal protection, the placement of diodes is critical to ensuring they can
 ESD Diodes: These must be placed directly at the connector for every externally accessible line (2:33-4:24). It is essential to ensure a short, direct return path to ground to successfully clamp voltage spikes from sources like static discharge.
 Flyback Diodes: These must be placed as close as possible to the coil itself—not back at the driver circuit (7:53-8:56). This proximity ensures the shortest possible path for dissipating the energy generated by the collapsing magnetic field in relays, solenoids, or motors, minimizing the risk of damage along the signal path.
 Reverse Polarity Protection: While not a diode in the final recommended design, the P-channel MOSFET used as a modern alternative to a series diode should be placed on the high side of the power input (1:06-2:32).
-
-
 
 Why use MOSFETs instead of diodes?
 How do flyback diodes function?

@@ -12,6 +12,7 @@ The receiving half is adapted from obra/superpowers `requesting-code-review` and
 Skip review only for a pure typo or comment fix. Everything else gets one.
 
 Start a **fresh** agent with no access to your conversation (a subagent, a second CLI session, or another AI) and give it [`reviewer.md`](reviewer.md) as its instructions. Claude Code exposes that file as the `sisu-reviewer` agent through a symlink. Give the reviewer **only**:
+
 - the issue number (it reads the body itself),
 - the exact file list,
 - the diff base (`git diff HEAD -- <files>` for uncommitted, or a commit range),
@@ -32,6 +33,7 @@ For larger logic changes (firmware lambdas, Sisu Nav API modules), also run a co
 ## Receive
 
 For each finding:
+
 1. **Restate** it in your own words. If it's unclear, ask before changing anything (items may be related).
 2. **Check it against the code.** Is it true for *this* repo? The reviewer can be wrong.
 3. **Act:**

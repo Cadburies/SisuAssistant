@@ -741,7 +741,6 @@ rules that you should never break is the
 15:15
 video I suggest you watch next.
 
-
 List the 9 schematic rules
 
 The nine schematic design rules provided in the video are as follows:
@@ -754,8 +753,6 @@ Never assign a GPIO without checking its function: Verify pin capabilities in th
 Never skip level shifting between voltage domains: Use voltage dividers, MOSFETs, or level translator ICs when interfacing between different voltage levels (9:37).
 Never place a crystal without load caps sized correctly: Calculate the load capacitance based on the crystal's specification, accounting for stray capacitance, to ensure stable clock operation (11:18).
 Never leave a MOSFET gate or driver input floating during reset: Use a pull-down or pull-up resistor to hold the gate off while the microcontroller initializes (13:09).
-
-
 
 How to calculate crystal load capacitance?
 What defines a robust test point strategy?

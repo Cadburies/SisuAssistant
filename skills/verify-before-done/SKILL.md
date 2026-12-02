@@ -34,6 +34,7 @@ Say "skipped: HA Green unreachable" (or F8). Leave live-only Acceptance boxes un
 ## Red flags
 
 Stop and run the gate when you notice:
+
 - "Done!" or "Fixed!" before output
 - trusting an agent's report
 - "just this once"

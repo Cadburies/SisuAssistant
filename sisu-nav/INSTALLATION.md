@@ -148,7 +148,7 @@ complementary to Signal K's own local-receiver `ais` layer:
 
 | Env var | `secrets.yaml` key | Source |
 |---|---|---|
-| `AISSTREAM_API_KEY` | `aisstream_api_key` | Free signup at https://aisstream.io |
+| `AISSTREAM_API_KEY` | `aisstream_api_key` | Free signup at <https://aisstream.io> |
 | `AISSTREAM_BOUNDING_BOXES` | optional | JSON `[[[lat,lon],[lat,lon]], ...]` override; defaults to a Western Atlantic/Caribbean box — override if the vessel cruises elsewhere. AIS is a very high-volume global feed; don't set this to the whole world for a single personal receiver-equivalent |
 
 Leave `AISSTREAM_API_KEY` `CHANGE_ME`/unset and the layer's panel reports

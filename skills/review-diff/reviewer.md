@@ -32,7 +32,7 @@ You are a fresh reviewer (any AI or harness; Claude Code loads this file as the 
 
 ## Output (exactly this shape, under 40 lines)
 
-```
+```text
 VERDICT: APPROVED | BLOCK
 Reviewed: #N @ <short sha> — <k> files
 Findings:

@@ -34,10 +34,12 @@ So the default is **atomic**, not expand/contract. Expand/contract is only for a
 ## Procedure
 
 1. **Inventory consumers before touching anything.**
+
    ```bash
    .ai_context/feature_map/who-uses.sh <path>
    rg -n '<entity|topic|sk-path|route>' homeassistant sisu-nav MarineBoard
    ```
+
    Also check the HA states API, MQTT subscribers, and the Signal K delta stream if the name is live. A doc hit is a consumer too.
    State the one fact the retirement is safe because of — usually "nothing live still reads X" — and prove it by running the check: `rg` output with no live hits, an HA states count, an MQTT subscriber, or the SK path. A written claim is not proof.
 2. **Write the change as one cascade.** Same commit: producer, HA entity, automation, SK mapping, dashboard, feature-map pair, docs. Use `verify.sh --live` to confirm entities still resolve.

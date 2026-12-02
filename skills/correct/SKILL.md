@@ -25,7 +25,7 @@ Read recent commits, reverts, review comments and the corrections in this sessio
 
 1. **One owner in the architecture.** One source of truth, one supported way to do the task, internals hidden so the wrong import fails. Delete the old path an agent would copy.
 2. **A type or schema that makes the bad state unwritable.** ESPHome/HA YAML validation, a `Literal`/enum in Sisu Nav, a required field, a `Touches` schema.
-3. **A gate whose error names the fix.** `verify.sh` check, `scripts/validate_skills.py`, `scan_secrets.sh`, the `.githooks/commit-msg` ceiling hook, a feature-map lint. The message must say the file and the command/pattern to use instead.
+3. **A gate whose error names the fix.** `verify.sh` check, `scripts/validate_skills.py`, `scripts/markdown-lint.sh`, `scan_secrets.sh`, the `.githooks/commit-msg` ceiling hook, a feature-map lint. The message must say the file and the command/pattern to use instead.
 4. **A test at a real seam.** Sisu has no unit suite; use the live smoke or a one-command repro. Skip a test that would only pass by testing the mock.
 5. **Docs and agent rules last.** They are for judgment calls only; nothing fails when an agent skips them.
 

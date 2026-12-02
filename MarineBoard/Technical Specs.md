@@ -113,14 +113,14 @@ Pull-ups: 10 kΩ on SDA/SCL (reduce to 4.7 kΩ if Fast Mode issues). External de
 
 Battery (400 A / 75 mV shunt):
 
-```
+```text
 Current_LSB = 400 / 32768 ≈ 12.2 mA/bit
 Cal = 0x08BD
 ```
 
 Level loops (R38/R39 3.9 Ω shunt, 20 mA FS):
 
-```
+```text
 Current_LSB = 0.020 / 32768 ≈ 0.61 µA/bit
 Cal = 0x0869
 ```
@@ -184,7 +184,7 @@ None of these are strapping pins.
 
 ### Architecture
 
-```
+```text
 +12V Battery → protection/filter → TPS5430 (12V→5V) → diode ──┐
                                                                 ├── VCC5V → SY8089 (5V→3.3V) → +3.3V
 USB-C VBUS  ─────────────────────────────────── diode ─────────┘
@@ -336,7 +336,6 @@ Every power net is a **named** net (no auto `Net-(…)` names) and belongs to a 
 | Order sheet | `PCB Manufacturing Process Specification.xlsx` |
 
 F1–F4 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade fuse (10.9 mm). The fuse is inserted into the soldered holder, and the JP1 shunt is fitted on the header. `fab_package.py` appends those rows on every build: Eaton Bussmann ATM-2 (2 A, F1), ATM-1 (1 A, F2), ATM-10 (10 A, F3 and F4), and BOOMELE 1.27 (LCSC C150949, the 1.27 mm shunt on JP1). Littelfuse MINI series 297 starts at 2 A, so the four blades are one Eaton series. 0297001.WXNV is not a real 1 A part.
-
 
 ## Enclosure
 
@@ -503,7 +502,7 @@ These are decisions for the next board spin. The v1.9 boards (PCBWay `W831004AS1
 
 Worst case (Us = 101 V, Ri = 0.5 Ω, td = 400 ms), with the TVS clamping at 29.2 V:
 
-```
+```text
 I_TVS = (101 - 29.2) / 0.5 = 143.6 A
 P_TVS = 29.2 x 143.6      = 4.19 kW
 E_TVS = 4.19 kW x 0.4 s   = 1.68 kJ
@@ -600,7 +599,7 @@ Supporting changes: U16 collector moves from `+12V BAT` to protected `+12V`; add
 
 **Thresholds.** The ENA rising threshold is 1.3 V maximum and the falling threshold is 0.5 V minimum (SLVS632K §6.5).
 
-```
+```text
 VIN start (1.3 V max)             = (1.3 - 0.043) / 0.1391 = 9.0 V
 VIN stop  (325 mV typ hysteresis) = (1.3 - 0.325 - 0.043) / 0.1391 = 6.7 V
 ```
@@ -689,7 +688,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | 1.5 | Sep 2026 | Project libraries consolidated into `Lib/EasyEDA` (`0623` / `easyeda2kicad` / root `EasyEDA.pretty` retired). Imported FH12-18S QSPI symbol+footprint into EasyEDA; J3 footprint unchanged                                                                                                                                                                                                                             |
 | 1.6 | Sep 2026 | Buzzer usage: PWM helpers in `marine_board_base.yaml` (`buzz_on` / `sys_buzz`); do not drive GPIO2 as a static high. Distinct pitches for distinct alerts. Bench-confirmed.                                                                                                                                                                                                                                            |
 | 1.7 | Sep 2026 | Fuses resized to the copper: **F1 2 A**, **F3 10 A**, new **F4 10 A** on relay common. CN2 net fixed (`PWM1` label on CN2 did not join F3 `PWM` — field was open). Power nets named (`VIN_*`, `SW_*`, `5V_*`, `VBUS`, `PWM_GATE`, `RLY1_COM`), net classes rebuilt as `<ROLE>_<V>_<A>`, `MarineBoard.kicad_dru` rules + `quilter_nets.py` added |
-| 1.8 | Sep 2026 | **Routed board / PCBWay release.** Board grew to **83.0 × 67.5 mm** (was 66.5 × 70) to fit the added protection (F4 relay fuse, fuse resize). **J3, J2 (QSPI FPC), H6, H7 removed**; **U10** is now a 10-pin JST-GH SPI display header (GPIO 9–14, 18). 4-layer stackup (In1 GND, In2 split power), 1 oz, ENIG; Mechanical & fabrication section added; GPIO3/5/6/16/17/21/39/42 now unrouted | RPM input sized for a phase-lead tap: **R16 47 k → 10 k 1 W**, **R48 10 k → 47 k** (#26).
+| 1.8 | Sep 2026 | **Routed board / PCBWay release.** Board grew to **83.0 × 67.5 mm** (was 66.5 × 70) to fit the added protection (F4 relay fuse, fuse resize). **J3, J2 (QSPI FPC), H6, H7 removed**; **U10** is now a 10-pin JST-GH SPI display header (GPIO 9–14, 18). 4-layer stackup (In1 GND, In2 split power), 1 oz, ENIG; Mechanical & fabrication section added; GPIO3/5/6/16/17/21/39/42 now unrouted \| RPM input sized for a phase-lead tap: **R16 47 k → 10 k 1 W**, **R48 10 k → 47 k** (#26). |
 | 1.9 | Sep 2026 | U10 usage clarified: board is not a display host, but U10 takes a small SPI display or serves as spare GPIO — **unprotected, 3.3 V max** (#177). `POWER AND FILTERING 12V_5V.png` re-exported (D14 SS56, F2 after L6); `changed components.png` WIP screenshot removed. **Board spin v1.9:** status LED → **WS2812B-2020 RGB (D5, C52917434)** on GPIO1 via R34 100 Ω, VDD +5V_VCC, C40 decoupling (D17 removed); **U10 → CN4** vertical JST-GH BM10B-GHS-TBT moved to the **top** side (pinout unchanged); all fuses/connectors on top; Sisu logo + version on silk, RESET/FLASH labels; GND stitching reworked; project libraries consolidated back into `Lib/` (root `EasyEDA.*` retired again), CN4 courtyard now covers its leads, L2 footprint attr THT → SMD; fab package rebuilt by new `fab_package.py`; U7/U5/U6 pin order in the tables corrected to the schematic (#179; firmware follow-up #180) |
 | 1.9 | Oct 2026 | **Pre-fab corrections (#183), before the first PCBWay order (W831004AS1P18); silk still reads v1.9.** U3 ENA floating (was tied to VIN, over its 7 V abs max). U2 INA226 VBUS tied to Vin+ (high-side shunt; was floating behind series C10, C10 removed). Cap ratings by MPN: C11/C12/C14/C19/C42 → `CL05B104KB5NNNC` 50 V, C33 → 1 µF 50 V. C20 → Panasonic `10SVPE220M` 20 mΩ polymer; buck add-on network C21/C22/R13/C23 removed. U23 MCP1407 VDD (pins 1+8) + C33 moved from raw `+12V BAT` to protected `+12V`. D5 VDD fed through **D21** 1N4148W (≈4.35 V, so 3.3 V data meets VIH). **D17** SS14 flyback across BUZZER1. **CAN moved to GPIO5 TX / GPIO6 RX** (off UART0 GPIO43/44). Test pads **TP1–TP6**: GND, +12V, +5V_VCC, +3.3V, PWM_GATE, VSENSE. C15 stays 25 V (accepted: 50 V 1206 would lose input-filter damping). Vias resin-filled + capped |
 | 1.9 | Oct 2026 | **Enclosure** (#194): printed PA12 box 129.4 × 107.9 × 44 mm, IP67 panel connectors (EW-LP20, M12-5, 12G), silicone-cord seal, D5 light pipe — see *Enclosure*. BOM part numbers for generic parts (L7/L9/L10 BLM21PG331SN1D, D16 KT-0603R, U23 MCP1407-E/MF) ahead of the 5-unit assembly order (`Documentation/MarineBoard-BOM-5units-2026-10-09.xls`); no copper change, silk still v1.9 |

@@ -6,7 +6,7 @@
 
 ## Shape of the app
 
-```
+```text
 sisu-nav/
   api/            Node API (plain http, no framework) — see §2
     server.mjs    routing + static SPA host
@@ -60,7 +60,7 @@ exception: it returns a Signal K token and sends no CORS header (#190).
 
 ### Routing (`server.mjs`)
 
-```
+```text
 /api/health              GET   liveness check
 /api/signalk/session     POST  boat account token from SignalKUser/SignalKPwd; no CORS (#190)
 /api/config              GET   { signalkHttp, tileserver, mapboxToken, googleConfigured, azureConfigured }

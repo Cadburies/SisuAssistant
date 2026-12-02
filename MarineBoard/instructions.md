@@ -2,11 +2,11 @@
 
 This instruction set defines a single PCB design for a generic marine applications board using one ESP32-S3-WROOM-2 module to handle single alternator control (optimized for one board per engine room), two generic relay outputs, two pressure-based level sensors (0-1m range), and two thermostat functions. The board incorporates INA226 for battery/alternator measurements (addr 0x40), level monitoring (addrs 0x41/0x45), PWM control for field (single primary, redundant second optional), integration with Home Assistant/SignalK (via MQTT or CAN), EMI mitigation with ferrite beads, shielded traces, and bypass caps, isolation via optocouplers on digital outputs and galvanic isolation for relays, handling of heavy currents with thicker traces and separate power zones, and common monitoring of battery levels, WiFi connection status, and HA/SignalK capabilities. All external connections use well-marked breakout points with screw terminals: standard size (e.g., 3.5mm pitch) for small signals (I2C, DS18B20, RPM, CAN, relays, pressure sensors, enable, shunt sense lines, 3.3V breakout), bulkier size (e.g., 5mm pitch, rated 30A+) for battery and field PWM signals. The 3.3V breakout (screw terminal, 1A max, with fuse/polyfuse for protection) is grouped with other low-amp terminals. The TMP sensors and relays are generic and not necessarily related; e.g., TMP1 can monitor alternator temperature to regulate PWM amps output via software to prevent overheating, or monitor freezer temperature to switch RLY1 for compressor control. TMP2 and RLY2 are for future/optional use. Additional features include a battery charger for LiFePO4 (via MCP73831) and +5V regulated output (via AMS1117-5.0), with CAN interface for expanded connectivity.
 
-#### Design Goals & Constraints
+### Design Goals & Constraints
 
 The system provides accurate battery voltage and alternator/field current monitoring via INA226 (one INA226 at 0x40 handles battery voltage directly (up to 36V safe) and shunt voltage/current for the alternator via external shunt; levels via two INA226 at 0x41/0x45 measuring differential voltage across 250Ω resistors for 4-20mA sensors). PWM control for field (single primary, redundant second optional). Relay switching for two generic loads (e.g., compressors), pressure monitoring for two tanks (submersible 4-20mA sensors, 0-1m depth, mounted inside tanks with extended cabling to remote board), and two thermostat functions (DS18B20 temperature sensing for generic control). INA226 handles low-voltage measurements for accuracy and EMI resistance, measuring battery voltage directly (VBUS to +12V) and shunt voltage (0-75mV range, typically 0-37mV for 0-200A with a 75mV/400A shunt). No voltage dividers are used. Isolation uses optocouplers (PC817C-S) on PWM lines to prevent ground loops and noise coupling from high-current engine circuits to ESP32. EMI protection includes ferrite beads (BLM21PG331SN1D) on power/I2C lines, 0.1µF bypass caps (e.g., C1525) near ICs, ESD diodes (ESD52328T1G) on inputs, and shielded I2C cables if extended. Software filters (median + moving average) handle noisy readings. For heavy currents, high-current paths (field drivers, supply lines) use separate PCB layers/zones with 2-4oz copper, min 50mil traces for 30A+, and thermal vias; shunt sense lines are low-current/voltage only (shunts are external). Relays switch generic loads, with logic to disable during overcurrent/low voltage via HA automations or ESP lambda. Relays are rated 10A/240V. Common features: Continuous battery level monitoring (from INA226 at 0x40), WiFi connection status (via ESPHome entity), and HA/SignalK integration (MQTT enabled by default for SignalK topics; CAN for Victron, Raymarine, and Yanmar engines). Power input is 9-32V (marine variable) with max 500mA draw for control components (ESP + drivers); field MOSFET can draw significantly more (e.g., 10A+ per field, handled separately via PWM outputs on high-current tracks). Safety features include failsafe shutdown on errors and no single-point failures. PWM signal from ESP32 goes through optocouplers to MOSFET drivers (TC4427EPA); MOSFETs (IRL60R075CFD7) switch high current (up to 20A for field), so PCB requires high-current tracks for PWM outputs (post-MOSFET) and related supply lines only. Battery charging supports LiFePO4 via +5V input (e.g., USB), with status LED and fused +5V output.
 
-#### Required GPIO Mapping
+### Required GPIO Mapping
 
 Single ESP32-S3-WROOM-2 handles all functions; I2C shared with addresses differentiating devices. TMP sensors are generic for thermostat functions.
 
@@ -24,7 +24,7 @@ Single ESP32-S3-WROOM-2 handles all functions; I2C shared with addresses differe
 - Enable Input: GPIO12 (via opto for 12V compatibility)
 - Error Buzzer: GPIO21 (gpio output) — **obsolete draft pin.** Current PCB: **GPIO2**; use `buzz_on` / `sys_buzz` in `packages/marine_board_base.yaml` (see `MarineBoard/Technical Specs.md` § Buzzer)
 
-#### Breakout Points List
+### Breakout Points List
 
 All GPIOs and connections routed to marked screw terminals. Shunt sense lines use standard terminals due to very low voltage/current. Optimized for single shunt (SH+ / SH-). RPM breakout: Simple wire from alternator windings or hall sensor to "RPM_IN" terminal (standard size, with pull-up resistor on-board for signal conditioning). TMP breakouts are generic for any temperature monitoring. Added +5V fused output and charging input from battery charger block.
 
@@ -54,7 +54,7 @@ All GPIOs and connections routed to marked screw terminals. Shunt sense lines us
 | SDA/SCL     | 3.5mm, standard | Low (mA)      | I2C bus breakout (shared)                                                            |
 | GND         | Shared          | –             | Ground terminals (multiple for convenience)                                          |
 
-#### External Components (BOM Additions)
+### External Components (BOM Additions)
 
 | Part                       | Qty | Key Specs / Reason                                                                                                                                                                                                                                   | Approx. Price |
 | -------------------------- | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
@@ -62,7 +62,7 @@ All GPIOs and connections routed to marked screw terminals. Shunt sense lines us
 | DS18B20 Temperature Sensor | 2   | Waterproof one-wire sensors; for generic use (e.g., alternator TMP1, freezer TMP1; TMP2 optional)                                                                                                                                                    | 2–5 € each    |
 | Pressure Sensor            | 2   | Submersible 4-20mA output, 0-1m H2O (0-0.1 Bar), 12-30V supply, IP68 stainless steel, 10-20m cable; low-pressure range for tanks, marine robust (e.g., BD Sensors LMP307, YSI WL400, or ATO.com low-range equivalent for accuracy in shallow depths) | 50–100 € each |
 
-#### Schematic Overview
+### Schematic Overview
 
 Power and Filtering Section: Ferrite beads (BLM21PG331SN1D) on input for EMI; buck converter (TPS5430DDA) for 3.3V with input protection (1N5819HW-7-F diode, 5A fuse); fused outputs for +12V and +3.3V; 3.3V breakout grouped with low-amp terminals.
 
@@ -92,10 +92,10 @@ Heavy Current: External shunt paths bypass PCB; high-current tracks on PCB for f
 
 DS18B20/LED/RPM/CAN: As specified; terminals marked (e.g., "CANH/CANL", "RPM_IN").
 
-#### PCB Layout Rules
+### PCB Layout Rules
 
 Kelvin shunt sense (low-current) to INA226 VIN+/VIN- minimize trace resistance errors. Place INA226 near sense terminals for short traces; separate from high-current PWM areas. Zones: High-current (drivers/relays/supply) on top layer with 2oz copper min; low-power (ESP/I2C/INA226) on bottom; ground plane split (analog/digital) with single tie. EMI: Route I2C/PWM away from high-current traces (min 20mil clearance); add guard rings around sensitive analog; via stitching for shields. Heavy Currents/Engine Room: Thicker traces (100mil+ for 30A) for PWM outputs/supply; thermal vias under drivers; conformal coating for humidity; mounting holes for vibration-proof enclosure. Relays: Place near edges for easy wiring; isolate control traces with optos; add snubbers (RC across contacts) for inductive loads. Breakouts: Group and label screw terminals clearly (silkscreen: e.g., "BAT+ (30A MAX)"); bulkier ones clustered for heavy wires; 3.3V/5V breakouts with low-power section. Enable terminals near power section for easy wiring. Buzzer placed for audible access. General: 2-layer PCB min (4-layer for better EMI if budget); min 8mil traces elsewhere; JLCPCB-compatible. TMP and relay placements generic for flexible use.
 
-#### YAML Configuration (Separate Files per Function)
+### YAML Configuration (Separate Files per Function)
 
 YAML files remain separate for each function (alternator.yaml, relay.yaml, level.yaml), with includes for common elements (e.g., common.yaml for battery monitoring, WiFi, HA/SignalK/MQTT). Flash the appropriate YAML based on deployment, but since one board, a combined YAML (marine_generic.yaml) can include all via <<: !include. Common: Battery voltage entity always present; WiFi status sensor; MQTT enabled for SignalK (topics like "vessels/self/electrical/alternators/current"). Thermostat logic uses generic TMP/RLY pairings. Add charger status monitoring if applicable (e.g., via GPIO on STAT pin).

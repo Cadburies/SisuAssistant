@@ -314,11 +314,13 @@ Consequence: any RPM signal for `rpm_count`/`RPM_GPIO` (`packages/marine_alterna
 1. **Interim prototype patch (superseded on the rev 2 board, see item 2): tap ripple on the DC side of the external bridge.** That DC node is the same one the 5×12V/300A Victron LiFePO4 house bank is connected to (battery-buffered under normal running) — but the fault case that matters is the battery disconnecting while the field is still excited (R30: BMS/ATC opening the charge path mid-charge), which the battery obviously can't clamp at the exact moment it happens. Design for that, not for "battery always present."
 
    **Circuit (replaces R16/D8 on the RPM channel only — ENBL/U14 unaffected):**
-   ```
+
+   ```text
    House DC bus (13-14.4V) -[C1]- node -[R_bias to GND]
                                     -[R16': 2.2k, >=1W]- node -[D_new to GND]- U10 pin1 (LED anode)
    U10 pin2 (LED cathode) -- GND (unchanged)
    ```
+
    - **C1**: 1 µF, film or X7R ceramic rated >=50V (oversize the voltage rating if ceramic — X7R capacitance sags under DC bias). Blocks the DC offset entirely so the opto only ever sees the AC ripple, not a sustained 13-14.4V. Sized so the R16'-C1 high-pass corner (~72 Hz at these values) sits below idle ripple frequency (6-pulse rectification, roughly hundreds of Hz at idle up to several kHz at speed) so idle-speed signal isn't attenuated away.
    - **R_bias**: 47-100 kΩ to GND at the AC-coupled node — defines a DC reference/bleed path so the node doesn't float; large enough relative to R16' that it doesn't load the ripple signal.
    - **R16'**: 2.2 kΩ, >=1 W (up from the original 1 kΩ) — still the primary protection element. The LED self-clamps its own forward voltage at ~1.3 V, so the resistor is what limits *current* into it. At a conservative 35-50 V worst-case fault (reduced from the ~100 V raw-winding design basis given the battery's normal low impedance plus the alternator firmware's own 14.4 V hard-trip+latch, issue #14, both working against a fault persisting) that's ~15-22 mA — comfortable margin under the 50 mA LED abs. max.

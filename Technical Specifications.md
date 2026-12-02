@@ -22,7 +22,7 @@ For fast-changing implementation detail (control-loop constants, current entity 
 
 ## 1. System Overview
 
-```
+```text
 Phones on SSID "Sisu" (Wi‑Fi 7)
         │  browser → HA (no need to join Sisu-IoT)
         ▼
@@ -311,7 +311,7 @@ Full table: **MarineBoard** HEADER PINS / Technical Specs.
 
 ### 8.1 Repository layout (relevant)
 
-```
+```text
 SisuAssistant/
   Technical Specifications.md          ← this file (system)
   MarineBoard/Technical Specs.md  ← PCB / GPIO

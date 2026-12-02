@@ -38,7 +38,7 @@ The list shows what you can look at **in this view**:
 
 A chart with no tiles here and no live picture is not a row. NOAA at the BVI, a Grenada-only Navionics file, and retired Bing stay out of the list.
 
-```
+```text
 Charts                          BVI · z13
 ◉ Auto                          Navionics
 ○ Navionics                     on this boat · z8–16
@@ -209,4 +209,3 @@ File the issue before any code (`AGENTS.md`). Labels `enhancement,P2,sisu-nav`. 
 - [ ] MapLibre adds sources only for in-view files and does not request tiles outside file bounds.
 - [ ] `/api/tilesets` stays quick across a few hundred files.
 - [ ] USER_GUIDE, DEVELOPER, README table, and the feature map match the panel. `lint.sh` and `./scripts/scan_secrets.sh` pass. F8 deploy is in sync (`stack-drift.sh f8`).
-

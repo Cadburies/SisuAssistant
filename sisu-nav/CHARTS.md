@@ -9,6 +9,7 @@ Extracted from APK version 24.5.1 (2026-11-05)
 **Location**: `assets/basemap/plani.nv2` (1.7 MB)
 
 **Format**: Proprietary binary format
+
 - Magic bytes: `50 80 FE 00 AB 73 12 08`
 - Contains "Marine e-chart" string at offset 0x12E
 - Appears to be a world planisphere/base chart file
@@ -20,6 +21,7 @@ Extracted from APK version 24.5.1 (2026-11-05)
 **Format**: Proprietary binary (possibly encrypted/compressed)
 
 **Regions defined**:
+
 | File | Size | Region |
 |---|---|---|
 | USCHMP_001.erpd | 19.8 KB | US Commercial Marine Package |
@@ -36,6 +38,7 @@ Extracted from APK version 24.5.1 (2026-11-05)
 **Location**: `assets/basemap/basemaps.zip` (44.6 MB)
 
 **Contents**: 21 BM*.XL.zip files (e.g., BM028XL.zip, BM031XL.zip)
+
 - These appear to be raster basemap tiles
 - Version: 20261029 (from basemaps.properties)
 
@@ -44,6 +47,7 @@ Extracted from APK version 24.5.1 (2026-11-05)
 **Location**: `assets/overlay_coverage.json`
 
 Defines two overlay types:
+
 - **ap**: 27 regions (global coverage)
 - **ap2**: 4 regions (limited: 4XG, CSAMERICA, USCHMP, USHMP)
 
@@ -56,7 +60,8 @@ Defines two overlay types:
 **Count**: 22,093 files (~1.5 GB)
 
 **Structure**:
-```
+
+```text
 tiles/T08/
 ├── 681/
 │   ├── T08EUDRZ.nv2
@@ -69,6 +74,7 @@ tiles/T08/
 ```
 
 **Format**: Same .nv2 format as planisphere
+
 - Contains "Marine e-chart" and "Navionics Mobile Chart" strings
 - Contains bathymetry/depth data for SonarChart layer
 - Paired with .ugd (User Generated Data) files
@@ -82,7 +88,8 @@ tiles/T08/
 **Count**: 539 files (~26 MB)
 
 **Structure**:
-```
+
+```text
 tiles/T32/
 ├── 124/
 ├── 125/
@@ -91,6 +98,7 @@ tiles/T32/
 ```
 
 **Format**: S-57 ENC format (IHO standard)
+
 - Magic bytes: `50 80 FE 00 AB 73 12 08` (same header as .nv2)
 - Contains "Marine e-chart" string
 - Standard S-57 vector chart data
@@ -114,6 +122,7 @@ tiles/T32/
 **Count**: 42 files (~184 KB)
 
 **Format**: Binary, magic bytes `DEAD BEFC`
+
 - Contains user-collected sonar/bathymetry data
 - "Live Sonar Chart" - crowdsourced depth data
 
@@ -130,6 +139,7 @@ tiles/T32/
 ## Map Mode Handling
 
 From APK strings:
+
 - `MapModeDefault` - Standard nautical chart
 - `MapModeS57` - S-57 ENC charts (T32 tiles)
 - `MapModeSonarCharts` - SonarChart™ bathymetry (T08 tiles)
@@ -139,6 +149,7 @@ Class: `lit/navionics/map/OnSonarChartsTilesAndRegionsHandling;`
 ## .nv3 Files
 
 **No `.nv3` files found** in the APK or phone storage. Grok's information may be outdated or refer to a different Navionics product. The app uses:
+
 - `.nv2` for all chart tiles (T08, MBM, planisphere)
 - `.s57` for S-57 ENC data
 - `.lsd` for Live Sonar Chart data

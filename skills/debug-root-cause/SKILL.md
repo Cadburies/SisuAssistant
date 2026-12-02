@@ -75,6 +75,7 @@ Each probe maps to one prediction; change one variable at a time. Prefer a debug
 - State the confirmed cause in the commit or issue so the next debugger starts there.
 
 Red flags that send you back to step 1:
+
 - "quick fix for now"
 - "just try X"
 - several changes at once

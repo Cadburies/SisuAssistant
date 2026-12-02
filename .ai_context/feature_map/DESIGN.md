@@ -9,11 +9,12 @@ grep -ril '<word>' .ai_context/feature_map --include='*.md'        # → one or 
 grep -r  '^tags:.*<word>' .ai_context/feature_map                  # tag-only match
 ls .ai_context/feature_map/ha/helm/                                 # everything on one screen/app level
 ```
+
 Then read **that one file** (~200 tokens). It is self-contained: no parent file needed.
 
 ## Layout
 
-```
+```text
 .ai_context/feature_map/
   DESIGN.md  TEMPLATE.md  TEMPLATE.sh  _lib.sh
   net/                 networks, hosts, access hops

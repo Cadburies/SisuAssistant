@@ -7,7 +7,7 @@ status: live
 script: follow-me.sh
 order: 30
 ---
-Pans the map to this device's GPS. On the boat that page is https://192.168.0.21:8443.
+Pans the map to this device's GPS. On the boat that page is <https://192.168.0.21:8443>.
 
 - **Reach:** Sisu Nav → map, top-left **Follow me**. From plain HTTP, use the link **Open the secure page**
 - **Action:** accept the certificate warning once, allow location, then tap to follow. Tap again to stop.

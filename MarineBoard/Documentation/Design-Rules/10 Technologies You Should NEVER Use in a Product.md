@@ -1,4 +1,4 @@
-https://youtu.be/5aSHGyfdruM?si=aPcH8prIZpVuaLKu
+<https://youtu.be/5aSHGyfdruM?si=aPcH8prIZpVuaLKu>
 
 0:00
 When you're developing a new electronic
@@ -633,7 +633,6 @@ stick with off-the-shelf chips and
 12:48
 proven modules.
 
-
 In this video, John Teel outlines 10 technologies that can make hardware product development nearly impossible for startups and small teams due to high complexity, cost, or lack of support. Avoiding these can prevent endless development cycles:
 High-end application processors (0:41): Chips from providers like Qualcomm or Broadcom often lack documentation and support for smaller teams.
 Custom RF designs (2:38): Designing custom antennas and matching networks is prone to failure and difficult to certify, especially below 2.4 GHz.
@@ -645,8 +644,6 @@ Overly fancy displays (8:26): OLED panels using MIPI DSI interfaces are expensiv
 High-end analog audio (9:48): Analog audio is highly sensitive to PCB layout and noise, making it unforgiving for teams lacking deep expertise.
 5G/cutting-edge cellular (10:40): These modules are costly, thermally intensive, and require rigorous carrier-specific certifications.
 Custom IC design (11:58): Developing custom silicon is a massive, expensive, and time-consuming path usually reserved for high-volume, well-funded products.
-
-
 
 What are good microcontrollers for beginners?
 How to simplify my product's power design?

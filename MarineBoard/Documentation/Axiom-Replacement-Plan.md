@@ -8,7 +8,7 @@
 
 Related: [`NETWORK.md`](../../NETWORK.md) (Sisu LAN, GL-BE9300, F8 at 192.168.0.21), [`sisu-nav/DESIGN.md`](../../sisu-nav/DESIGN.md), [`sisu-nav/web/src/plugins/`](../../sisu-nav/web/src/plugins/) (overlay plugins), [`homeassistant/docker-compose.yml`](../../homeassistant/docker-compose.yml) (Signal K on the F8, `network_mode: host`).
 
-### Review 2026-10-19: what changes
+## Review 2026-10-19: what changes
 
 A second research pass changed these points. Details are in the sections named.
 
@@ -54,7 +54,7 @@ Sisu Engineer read Frik's `5_Inbox/Manuals_index.md`. It changes these points:
 
 ### 1.1 Today
 
-```
+```text
 Quantum radome (model TBD) ──RayNet (and/or Wi-Fi)──► Raymarine MFD (model not on file) ◄──RayNet── CAM220IP camera
    │ separate 12 V power                                │
                                                         └──SeaTalkNG / N2K──► backbone ──► YDWG gateway ──► Signal K (F8)
@@ -96,6 +96,7 @@ Sisu LAN 192.168.0.0/24 (GL-BE9300): F8 192.168.0.21 runs Signal K :3000, Sisu N
 ## 2. Each role: how
 
 ### 2.1 Charts and instruments
+
 Already live. Nothing to build. One possible extra: Signal K alarms (shallow water, anchor) shown in Sisu Nav, so the Axiom's alarm screens are not the only ones.
 
 ### 2.2 Radar: mayara-server (recommended)
@@ -125,6 +126,7 @@ Already live. Nothing to build. One possible extra: Signal K alarms (shallow wat
 ### 2.4 Sonar: MFD-free replacement (owner decision 2026-10-19)
 
 **Hardware state (manuals index 2026-10-23, owner notes 2026-10-19):**
+
 - **Raymarine sonar: probably not fitted.** The manuals index lists no Raymarine sonar module or transducer. The owner's 2026-10-19 note of a dead **RealVision** transducer ("left pinging during a haul-out and ran dry") conflicts with that. **Pending Frik's confirmation** (§0.4, §6.4). If there is one, the transducer may have been on the Garmin, not the Raymarine.
 - **Garmin sonar: Panoptix PS51-TH** (Garmin 010-01753-00; FrontVü forward view, seabed up to ~90 m ahead, through-hull) on the **GPSMAP 722xs** (7" combo with built-in CHIRP/ClearVü sonar, discontinued). The 722xs is on the PS51-TH compatibility list (Active GPS retailer listing). The owner reports the Panoptix **broken at the last haul-out**. Whether that means the transducer, its cable or the 722xs is **UNVERIFIED**.
 - **Depth works: Airmar UDST800** (`44-218-1-01`) NMEA 2000 smart sensor for depth, speed and temperature. Its ~1.1–1.3 m readings since 4 Oct (Influx `sensor.nmea_depth`) are the real depth at the berth. It needs no MFD.
@@ -148,6 +150,7 @@ Researched 2026-10-23. In short: **no live path into Sisu Nav exists. The Garmin
 Decoding RayNet sonar stays unsolved upstream (Sailing Exodus). Capturing an Axiom's sonar page over HDMI only works on an Axiom 2 Pro (micro-HDMI, cable A80723). Both are dropped (see *Dropped*).
 
 **Principle (owner decision):** move away from the Axiom, the Axiom Pro and the Garmin plotter. They stay aboard as backups and are not replaced when they fail. **Nothing new may depend on an MFD.** Every sensor either sends standard data (NMEA 2000 → Signal K) or does its own processing and outputs video or an open data stream that Sisu Nav shows. So the dead units are **not** replaced like for like:
+
 - A RealVision RV-212/RV-220 pair (~$1,500–2,100, retailer listings, e.g. [The GPS Store](https://thegpsstore.com/Marine-Electronics/Transducers/Raymarine-Transducers/Raymarine-RealVision-Transducers)) only works on a RealVision-capable Axiom (and Raymarine sonar is probably not fitted at all).
 - A new Panoptix (PS51-TH like for like, or PS22) only works on a Garmin plotter such as the 722xs.
 
@@ -178,6 +181,7 @@ Both would die with their MFD.
 #### D1. Down/side imaging: open data, or skip (decision pending)
 
 The depth sounder already covers depth for navigation. Side and down imaging is mostly for seeing the bottom and structure (anchoring, fishing). Two choices:
+
 - **Open data: Cerulean Sonar Omniscan 450 SS (side scan) + S500 (down).** Black boxes with an **open Ethernet interface** (Omniscan: "100Base-T Ethernet with open programming API"; S500: full signal profile for a waterfall). **Sisu Nav draws the picture itself**, so there's no video capture and no MFD.
   - Omniscan 450 SS: 450 kHz, up to 150 m slant range, 10–30 V, **~$5,400**.
   - S500: CHIRP 500 kHz, 5° beam, >100 m; price **UNVERIFIED** ($595 on a 2020 slide).
@@ -186,6 +190,7 @@ The depth sounder already covers depth for navigation. Side and down imaging is 
 - **Skip it** for now. Depth plus F1 covers the navigation need.
 
 If D1 goes ahead:
+
 - **Integration:** sensor → small service on the edge box → **Signal K**: depth under its own `$source` with its own transducer offset (the existing N2K depth stays first, `.ai_context/sources.md` rule 11). The image goes as a binary stream to a Sisu Nav **`plugins/sonar/`** panel: a waterfall for down, a scrolling strip for side scan.
 - **Mounting:** through-hull fairing blocks (haul-out), or in-hull for the S500/Ping2 on solid laminate (**UNVERIFIED** through Sisu's hull).
 - **Interference:** different frequencies from the existing depth sounder; check at the dock with both running.
@@ -303,15 +308,19 @@ Not needed, and listed only to avoid buying the wrong part: **A80229** is a 15 m
 ## 4. Software
 
 ### 4.1 mayara on the F8 (or the edge box)
+
 The same service runs on the edge box under option C. Its compose file lives in the repo like the F8's (Mac is the source of truth, rule 12).
+
 - Our own service in `homeassistant/docker-compose.yml` next to Signal K, or a new compose file: `ghcr.io/marineyachtradar/mayara-server:<pinned tag>`, `network_mode: host`, command `mayara-server -i <raynet-iface>`, restart `unless-stopped`. Pin the version. Do not use `:latest` aboard.
 - Check it first with mayara's own GUI at `/gui/` on port 6502, through an SSH tunnel (`ssh -L 6502:127.0.0.1:6502 <edge box or F8>`, then `http://localhost:6502/gui/`): radar found, image turning, range/gain controls work, Doppler colours. Port 6502 is not opened on the LAN (§8.1).
 
 ### 4.2 Signal K
+
 - Install `@marineyachtradar/signalk-plugin` (Signal K App Store), configured for the external mayara at `http://<edge box LAN IP>:6502` (option C) or `http://127.0.0.1:6502` (option A) (**UNVERIFIED** option name).
 - Check `GET /signalk/v2/api/vessels/self/radars` and `/{id}/capabilities` through `:3000`.
 
 ### 4.3 Sisu Nav radar layer
+
 The map is MapLibre GL **6.15** + React 18 + Vite (`web/package.json`; upgraded from 5.x in #207, which also set up maplibre's module worker with `setWorkerUrl`; any new web worker, e.g. for spoke or protobuf decoding, needs the same `?url` import so Vite emits it). Plugins are `NavPlugin` objects (`web/src/app/plugin.ts`, slot `map` / `panel`) loaded by `web/src/app/loadPlugins.ts`. The weather plugin already draws its own canvas over the map (`web/src/plugins/weather/particles.ts`).
 
 New files, all in `sisu-nav/web/src/plugins/radar/`:
@@ -329,6 +338,7 @@ New files, all in `sisu-nav/web/src/plugins/radar/`:
 Optional: `sisu-nav/api/radar/` + `/api/radar/*` in `api/server.mjs` to proxy the WebSocket, if the browser should only ever talk to `:8088`.
 
 Notes:
+
 - Bandwidth is tiny: Quantum ≈ 0.06 MB per turn. A Wi-Fi browser is fine (unicast WebSocket, not multicast).
 - The Signal K spec says a provider may stand the radar down when nobody is subscribed. Keep the WebSocket open only while the layer is on.
 - Heading: Quantum's own heading vs Signal K heading is **UNVERIFIED**. Start with Signal K heading and a configurable bearing offset (installation control).
@@ -351,7 +361,6 @@ Notes:
 | **6a — F1 forward-looking** | Order EchoPilot FLS 3D (after confirming control without an MFD); bow through-hull at the next haul-out; HDMI → capture stick → go2rtc (MSE) → Sisu Nav API `api/video/` → `plugins/sonar-video/` | Forward view live in Sisu Nav for 4 h without dropping; latency noted; obstacles at known distances seen at the dock |
 | **6b — D1 down/side (if chosen)** | Buy and mount Omniscan 450 SS + S500 (or Ping2); service → Signal K depth (own `$source`) + image stream; Sisu Nav `plugins/sonar/` | Its depth tracks the main sounder over a season; waterfall/side-scan show the bottom and anchor-set events |
 | **7 — MFDs retired as they fail** | Radar DHCP on the edge box (Phase 5) done first; helm screens are waterproof HDMI touch monitors + small fanless PCs running Sisu Nav; ESP displays for instrument pages | Each failed MFD's role is already covered when it dies |
-
 
 **Radar transmit safety (Phases 1a, 1b and every dock test):** transmit only with nobody near the radome or at its height (mast, flybridge, a neighbouring boat's deck), keep transmit sessions short at the dock, and return the radar to **standby** when done. Check marina rules on radar transmit.
 
@@ -406,6 +415,7 @@ Notes:
 ### 8.1 Security (cyber-check)
 
 New services join the boat's attack surface, so they follow the cyber-check rules (`skills/cyber-check/SKILL.md`):
+
 - **mayara** (GUI and control API on `:6502`) and **go2rtc** (`:1984`, RTSP 8554, WebRTC 8555) have **no login by default** (go2rtc can set an API username/password; set it).
 - **Who may reach them:**
   - **Option C (edge box):** the edge box's host firewall allows `:6502` **only from the F8 (192.168.0.21)**, for the Signal K plugin. It allows go2rtc's ports only from the F8, for the Sisu Nav API proxy (`api/video/`). Everything else on the LAN is dropped.

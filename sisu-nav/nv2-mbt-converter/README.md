@@ -31,6 +31,7 @@ python view_mbtiles.py output.mbtiles --extract --output-dir ./tiles
 ## Region Names
 
 The converter automatically detects T08 region codes and includes human-readable names in:
+
 - **Output filename**: `T08_<region_name>_<output>.mbtiles`
 - **MBTiles metadata**: `region_code` and `region_name` fields
 
@@ -68,12 +69,14 @@ See `region_names.py` for the complete mapping.
 ## Output
 
 Creates an MBTiles SQLite database with:
+
 - `tiles` table containing tile data
 - `metadata` table with chart information including region name
 
 ## Viewing MBTiles
 
 Use tools like:
+
 - [MBUtil](https://github.com/mapbox/mbutil) - `mbutil serve output.mbtiles`
 - [QGIS](https://qgis.org/) - Add MBTiles as raster layer
 - [MapLibre GL JS](https://maplibre.org/) - Load as tile source
@@ -105,6 +108,7 @@ const map = new maplibregl.Map({
 ## File Format
 
 The `.nv2` format contains:
+
 1. **Header** (8 bytes magic + metadata)
 2. **String metadata** (chart names, region info)
 3. **Tile data** (possibly compressed)

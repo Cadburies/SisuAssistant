@@ -12,6 +12,7 @@ labels: []
 <!-- REQUIRED. Real directories/files this will modify. Parallel agents schedule on Touches only. -->
 
 ## Acceptance
+
 - [ ] Behavior as described
 - [ ] `./scripts/verify.sh --issue N --live <files>` green (exit 0, or 3 with the printed deploy done; note skips if offline)
 - [ ] Independent review APPROVED (`skills/review-diff/`)

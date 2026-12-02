@@ -69,7 +69,7 @@ To stop the compressor before the Marine Board is fitted, unplug the small therm
 
 A dead ESP32 must leave the compressor running at full speed. The relay is the SPDT on GPIO7 (U12). Coil off is the unpowered state, and that state is normally closed.
 
-```
+```text
 Danfoss C -- 1,523 ohm -- U12 NC
 Danfoss T -------------- U12 COM   (RLY1_COM, F4 is in this leg)
 ```

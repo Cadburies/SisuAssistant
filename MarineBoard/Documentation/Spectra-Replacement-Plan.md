@@ -26,7 +26,7 @@ Related: [`homeassistant/docs/SpectraControl.md`](../../homeassistant/docs/Spect
 
 ### 1.1 Water path
 
-```
+```text
 Seacock ─► sea strainer ─► BOOST PUMP ─► check valve ─► 20 µm ─► 5 µm ─► [boost / inlet pressure sensor]
             (strainer/boost module, below waterline)                       │
                                                                            ▼
@@ -51,6 +51,7 @@ Seacock ─► sea strainer ─► BOOST PUMP ─► check valve ─► 20 µm �
 \* The intensification ratio and membrane pressure are not in the manual; typical seawater RO runs at 50–60 bar.
 
 Key points (p.9–14, p.48–51):
+
 - **The controller never sees membrane pressure.** The Clark pump intensifies the ~100 psi feed. The "high pressure" sensor is a **150 psi** transducer on the feed line (`EL-SSR-150`, p.69). A replacement is an ordinary 0–200 psi transducer, not a 1000 psi part.
 - The diversion valve is **energised to send water to the tank**. Losing power or control sends product to reject, which is the safe direction (p.51).
 - The flush solenoid is normally closed. Energised, it lets the ship's pressurised fresh water through the charcoal filter into the feed pump. The feed pump runs at its **flush speed** with the boost pump off (p.27). The check valve in the strainer module (`PL-CKV-1M3/4FWS`, p.70) stops flush water leaving through the intake.
@@ -110,6 +111,7 @@ Rule of thumb from p.53: every 0.38 L/min (0.1 GPM) of feed-flow loss costs abou
 ### 1.4 What the Spectra Connect does (behaviour to replicate)
 
 **Modes** (p.2, p.34–38):
+
 - **Fill Tank:** run until the Tank Full switch closes, then flush, then Auto Store.
 - **Auto Run:** run for N hours or N litres, then flush, then Auto Store.
 - **Auto Fill:** Tank Low switch starts a run, Tank Full stops it, then flush and Auto Store. Resumes after a power loss.
@@ -205,7 +207,7 @@ The 4–20 mA loops are powered from +12 V through 3.9 Ω sense resistors. A 2-w
 
 ### 3.3 Daughter board: block schematic
 
-```
+```text
                  +12V_BAT (fused 15 A at the source)
                     │
              ┌──────┴───────────────────────────────────────────────────────────────┐
@@ -253,6 +255,7 @@ The 4–20 mA loops are powered from +12 V through 3.9 Ω sense resistors. A 2-w
 ```
 
 Notes:
+
 - **Why smart high-side switches (Infineon PROFET / ST VIPower):** short-circuit and over-temperature protection, an open-load diagnostic (a broken valve coil is detected, which is the failure behind this plan) and current sense, all in one part. Low-side switching would leave valve and pump leads live at +12 V in a wet bilge.
 - **Flyback:** PROFETs clamp inductive turn-off internally. Add a freewheel diode at the valve anyway if the cable is long.
 - **Valve PWM hold:** the Spectra PWM-holds its solenoids (VALVE PWM). Valves rated for 100 % duty don't need it, and the outputs here are plain on/off. If a coil runs hot (plan §6 item 4), feed that PROFET's IN from a CN4 LEDC pin ANDed with the expander bit and WDOG_OK, never from the ungated PWM1.
@@ -375,6 +378,7 @@ Overrides, like p.60: STALL, POOR_QUALITY and PREFILTER can be disabled from HA 
 ### 4.5 Maintenance and statistics
 
 The Spectra keeps these counters (p.59). Ours persist in NVS and appear in HA:
+
 - Pump run hours, litres total, litres to tank.
 - Prefilter hours since change, with a ΔP trend.
 - Charcoal filter months and litres (limit 6 months / 12,000 L, p.57).

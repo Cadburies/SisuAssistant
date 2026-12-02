@@ -1,4 +1,4 @@
-https://youtu.be/MiU6qdGyXCw?si=fZ-mdl0_3yyciO-v
+<https://youtu.be/MiU6qdGyXCw?si=fZ-mdl0_3yyciO-v>
 
 0:00
 Someone building his first product asked
@@ -667,8 +667,6 @@ that you should avoid in your product is
 13:12
 a good one to watch next.
 
-
-
 In this video, John Teel outlines six critical hardware design decisions where AI should not be trusted because the cost of a mistake is high. While AI is useful for explanations and coding, it lacks the context and accountability needed for these areas:
 Selecting components for your product (02:37-04:38): AI often suggests hobbyist-grade components rather than production-grade parts. You must consider long-term sourcing, life cycles, and certification requirements.
 Verifying if a circuit works (04:38-06:08): AI can provide polished, confident, yet incorrect designs. Always simulate or breadboard circuits before committing to a final layout.
@@ -676,8 +674,6 @@ Determining if a design is ready for production (06:08-07:39): AI-driven design 
 Judging if a part is truly "cheaper" (07:39-09:49): Choosing cheaper components can lead to hidden costs like failed certifications or increased assembly complexity. AI lacks the context of your specific margins and business goals.
 Validating a product idea (09:49-11:15): AI is inherently agreeable and will likely tell you your idea is good. True market validation only comes from actual sales or paying customers.
 Identifying the right questions to ask (11:15-13:00): AI only answers the prompt provided. It cannot surface blind spots or unasked questions regarding manufacturing constraints or system-level integration issues.
-
-
 
 How to use AI effectively for hardware?
 Where to find professional design review checklists?
@@ -692,8 +688,6 @@ Judging cost-effectiveness: AI ignores specific business constraints like volume
 Validating product ideas: AI is inherently agreeable and will likely offer false validation rather than critical, market-tested feedback (09:49-11:15).
 Identifying the right questions: AI cannot surface blind spots or system-level integration problems you haven't explicitly asked about (11:15-13:00).
 
-
-
 Where can I find design checklists?
 What are production-grade components?
 
@@ -707,16 +701,13 @@ Certification Readiness: Many production-ready parts are pre-certified (e.g., wi
 Hardware Design for Hobby Projects Versus Commercial Applications
 
 altium.com
- 
+
 Professional Electronic Components: Guide to Specs & Selection Blog
 lcsc.com
  High Reliability Electronic Components
 electronics-sourcing.com
  Industrial Grade Automotive Grade and Consumer Grade Electronic ...
 perceptive-ic.com
- 
-
-
 
 What is the FCC certification process?
 Why choose pre-certified modules?
@@ -733,7 +724,7 @@ Poor System-Level Integration: Even if individual components (like a pre-certifi
 CE vs FCC Certification: A Practical Guide for Electronics Exporters ...
 
 alibaba.com
- 
+
 Why Smart Devices Fail CE RED or FCC Testing & How to Prevent It
 sofeast.com
  Top 10 Common Reasons for CE/FCC Certification Failures in ...
@@ -742,9 +733,6 @@ intechhouse.com
 ecqa.com
  Why 90% of Hardware Startups Fail? | by Jacky L - Medium
 medium.com
- 
-
-
 
 How to prepare for EMC testing early?
 Why does antenna tuning affect compliance?
@@ -768,9 +756,6 @@ masline.com
 fusionww.com
  vyrian.com
 vyrian.com
- 
-
-
 
 What are common component sourcing mistakes?
 How to manage long lead times?
@@ -784,15 +769,11 @@ False Sense of Readiness: AI-driven design reviews often miss hidden flaws becau
 Hidden Business Costs: AI lacks visibility into your specific margins, volumes, and target markets, which can lead to decisions (like choosing the wrong chip) that drastically increase expenses during certification or assembly (07:39-09:49).
 Inability to Identify Blind Spots: AI only answers the specific prompts it is given. It cannot anticipate or surface system-level integration problems or regulatory constraints you haven't explicitly asked about (11:15-13:00).
 
-
-
 What are production-grade components?
 How to avoid certification pitfalls?
 How do I validate a hardware idea?
 
 The speaker advises that you should never trust AI to validate if a product idea is good, as AI is biased toward being overly agreeable. Real validation only occurs when someone actually hands you money for the product or when a store places a reorder because the initial batch sold through (09:51-10:43). To use AI properly, you should flip the prompt to ask it to argue against you by listing every reason the product might fail and identifying what conditions are required for success, then verify those findings with actual customers (10:52-11:10).
-
-
 
 What defines a successful product launch?
 How to find your first paying customer?
@@ -804,8 +785,6 @@ Lifecycle Management: Determine if the manufacturer will continue producing the 
 Scalability: Verify that you can reliably source high volumes, such as 10,000 units, for future production quarters.
 Certification Readiness: Look for pre-certified versions of components to potentially eliminate entire rounds of expensive regulatory testing for your final product.
 The speaker emphasizes that component choice is never just a technical question; it is a sourcing, cost, and certification decision that must be made based on your specific volumes and margins rather than hobbyist tutorials (03:43-04:00).
-
-
 
 How to manage component lifecycle risks?
 Explain the costs of certification testing.
@@ -819,6 +798,3 @@ Supply Chain Stability: A critical difference is the product lifecycle. Manufact
 Certification Readiness: To sell electronics globally, products must meet strict regulatory standards (such as FCC or CE). Hobbyist modules are rarely pre-certified for integration into other products. Using them often necessitates costly, time-consuming re-certification for the entire system.
 Manufacturing Optimization: Production-grade parts are designed for automated Pick and Place assembly processes. Hobbyist modules, often designed for manual breadboarding or hand-soldering, can be difficult or impossible to integrate efficiently into high-volume assembly lines.
 Risk Mitigation: The
-
-
-

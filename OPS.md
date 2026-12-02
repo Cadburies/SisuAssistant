@@ -22,6 +22,7 @@ Related: `NETWORK.md`, `AGENTS.md`, **`INSTALLATION.md`** (wiring & commission),
 Avoid core **Welcome Sisu** Home as tablet start URL (sidebar house Overview).
 
 Use Fully Kiosk / wallpanel **start URL** per display. Veratron OL43 stays on **N2K**, not HA.
+
 ---
 
 ## 1. Who does what
@@ -108,6 +109,7 @@ init_commands: []
 2. Paste the block above (keep your password if different)
 3. **Save** → **Restart** add-on  
 4. Confirm: `ssh HomeAssistant 'echo OK'`
+
 ### 4.2 Turn off Protection mode (enables `ha` CLI + app installs from SSH)
 
 **Not in the Configuration YAML.** It is a switch on the add-on **Info** page:
@@ -150,6 +152,7 @@ The People **profile** screen (name, picture, password) is **not** where tokens 
 If there is no Security section: open  
 `http://192.168.0.20:8123/profile/security`  
 while logged in as Sisu.
+
 ### 4.5 GL-BE9300 (router) — required for real ESP devices
 
 Follow **`NETWORK.md` §3–§4**. Minimum:
@@ -203,12 +206,12 @@ Lab GPIO mapping uses **`bench_marine_board.yaml`** on a Marine Board (not a ves
 
 | Service | URL | Notes |
 |---|---|---|
-| Signal K (admin + KIP) | http://192.168.0.21:3000 | KIP bundled at `/@mxtommy/kip/`; login required (`allow_readonly: false`) |
-| Grafana | http://192.168.0.21:3001 | `GrafanaUser`/`GrafanaPwd` in `secrets.yaml`, forced change on first sign-in if never changed |
-| InfluxDB | http://192.168.0.21:8086 | v2 UI; org/bucket/token already provisioned via `.env` |
-| MQTT Explorer | http://192.168.0.21:4000 | Point its saved connection at the kernel broker, HA Green `192.168.0.20:1883` |
-| Sisu Nav (chart/AIS/windex) | http://192.168.0.21:8088 | Requires Signal K login (#76). Follow me: https://192.168.0.21:8443 |
-| tileserver-gl | http://192.168.0.21:8087 | |
+| Signal K (admin + KIP) | <http://192.168.0.21:3000> | KIP bundled at `/@mxtommy/kip/`; login required (`allow_readonly: false`) |
+| Grafana | <http://192.168.0.21:3001> | `GrafanaUser`/`GrafanaPwd` in `secrets.yaml`, forced change on first sign-in if never changed |
+| InfluxDB | <http://192.168.0.21:8086> | v2 UI; org/bucket/token already provisioned via `.env` |
+| MQTT Explorer | <http://192.168.0.21:4000> | Point its saved connection at the kernel broker, HA Green `192.168.0.20:1883` |
+| Sisu Nav (chart/AIS/windex) | <http://192.168.0.21:8088> | Requires Signal K login (#76). Follow me: <https://192.168.0.21:8443> |
+| tileserver-gl | <http://192.168.0.21:8087> | |
 
 **Kernel MQTT + NMEA ingest live on HA Green** (issues **#51** / **#57**). `sisu/v1` is the real-time database; it has to survive the Mac sleeping. Broker is the official Supervisor add-on **`core_mosquitto`**, using its **`logins:`** block for non-HA clients (ingest, Signal K). Ingest is the **local** Supervisor app **`local_sisu_nmea_ingest`** (**Settings → Apps**; HA 2026.2+ renamed Add-ons to Apps), not a raw `docker run`. Credentials: `mqtt_username` / `mqtt_password` in `secrets.yaml`. Apply SK plugin copies with `./scripts/apply-mqtt-creds.sh` (do not commit the password). Recreate Mosquitto options + ingest add-on: `./scripts/ha-kernel-mqtt.sh`.
 
@@ -306,6 +309,7 @@ OPS.md created with HA Green reset (OS 18.1 / Core 2026.7.3), agent SSH key, dep
 6. **STOP** on run pages is `BUTTON0` (label STOP); on home it is `BUTTON2`
 
 **Unit choice (operator habit):**
+
 - **Liters** — make a volume / fill tanks (default; smart uses tank shortfall or 400 L).
 - **Hours** — time-box the run when dirty water is coming (river bar, silt, outgoing tide). Example: dirty water in ~3 h → autorun **3 hours** so the machine stops before sucking grit into the prefilters.
 

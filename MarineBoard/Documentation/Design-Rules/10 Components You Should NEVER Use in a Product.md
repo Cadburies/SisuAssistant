@@ -1,5 +1,4 @@
-https://youtu.be/7RMo-cWtap4?si=Ze15HT-wZjDwhU2H
-
+<https://youtu.be/7RMo-cWtap4?si=Ze15HT-wZjDwhU2H>
 
 Chapter 1: Intro
 0:000 secondsThese 10 components show up constantly in online tutorials, dev kits, and early prototypes. But if you design any of
@@ -111,8 +110,6 @@ Single-Source or End-of-Life Components: Create supply chain risks (8:08).
 Counterfeit or Clone ICs: Often fail under stress and at scale (9:01).
 Hobby-Grade Sensors: Lack the accuracy and consistency required for commercial products (9:54).
 
-
-
 Why are SMD components better for manufacturing?
 What components should I avoid?
 
@@ -128,8 +125,6 @@ Single-Source or End-of-Life Components (8:08): Relying on these creates signifi
 Counterfeit or Clone ICs (9:01): These often fail during stress testing or at scale; always purchase from authorized distributors.
 Hobby-Grade Sensors (9:54): Devices like the DHT11 lack the accuracy and long-term stability required for commercial applications.
 
-
-
 Why are through-hole components more expensive?
 How do I verify a component's lifecycle status?
 Why avoid hobby-grade sensors?
@@ -139,8 +134,6 @@ Inconsistent Performance: They lack the necessary reliability and consistency ac
 Poor Quality Standards: They suffer from low accuracy and poor long-term stability, meaning they will not perform reliably over the lifespan of a consumer product.
 Misleading Testing: While they often work well enough for simple Arduino or ESP32 prototypes on a test bench, they are not engineered to handle the real-world conditions or production standards expected by customers.
 For professional applications, the video recommends sourcing parts from reputable suppliers that provide factory calibration, standard digital interfaces (like I2C or SPI), and solid, professional-grade documentation.
-
-
 
 Where can I buy industrial sensors?
 How to calibrate electronic sensors?
@@ -154,8 +147,6 @@ Capacitors: Select high-quality, branded electrolytic capacitors, or better yet,
 Interconnects: Use rated, keyed, and locking connectors (e.g., from JST or Molex) instead of bare pin headers for production (6:25).
 Switching: Prefer solid-state relays or MOSFETs over mechanical relays for DC loads to increase lifespan and reduce board size (7:13).
 Sensors: Choose industrial-grade sensors from reputable suppliers that provide factory calibration, solid documentation, and standard digital interfaces like I2C or SPI (9:54).
-
-
 
 How to verify component lifecycle status?
 Where to source reliable electronic parts?
@@ -175,14 +166,11 @@ Consult Your Manufacturing Partner: If you are outsourcing assembly, your contra
 How to Decode Lifecycle Status - Octopart
 
 octopart.com
- 
+
 How to Check Electronic Component Lifecycle Status
 ntchip.com
  Determining End-Of-Life for electronic components
 stackexchange.com
- 
-
-
 
 How to find component alternatives?
 When to choose second-source parts?
@@ -199,16 +187,13 @@ Shielding: For designs where standard layout practices aren't sufficient, consid
 Board-Level Shielding Techniques for Reducing EMI in PCB Design
 
 aisler.net
- 
+
 Tips for Reducing EMI in PCB Designs - Deep Coat Industries
 deepcoat.com
  7 Best Practices to Manage EMI in your PCBs - Design and Layout
 protoexpress.com
  Switch PCB Layout: Best Practices for Reducing EMI and Noise
 allpcb.com
- 
-
-
 
 How to test for EMI issues?
 Why choose shielded over unshielded inductors?
@@ -222,16 +207,12 @@ DigiKey: Renowned for its extensive product selection and rapid shipping capabil
 Arrow Electronics: A major provider of industrial and commercial electronic components with global supply chain services.
 Sourcing from these reputable suppliers, rather than unauthorized marketplaces, is critical to protecting the reliability and integrity of your final production run.
 
-
-
 How to verify a component's origin?
 Risks of using unauthorized marketplaces?
 Are there other reliable component suppliers?
 What is the NRND status code?
 
 The NRND status code stands for "Not Recommended for New Designs." According to the video, this status is a critical warning that a component is nearing the end of its life cycle and should not be selected for any new product developments. Choosing a part with this designation puts a project at risk of needing a sudden and expensive redesign if the part becomes unavailable before production begins. (8:27 - 8:58)
-
-
 
 What are common supply chain risks?
 Explain the importance of second-source alternatives.
@@ -245,14 +226,11 @@ Environmental Ruggedness: Beyond signal quality, professional sensors are often 
 Top 5 Quality Standards in Electronic Components and What They ...
 
 broadlinecomponents.com
- 
+
 The Difference Between Industrial, Commercial and Residential ...
 fiercesensors.com
  The Importance of Calibrating Measurement Instrumentation
 dwyer-inst.com
- 
-
-
 
 How to verify sensor datasheet accuracy?
 What is the difference between I2C and SPI?
@@ -270,16 +248,13 @@ Leverage Supply Chain Platforms: For professional-scale projects, consider using
 Electronic Component Lifecycle: Active, NRND, and EOL Explained
 
 cosolvic.com
- 
+
 How to Check Electronic Component Lifecycle Status
 ntchip.com
  How to Decode Lifecycle Status - Octopart
 octopart.com
  The Top 8 Electronic Supply Chain Solutions for Sourcing ... - Z2Data
 z2data.com
- 
-
-
 
 How to manage obsolete components in BOM?
 What are common electronic component lifecycle stages?

@@ -17,7 +17,7 @@ Naming authority: `.ai_context/naming.md`. Combined helpers: `packages/alternato
 
 ## Primary pipeline (alternators)
 
-```
+```text
 Marine Board ESPHome (API)
   → Home Assistant entities
   → automation: mqtt.publish JSON   [MQTT integration → HA Green :1883]
@@ -48,7 +48,7 @@ Marine Board ESPHome (API)
 
 ## NMEA 2000 instruments (YDWG primary → DataHub failover)
 
-```
+```text
 N2K backbone
   → Yacht Devices YDWG-02  192.168.10.30  TCP NMEA0183 :1456   ★ primary
   → PredictWind DataHub    192.168.10.31  TCP NMEA0183 :11102  ★ failover
@@ -84,7 +84,7 @@ Only **one** logical HA source at a time (`sensor.nmea_active_source`). SK may s
 
 ## Kernel ingest — YDWG + DataHub → `sisu/v1` (issues #37 / #45 / #49 / #51)
 
-```
+```text
 YDWG-02 :1456 + DataHub :11102   dual-listen; liveness = sentences, not TCP-open
   → local add-on local_sisu_nmea_ingest on HA Green (host_network, 127.0.0.1:1883, MQTT logins)
       nmea_wind_daemon.py + parse_nmea() from mapped /homeassistant/python_scripts
@@ -104,7 +104,7 @@ YDWG-02 :1456 + DataHub :11102   dual-listen; liveness = sentences, not TCP-open
 
 ## Trending pipeline (InfluxDB / Grafana)
 
-```
+```text
 HA entities (canonical names — trending_influxdb.yaml)
   → Influx bucket Sisu          (HA UI entry write target)
   → task sisu_raw_mirror        → Sisu_raw (7d, kernel rate)
@@ -146,7 +146,7 @@ Single ingress path — do not also enable a Signal K→InfluxDB plugin for the 
 
 ## Tides / weather / air+water temp (issue #32)
 
-```
+```text
 NOAA CO-OPS (api.tidesandcurrents.noaa.gov, free/keyless)
   → python_scripts/tides_noaa.py: nearest-station haversine lookup
     (candidates in USVI/BVI, live GPS from sensor.nmea_latitude/longitude,
@@ -185,7 +185,7 @@ No secrets/API keys needed for any of this.
 
 ## Spectra pipeline (watermaker)
 
-```
+```text
 Spectra HTML UI / WS 192.168.0.25:9000  (subprotocol dumb-increment-protocol)
   → spectra_ws.py  status | autorun | stop | cancel_flush
   → command_line sensor.spectra_status_json + shell_command / scripts

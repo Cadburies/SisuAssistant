@@ -1,0 +1,23 @@
+{
+  // Layout here is deliberate: prose is never hard-wrapped, and docs carry long
+  // tables plus inline HTML (dashboard cards, <img>, <details>). Both rules
+  // would fight that, so they stay off; every other default rule is on.
+  "MD013": false,
+  "MD033": false,
+  // Bold lead-in labels ("**Phase A — wire sense only:**") stand in for
+  // sub-headings in the install and tuning manuals. Deliberate.
+  "MD036": false,
+  // Numbered lists run on across sub-headings (the unslop catalog is 1–31,
+  // MarineBoard/README numbers its sections 1–10). The rule sees each fragment
+  // as a new list and would renumber visible section numbers.
+  "MD029": false,
+  // Agent prompt files (skills/*/reviewer.md, .claude/agents/*) and CLAUDE.md
+  // (@AGENTS.md import) start without a heading on purpose. MD025 still
+  // enforces a single H1 wherever a document has one.
+  "MD041": false,
+  // One emphasis marker everywhere: *italic* and **bold**.
+  // Counted across this repo's tracked markdown: 86 *italic* / 0 _italic_,
+  // 4123 **bold** / 0 __bold__ — so asterisks are the house style.
+  "MD049": { "style": "asterisk" },
+  "MD050": { "style": "asterisk" }
+}

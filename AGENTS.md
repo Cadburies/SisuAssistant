@@ -58,7 +58,7 @@ Run them, read the output, never re-derive by hand. `do-issue` is the full loop;
 | --- | --- |
 | `scripts/next-issue.sh` | Pick order P1 > P2 > P3, lowest # first; skips `agent:*`, `needs-human`, open `Depends on #N`, no Touches, and any issue not opened by the repo owner unless the **owner** added `owner-approved` (and nobody else edited it since) |
 | `scripts/claim.sh N --as <you>` | Claim **before code**; refuses a non-owner issue without the owner's `owner-approved`, Touches overlap, an owned hotspot, a bad pair. **Hotspot + bad-pair tables are data in `scripts/_issue_lib.py`** |
-| `scripts/verify.sh [--issue N] [--live] [--summary F] <files>` | Verify map as code: secrets, `esphome config` for every entry including a changed package, compose, HA YAML, Sisu Nav tsc/node, feature-map lint, Touches drift, live probes, Marine Board ERC. Exit 0 green · 1 red · **3 green but a box deploy is pending** |
+| `scripts/verify.sh [--issue N] [--live] [--summary F] <files>` | Verify map as code: secrets, `esphome config` for every entry including a changed package, compose, HA YAML, Sisu Nav tsc/node, feature-map lint, markdownlint for changed `.md`, Touches drift, live probes, Marine Board ERC. Exit 0 green · 1 red · **3 green but a box deploy is pending** |
 | `.githooks/commit-msg` | Hard-ceiling line changed → needs a `Human-Approved: <who/why>` trailer (rule 2) |
 | Reviewer (`skills/review-diff/reviewer.md`) | Builder ≠ judge: a fresh agent's APPROVED/BLOCK on the issue + diff only |
 | `scripts/release.sh N --as <you> [--close] [--summary F]` | Posts the verify summary, always drops the claim label |
@@ -122,6 +122,17 @@ Point at source (`web/src/plugins/map/layers.ts`, `api/server.mjs`) rather than 
 **Personal-use scope, not a commercial app:** Sisu Nav (and Sisu Assist as a whole) is personal use only, currently private, may go public later — repo visibility has no bearing on any third-party API's terms of service either way. Tile-provider ToS decisions (which providers `api/harvest/providers.yaml` allows, and why) live entirely in that file's header comment — don't duplicate the reasoning here, and don't reintroduce a blanket "no Mapbox/Google/Bing/Apple" ban from memory or by applying normal commercial-app ToS caution; read `providers.yaml` for the current, deliberately-decided policy before changing it.
 
 Navionics folders the operator already has are converted by `sisu-nav/api/harvest/navionics.mjs` during USB import (#225). Live Sonar `.lsd` in `lsc/` becomes zoom-15 PNG tiles in `navionics-live-sonar-<yyyy-mm>`. SonarChart `.nv2` in `T08/`, S-57 `.s57` in `T32/`, and nautical `.nv2` in `MBM/` are recorded as `navionics-sonarchart`, `navionics-s57`, and `navionics-nautical` for that month. Those three are not drawn. A `.nv2` file outside `T08` and `MBM` is not guessed. Keep that conversion. Do not restore a ban on it. C-MAP, Garmin, and UKHO caches are not part of this converter.
+
+### Markdown (every doc in the repo)
+
+Gate: `scripts/markdown-lint.sh` — `verify.sh` runs it on changed `.md`, CI runs it over every tracked `.md`. `.markdownlint.jsonc` turns off only the rules this repo contradicts (MD013 line length, MD033 inline HTML, MD036 bold lead-ins, MD029 lists that run across sub-headings, MD041 heading-less prompt files) and pins one emphasis marker. It checks structure, not layout: it never rewrites a paragraph, table or diagram.
+
+- **Never hard-wrap prose.** One paragraph per line. Rewrapping at 80 columns buries the real change in diff noise and breaks a search for a phrase.
+- **Tables stay padded** (290 padded separator rows vs 2 minimal — house style) and are never re-flowed to add one line; a table edit touches that table only.
+- **`*italic*` and `**bold**`** — asterisks only, never `_italic_` (counted: 86 `*italic*`, 0 `_italic_`).
+- **A fence always names its language**: `text` for diagrams, trees and command output.
+- **One `#` H1 per file**, ATX headings, no skipped levels, blank line around lists/tables/fences, relative links for in-repo files.
+- Prettier is not part of the gate. `.prettierrc.json` sets `proseWrap: "preserve"` so a manual run cannot reflow prose; a whole-file table tidy-up is a separate, deliberate commit.
 
 ## Mandatory rules
 

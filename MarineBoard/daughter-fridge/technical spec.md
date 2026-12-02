@@ -130,7 +130,7 @@ All seven GPIOs are used. Anything more needs CN3.
 
 ## 5. Block diagram
 
-```
+```text
  Marine Board CN4                      DAUGHTER BOARD                              Danfoss 101N0500
  ───────────────        logic side              ║   isolation gap 1.5 mm   ║        loop side
                                                 ║                          ║
