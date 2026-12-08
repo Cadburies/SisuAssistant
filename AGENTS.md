@@ -46,6 +46,8 @@ Run them, read the output, never re-derive by hand. `do-issue` is the full loop;
 
 **Done means:** verify green (or exit 3 **and** the printed deploy done), reviewer APPROVED, Acceptance boxes ticked with evidence, issue commented + released, scoped commit pushed. A git push alone does **not** make a HAOS/F8 change live: an undeployed HAOS file is an unfinished task. **A HAOS/Core restart is safe to trigger yourself**: nothing safety-critical depends on HA (alternator control and cutoffs run locally on ESP32, `safety.md`). Prefer a scoped `*.reload` first. Vessel unreachable → say so in the issue and leave live-only boxes open.
 
+**Docs:** `README.md`, `Technical Specifications.md`, `INSTALLATION.md`, `NETWORK.md`, `OPS.md`, `SECURITY.md`, `MarineBoard/` docs (incl. `temp-fix-v1.9.md`), `homeassistant/docs/ALTERNATOR_LIMITS.md`, `sisu-nav/{README,INSTALLATION,USER_GUIDE,DEVELOPER}.md`, and the Feature Map. Which change updates which doc: §Onboarding docs, §Sisu Nav docs, Self-heal (Feature Map).
+
 Safety-critical (`marine_alternator.yaml`, hard ceilings): extra human review before OTA to **production** boards.
 
 ## Self-heal (project items)
