@@ -26,6 +26,8 @@ A v1.9 question is answered from the v1.9 archive plus `temp-fix-v1.9.md`, not f
 
 The main board is the baseline and interface contract: 12 V input, field PWM, relay, CAN, I²C, opto inputs, level loops, and the connector set. Optional functions live in their own folder and spec, e.g. [`daughter-fridge/technical spec.md`](daughter-fridge/technical%20spec.md). If a daughter function moves onto the main board, that is a new **main-board revision** with a fitted-option row; do not fork or copy this spec.
 
+**Decided 2026-12-09, not yet in the schematic:** the next board is a motherboard (power, protection, ESP32, CAN, battery monitor, 1-Wire, Qwiic, watchdog, daughter connector). The field driver, optos, relay and level loops move to per-role daughter boards. The plan, owner decisions and phase issues (#267–#274) are in [`mother-daughter-plan.md`](mother-daughter-plan.md). This spec keeps describing the v1.10 source until #269 changes the schematic.
+
 ---
 
 ## Overview
