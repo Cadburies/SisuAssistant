@@ -1,0 +1,42 @@
+{
+ "name": "SY8089A1AAC",
+ "reference": "U",
+ "value": "SY8089A1AAC",
+ "description": "2 A synchronous buck, TSOT-23-5",
+ "datasheet": "",
+ "footprint": "Package_TO_SOT_SMD:TSOT-23-5",
+ "mpn": "SY8089A1AAC",
+ "manufacturer": "Silergy",
+ "pins": [
+  {
+   "number": "4",
+   "name": "IN",
+   "side": "left",
+   "type": "power_in"
+  },
+  {
+   "number": "1",
+   "name": "EN",
+   "side": "left",
+   "type": "input"
+  },
+  {
+   "number": "3",
+   "name": "LX",
+   "side": "right",
+   "type": "output"
+  },
+  {
+   "number": "5",
+   "name": "FB",
+   "side": "right",
+   "type": "input"
+  },
+  {
+   "number": "2",
+   "name": "GND",
+   "side": "bottom",
+   "type": "power_in"
+  }
+ ]
+}

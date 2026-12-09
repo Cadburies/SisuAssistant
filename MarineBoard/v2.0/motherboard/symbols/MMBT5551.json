@@ -1,0 +1,5 @@
+{"name": "MMBT5551", "reference": "Q", "value": "MMBT5551", "description": "NPN 160 V 0.6 A, SOT-23 (1 B, 2 E, 3 C)",
+ "datasheet": "", "footprint": "Package_TO_SOT_SMD:SOT-23", "mpn": "MMBT5551", "manufacturer": "",
+ "pins": [{"number": "1", "name": "B", "side": "left", "type": "passive"},
+          {"number": "3", "name": "C", "side": "right", "type": "passive"},
+          {"number": "2", "name": "E", "side": "bottom", "type": "passive"}]}

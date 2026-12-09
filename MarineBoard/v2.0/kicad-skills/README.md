@@ -35,6 +35,6 @@ Which side a pin sits on is still a design choice. The KiCad library convention 
 - `MarineBoard/v2.0/fab_package.py` reads properties `MPN` and `Manufacturer`.
 - One physical board is one KiCad project. The main board is `MarineBoard/v2.0/motherboard/motherboard.kicad_pro`. The fridge daughter board is `MarineBoard/v2.0/daughter-fridge/`. The files under `quilter-kicad8/` are a KiCad 8 upload set. Opening and saving them in KiCad 10 upgrades the file, and the upload then rejects it.
 - Close KiCad before the script writes a file that session has open. The lock is a `~` file next to the project file. The script exits 2 when it sees one.
-- These scripts will not write `MarineBoard/v2.0/motherboard/motherboard.kicad_sch`, `MarineBoard/v2.0/motherboard/motherboard.kicad_pcb`, anything under `v1.00/`, or anything under a quilter directory.
+- These scripts will not write `MarineBoard/v2.0/motherboard/motherboard.kicad_pcb`, a motherboard schematic that `draft_sch.py` did not write, anything under `v1.9/` or `v1.00/`, or anything under a quilter directory.
 
 `python3 MarineBoard/v2.0/kicad-skills/scripts/kicad_sym.py selftest` builds a throwaway symbol and runs it through `kicad-cli`. `python3 MarineBoard/v2.0/kicad-skills/scripts/kicad_pcb.py selftest` places a throwaway footprint. Neither touches the board files.

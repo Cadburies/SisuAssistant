@@ -21,14 +21,6 @@ cd "$ROOT"
 # Mandatory rule 2 constants: any +/- line naming one needs human approval.
 CEILINGS='ALT_I_CEIL|ALT_T_CEIL|HOUSE_V_CEIL'
 CEILING_FILE=homeassistant/esphome/packages/marine_alternator.yaml
-# Marine Board ERC baseline (Technical Specs.md §ERC gate): exact warning
-# counts per tag for the hand-drawn motherboard schematic only. Lower when a
-# category is fixed; change only with a written reason in the issue. Every
-# other KiCad project under MarineBoard/ (daughters, archives) must have
-# 0 ERC errors and 0 warnings.
-ERC_MAIN=MarineBoard/v2.0/motherboard/motherboard.kicad_sch
-ERC_MAIN_EXPECT='lib_symbol_issues=88 lib_symbol_mismatch=4 pin_to_pin=137'
-
 if [[ "${1:-}" == "--guard-commit" ]]; then
   if git diff --cached -U0 -- "$CEILING_FILE" | grep -E '^[+-][^+-]' | grep -qE "$CEILINGS"; then
     grep -qiE '^Human-Approved: *[^ ]' "$2" && exit 0
@@ -138,10 +130,17 @@ if has 'sisu-nav/web/*'; then
 fi
 for m in $(matching 'sisu-nav/api/*.mjs'); do run "node --check $m" node --check "$m"; done
 
-# 7. Marine Board ERC — any error fails; every warning tag must match the
-#    baseline (main board) or be absent (every other project).
-for sch in $(matching 'MarineBoard/*.kicad_sch'); do
-  if [[ "$sch" == "$ERC_MAIN" ]]; then ERC_EXPECT=$ERC_MAIN_EXPECT; else ERC_EXPECT=''; fi
+# 7. Marine Board ERC (Technical Specs.md §ERC gate) — every project must have
+#    0 errors and 0 warnings. A changed sub-sheet (<project>/sheets/*.kicad_sch)
+#    is checked through its project's root schematic.
+erc_roots=$(for f in $(matching 'MarineBoard/*.kicad_sch'); do
+  case "$f" in
+    (*/sheets/*) p=$(dirname "$(dirname "$f")"); r="$p/$(basename "$p").kicad_sch"; [[ -f "$r" ]] && echo "$r" ;;
+    (*) echo "$f" ;;
+  esac
+done | sort -u)
+for sch in $erc_roots; do
+  ERC_EXPECT=''
   cli="${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}"
   [[ -x "$cli" ]] || cli=$(command -v kicad-cli 2>/dev/null || true)
   if [[ -x "$cli" ]]; then

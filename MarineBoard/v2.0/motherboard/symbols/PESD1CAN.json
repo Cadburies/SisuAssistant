@@ -1,0 +1,30 @@
+{
+ "name": "PESD1CAN",
+ "reference": "D",
+ "value": "PESD1CAN",
+ "description": "CAN bus ESD protection, SOT-23",
+ "datasheet": "",
+ "footprint": "Package_TO_SOT_SMD:SOT-23",
+ "mpn": "PESD1CAN",
+ "manufacturer": "Nexperia",
+ "pins": [
+  {
+   "number": "1",
+   "name": "CANL",
+   "side": "left",
+   "type": "passive"
+  },
+  {
+   "number": "2",
+   "name": "CANH",
+   "side": "left",
+   "type": "passive"
+  },
+  {
+   "number": "3",
+   "name": "COM",
+   "side": "right",
+   "type": "passive"
+  }
+ ]
+}

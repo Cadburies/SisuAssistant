@@ -1,0 +1,24 @@
+{
+ "name": "KLJ-4020",
+ "reference": "BZ",
+ "value": "KLJ-4020",
+ "description": "Magnetic buzzer, SMD 4x4 mm",
+ "datasheet": "",
+ "footprint": "LCSC:BUZ-SMD_L4.0-W4.0-P3.50-L",
+ "mpn": "KLJ-4020",
+ "manufacturer": "",
+ "pins": [
+  {
+   "number": "1",
+   "name": "+",
+   "side": "left",
+   "type": "passive"
+  },
+  {
+   "number": "2",
+   "name": "-",
+   "side": "right",
+   "type": "passive"
+  }
+ ]
+}

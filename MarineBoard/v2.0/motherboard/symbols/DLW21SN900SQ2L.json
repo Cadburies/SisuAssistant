@@ -1,0 +1,36 @@
+{
+ "name": "DLW21SN900SQ2L",
+ "reference": "L",
+ "value": "DLW21SN900SQ2L",
+ "description": "Common-mode choke, 90 ohm, 0805",
+ "datasheet": "",
+ "footprint": "LCSC:FILTER-SMD_4P-L2.0-W1.2-BL_DLW21H",
+ "mpn": "DLW21SN900SQ2L",
+ "manufacturer": "Murata",
+ "pins": [
+  {
+   "number": "1",
+   "name": "1",
+   "side": "left",
+   "type": "passive"
+  },
+  {
+   "number": "4",
+   "name": "4",
+   "side": "left",
+   "type": "passive"
+  },
+  {
+   "number": "2",
+   "name": "2",
+   "side": "right",
+   "type": "passive"
+  },
+  {
+   "number": "3",
+   "name": "3",
+   "side": "right",
+   "type": "passive"
+  }
+ ]
+}

@@ -755,13 +755,10 @@ def cmd_selftest() -> None:
             die("selftest: locked footprint was written")
 
         prod = ROOT / "MarineBoard" / "v2.0" / "motherboard" / "motherboard.kicad_pcb"
-        sch = ROOT / "MarineBoard" / "v2.0" / "motherboard" / "motherboard.kicad_sch"
         prod_stamp = prod.stat().st_mtime_ns
-        sch_stamp = sch.stat().st_mtime_ns
         expect_exit(lambda: cmd_apply(prod, EXAMPLE), 2, "production board")
-        expect_exit(lambda: cmd_apply(sch, EXAMPLE), 2, "production schematic")
-        if prod.stat().st_mtime_ns != prod_stamp or sch.stat().st_mtime_ns != sch_stamp:
-            die("selftest: production file mtime changed")
+        if prod.stat().st_mtime_ns != prod_stamp:
+            die("selftest: production board mtime changed")
         retired = work / "v1.00" / "board.kicad_pcb"
         retired.parent.mkdir()
         retired.write_text(TINY, encoding="utf-8")

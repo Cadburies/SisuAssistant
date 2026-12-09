@@ -1,0 +1,60 @@
+{
+ "name": "SN65HVD230",
+ "reference": "U",
+ "value": "SN65HVD230",
+ "description": "3.3 V CAN transceiver",
+ "datasheet": "",
+ "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+ "mpn": "SN65HVD230DR",
+ "manufacturer": "Texas Instruments",
+ "pins": [
+  {
+   "number": "1",
+   "name": "D",
+   "side": "left",
+   "type": "input"
+  },
+  {
+   "number": "4",
+   "name": "R",
+   "side": "left",
+   "type": "output"
+  },
+  {
+   "number": "8",
+   "name": "Rs",
+   "side": "left",
+   "type": "input"
+  },
+  {
+   "number": "5",
+   "name": "Vref",
+   "side": "right",
+   "type": "output"
+  },
+  {
+   "number": "7",
+   "name": "CANH",
+   "side": "right",
+   "type": "bidirectional"
+  },
+  {
+   "number": "6",
+   "name": "CANL",
+   "side": "right",
+   "type": "bidirectional"
+  },
+  {
+   "number": "3",
+   "name": "VCC",
+   "side": "top",
+   "type": "power_in"
+  },
+  {
+   "number": "2",
+   "name": "GND",
+   "side": "bottom",
+   "type": "power_in"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "TPS3813K33-Q1",
+  "reference": "U",
+  "value": "TPS3813K33-Q1",
+  "description": "Window watchdog supervisor, 2.93 V threshold, open-drain reset, SOT-23-6",
+  "datasheet": "https://www.ti.com/lit/ds/symlink/tps3813-q1.pdf",
+  "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+  "mpn": "TPS3813K33QDBVRQ1",
+  "manufacturer": "Texas Instruments",
+  "pins": [
+    {"number": "1", "name": "WDI", "side": "left", "type": "input"},
+    {"number": "3", "name": "WDT", "side": "left", "type": "input"},
+    {"number": "5", "name": "WDR", "side": "left", "type": "input"},
+    {"number": "4", "name": "VDD", "side": "top", "type": "power_in"},
+    {"number": "2", "name": "GND", "side": "bottom", "type": "power_in"},
+    {"number": "6", "name": "RESET", "side": "right", "type": "open_collector", "active_low": true}
+  ]
+}

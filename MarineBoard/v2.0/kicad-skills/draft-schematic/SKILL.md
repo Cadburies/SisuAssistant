@@ -25,7 +25,8 @@ Then check those numbers against the datasheet. A symbol from another library ca
 
 Copy the shape of [`daughter-fridge/draft_nets.py`](../../daughter-fridge/draft_nets.py). It defines:
 
-- `PARTS`: `(ref, "Lib:Symbol", value, footprint, (x, y), {pin: net})`. Every pin of the symbol must appear. `None` puts a no-connect flag on it. A ref starting with `#` is a power flag. References need a number (`R16`, not `RD`), or the netlist export reports annotation errors.
+- `PARTS`: `(ref, "Lib:Symbol", value, footprint, (x, y) or None, {pin: net}[, {field: value}])`. `None` for the position places the part on a grid. Every pin of the symbol must appear. A pin whose net is `None` gets a no-connect flag. A ref starting with `#` is a power flag. References need a number (`R16`, not `RD`), or the netlist export reports annotation errors.
+- `SHEETS` instead of `PARTS`/`NOTES` for a board with sub-sheets: a list of `{"name", "title", "parts", "notes"}`. The root gets one sheet symbol per entry and each sheet is written to `sheets/<name>.kicad_sch`. A net used on more than one sheet gets global labels. [`motherboard/draft_nets.py`](../../motherboard/draft_nets.py) is the example.
 - `NOTES`: `((x, y), "text")`, one per block. Keep lines under about 45 characters, or they run into the next block.
 - `PAPER`, `TITLE`.
 

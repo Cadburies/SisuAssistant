@@ -1,0 +1,48 @@
+{
+ "name": "SM04B-SRSS-TB",
+ "reference": "CN",
+ "value": "SM04B-SRSS-TB",
+ "description": "JST SH 4-pin, side entry, with 2 mounting pads",
+ "datasheet": "",
+ "footprint": "LCSC:CONN-SMD_4P-P1.00_SM04B-SRSS-TB-LF-SN",
+ "mpn": "SM04B-SRSS-TB(LF)(SN)",
+ "manufacturer": "JST",
+ "pins": [
+  {
+   "number": "1",
+   "name": "1",
+   "side": "left",
+   "type": "passive"
+  },
+  {
+   "number": "2",
+   "name": "2",
+   "side": "left",
+   "type": "passive"
+  },
+  {
+   "number": "3",
+   "name": "3",
+   "side": "left",
+   "type": "passive"
+  },
+  {
+   "number": "4",
+   "name": "4",
+   "side": "left",
+   "type": "passive"
+  },
+  {
+   "number": "5",
+   "name": "MP",
+   "side": "right",
+   "type": "passive"
+  },
+  {
+   "number": "6",
+   "name": "MP",
+   "side": "right",
+   "type": "passive"
+  }
+ ]
+}
