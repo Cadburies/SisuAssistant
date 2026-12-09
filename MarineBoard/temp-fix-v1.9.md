@@ -2,11 +2,11 @@
 
 Rule: [`AGENTS.md`](../AGENTS.md) rule 18. Read this before powering or wiring a v1.9 board.
 
-**Authority:** this is the active v1.9 document. Board identity and manufacturing record: [`v1.9/README.md`](v1.9/README.md). Current design (v1.10, no board): [`Technical Specs.md`](Technical%20Specs.md). Future corrections in the current spec's [§ Next spin](Technical%20Specs.md#next-spin--decided-changes-not-fitted-on-v19) are **not fitted on v1.9**.
+**Authority:** this is the active v1.9 document. Board identity and manufacturing record: [`v1.9/README.md`](v1.9/README.md). Current design (v2.0, no board): [`v2.0/Technical Specs.md`](v2.0/Technical%20Specs.md). Future corrections in the current spec's [§ Next spin](v2.0/Technical%20Specs.md#next-spin--decided-changes-not-fitted-on-v19) are **not fitted on v1.9**.
 
 ## Which boards this covers
 
-The five boards from PCBWay order **`W831004AS1P18`** are the **post-#183 v1.9 build**; the silk reads **v1.9**. The archived v1.9 production gerbers are byte-identical in copper to the current **v1.10** source (`dfd3adb8…`), but **no v1.10 board is in production yet**. The v1.9 archive BOM already has the 50 V caps, polymer C20, D17/D21, and no C10/C21/C22/C23/R13.
+The five boards from PCBWay order **`W831004AS1P18`** are the **post-#183 v1.9 build**; the silk reads **v1.9**. The archived v1.9 production gerbers are byte-identical in copper to the v1.10 design that seeded `v2.0/motherboard/` (`dfd3adb8…`); no v1.10 or v2.0 board exists. The v1.9 archive BOM already has the 50 V caps, polymer C20, D17/D21, and no C10/C21/C22/C23/R13.
 
 Therefore **do not perform the old v1.00/#183 reworks**:
 
@@ -55,7 +55,7 @@ A next-spin correction is not present on v1.9. Use this matrix to separate what 
 | **#240 no battery UVLO** | BMS/battery cutoff; keep the bank above 9 V; bench-validate the start threshold | #240 ENA divider **not fitted on v1.9** |
 | **#245 CN1/CN2 thermal margin** | Total CN1 + CN2 load below 10 A; external load-side fuse; thermal-check after a loaded run | No next-spin change recorded; the v1.9 action still applies |
 
-The detailed rows below are the operative v1.9 instructions. Future-board changes and their rationale stay in the current spec's [§ Next spin](Technical%20Specs.md#next-spin--decided-changes-not-fitted-on-v19).
+The detailed rows below are the operative v1.9 instructions. Future-board changes and their rationale stay in the current spec's [§ Next spin](v2.0/Technical%20Specs.md#next-spin--decided-changes-not-fitted-on-v19).
 
 ## Accepted residual risks
 

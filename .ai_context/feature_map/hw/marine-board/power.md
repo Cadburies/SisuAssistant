@@ -14,4 +14,4 @@ order: 10
 - **Action:** wire battery + and GND; 9–15 V DC.
 - **Needs:** physical access to the board; power off before wiring
 - **Expect:** 3.3 V logic up; relay/PWM/4–20 mA only work with 12 V (not USB). Schematic shown: the 5 V → 3.3 V stage (SY8089).
-- **Source:** MarineBoard/Technical Specs.md (§Power supply) · `MarineBoard/MarineBoard.kicad_sch`
+- **Source:** MarineBoard/v2.0/Technical Specs.md (§Power supply) · `MarineBoard/v2.0/motherboard/motherboard.kicad_sch`

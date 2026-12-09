@@ -1,6 +1,6 @@
 # SailingSisu 4.0" QSPI display — KiCad symbol + footprint
 
-This folder is the historical QSPI display import. A new symbol is drawn with [../kicad-skills/README.md](../kicad-skills/README.md).
+This folder is the historical QSPI display import. A new symbol is drawn with [../kicad-skills/README.md](../v2.0/kicad-skills/README.md).
 
 ## Files
 

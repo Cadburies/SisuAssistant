@@ -2,7 +2,7 @@
 
 The repo's skills, one folder each, with a `SKILL.md` (frontmatter `name` + a "Use when…" `description`). They are plain markdown plus repo scripts, so they don't depend on any one AI or harness. Any agent (Claude, Grok, Codex, …) reads the `SKILL.md` whose trigger fits the task. `AGENTS.md` is the rules entry point and links here. Harness adapters are only symlinks: `.claude/skills → skills/` and `.claude/agents/sisu-reviewer.md → review-diff/reviewer.md`, so Claude Code auto-discovers the same files. A new harness gets another symlink, never a copy.
 
-KiCad schematic and board skills are a separate set, next to the board files: [`MarineBoard/kicad-skills/README.md`](../MarineBoard/kicad-skills/README.md).
+KiCad schematic and board skills are a separate set, next to the board files: [`MarineBoard/v2.0/kicad-skills/README.md`](../MarineBoard/v2.0/kicad-skills/README.md).
 
 | Skill | Use when | Gates it calls |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ The order in a task: `do-issue` → (`debug-root-cause`) → implement → `veri
 
 - Add one only for a procedure that is repeated and that agents get wrong. One-off knowledge goes in `.ai_context/` or a path pointer.
 - Put checks that can be code in `scripts/` and have the skill call them. A skill that only restates a script will drift from it.
-- Frontmatter and local links are checked: `python3 scripts/validate_skills.py` runs from `verify.sh` when `skills/` or `MarineBoard/kicad-skills/` changes. Run it directly after adding a skill.
+- Frontmatter and local links are checked: `python3 scripts/validate_skills.py` runs from `verify.sh` when `skills/` or `MarineBoard/v2.0/kicad-skills/` changes. Run it directly after adding a skill.
 - Copying from elsewhere needs a license that allows it (MIT/Apache). Add a row and the notice to [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md), and adapt the skill to this repo's gates instead of pasting it.
 - Keep skills harness-neutral: name the capability ("a fresh agent session", "a browser-automation tool"), not one product's tool names.
 - Considered and not adopted (Oct 2026): superpowers TDD / git-worktrees / finishing-a-branch / subagent-driven-development, which assume a test suite or a PR flow (this repo has neither: verify gates, direct-to-main); greploop, which needs Greptile; `new-feature`, a worktree-per-task flow.

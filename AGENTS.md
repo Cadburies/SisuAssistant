@@ -64,7 +64,7 @@ These three are what a new person (or agent) reads **first**, before `.ai_contex
 - **README.md** — project overview, platform roles, doc index, network summary, high-level install steps. Keep it short; link out (`INSTALLATION.md`, `NETWORK.md`, `OPS.md`, `MarineBoard/`) rather than duplicating detail.
 - **`Technical Specifications.md`** — system-level functional spec. For fast-changing implementation detail (control-loop constants, entity lists, live setpoints) **point at the source file** (`packages/marine_alternator.yaml`, `.ai_context/safety.md`) instead of re-describing it — a pointer can't drift, a copy always eventually does.
 - **`INSTALLATION.md`** — wiring/commission manual; already has its own §14 "Document maintenance" — follow it.
-- **`MarineBoard/`** — the KiCad hardware project (schematic, PCB, BOM). Reference it with a real markdown link (`[MarineBoard/Technical Specs.md](MarineBoard/Technical%20Specs.md)`, URL-encode the space), not bare backtick text. The folder is named `MarineBoard/`, not `MarineBoardSpecs/`.
+- **`MarineBoard/`** — the KiCad hardware project (schematic, PCB, BOM). Reference it with a real markdown link (`[MarineBoard/v2.0/Technical Specs.md](MarineBoard/v2.0/Technical%20Specs.md)`, URL-encode the space), not bare backtick text. The folder is named `MarineBoard/`, not `MarineBoardSpecs/`.
 - Bump the version/date line and add one Revision History row when the change is significant enough to matter to someone reading top-to-bottom.
 - Commit and push these alongside the change that triggered the update.
 
@@ -113,7 +113,7 @@ Gate: `scripts/markdown-lint.sh` — `verify.sh` runs it on changed `.md`, CI ru
 15. *(Global: open risks only, delete resolved rows — system prompt. Open work = GitHub Issues.)*
 16. *(Global: history is git + closed issues; `archive/` never session-loaded — system prompt.)*
 17. *(Global: no Tier C mirrors — system prompt.)*
-18. **v1.9 board temp fixes:** maintain [`MarineBoard/temp-fix-v1.9.md`](MarineBoard/temp-fix-v1.9.md). Every fault that can break or damage a v1.9 board gets a row with a **solderless patch or temp fix** (inline fuse/PTC, external clamp, wiring change, firmware/config). If no fix is possible without soldering, record the **risk** and the operating **mitigation** instead. Add or update the row in the same change as the issue or the fix. **For a v1.9 board in hand, read [`MarineBoard/v1.9/README.md`](MarineBoard/v1.9/README.md) + `temp-fix-v1.9.md`; the current `MarineBoard/Technical Specs.md` is v1.10 and its Next spin is not fitted. Never answer a v1.9 install question from the current design alone.** **Board revisions bump only after a board spin:** five v1.9 boards are in production; the current v1.10 design has no board yet. Never bump the board version for a docs, issue or firmware change.
+18. **v1.9 board temp fixes:** maintain [`MarineBoard/temp-fix-v1.9.md`](MarineBoard/temp-fix-v1.9.md). Every fault that can break or damage a v1.9 board gets a row with a **solderless patch or temp fix** (inline fuse/PTC, external clamp, wiring change, firmware/config). If no fix is possible without soldering, record the **risk** and the operating **mitigation** instead. Add or update the row in the same change as the issue or the fix. **For a v1.9 board in hand, read [`MarineBoard/v1.9/README.md`](MarineBoard/v1.9/README.md) + `temp-fix-v1.9.md`; the current `MarineBoard/v2.0/Technical Specs.md` is v2.0 (working folder `MarineBoard/v2.0/`, no board) and its Next spin is not fitted. Never answer a v1.9 install question from the current design alone.** **Board revisions bump only after a board spin:** five v1.9 boards are in production; the current v2.0 design has no board yet. Never bump the board version for a docs, issue or firmware change.
 
 ## Parallel agents (why the gates look the way they do)
 
@@ -169,6 +169,7 @@ Label vocabulary:
 | Secrets (live / template) | `homeassistant/secrets.yaml` (gitignored) / `secrets.yaml.example` |
 | Network / install / ops | `NETWORK.md`, `INSTALLATION.md`, `OPS.md` |
 | Sisu Nav (chart/weather/routing cockpit) | `sisu-nav/` · install: `sisu-nav/INSTALLATION.md` · usage: `sisu-nav/USER_GUIDE.md` · API/plugin dev: `sisu-nav/DEVELOPER.md` · issues label **sisu-nav** |
+| Marine Board v2.0 working folder (motherboard + daughter projects, `Lib/`, KiCad skills, plans) | `MarineBoard/v2.0/` · plan `MarineBoard/v2.0/mother-daughter-plan.md` |
 | v1.9 release identity | `MarineBoard/v1.9/README.md` |
 | v1.9 board temp fixes | `MarineBoard/temp-fix-v1.9.md` |
 

@@ -11,9 +11,9 @@ For fast-changing implementation detail (control-loop constants, current entity 
 | Document | Authority |
 |----------|-----------|
 | **[`NETWORK.md`](NETWORK.md)** | **GL.iNet GL-BE9300** actions, SSIDs, HA Green, F8, routing, secrets, Grafana, helm |
-| **[`MarineBoard/`](MarineBoard/)** folder — **[`Technical Specs.md`](MarineBoard/Technical%20Specs.md)** | PCB GPIO, power, connectors; KiCad hardware project |
-| **[`MarineBoard/kicad-skills/README.md`](MarineBoard/kicad-skills/README.md)** | Find a part, draw a KiCad 10 symbol, place footprints, and check the sheet and the board |
-| **[`MarineBoard/Documentation/Freezer-Replacement-Plan.md`](MarineBoard/Documentation/Freezer-Replacement-Plan.md)** | Weekender freezer: Danfoss 101N0500 stays, Marine Board replaces the failed panel. Firmware #221 is full speed or stop. Eco is later hardware |
+| **[`MarineBoard/`](MarineBoard/)** folder — **[`Technical Specs.md`](MarineBoard/v2.0/Technical%20Specs.md)** | PCB GPIO, power, connectors; KiCad hardware project |
+| **[`MarineBoard/v2.0/kicad-skills/README.md`](MarineBoard/v2.0/kicad-skills/README.md)** | Find a part, draw a KiCad 10 symbol, place footprints, and check the sheet and the board |
+| **[`MarineBoard/v2.0/Documentation/Freezer-Replacement-Plan.md`](MarineBoard/v2.0/Documentation/Freezer-Replacement-Plan.md)** | Weekender freezer: Danfoss 101N0500 stays, Marine Board replaces the failed panel. Firmware #221 is full speed or stop. Eco is later hardware |
 | **[`.ai_context/naming.md`](.ai_context/naming.md)** | Entity / SK / N2K naming |
 | **[`.ai_context/safety.md`](.ai_context/safety.md)** | Live hard fail-safes, cascaded control loop description, current soft-default table |
 | **This file** | System roles, firmware, safety, functional integration |
@@ -67,7 +67,7 @@ Marine Board is an **I/O + control node**. Helm glass is **N2K**. Phone UI is **
 
 | Role | Platform | Notes |
 |------|----------|--------|
-| Alternator + levels | **Sisu Marine Board** — **ESP32-S3-WROOM-2-N32R16V** | 32 MB octal flash, 16 MB octal PSRAM; one board per engine room preferred for alts. Production boards are **v1.9** (five; pending aboard; [release identity](MarineBoard/v1.9/README.md)); the current unbuilt design is **v1.10**; the **v1.00 prototype** was retired after U3 failed — errata (see [MarineBoard/Technical Specs.md](MarineBoard/Technical%20Specs.md) §v1.00 prototype) |
+| Alternator + levels | **Sisu Marine Board** — **ESP32-S3-WROOM-2-N32R16V** | 32 MB octal flash, 16 MB octal PSRAM; one board per engine room preferred for alts. Production boards are **v1.9** (five; pending aboard; [release identity](MarineBoard/v1.9/README.md)); the current unbuilt design is **v2.0** (working folder [`MarineBoard/v2.0/`](MarineBoard/v2.0/): motherboard + daughter boards); the **v1.00 prototype** was retired after U3 failed — errata (see [MarineBoard/v2.0/Technical Specs.md](MarineBoard/v2.0/Technical%20Specs.md) §v1.00 prototype) |
 | Freezer / fridge | **Marine Board** (v1.9, pending) | DS18B20 on TMP1, compressor on Relay1 NC (full speed or stop, #221), Flash button; screen = LilyGo S3 AMOLED over ESP-NOW |
 
 #### Power and charging plant
@@ -172,7 +172,7 @@ Exact gains/constants change as the loop is tuned — `packages/marine_alternato
 - **Controller:** Marine Board v1.9 (pending; freezer manual until fitted), `freezer_marineboard.yaml` (device `freezer`, `.44`, same name/IP/entities as the old LilyGo build). Thermostat, probe-missing guard and compressor relay run locally. Flash button: click = COOL/OFF, double-click = freeze/fridge
 - **Display:** LilyGo S3 AMOLED, `freezer_display.yaml` (`.47`). Draws temperature, setpoint, mode, compressor, voltage, protection, and the Danfoss fault code from ESP-NOW. Touch sets the setpoint, COOL/OFF, freeze/fridge, and Low/Med/High. If ESP-NOW has been quiet for about 10 seconds and the API is up, the screen uses HA. Otherwise it shows **NO LINK**
 - The old combined LilyGo build is retired (`esphome/archive/freezer.yaml`) — never flash it
-- Weekender panel replacement (Danfoss BD35F / 101N0500) is **[`MarineBoard/Documentation/Freezer-Replacement-Plan.md`](MarineBoard/Documentation/Freezer-Replacement-Plan.md)**. Firmware #221 matches it for full speed or stop: GPIO7 high opens U12 NC and stops, GPIO7 low runs at 3,500 rpm through 1,523 Ω. Eco is not in this firmware. Wire the Danfoss loop to NC only after this build is flashed. An older image drives the NO contact to run
+- Weekender panel replacement (Danfoss BD35F / 101N0500) is **[`MarineBoard/v2.0/Documentation/Freezer-Replacement-Plan.md`](MarineBoard/v2.0/Documentation/Freezer-Replacement-Plan.md)**. Firmware #221 matches it for full speed or stop: GPIO7 high opens U12 NC and stops, GPIO7 low runs at 3,500 rpm through 1,523 Ω. Eco is not in this firmware. Wire the Danfoss loop to NC only after this build is flashed. An older image drives the NO contact to run
 
 ---
 
@@ -188,7 +188,7 @@ Exact gains/constants change as the loop is tuned — `packages/marine_alternato
 | `esphome/waterlevels.yaml` | Levels entrypoint + tank sensors |
 | `esphome/freezer_marineboard.yaml` | Freezer controller on Marine Board (`marine_board_base` package) |
 | `esphome/freezer_display.yaml` | Freezer display on LilyGo S3 AMOLED (HA mirrors, no I/O) |
-| `MarineBoard/Technical Specs.md` | PCB GPIO, power, connectors, CN4 display header, fab |
+| `MarineBoard/v2.0/Technical Specs.md` | PCB GPIO, power, connectors, CN4 display header, fab |
 
 Alternator base uses **esp-idf**, I²C **GPIO40/41**, INA226 @ **0x40**, one-wire **GPIO15**, PWM **GPIO38**.
 
@@ -284,7 +284,7 @@ Full table: **MarineBoard** HEADER PINS / Technical Specs.
 ### 6.2 Marine environment
 
 - Engine-room install: metal RF; plan Wi-Fi AP placement or accept local PID with flaky telemetry
-- IP65+ enclosures recommended for exposed nodes. The Marine Board has its own printed PA12 box with IP67 panel connectors and a silicone-cord seal: [`MarineBoard/Technical Specs.md`](MarineBoard/Technical%20Specs.md) → *Enclosure*
+- IP65+ enclosures recommended for exposed nodes. The Marine Board has its own printed PA12 box with IP67 panel connectors and a silicone-cord seal: [`MarineBoard/v2.0/Technical Specs.md`](MarineBoard/v2.0/Technical%20Specs.md) → *Enclosure*
 - Shunt: twisted Kelvin pair only
 
 ### 6.3 Software reliability
@@ -314,7 +314,7 @@ Full table: **MarineBoard** HEADER PINS / Technical Specs.
 ```text
 SisuAssistant/
   Technical Specifications.md          ← this file (system)
-  MarineBoard/Technical Specs.md  ← PCB / GPIO
+  MarineBoard/v2.0/Technical Specs.md  ← PCB / GPIO
   homeassistant/
     esphome/alternatorport.yaml / alternatorstarboard.yaml
     esphome/packages/marine_*.yaml
@@ -363,9 +363,9 @@ Infrastructure detail: **`NETWORK.md`**.
 | Document | Content |
 |----------|---------|
 | **[`MarineBoard/`](MarineBoard/)** folder | KiCad hardware project — schematic, PCB, BOM, backups |
-| **[`MarineBoard/Technical Specs.md`](MarineBoard/Technical%20Specs.md)** | PCB power, GPIO map, connectors, CN4 display header, INA addresses, mechanical/fab (83.0 × 67.5 mm, 4-layer, ENIG), schematic symbol libraries |
-| **[`MarineBoard/kicad-skills/README.md`](MarineBoard/kicad-skills/README.md)** | Find a part, draw a KiCad 10 symbol, place footprints, and check the sheet and the board |
-| **[`MarineBoard/Documentation/`](MarineBoard/Documentation/)** | Schematic-section PNG exports (ESP32, HEADER PINS, CAN, PWM, …) |
+| **[`MarineBoard/v2.0/Technical Specs.md`](MarineBoard/v2.0/Technical%20Specs.md)** | PCB power, GPIO map, connectors, CN4 display header, INA addresses, mechanical/fab (83.0 × 67.5 mm, 4-layer, ENIG), schematic symbol libraries |
+| **[`MarineBoard/v2.0/kicad-skills/README.md`](MarineBoard/v2.0/kicad-skills/README.md)** | Find a part, draw a KiCad 10 symbol, place footprints, and check the sheet and the board |
+| **[`MarineBoard/v2.0/Documentation/`](MarineBoard/v2.0/Documentation/)** | Replacement plans, datasheets, order sheets. The v1.9-era schematic-section PNGs stay in [`MarineBoard/Documentation/Schematics/`](MarineBoard/Documentation/Schematics/) |
 | [`homeassistant/esphome/packages/marine_alternator.yaml`](homeassistant/esphome/packages/marine_alternator.yaml) | Live alternator safety + charge logic (authoritative) |
 | [`homeassistant/esphome/freezer_marineboard.yaml`](homeassistant/esphome/freezer_marineboard.yaml) | Freezer controller (Marine Board) |
 | [`homeassistant/esphome/freezer_display.yaml`](homeassistant/esphome/freezer_display.yaml) | Freezer display (LilyGo) |
@@ -397,8 +397,8 @@ Infrastructure detail: **`NETWORK.md`**.
 | **2.12** | **Sep 2026** | Buzzer usage: `buzz_on` / `sys_buzz` in `marine_board_base.yaml`; warning vs hard-fault use different pitches |
 | **2.13** | **Sep 2026** | F8 is the live SK/Grafana/Influx/Sisu Nav host (#6); Mac compose is rollback only |
 | **2.16** | **Sep 2026** | Freezer role → Marine Board (`freezer_marineboard.yaml`, LilyGo interim); RGB status LED on all Marine Board devices (#180) |
-| **2.15** | **Sep 2026** | Marine Board v1.9 spin: RGB status LED (WS2812B-2020 on GPIO1), display header U10 → CN4 vertical JST-GH on the top side, Sisu logo on silk, fab package rebuilt by `MarineBoard/fab_package.py` (#179) — detail in `MarineBoard/Technical Specs.md` v1.9 |
-| **2.14** | **Sep 2026** | Marine Board routed for PCBWay: 83.0 × 67.5 mm 4-layer, J3/J2 replaced by U10 SPI display header, F1 2 A / F3 10 A / F4 10 A relay fuse (#178) — detail in `MarineBoard/Technical Specs.md` v1.8 |
+| **2.15** | **Sep 2026** | Marine Board v1.9 spin: RGB status LED (WS2812B-2020 on GPIO1), display header U10 → CN4 vertical JST-GH on the top side, Sisu logo on silk, fab package rebuilt by `MarineBoard/v2.0/fab_package.py` (#179) — detail in `MarineBoard/v2.0/Technical Specs.md` v1.9 |
+| **2.14** | **Sep 2026** | Marine Board routed for PCBWay: 83.0 × 67.5 mm 4-layer, J3/J2 replaced by U10 SPI display header, F1 2 A / F3 10 A / F4 10 A relay fuse (#178) — detail in `MarineBoard/v2.0/Technical Specs.md` v1.8 |
 | **2.3** | **Aug 2026** | MQTT kernel on HA Green (`core_mosquitto` + `logins:`); F8/Mac keep SK/Grafana/Influx (#51) |
 | **2.4** | **Aug 2026** | Dual-alt shared house-current budget (#16) — pointer only; policy in `ALTERNATOR_LIMITS.md` |
 | **2.5** | **Aug 2026** | Dual-alt budget default 300 A combined / 150 A per side (#62) |
@@ -408,17 +408,18 @@ Infrastructure detail: **`NETWORK.md`**.
 | **2.9** | **Sep 2026** | Sisu Nav Phase 1 (#76): chart + AIS + windex at `:8088` on the F8/Mac compose |
 | **2.10** | **Sep 2026** | Sisu Nav own doc set added — `sisu-nav/INSTALLATION.md` / `USER_GUIDE.md` / `DEVELOPER.md` (#112–#114) |
 | **2.17** | **Oct 2026** | Sisu Nav Follow me listens on `:8443` (#188). Detail in `sisu-nav/INSTALLATION.md`. |
-| **2.18** | **Oct 2026** | Marine Board enclosure: printed PA12 box, IP67 panel connectors (#194). Detail in `MarineBoard/Technical Specs.md`. |
-| **2.19** | **Oct 2026** | Marine Board **v1.00** recorded as the prototype aboard; production spin is v1.9 (#216). Errata in `MarineBoard/Technical Specs.md`. |
+| **2.18** | **Oct 2026** | Marine Board enclosure: printed PA12 box, IP67 panel connectors (#194). Detail in `MarineBoard/v2.0/Technical Specs.md`. |
+| **2.19** | **Oct 2026** | Marine Board **v1.00** recorded as the prototype aboard; production spin is v1.9 (#216). Errata in `MarineBoard/v2.0/Technical Specs.md`. |
 | **2.20** | **Oct 2026** | Freezer split (#217): Marine Board v1.00 controls (`freezer_marineboard.yaml`), LilyGo S3 AMOLED is display only (`freezer_display.yaml`, `.47`) via HA; combined `freezer.yaml` archived. |
 | **2.21** | **Oct 2026** | v1.00 prototype retired after U3 failed (#218). Freezer runs manually until a v1.9 Marine Board is fitted; the split stays the target. |
-| **2.22** | **Nov 2026** | Weekender freezer plan (#220): `MarineBoard/Documentation/Freezer-Replacement-Plan.md`. Docs point at it. Firmware unchanged (relay still energise-to-run). |
+| **2.22** | **Nov 2026** | Weekender freezer plan (#220): `MarineBoard/v2.0/Documentation/Freezer-Replacement-Plan.md`. Docs point at it. Firmware unchanged (relay still energise-to-run). |
 | **2.23** | **Nov 2026** | Freezer firmware #221: full speed or stop. Coil off runs at 3,500 rpm on U12 NC. LilyGo over ESP-NOW. Eco is not in this firmware. |
-| **2.24** | **Nov 2026** | KiCad 10 symbol skills (#231) and the library rules in `MarineBoard/Technical Specs.md` (#232). |
+| **2.24** | **Nov 2026** | KiCad 10 symbol skills (#231) and the library rules in `MarineBoard/v2.0/Technical Specs.md` (#232). |
 | **2.25** | **Nov 2026** | KiCad skills place footprints from a table and check the board (#234). Quilter still routes the copper. |
 | **2.26** | **Nov 2026** | Marine Board production snapshot is **v1.9**; the v1.9 KiCad design is archived in [`MarineBoard/v1.9/`](MarineBoard/v1.9/). No copper change. |
 | **2.27** | **Nov 2026** | Marine Board versioning reset: five boards are **v1.9**; the current unbuilt design is **v1.10** and has no production board. No copper change. |
+| **2.28** | **Dec 2026** | Marine Board **v2.0**: `MarineBoard/v2.0/` is the working folder — motherboard (seeded from the v1.10 design) plus one KiCad project per daughter board (fridge, alternator, watermaker, levels), shared `Lib/`, KiCad skills, enclosure and plans (#275). v1.10 label retired; no copper change. |
 
 ---
 
-**Sisu Marine Automation — system specification.** Board detail always wins in **[`MarineBoard/Technical Specs.md`](MarineBoard/Technical%20Specs.md)**.
+**Sisu Marine Automation — system specification.** Board detail always wins in **[`MarineBoard/v2.0/Technical Specs.md`](MarineBoard/v2.0/Technical%20Specs.md)**.

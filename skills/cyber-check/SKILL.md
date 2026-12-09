@@ -76,7 +76,7 @@ Check:
 - Lockfiles present and committed; no packages from git URLs, tarballs or custom indexes.
 - Docker base images and compose images pinned (a tag at least, a digest for anything that controls machinery or holds secrets).
 - GitHub Actions pinned to commit SHAs, top-level `permissions:` minimal, no `pull_request_target`, no `${{ github.event.* }}` text inside `run:`.
-- Vendored third-party code (`homeassistant/www/community/` HACS cards, KiCad plugins under `MarineBoard/Lib/`): where it came from, and whether it uses `eval` on config text an attacker could control.
+- Vendored third-party code (`homeassistant/www/community/` HACS cards, KiCad plugins under `MarineBoard/v2.0/Lib/`): where it came from, and whether it uses `eval` on config text an attacker could control.
 - ESPHome / PlatformIO / ESP-IDF versions not years behind (known CVEs in Wi-Fi and TLS stacks).
 
 ### 3.5 Secrets

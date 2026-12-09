@@ -68,7 +68,7 @@ Field: **GPIO38** → `alt_field_out`. Naming: `.ai_context/naming.md`.
 ## Architecture invariants
 
 1. **One logic base, two sides**: `alternatorport.yaml` / `alternatorstarboard.yaml` only set substitutions + packages (`marine_board_base` + `marine_alternator`).
-2. **Hardware**: Sisu **Marine Board** (ESP32-S3-WROOM-2-N32R16V). Field PWM **GPIO38 / PWM1** drives **onboard MOSFET** (~4 kHz); house-bank **VBus + shunt** via **INA226 U2 @ 0x40** (I²C GPIO40/41); temp DS18B20 **GPIO15**; ENBL **GPIO8**; LED **GPIO1**; buzzer **GPIO2**. See `MarineBoard/Technical Specs.md`.
+2. **Hardware**: Sisu **Marine Board** (ESP32-S3-WROOM-2-N32R16V). Field PWM **GPIO38 / PWM1** drives **onboard MOSFET** (~4 kHz); house-bank **VBus + shunt** via **INA226 U2 @ 0x40** (I²C GPIO40/41); temp DS18B20 **GPIO15**; ENBL **GPIO8**; LED **GPIO1**; buzzer **GPIO2**. See `MarineBoard/v2.0/Technical Specs.md`.
 3. **House-bank VBus on every Marine Board node** (U2 @ 0x40): alts *and* levels publish local voltage so HA can compare Port / Starboard / Saloon.
 4. **Alternator has no internal rectifier** (fixed hardware fact — do not re-ask): bare 3-phase machine, only phase/field/ground brought out, 12 V terminal unconnected; rectification is an external 1000 A-peak bridge wired to the phase leads. No OEM low-level tach/"R" terminal exists — any RPM tap is a raw, high-current-capable winding lead. Full detail + protection guidance: `INSTALLATION.md` §6.2/§6.3.7.
 5. **Shadow measure-only**: HA switch defaults ON; field PWM is forced to 0 so an existing regulator (eMax, etc.) can keep driving while this board publishes I/V/T. Turn OFF only after calibration and the field wire is on this board (`INSTALLATION.md` §6.4).

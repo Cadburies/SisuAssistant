@@ -1,0 +1,22 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "3029e147-2db6-49a9-a0b1-9d21a499c3eb")
+	(paper "A3")
+	(title_block
+		(title "Sisu levels daughter board")
+		(date "2026-12-09")
+		(rev "0.0")
+		(company "Sisu")
+		(comment 1 "Water and fuel tank loops, resistive sender option (#273)")
+		(comment 2 "Empty scaffold (#275)")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

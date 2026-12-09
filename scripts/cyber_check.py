@@ -29,8 +29,8 @@ OWNER = "Cadburies"
 
 # Vendored or generated trees: audited as dependencies, not line by line.
 SKIP = (
-    "MarineBoard/Lib/", "homeassistant/esphome/.esphome/", "node_modules/",
-    "MarineBoard/Documentation/", "MarineBoard/PCBWay/",
+    "MarineBoard/v2.0/Lib/", "homeassistant/esphome/.esphome/", "node_modules/",
+    "MarineBoard/v2.0/Documentation/", "MarineBoard/PCBWay/",
 )
 TEXT_EXT = (
     ".py", ".sh", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".json", ".yaml", ".yml",

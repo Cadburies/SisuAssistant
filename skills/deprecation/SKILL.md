@@ -45,7 +45,7 @@ So the default is **atomic**, not expand/contract. Expand/contract is only for a
 2. **Write the change as one cascade.** Same commit: producer, HA entity, automation, SK mapping, dashboard, feature-map pair, docs. Use `verify.sh --live` to confirm entities still resolve.
 3. **Retire the producer last.** Remove the ESPHome entity/package only after the HA → SK consumers no longer reference it. A rename that leaves the old producer running is a twin.
 4. **Delete the leftovers in the same change:** old mapping rows, dashboard references, docs, `risks.md` rows, feature-map entries. No commented-out block as a "backup" — git is the backup.
-5. **Hardware/prototype retirement:** move the retired file under `archive/` (never flash it), keep the as-built record in `MarineBoard/Documentation/` or the board's version doc, update `README.md`/`Technical Specs.md`/`INSTALLATION.md`, and say what replaced it and why.
+5. **Hardware/prototype retirement:** move the retired file under `archive/` (never flash it), keep the as-built record in `MarineBoard/v2.0/Documentation/` or the board's version doc, update `README.md`/`Technical Specs.md`/`INSTALLATION.md`, and say what replaced it and why.
 6. **State the migration in the issue comment** — old name → new name → consumers checked — so the next agent does not re-add the old one.
 
 ## Red flags

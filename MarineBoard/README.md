@@ -24,21 +24,21 @@ Perfect for motor control, sensor hubs, marine/RV systems, automotive projects, 
 
 ## 📋 Technical Specifications
 
-**Revisions:** the KiCad project here is the current design, **v1.10**, with **no board in production yet**. The five boards ordered from PCBWay (`W831004AS1P18`) are **v1.9**, as silkscreened; that design and its fab package are archived in [`v1.9/`](v1.9/), with the frozen release identity in [`v1.9/README.md`](v1.9/README.md). The root `production/` package remains the v1.9 order package — do not rebuild it for v1.10 until the design differences land. The first build, **v1.00**, was the prototype; it was retired on 2026-10-20 after U3 failed. Its files are in [`v1.00/`](v1.00/) and its errata in [Technical Specs.md](Technical%20Specs.md#v100-prototype-retired).
+**Revisions:** the working folder for the current design is [`v2.0/`](v2.0/): **v2.0**, with **no board in production yet**. It holds the motherboard project (`v2.0/motherboard/`, seeded from the v1.10 design and being reduced per [`v2.0/mother-daughter-plan.md`](v2.0/mother-daughter-plan.md)), one project per daughter board, the shared `Lib/`, the KiCad skills, the enclosure and the plans. v1.10 was the label of the unbuilt design before the motherboard split; it is now v2.0, and no v1.10 board was ever made. The five boards ordered from PCBWay (`W831004AS1P18`) are **v1.9**, as silkscreened; that design and its fab package are archived in [`v1.9/`](v1.9/), with the frozen release identity in [`v1.9/README.md`](v1.9/README.md). The root `production/` package remains the v1.9 order package — do not rebuild it for v2.0; v2.0 writes its own package into `v2.0/motherboard/production/`. The first build, **v1.00**, was the prototype; it was retired on 2026-10-20 after U3 failed. Its files are in [`v1.00/`](v1.00/) and its errata in [Technical Specs.md](v2.0/Technical%20Specs.md#v100-prototype-retired).
 
 ### Version routing
 
 | Question | Read |
 |---|---|
-| “What is the current design?” | [Technical Specs.md](Technical%20Specs.md) — **v1.10 source**, no board |
+| “What is the current design?” | [`v2.0/Technical Specs.md`](v2.0/Technical%20Specs.md) — **v2.0 source**, no board |
 | “What board do I have / install / test?” | [`v1.9/README.md`](v1.9/README.md) for identity; [`temp-fix-v1.9.md`](temp-fix-v1.9.md) for v1.9 actions and accepted risks |
-| “What changes are planned for the next board?” | [Technical Specs.md § Next spin](Technical%20Specs.md#next-spin--decided-changes-not-fitted-on-v19) — **not fitted on v1.9** |
+| “What changes are planned for the next board?” | [Technical Specs.md § Next spin](v2.0/Technical%20Specs.md#next-spin--decided-changes-not-fitted-on-v19) — **not fitted on v1.9** |
 
-A v1.9 answer must separate **fitted v1.9 hardware + its mitigations** from **future next-spin corrections**. Do not answer a v1.9 install question from the current v1.10 design alone.
+A v1.9 answer must separate **fitted v1.9 hardware + its mitigations** from **future next-spin corrections**. Do not answer a v1.9 install question from the current v2.0 design alone.
 
 ### Main board and daughter boards
 
-The main-board spec is the baseline and the interface contract (power, CAN/I²C, field, relay, connectors). Optional functions live in their own daughter folder and spec, e.g. [`daughter-fridge/technical spec.md`](daughter-fridge/technical%20spec.md). If a daughter function moves onto the main board, that is a new **main-board revision** with a fitted-option row — not a second main spec or a copied daughter spec.
+v2.0 is a motherboard plus one daughter board per role, each its own KiCad project under [`v2.0/`](v2.0/): `motherboard/`, `daughter-fridge/`, `daughter-alternator/`, `daughter-watermaker/`, `daughter-levels/`. The plan, owner decisions and phase issues are in [`v2.0/mother-daughter-plan.md`](v2.0/mother-daughter-plan.md); each daughter's spec lives in its own folder, e.g. [`daughter-fridge/technical spec.md`](v2.0/daughter-fridge/technical%20spec.md).
 
 Key highlights:
 
@@ -51,7 +51,7 @@ Key highlights:
 ## 📁 Repository Contents
 
 - `hardware/` – Schematics, PCB layout, and Gerber files
-- `enclosure/` – Printed PA12 enclosure: FreeCAD script, STEP/STL, board fit check (see *Enclosure* in [Technical Specs.md](Technical%20Specs.md))
+- `enclosure/` – Printed PA12 enclosure: FreeCAD script, STEP/STL, board fit check (see *Enclosure* in [Technical Specs.md](v2.0/Technical%20Specs.md))
 - `firmware/` – Example code (Arduino / ESP-IDF)
 - `docs/` – Additional documentation
 - `images/` – High-resolution board photos and diagrams
@@ -105,7 +105,7 @@ Ferrite beads and extensive decoupling
 6. **📄 Documentation**
 
 Technical Specs.md – Complete technical reference
-[kicad-skills/README.md](kicad-skills/README.md). Find a part, draw a KiCad 10 symbol, place footprints, and check the sheet and the board. Library nicknames are in [Technical Specs.md](Technical%20Specs.md#schematic-symbols).
+[kicad-skills/README.md](v2.0/kicad-skills/README.md). Find a part, draw a KiCad 10 symbol, place footprints, and check the sheet and the board. Library nicknames are in [Technical Specs.md](v2.0/Technical%20Specs.md#schematic-symbols).
 Getting Started (coming soon)
 Schematic section pictures in `Documentation/Schematics/`
 

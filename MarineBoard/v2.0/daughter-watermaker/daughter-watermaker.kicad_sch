@@ -1,0 +1,22 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "154af683-4e55-4e36-8927-8799abee52ad")
+	(paper "A3")
+	(title_block
+		(title "Sisu watermaker daughter board")
+		(date "2026-12-09")
+		(rev "0.0")
+		(company "Sisu")
+		(comment 1 "Spectra Newport 400c: outputs, inputs, analog, EZO-EC (#270)")
+		(comment 2 "Empty scaffold (#275). Built for v1.9 first (D5)")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

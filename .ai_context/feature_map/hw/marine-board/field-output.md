@@ -14,4 +14,4 @@ Low-side PWM drive for the alternator field on **CN2** (+12V BAT, PWM): MCP1407 
 - **Action:** wire the field winding between +12V BAT and PWM; add load-side fusing for inductive loads.
 - **Needs:** physical access to the board; power off before wiring
 - **Expect:** Field duty follows the controller; 0 % in Shadow.
-- **Source:** MarineBoard/Technical Specs.md (§PWM output) · `MarineBoard/MarineBoard.kicad_sch`
+- **Source:** MarineBoard/v2.0/Technical Specs.md (§PWM output) · `MarineBoard/v2.0/motherboard/motherboard.kicad_sch`

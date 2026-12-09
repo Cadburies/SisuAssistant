@@ -22,9 +22,12 @@ cd "$ROOT"
 CEILINGS='ALT_I_CEIL|ALT_T_CEIL|HOUSE_V_CEIL'
 CEILING_FILE=homeassistant/esphome/packages/marine_alternator.yaml
 # Marine Board ERC baseline (Technical Specs.md §ERC gate): exact warning
-# counts per tag. Lower when a category is fixed; change only with a written
-# reason in the issue.
-ERC_EXPECT='lib_symbol_issues=88 lib_symbol_mismatch=4 pin_to_pin=137'
+# counts per tag for the hand-drawn motherboard schematic only. Lower when a
+# category is fixed; change only with a written reason in the issue. Every
+# other KiCad project under MarineBoard/ (daughters, archives) must have
+# 0 ERC errors and 0 warnings.
+ERC_MAIN=MarineBoard/v2.0/motherboard/motherboard.kicad_sch
+ERC_MAIN_EXPECT='lib_symbol_issues=88 lib_symbol_mismatch=4 pin_to_pin=137'
 
 if [[ "${1:-}" == "--guard-commit" ]]; then
   if git diff --cached -U0 -- "$CEILING_FILE" | grep -E '^[+-][^+-]' | grep -qE "$CEILINGS"; then
@@ -135,8 +138,10 @@ if has 'sisu-nav/web/*'; then
 fi
 for m in $(matching 'sisu-nav/api/*.mjs'); do run "node --check $m" node --check "$m"; done
 
-# 7. Marine Board ERC — any error fails; every warning tag must match the baseline.
+# 7. Marine Board ERC — any error fails; every warning tag must match the
+#    baseline (main board) or be absent (every other project).
 for sch in $(matching 'MarineBoard/*.kicad_sch'); do
+  if [[ "$sch" == "$ERC_MAIN" ]]; then ERC_EXPECT=$ERC_MAIN_EXPECT; else ERC_EXPECT=''; fi
   cli="${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}"
   [[ -x "$cli" ]] || cli=$(command -v kicad-cli 2>/dev/null || true)
   if [[ -x "$cli" ]]; then
@@ -170,7 +175,7 @@ for sch in $(matching 'MarineBoard/*.kicad_sch'); do
         echo "ERC $sch: untriaged warning tag(s): $unexpected" >&2
       fi
       if [[ "$errors" -eq 0 && "$mismatch" -eq 0 ]]; then
-        ok "ERC $sch (0 errors, warning tags at baseline)"
+        if [[ -n "$ERC_EXPECT" ]]; then ok "ERC $sch (0 errors, warning tags at baseline)"; else ok "ERC $sch (0 errors, 0 warnings)"; fi
       else
         bad "ERC $sch ($errors errors, warning tags differ from baseline)"
         grep -A3 -E '\[.*\]:' "$rpt" | head -40 >&2 || true
@@ -185,7 +190,7 @@ for sch in $(matching 'MarineBoard/*.kicad_sch'); do
 done
 
 # 8. Skills — frontmatter, names, local links.
-if has 'skills/*' || has 'MarineBoard/kicad-skills/*'; then
+if has 'skills/*' || has 'MarineBoard/v2.0/kicad-skills/*'; then
   run "validate_skills.py" python3 scripts/validate_skills.py
 fi
 

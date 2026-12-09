@@ -17,7 +17,7 @@ Checks (errors block):
 Warnings: SKILL.md over 500 lines.
 
 Usage: python3 scripts/validate_skills.py [ROOT...]
-Default roots: skills, MarineBoard/kicad-skills.
+Default roots: skills, MarineBoard/v2.0/kicad-skills.
 Exit: 0 all clear, 1 one or more errors.
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ import re
 import sys
 from pathlib import Path
 
-DEFAULT_ROOTS = ("skills", "MarineBoard/kicad-skills")
+DEFAULT_ROOTS = ("skills", "MarineBoard/v2.0/kicad-skills")
 MAX_DESCRIPTION = 1024
 MAX_LINES = 500
 ALLOWED_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}

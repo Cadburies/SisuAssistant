@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 """Bump the Sisu Marine Board revision and archive the previous design.
 
-    ./scripts/marineboard-version-bump.py 1.11
-    ./scripts/marineboard-version-bump.py 1.11 --dry-run
-    ./scripts/marineboard-version-bump.py 1.11 --archive v1.10 --force
+    ./scripts/marineboard-version-bump.py 2.1
+    ./scripts/marineboard-version-bump.py 2.1 --dry-run
+    ./scripts/marineboard-version-bump.py 2.1 --archive v2.0-snapshot --force
 
 Run this only after a board spin. Never bump the board revision for a docs,
 issue or firmware change; v1.9 is the five-board production design and
-v1.10 is the current unbuilt design.
+v2.0 (working folder MarineBoard/v2.0/) is the current unbuilt design.
 
 One bump does what a board spin does by hand:
 
-  1. Reads the current version from MarineBoard/Technical Specs.md.
-  2. Snapshots the current board into MarineBoard/<archive>/ (default v<old>):
-     the four KiCad files, production/ (gerbers, BOM, positions), PCBWay/,
-     Schematics/ (PNG renders), enclosure/ (sources and exports), and the
-     order BOMs kept in Documentation/.
+  1. Reads the current version from MarineBoard/v2.0/Technical Specs.md.
+  2. Snapshots the motherboard into MarineBoard/<archive>/ (default v<old>):
+     the four KiCad files and production/ and PCBWay/ from v2.0/motherboard/,
+     enclosure/ (sources and exports), and the order BOMs kept in
+     v2.0/Documentation/.
   3. Sets the new version on the KiCad silk (LOGO1 value), the schematic title
      text, and every current-version statement in the docs listed below.
-  4. Appends a revision row to MarineBoard/Technical Specs.md and
+  4. Appends a revision row to MarineBoard/v2.0/Technical Specs.md and
      Technical Specifications.md. Existing history rows are never rewritten.
 
 History rows (`| 1.91 | ... |`, `| **2.26** | ... |`) are left untouched;
@@ -27,7 +27,7 @@ so are the errata table's "Fixed in" cells and the GPIO table's "(1.91)" notes.
 The script never commits and never moves Documentation/PCBWay delivery <date>/:
 those belong to the revision they were delivered with, move them by hand.
 If production/ is older than the KiCad files, rebuild it first
-(`python3 MarineBoard/fab_package.py`, KiCad closed) — the script only warns.
+(`python3 MarineBoard/v2.0/fab_package.py`, KiCad closed) — the script only warns.
 
 Afterwards: ./scripts/verify.sh <changed files>, then commit with the repo flow.
 """
@@ -41,10 +41,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MB = ROOT / "MarineBoard"
-SPEC = MB / "Technical Specs.md"
+WORK = MB / "v2.0"  # working folder of the current design
+BOARD = WORK / "motherboard"
+SPEC = WORK / "Technical Specs.md"
 SYS_SPEC = ROOT / "Technical Specifications.md"
 
-KICAD = ["MarineBoard.kicad_pcb", "MarineBoard.kicad_sch", "MarineBoard.kicad_pro", "MarineBoard.kicad_prl"]
+KICAD = ["motherboard.kicad_pcb", "motherboard.kicad_sch", "motherboard.kicad_pro", "motherboard.kicad_prl"]
 
 # Every doc that states the *current* board revision. History rows in the two
 # spec files are skipped by HISTORY_ROW; these files are rewritten wholesale.
@@ -62,8 +64,8 @@ CURRENT_DOCS = [
     ".ai_context/feature_map/hw/marine-board/index.md",
     # Firmware target tags are deliberately not bumped with the board design:
     # the v1.9 firmware must keep its v1.9 target after the design moves on.
-    "MarineBoard/daughter-fridge/technical spec.md",
-    "MarineBoard/Documentation/Freezer-Replacement-Plan.md",
+    "MarineBoard/v2.0/daughter-fridge/technical spec.md",
+    "MarineBoard/v2.0/Documentation/Freezer-Replacement-Plan.md",
 ]
 
 # Revision-history rows: a table row whose first cell is a version number.
@@ -85,8 +87,8 @@ def read_current() -> str:
 
 
 def token(version: str) -> str:
-    """Regex for a v-prefixed revision that does not run into more digits."""
-    return r"(?<![\w.])v" + re.escape(version) + r"(?![A-Za-z0-9_]|\.\d)"
+    """Regex for a v-prefixed revision that does not run into more digits or a path (MarineBoard/v2.0/)."""
+    return r"(?<![\w.])v" + re.escape(version) + r"(?![A-Za-z0-9_/]|\.\d)"
 
 
 def ignored(_dir: str, names: list[str]) -> list[str]:
@@ -97,21 +99,18 @@ def plan_archive(archive: Path) -> list[tuple[Path, Path]]:
     """Source -> destination pairs, in copy order."""
     pairs: list[tuple[Path, Path]] = []
     for name in KICAD:
-        pairs.append((MB / name, archive / name))
+        pairs.append((BOARD / name, archive / name))
     for folder, dest in [("production", "production"), ("PCBWay", "PCBWay")]:
-        src = MB / folder
+        src = BOARD / folder
         if src.is_dir():
             pairs.append((src, archive / dest))
-    pngs = MB / "Documentation" / "Schematics"
-    if pngs.is_dir():
-        pairs.append((pngs, archive / "Schematics"))
-    if (MB / "enclosure").is_dir():
-        pairs.append((MB / "enclosure", archive / "enclosure"))
+    if (WORK / "enclosure").is_dir():
+        pairs.append((WORK / "enclosure", archive / "enclosure"))
     for pattern, dest in [
         ("MarineBoard-BOM-5units-*.xls", "production"),
         ("MarineBoard-enclosure-PCBWay-BOM.xlsx", "production"),
     ]:
-        for f in sorted((MB / "Documentation").glob(pattern)):
+        for f in sorted((WORK / "Documentation").glob(pattern)):
             pairs.append((f, archive / dest / f.name))
     return pairs
 
@@ -121,12 +120,7 @@ def copy_pair(src: Path, dst: Path) -> None:
     if src.is_dir():
         if dst.exists():
             shutil.rmtree(dst)
-        if src.name == "Schematics":
-            dst.mkdir(parents=True, exist_ok=True)
-            for f in sorted(src.glob("*.png")):
-                shutil.copy2(f, dst / f.name)
-        else:
-            shutil.copytree(src, dst, ignore=ignored)
+        shutil.copytree(src, dst, ignore=ignored)
     else:
         shutil.copy2(src, dst)
 
@@ -263,12 +257,14 @@ def main() -> int:
         die("archive folder must live under MarineBoard/")
     month_year = args.date or f"{MONTHS[datetime.date.today().month - 1]} {datetime.date.today().year}"
 
+    if archive.resolve() == WORK.resolve() or WORK.resolve() in archive.resolve().parents:
+        die(f"{archive_rel} is the working folder; pass --archive with another name")
     if archive.exists() and not args.force:
         die(f"{archive_rel} already exists (use --force to replace it)")
 
     # Warn if the fab package predates the current KiCad files.
-    kicad = [MB / n for n in KICAD]
-    prod = MB / "production"
+    kicad = [BOARD / n for n in KICAD]
+    prod = BOARD / "production"
     prod_files = list(prod.rglob("*")) if prod.is_dir() else []
     if prod_files and newest(prod_files) < newest(kicad):
         print("warning: production/ is older than the KiCad files; rebuild it first with fab_package.py")
@@ -303,21 +299,21 @@ def main() -> int:
     set_doc_date(SPEC, month_year, dry=args.dry_run)
 
     # KiCad silk and schematic title.
-    for name in ("MarineBoard.kicad_pcb", "MarineBoard.kicad_sch"):
-        n = bump_text(MB / name, old, args.version, skip_history=False, dry=args.dry_run)
+    for name in ("motherboard.kicad_pcb", "motherboard.kicad_sch"):
+        n = bump_text(BOARD / name, old, args.version, skip_history=False, dry=args.dry_run)
+        rel = str((BOARD / name).relative_to(ROOT))
         if n:
-            changed[f"MarineBoard/{name}"] = changed.get(f"MarineBoard/{name}", 0) + n
-    n = set_title_block(MB / "MarineBoard.kicad_sch", args.version, month_year, dry=args.dry_run)
+            changed[rel] = changed.get(rel, 0) + n
+    n = set_title_block(BOARD / "motherboard.kicad_sch", args.version, month_year, dry=args.dry_run)
     if n:
-        changed["MarineBoard/MarineBoard.kicad_sch"] = (
-            changed.get("MarineBoard/MarineBoard.kicad_sch", 0) + n
-        )
+        rel = str((BOARD / "motherboard.kicad_sch").relative_to(ROOT))
+        changed[rel] = changed.get(rel, 0) + n
 
     # Point the "previous design is archived" sentences at the new snapshot.
     archive_docs = {
         "MarineBoard/README.md": (
             r"The previous \*\*v[^*]+\*\* design is archived in \[[^\]]+\]\([^)]+\)",
-            f"The previous **v{old}** design is archived in [`{archive_name}/`]({archive_name}/)",
+            f"The previous **v{old}** design is archived in [`{archive_name}/`]({archive_name}/)",  # MarineBoard/README.md is beside the archive
         ),
         "README.md": (
             r"The earlier \*\*v[^*]+\*\* design is archived in \[[^\]]+\]\([^)]+\)[^.]*\.",
@@ -335,7 +331,7 @@ def main() -> int:
             changed[rel] = changed.get(rel, 0) + n
     spec_status = (
         r"the v[0-9][^\s]* design is archived in \[`[^`]+`\]\([^)]+\)(?: \([^)]*\))?",
-        f"the v{old} design is archived in [`{archive_name}/`]({archive_name}/)"
+        f"the v{old} design is archived in [`{archive_name}/`](../{archive_name}/)"
         " (project, fab package, PCBWay order, schematic renders, enclosure)",
     )
     n = sub_file(SPEC, *spec_status, dry=args.dry_run)
@@ -345,8 +341,8 @@ def main() -> int:
     # Revision rows.
     row = (
         f"| {args.version} | {month_year} | **Version increased to {args.version}.** "
-        f"KiCad project, `production/`, `PCBWay/`, `Schematics/`, and `enclosure/` archived in "
-        f"[`{archive_name}/`]({archive_name}/). Board silk, schematic title, and title block set to **v{args.version}**. "
+        f"KiCad project, `production/`, `PCBWay/` and `enclosure/` archived in "
+        f"[`{archive_name}/`](../{archive_name}/). Board silk, schematic title, and title block set to **v{args.version}**. "
         "No copper change. |"
     )
     append_history(SPEC, row, dry=args.dry_run)

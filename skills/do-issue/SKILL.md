@@ -70,7 +70,7 @@ Deploy and OTA are not pre-approved. The permission prompt is the human allow. A
 ## 7. Context, release, commit
 
 1. Self-heal Tier A/B you contradicted. Update onboarding docs / sisu-nav docs / feature map in the **same** change (`AGENTS.md` §Self-heal). Keep `INDEX.md` NEXT ≤ 6 lines. Delete resolved `risks.md` rows.
-   - A decision that is expensive to reverse or safety-relevant — hardware role or pinout, protocol/broker topology, persistence schema, ceiling/fuse values, deploy ownership — gets its **why and the rejected option** recorded in the matching `.ai_context/` doc or `MarineBoard/Documentation/`, not just in the issue or commit. An ADR-style section is enough; do not add a Tier C mirror.
+   - A decision that is expensive to reverse or safety-relevant — hardware role or pinout, protocol/broker topology, persistence schema, ceiling/fuse values, deploy ownership — gets its **why and the rejected option** recorded in the matching `.ai_context/` doc or `MarineBoard/v2.0/Documentation/`, not just in the issue or commit. An ADR-style section is enough; do not add a Tier C mirror.
 2. `unslop` the commit message and the summary.
 3. `./scripts/release.sh N --as <you> --summary /tmp/verify-N.md [--close]`. It always drops the claim label. Close only if every Acceptance box is met.
 4. `git add <exact files>` (never `-A`) → commit with `#N` → `git push origin main`. Rejected → `git fetch && git rebase origin/main`, re-run verify, push. Never force-push.

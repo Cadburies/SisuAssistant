@@ -14,4 +14,4 @@ Two 12 V 4–20 mA tank-sender loops (**U5** LVL1, **U6** LVL2) and a Kelvin sen
 - **Action:** wire 2-wire senders to LVL + 12 V; shunt sense as a twisted pair.
 - **Needs:** physical access to the board; power off before wiring
 - **Expect:** Loop current 4–20 mA maps to tank %; shunt reads house current.
-- **Source:** MarineBoard/Technical Specs.md (§4–20 mA levels) · `MarineBoard/MarineBoard.kicad_sch`
+- **Source:** MarineBoard/v2.0/Technical Specs.md (§4–20 mA levels) · `MarineBoard/v2.0/motherboard/motherboard.kicad_sch`

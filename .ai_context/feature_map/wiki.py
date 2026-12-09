@@ -58,7 +58,7 @@ REPO = os.path.normpath(os.path.join(ROOT, "..", ".."))
 
 def images(fm):
     """`image:` = comma-separated list; a bare name lives in _img/, a path is repo-relative
-    (e.g. MarineBoard/Documentation/PWM (new).png — pointer, not a copy). Returns (src, url-safe name)."""
+    (e.g. MarineBoard/v2.0/Documentation/PWM (new).png — pointer, not a copy). Returns (src, url-safe name)."""
     out = []
     for raw in (fm.get("image") or "").split(","):
         raw = raw.strip()

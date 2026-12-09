@@ -73,8 +73,8 @@ venv/
 MarineBoard/MarineBoard-backups/
 MarineBoard/**/*.lck
 MarineBoard/~*
-MarineBoard/Lib/backup/
-MarineBoard/fp-info-cache
+MarineBoard/v2.0/Lib/backup/
+MarineBoard/**/fp-info-cache
 MarineBoard/**/*.bak
 MarineBoard/**/*.FCBak
 MarineBoard/**/EasyEDA.bak

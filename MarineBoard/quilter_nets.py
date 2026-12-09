@@ -2,7 +2,7 @@
 """
 Generate the Quilter high-current nets CSV from the KiCad net classes.
 
-Source of truth is MarineBoard.kicad_pro (net classes + patterns). Class names
+Source of truth is v2.0/motherboard/motherboard.kicad_pro (net classes + patterns). Class names
 encode the rating as <ROLE>_<Vmax>_<Amps>, e.g. FIELD_15V_10A, RAIL_3V3_1A5
 (1A5 = 1.5 A). Every net matched by a class that carries an amp rating is
 written out; SW_* (switch nodes) and GATE_* get use_power_pour=false so the
@@ -26,8 +26,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PRO = HERE / "MarineBoard.kicad_pro"
-SCH = HERE / "MarineBoard.kicad_sch"
+PRO = HERE / "v2.0" / "motherboard" / "motherboard.kicad_pro"
+SCH = HERE / "v2.0" / "motherboard" / "motherboard.kicad_sch"
 KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 NO_POUR_PREFIXES = ("SW_", "GATE_")
 
@@ -50,7 +50,7 @@ def schematic_nets() -> set:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("-o", "--output", default=str(HERE / "production" / "quilter_high_current_nets.csv"))
+    ap.add_argument("-o", "--output", default=str(HERE / "v2.0" / "motherboard" / "production" / "quilter_high_current_nets.csv"))
     args = ap.parse_args()
 
     ns = json.loads(PRO.read_text())["net_settings"]

@@ -2,7 +2,7 @@
 # Controller: freezer_marineboard.yaml, name "freezer", .44. This board has no
 # probe, relay, or thermostat. It draws the screen from ESP-NOW and, only while
 # the HA API is up and ESP-NOW is quiet, from HA. Taps go back over ESP-NOW.
-# Plan: MarineBoard/Documentation/Freezer-Replacement-Plan.md
+# Plan: MarineBoard/v2.0/Documentation/Freezer-Replacement-Plan.md
 # Full speed or stop. There is no Turbo control.
 # HA: "Allow the device to perform Home Assistant actions" is only the fallback.
 # Naming: .ai_context/naming.md. Pins: QSPI AMOLED + CST816 I2C 3/2 IRQ 21.

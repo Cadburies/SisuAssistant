@@ -1,11 +1,11 @@
 # =============================================================================
 # Lab-only — Sisu Marine Board GPIO bring-up (ESP32-S3-WROOM-2-N32R16V)
-# Firmware target: Marine Board v1.9 (v1.10 boards will differ).
+# Firmware target: Marine Board v1.9 (v2.0 boards will differ).
 #
 # NOT a vessel role. Do not flash this as Port/Stbd/Levels (.41–.43).
 # PWM1 is a mapping test, not alternator field control. All actuators boot OFF.
 #
-# Pin map: MarineBoard/Technical Specs.md (schematic nets).
+# Pin map: MarineBoard/v2.0/Technical Specs.md (schematic nets).
 # Web UI: http://<dhcp-on-Sisu-IoT>:80  or  http://bench-marine-board.local/
 # Fallback AP: "MarineBoard-Bench" (password !secret ap_password).
 #

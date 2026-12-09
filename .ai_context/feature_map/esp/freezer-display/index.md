@@ -12,4 +12,4 @@ LilyGo S3 AMOLED for the aft-cockpit freezer, display only: it draws the Marine 
 - **Action:** right strip +/− changes the setpoint; title pill toggles COOL/OFF; left of the SET row picks freeze or fridge; right of the SET row cycles Low, Med, High.
 - **Needs:** the controller powered. On the boat, Sisu Wi-Fi. With no router the pair still runs on ESP-NOW channel 6 after the real peer MACs are flashed.
 - **Expect:** Title shows NOW, HA, or NO LINK. The controller keeps its stored setpoint when the screen has no link.
-- **Source:** `homeassistant/esphome/freezer_display.yaml` · `MarineBoard/Documentation/Freezer-Replacement-Plan.md`
+- **Source:** `homeassistant/esphome/freezer_display.yaml` · `MarineBoard/v2.0/Documentation/Freezer-Replacement-Plan.md`

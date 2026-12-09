@@ -14,4 +14,4 @@ Opto-isolated **ENBL** and **RPM** inputs and the **TMP1** 1-Wire temperature pr
 - **Action:** ENBL = enable signal (off→on also clears a latched fault); RPM from an alternator phase (stator) lead, before the bridge rectifier; TMP1 = DS18B20 probe.
 - **Needs:** physical access to the board; power off before wiring
 - **Expect:** ENBL/RPM show in HA/web page; temperature reads within a second of boot. Schematic shown: the RPM input (C39 coupling, divider, PC817, Schmitt buffer).
-- **Source:** MarineBoard/Technical Specs.md (§Digital / sensor inputs) · `MarineBoard/MarineBoard.kicad_sch`
+- **Source:** MarineBoard/v2.0/Technical Specs.md (§Digital / sensor inputs) · `MarineBoard/v2.0/motherboard/motherboard.kicad_sch`
