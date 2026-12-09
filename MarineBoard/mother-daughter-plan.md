@@ -87,10 +87,10 @@ Each v1.9 board has one role. Five boards, five roles: port alternator, starboar
 | 1-Wire TMP1 (U13, GPIO15)                              | alternator temp                   | —                           | cabinet probe                         | water + enclosure temp                      | 4 / 5                  |
 | CAN (U11, D10, JP1, U7)                                | not in firmware yet               | not in firmware yet         | —                                     | optional N2K status                         | 0 / 5 today, all later |
 | I²C / Qwiic CN3                                        | —                                 | —                           | —                                     | daughter board                              | 1 / 5, all later       |
-| Field PWM driver (U22, U23, Q4, D8, F3, CN2)           | yes                               | —                           | — (cannot switch the Danfoss loop)    | spare, deliberately unused                  | 2 / 5                  |
-| RPM opto (U16/U17, GPIO4)                              | yes                               | —                           | —                                     | not for flow                                | 2 / 5                  |
+| Field PWM driver (U16 opto, U23, Q4, D8, F3, CN2)      | yes                               | —                           | — (cannot switch the Danfoss loop)    | spare, deliberately unused                  | 2 / 5                  |
+| RPM input (U21 opto, U22 Schmitt, GPIO4)               | yes                               | —                           | —                                     | not for flow                                | 2 / 5                  |
 | ENBL opto (U14, GPIO8)                                 | yes                               | —                           | tried, cannot work (#221, G2/G3)      | Tank Full float, local hard stop            | 3 / 5                  |
-| Relay (Relay1, F4, U12, GPIO7)                         | —                                 | —                           | yes on v1.9; K4 on the daughter later | second break in the main contactor coil     | 2 / 5                  |
+| Relay (Relay1, U17 opto, Q2, F4, U12, GPIO7)           | —                                 | —                           | yes on v1.9; K4 on the daughter later | second break in the main contactor coil     | 2 / 5                  |
 | 4–20 mA loops U18 @ 0x41, U19 @ 0x45 (U5, U6)          | —                                 | yes                         | —                                     | feed + boost pressure                       | 2 / 5                  |
 | CN4 unprotected header                                 | —                                 | —                           | fridge daughter                       | daughter: flow pulses, heartbeat, interrupt | 2 / 5                  |
 
@@ -141,7 +141,7 @@ Rules for every daughter:
 - **Load current never crosses the board-to-board connector.** A daughter that switches a load has its own fused 12 V terminal.
 - A daughter carries an **ID EEPROM** (24C02 at 0x50). Firmware reads it at boot and refuses to drive outputs if the fitted daughter is not the one its role expects.
 - A daughter is 2-layer unless a current path forces 4. The motherboard stays 4-layer.
-- I²C addresses: 0x40 is the motherboard's; daughters use 0x41–0x4F for INA226, 0x50 for the ID EEPROM. Atlas EZO-EC 0x64, BME280 0x76/0x77, SHT4x 0x44 must not collide with a levels-daughter INA226 at 0x44: pick one per build.
+- I²C addresses: 0x40 is the motherboard's; 0x50 is the ID EEPROM. Known daughter parts: INA226 (0x41–0x4F), ADS1115 (0x48–0x4B only, watermaker), TCA9535 (0x20–0x27, watermaker), Atlas EZO-EC 0x64, BME280 0x76/0x77, SHT4x 0x44. A levels-daughter INA226 must avoid 0x44 if an SHT4x is fitted and 0x48–0x4B if an ADS1115 is. #268 fixes the full map.
 
 ### 4.1 The National Luna: one goal, two steps
 
@@ -207,8 +207,8 @@ The 83 × 67.5 mm board is 4-layer and densely placed. Footprint extents in `Mar
 The two largest blocks that move off (relay and field driver) should be bigger than everything added: the 2×10 header, the watchdog, the CN1 sense jumper and the #239/#240 parts [INFERENCE: from part sizes, not a placement]. Confirm in phase 3 by placing them. So:
 
 - **Keep the 83 × 67.5 mm outline and the four mounting holes.** The enclosure (`enclosure/`) and its connector cut-outs carry over. Use the freed space for clearance around the converters and the next-spin parts, not for a smaller board.
-- **One daughter outline for every role**: same width, shortened at the ESP32 end so the daughter never covers the antenna. The enclosure lid gets one extra height option for the stack. The fridge daughter's box decision (§12.3 in its spec, wider east bay) is revisited against this.
-- **Stack height:** the tallest motherboard parts after the relay leaves are the electrolytics and L5, about 6 mm. A standard 2.54 mm socket stack gives about 11 mm.
+- **One daughter outline for every role**: shortened at the ESP32 end so the daughter never covers the antenna, and clear of the motherboard screw terminals that stay (CN1, U4, U7, U13) so their screws can still be reached. The enclosure lid gets one extra height option for the stack. The fridge daughter's box decision (§12.3 in its spec, wider east bay) is revisited against this.
+- **Stack height:** CN1 is about 10 mm tall (its 3D model), L5 3.8 mm, the RVT 0605 electrolytics C15 and C20 5.4 mm (the 0605 in the part number is 6.3 mm × 5.4 mm). A daughter over CN1 would clear it by about 1 mm on a standard 11 mm socket stack, so the outline keeps out of the terminal row instead of relying on height. #268 sets the stack and the outline.
 - **Daughters are panelised together** at PCBWay to share set-up cost.
 
 ---

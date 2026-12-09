@@ -708,6 +708,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | Next | — | **Next-spin decision (#238):** watchdog + ENBL hardware enable on the U23 supply, gate monitor, U16 collector moved to +12 V; failure table recorded. Not fitted on v1.9; no copper change. |
 | Next | — | **Next-spin decision (#237):** 100 mA PPTC + series Schottky + SMBJ15A on each 4–20 mA loop. Not fitted on v1.9; no copper change. |
 | Next | — | **Next-spin decision (#240):** TPS5430 ENA divider 61.9 kΩ / 10 kΩ for a ~9 V start, TP7 on ENA. Not fitted on v1.9; no copper change. |
+| Next | — | **Next-spin decision (2026-12-09):** motherboard + per-role daughter boards; field driver, optos, relay and level loops move to daughters ([`mother-daughter-plan.md`](mother-daughter-plan.md), #267–#274). Not fitted on v1.9; no copper change. |
 
 ---
 
