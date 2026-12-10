@@ -1,6 +1,6 @@
 # Marine Board v2.0: daughter board interface
 
-**Status:** draft for owner approval (#268). Nothing here is in a schematic yet. The motherboard side lands in #269. Each daughter's side lands in #270–#273.
+**Status:** pinout approved. Connector gender inverted (female on the motherboard, male pins on the daughter). Outline, holes and connector taken from the current `motherboard.kicad_pcb` layout.
 **Scope:** the one contract between the v2.0 motherboard and every daughter board. The plan and the owner decisions are in [`mother-daughter-plan.md`](mother-daughter-plan.md). The current motherboard source is described in [`Technical Specs.md`](Technical%20Specs.md).
 
 Every daughter designs to this file. If a daughter needs something this file does not offer, change this file first, in its own reviewed change. Do not add a private wire.
@@ -9,14 +9,15 @@ Every daughter designs to this file. If a daughter needs something this file doe
 
 ## 1. Connector
 
-| Item       | Motherboard                                                                | Daughter                                                                                                                    |
-| ---------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Part class | **2×10, 2.54 mm pitch, shrouded and keyed box header**, vertical, top side | **2×10, 2.54 mm keyed board-mount receptacle** (IDC-style body with a key rib), bottom side, mating the header              |
-| Keying     | Shroud notch toward the board edge nearest CN1                             | The receptacle's key rib engages the shroud notch; pin 1 marked on both silks. A plain unkeyed female socket is not allowed |
-| Rating     | 2–3 A per contact class                                                    | Same                                                                                                                        |
-| Fixing     | Four M3 standoffs carry the daughter (§6); the connector carries no load   | Same                                                                                                                        |
+| Item       | Motherboard                                                                                         | Daughter                                                                                                                          |
+| ---------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Part class | **2×10, 2.54 mm female** (Arduino-style socket), vertical, top side, opening up                     | **2×10, 2.54 mm male pin header**, body on the top, pins through the board so they plug down into the motherboard socket          |
+| Keying     | Pin 1 marked on silk. Prefer a keyed / polarised housing when the part is chosen                    | Pin 1 marked on silk. Same pin-1 corner as the motherboard (see §6). A ribbon-cable IDC shroud is not used on the stack           |
+| Footprint  | Same pad grid as `PinHeader_2x10_P2.54mm_Vertical` (pad 2 at **+2.54 mm**). Do not use KiCad `PinSocket_2x10` — that library part mirrors pad 2 to −2.54 mm and would swap the even row | `Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical` on **F.Cu**, same `(at)` as motherboard J2 |
+| Rating     | 2–3 A per contact class                                                                             | Same                                                                                                                              |
+| Fixing     | Four M3 standoffs carry the daughter (§6); the connector carries no load                            | Same                                                                                                                              |
 
-The part numbers are chosen in #269 (motherboard) and in each daughter issue, from parts already in [`Lib/`](Lib/) where one fits. A GH 1.25 mm cable connector (v1.9 CN4) is not used on the motherboard: it is rated about 1 A and has no keying against an off-by-one plug.
+The motherboard layout still has J2 as an IDC **male** box header on those holes. Swap that part for a female 2x10; do not move the holes. KiCad `PinSocket_2x10` is the wrong footprint for a same-coordinate stack. A GH 1.25 mm cable connector (v1.9 CN4) is not used on the motherboard: it is rated about 1 A and has no keying against an off-by-one plug.
 
 ## 2. Pins
 
@@ -92,15 +93,15 @@ A daughter must not pull any connector pin above 3.3 V. A 5 V or 12 V signal is 
 
 ## 6. Mechanics
 
-| Item                | Value                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Motherboard outline | 83 × 67.5 mm, four corner M3 holes (unchanged from v1.9)                                                                                                                                                                                                                                                                                                                                                              |
-| Daughter outline    | Provisional **60 × 48 mm** at motherboard coordinates (205.5, 46) to (265.5, 94), as drawn in every `daughter-*.kicad_pcb`                                                                                                                                                                                                                                                                                            |
-| Keep-outs           | The ESP32 antenna end (ends at y 44.2) and the screw terminals that stay on the motherboard (CN1, U4, U7, U13)                                                                                                                                                                                                                                                                                                        |
-| Daughter holes      | Four M3 at 4 mm in from the daughter corners: (209.5, 50), (261.5, 50), (261.5, 90), (209.5, 90). The motherboard keeps these four spots free for standoffs                                                                                                                                                                                                                                                           |
-| Stack height        | About 11 mm board to board. CN1 is about 10 mm tall, which is why the outline avoids it                                                                                                                                                                                                                                                                                                                               |
-| Connector position  | Chosen in #269 inside the daughter outline, clear of the standoffs                                                                                                                                                                                                                                                                                                                                                    |
-| Open, for #269      | Three motherboard parts sit under the provisional outline and must move out of it, or the outline changes: CN3 Qwiic at (258.25, 62.0); fuse holder F2 at (229.1, 75.2), whose XF-506P holder plus a MINI blade stands above the 11 mm stack and must stay replaceable (fridge spec §8 makes the same point); and RGB LED D5 at (252.3, 70.7), which sits under the lid's light pipe. The result is written back here |
+| Item                | Value                                                                                                                                                                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Motherboard outline | `(gr_rect 131, 35.17)–(195.15, 102.67)` → **64.15 × 67.5 mm**. This is the layout on `motherboard.kicad_pcb` (the old 83 × 67.5 mm v1.9 outline is retired)                                                                     |
+| Daughter outline    | **Same rectangle, same coordinates** on every `daughter-*.kicad_pcb`. Stacked boards share one XY frame so screws and J1/J2 line up                                                                                            |
+| Keep-outs           | Whatever the motherboard keeps on this outline (CN1, USB, antenna). A daughter may not place a part that fouls a motherboard connector or the ESP32 antenna                                                                    |
+| Daughter holes      | Same four M3 as the motherboard: H1 (134.5, 38.62), H2 (191.6, 38.72), H3 (191.6, 99.12), H4 (134.5, 99.22)                                                                                                                    |
+| Stack height        | About 11 mm board to board. Standoffs carry the load                                                                                                                                                                           |
+| Connector position  | J2 / J1 at **(191.4, 70.72) rot 180**, F.Cu. Pin 1 world XY (191.40, 70.72), pin 2 (188.86, 70.72). Odd pins at x=191.40, even pins at x=188.86, numbering toward decreasing Y                                                  |
+| Open                | Motherboard J2 is still the IDC male footprint. Replace with a female 2x10 on the same pads. D50 (inlet TVS) is in the schematic but has no footprint, so Update PCB did not add it                                            |
 
 Side-mounted daughters (the fridge spec's east bay option) use the same pins through a short 2×10 ribbon instead of stacking. That choice is per daughter.
 
