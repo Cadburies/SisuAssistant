@@ -1984,7 +1984,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LCSC:DO-218AB"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

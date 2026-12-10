@@ -944,7 +944,96 @@
 			(pintype "unspecified")
 			(uuid "218532e9-f5b5-4dc3-935f-ac85480b8869")
 		)
-		(embedded_fonts no)
+		(footprint "LCSC:DO-218AB"
+		(version 20260206)
+		(generator "pcbnew")
+		(generator_version "10.0")
+		(layer "F.Cu")
+		(uuid "6001dd4d-febd-4564-b129-414cf2783e77")
+		(at 162.5 96.0)
+		(descr "DO-218AB / SM8S bidirectional TVS, two-pad. For D50 SM8S18CAHE3.")
+		(tags "DO-218AB SM8S TVS")
+		(property "Reference" "D50"
+			(at 0 -6.5 0)
+			(layer "F.SilkS")
+			(uuid "7a1c2d3e-4f50-4612-8734-95a6b7c8d9e0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SM8S18CAHE3"
+			(at 0 6.5 0)
+			(layer "F.Fab")
+			(uuid "8b2d3e4f-5061-4723-9845-a6b7c8d9e0f1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr smd)
+		(fp_rect
+			(start -8.1 -4.1)
+			(end 8.1 4.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9c3e4f50-6172-4834-a956-b7c8d9e0f102")
+		)
+		(fp_rect
+			(start -8.4 -4.4)
+			(end 8.4 4.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ad4f5061-7283-4945-ba67-c8d9e0f10213")
+		)
+		(fp_line
+			(start -8.2 -4.2)
+			(end 8.2 -4.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "be506172-8394-4a56-cb78-d9e0f1021324")
+		)
+		(fp_line
+			(start -8.2 4.2)
+			(end 8.2 4.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "cf617283-94a5-4b67-dc89-e0f102132435")
+		)
+		(pad "1" smd roundrect
+			(at -5.6 0)
+			(size 6.2 4.6)
+			(layers "F.Cu" "F.Paste" "F.Mask")
+			(roundrect_rratio 0.1)
+			(uuid "d0728394-a5b6-4c78-ed9a-f10213243546")
+		)
+		(pad "2" smd roundrect
+			(at 5.6 0)
+			(size 6.2 4.6)
+			(layers "F.Cu" "F.Paste" "F.Mask")
+			(roundrect_rratio 0.1)
+			(uuid "e18394a5-b6c7-4d89-feab-012132435647")
+		)
+	)
+	(embedded_fonts no)
 		(model "${KIPRJMOD}/../Lib/Models/CONN-TH_2P-P3.50_L7.4-W7.0.wrl"
 			(offset
 				(xyz 0 0 0)
