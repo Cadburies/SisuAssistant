@@ -2,21 +2,1156 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "154af683-4e55-4e36-8927-8799abee52ad")
-	(paper "A3")
+	(uuid "2e53565a-326f-43ac-97df-e3f93e9ea58c")
+	(paper "A2")
 	(title_block
 		(title "Sisu watermaker daughter board")
-		(date "2026-12-09")
-		(rev "0.0")
+		(date "2026-12-11")
+		(rev "0.1")
 		(company "Sisu")
 		(comment 1 "Spectra Newport 400c: outputs, inputs, analog, EZO-EC (#270)")
-		(comment 2 "Empty scaffold (#275). Built for v1.9 first (D5)")
+		(comment 2 "One sheet. Connector, H1-H4 and LP1 match the motherboard.")
 	)
-	(lib_symbols)
+	(lib_symbols
+		(symbol "Connector_Generic:Conn_02x10_Odd_Even"
+		(pin_names
+		(offset 1.016)
+		(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+		(at 1.27 12.7 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "Value" "Conn_02x10_Odd_Even"
+		(at 1.27 -15.24 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "Footprint" ""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "Datasheet" ""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "Description" "Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "ki_keywords" "connector"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "ki_fp_filters" "Connector*:*_2x??_*"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(symbol "Conn_02x10_Odd_Even_1_1"
+		(rectangle
+		(start -1.27 11.43)
+		(end 3.81 -13.97)
+		(stroke
+		(width 0.254)
+		(type default)
+		)
+		(fill
+		(type background)
+		)
+		)
+		(rectangle
+		(start -1.27 10.287)
+		(end 0 10.033)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start -1.27 7.747)
+		(end 0 7.493)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start -1.27 5.207)
+		(end 0 4.953)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start -1.27 2.667)
+		(end 0 2.413)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start -1.27 0.127)
+		(end 0 -0.127)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start -1.27 -2.413)
+		(end 0 -2.667)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start -1.27 -4.953)
+		(end 0 -5.207)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start -1.27 -7.493)
+		(end 0 -7.747)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start -1.27 -10.033)
+		(end 0 -10.287)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start -1.27 -12.573)
+		(end 0 -12.827)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start 3.81 10.287)
+		(end 2.54 10.033)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start 3.81 7.747)
+		(end 2.54 7.493)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start 3.81 5.207)
+		(end 2.54 4.953)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start 3.81 2.667)
+		(end 2.54 2.413)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start 3.81 0.127)
+		(end 2.54 -0.127)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start 3.81 -2.413)
+		(end 2.54 -2.667)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start 3.81 -4.953)
+		(end 2.54 -5.207)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start 3.81 -7.493)
+		(end 2.54 -7.747)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start 3.81 -10.033)
+		(end 2.54 -10.287)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(rectangle
+		(start 3.81 -12.573)
+		(end 2.54 -12.827)
+		(stroke
+		(width 0.1524)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		(pin passive line
+		(at -5.08 10.16 0)
+		(length 3.81)
+		(name "Pin_1"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "1"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at 7.62 10.16 180)
+		(length 3.81)
+		(name "Pin_2"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "2"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at -5.08 7.62 0)
+		(length 3.81)
+		(name "Pin_3"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "3"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at 7.62 7.62 180)
+		(length 3.81)
+		(name "Pin_4"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "4"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at -5.08 5.08 0)
+		(length 3.81)
+		(name "Pin_5"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "5"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at 7.62 5.08 180)
+		(length 3.81)
+		(name "Pin_6"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "6"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at -5.08 2.54 0)
+		(length 3.81)
+		(name "Pin_7"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "7"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at 7.62 2.54 180)
+		(length 3.81)
+		(name "Pin_8"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "8"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at -5.08 0 0)
+		(length 3.81)
+		(name "Pin_9"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "9"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at 7.62 0 180)
+		(length 3.81)
+		(name "Pin_10"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "10"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at -5.08 -2.54 0)
+		(length 3.81)
+		(name "Pin_11"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "11"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at 7.62 -2.54 180)
+		(length 3.81)
+		(name "Pin_12"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "12"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at -5.08 -5.08 0)
+		(length 3.81)
+		(name "Pin_13"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "13"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at 7.62 -5.08 180)
+		(length 3.81)
+		(name "Pin_14"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "14"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at -5.08 -7.62 0)
+		(length 3.81)
+		(name "Pin_15"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "15"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at 7.62 -7.62 180)
+		(length 3.81)
+		(name "Pin_16"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "16"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at -5.08 -10.16 0)
+		(length 3.81)
+		(name "Pin_17"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "17"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at 7.62 -10.16 180)
+		(length 3.81)
+		(name "Pin_18"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "18"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at -5.08 -12.7 0)
+		(length 3.81)
+		(name "Pin_19"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "19"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		(pin passive line
+		(at 7.62 -12.7 180)
+		(length 3.81)
+		(name "Pin_20"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(number "20"
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		)
+		)
+		(embedded_fonts no)
+		)
+		(symbol "Mechanical:MountingHole"
+		(pin_names
+		(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "H"
+		(at 0 5.08 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "Value" "MountingHole"
+		(at 0 3.175 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "Footprint" ""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "Datasheet" ""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "Description" "Mounting Hole without connection"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "ki_keywords" "mounting hole"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(property "ki_fp_filters" "MountingHole*"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+		(font
+		(size 1.27 1.27)
+		)
+		)
+		)
+		(symbol "MountingHole_0_1"
+		(circle
+		(center 0 0)
+		(radius 1.27)
+		(stroke
+		(width 1.27)
+		(type default)
+		)
+		(fill
+		(type none)
+		)
+		)
+		)
+		(embedded_fonts no)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_02x10_Odd_Even")
+		(at 60.96 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "26f082ac-2e3a-430d-bfb1-4f1b79ba5322")
+		(property "Reference" "J1"
+			(at 61.524 44.252 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "Ribbon 2x10 mate"
+			(at 60 77.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid"
+			(at 60 60 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 60 60 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(instances
+			(project "daughter-watermaker"
+				(path "/"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 30 30 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e14166a0-747a-4fe8-9ea3-96ee9c78d0fb")
+		(property "Reference" "H1"
+			(at 30 27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "M3"
+			(at 30 33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 30 30 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 30 30 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(instances
+			(project "daughter-watermaker"
+				(path "/"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 90 30 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c33bee4f-060b-44d5-a520-ec91ed6cea78")
+		(property "Reference" "H2"
+			(at 90 27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "M3"
+			(at 90 33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 90 30 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 90 30 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(instances
+			(project "daughter-watermaker"
+				(path "/"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 90 90 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3f848fa1-d4fc-498b-a6e6-0b8e61c4e1b8")
+		(property "Reference" "H3"
+			(at 90 87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "M3"
+			(at 90 93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 90 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 90 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(instances
+			(project "daughter-watermaker"
+				(path "/"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 30 90 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "199c8c3e-19db-4976-9ba6-c1378d7da7c8")
+		(property "Reference" "H4"
+			(at 30 87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "M3"
+			(at 30 93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 30 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 30 90 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(instances
+			(project "daughter-watermaker"
+				(path "/"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 120 30 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b99e7d59-c874-4b58-a6b2-b8928a2a61eb")
+		(property "Reference" "LP1"
+			(at 120 27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "Light pipe"
+			(at 120 33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "LCSC:NPTH_5.2mm"
+			(at 120 30 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 120 30 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(instances
+			(project "daughter-watermaker"
+				(path "/"
+					(reference "LP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 55.88 50.8)
+		(uuid "81350c9f-4f30-4129-b882-5e5d600cbd8b")
+	)
+	(no_connect
+		(at 68.58 50.8)
+		(uuid "dfa81463-561a-4338-a4c1-744c54b4fd26")
+	)
+	(no_connect
+		(at 55.88 53.34)
+		(uuid "e92ec383-6912-45d3-90d0-9df057e7ce96")
+	)
+	(no_connect
+		(at 68.58 53.34)
+		(uuid "d7f849a2-8eac-4c25-9003-42567a2fda20")
+	)
+	(no_connect
+		(at 55.88 55.88)
+		(uuid "e27b7327-5e6c-4cd9-b115-450e65390680")
+	)
+	(no_connect
+		(at 68.58 55.88)
+		(uuid "6518025b-e5da-4632-81cb-5ea7ad60c373")
+	)
+	(no_connect
+		(at 55.88 58.42)
+		(uuid "eb1a26c9-e9b9-4b50-b259-4bfe969c4cc9")
+	)
+	(no_connect
+		(at 68.58 58.42)
+		(uuid "9b4952c7-e3a8-4f2a-95f8-152253909f12")
+	)
+	(no_connect
+		(at 55.88 60.96)
+		(uuid "3f782742-1982-4f0b-be68-ccf1db444d6d")
+	)
+	(no_connect
+		(at 68.58 60.96)
+		(uuid "72920f59-f8f8-4ede-9f27-4928c1f5441c")
+	)
+	(no_connect
+		(at 55.88 63.5)
+		(uuid "738ae485-9076-4e83-8496-8640f459b204")
+	)
+	(no_connect
+		(at 68.58 63.5)
+		(uuid "2760473b-dd95-4948-be02-235ed0a30907")
+	)
+	(no_connect
+		(at 55.88 66.04)
+		(uuid "e72f4866-467f-45d4-9baa-6aeba0fa667d")
+	)
+	(no_connect
+		(at 68.58 66.04)
+		(uuid "1999c9e5-79cd-4d14-9cf1-f8dbd6147ae9")
+	)
+	(no_connect
+		(at 55.88 68.58)
+		(uuid "2b354472-2c14-4957-bc63-56f81b9e48fe")
+	)
+	(no_connect
+		(at 68.58 68.58)
+		(uuid "8a44d48c-226b-46d4-a1e5-f624905fb6be")
+	)
+	(no_connect
+		(at 55.88 71.12)
+		(uuid "c677babe-7e90-45a8-93a2-df464220ce61")
+	)
+	(no_connect
+		(at 68.58 71.12)
+		(uuid "2f32092a-6750-41a8-a3ba-ad229ab7a378")
+	)
+	(no_connect
+		(at 55.88 73.66)
+		(uuid "ddb54574-b0a4-4cd0-b5e7-28860862a51c")
+	)
+	(no_connect
+		(at 68.58 73.66)
+		(uuid "f891f754-c42e-423e-abb8-acf4d5cd92d0")
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

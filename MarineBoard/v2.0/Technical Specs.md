@@ -227,6 +227,25 @@ USB-C VBUS  ──────────────────────�
 | SMBJ18A TVS (D6) | Local transient clamp on `VIN_FUSED`, after F1/D14. **Not** a load-dump part: 600 W, 10/1000 µs class. No load-dump clamp is fitted on v1.9 — see *Next spin — inlet clamp* below. |
 | LC + damping     | Differential filter before buck                                                                                                                                                    |
 
+### After heavy currents moved to daughters (5 A class — current design)
+
+Heavy switched loads (alternator field PWM, relay contacts, watermaker outputs, level pump) now have their own fused +12 V BAT terminal on the daughter. The motherboard's 12 V rail now only supplies the TPS5430 buck input (for the 5 V and 3.3 V logic rails) + sensor/signal current for all daughters.
+
+**5 A class current budget on the motherboard 12 V line:**
+
+- TPS5430 input for the 5 V rail (SY8089 + 5 V loads + daughter 5 V budget) ≈ 3–4 A
+- Sensor/signal (4–20 mA loops, optos) < 0.2 A
+- **Total ~5 A max** (one or two active daughters; the connector contract budgets 300 mA on 3.3 V and 400 mA on 5 V per daughter).
+
+**Current components on the 12 V line (5 A class):**
+
+- CN1: same 3.5 mm pitch two-screw terminator as the other DB125 terminals.
+- L2: 10.2 × 10.0 mm shielded 22 µH (5–6 A saturation).
+- F1: 5 A MINI blade.
+- D14: 5 A Schottky.
+- D50: kept for load-dump (TVS).
+- Tracks: `VIN_15V_5A` / `BAT_15V_5A` class (~2.0 mm outer).
+
 **TPS5430 buck (U3):** ENA (pin 5) left floating, so it auto-starts via the internal pull-up (ENA abs max 7 V, so never tie it to VIN). Output filter L5 15 µH + C20 220 µF **OS-CON polymer (ESR ≤ 40 mΩ)**, which is TI's internal-compensation reference design (datasheet SLVS632 §7.2.1). The ceramic-cap add-on network (TI Fig 7-11, a 3.3 V / 100 µF ceramic design) has been **removed** (was C21/C22/R13/C23). Only add one back if C20 becomes ceramic, recalculated for 5 V per datasheet eq 17–23. Feedback node net is `VSENSE` (TP6).
 
 USB-C: CC 5.1 kΩ sink, ESD on D±, Schottky on VBUS (no back-feed).  

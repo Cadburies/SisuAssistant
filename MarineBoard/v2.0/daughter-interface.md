@@ -1,23 +1,25 @@
 # Marine Board v2.0: daughter board interface
 
-**Status:** pinout approved. Connector gender inverted (female on the motherboard, male pins on the daughter). Outline, holes and connector taken from the current `motherboard.kicad_pcb` layout.
+**Status:** pinout approved. Board-to-board is a 2×10 ribbon; both ends use the same footprint. Outline, holes and connector taken from the current `motherboard.kicad_pcb` layout.
 **Scope:** the one contract between the v2.0 motherboard and every daughter board. The plan and the owner decisions are in [`mother-daughter-plan.md`](mother-daughter-plan.md). The current motherboard source is described in [`Technical Specs.md`](Technical%20Specs.md).
 
 Every daughter designs to this file. If a daughter needs something this file does not offer, change this file first, in its own reviewed change. Do not add a private wire.
 
 ---
 
-## 1. Connector
+## 1. Connector (ribbon cable)
 
-| Item       | Motherboard                                                                                         | Daughter                                                                                                                          |
-| ---------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Part class | **2×10, 2.54 mm female** (Arduino-style socket), vertical, top side, opening up                     | **2×10, 2.54 mm male pin header**, body on the top, pins through the board so they plug down into the motherboard socket          |
-| Keying     | Pin 1 marked on silk. Prefer a keyed / polarised housing when the part is chosen                    | Pin 1 marked on silk. Same pin-1 corner as the motherboard (see §6). A ribbon-cable IDC shroud is not used on the stack           |
-| Footprint  | Same pad grid as `PinHeader_2x10_P2.54mm_Vertical` (pad 2 at **+2.54 mm**). Do not use KiCad `PinSocket_2x10` — that library part mirrors pad 2 to −2.54 mm and would swap the even row | `Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical` on **F.Cu**, same `(at)` as motherboard J2 |
-| Rating     | 2–3 A per contact class                                                                             | Same                                                                                                                              |
-| Fixing     | Four M3 standoffs carry the daughter (§6); the connector carries no load                            | Same                                                                                                                              |
+The board-to-board connection is a **2×10 polarized IDC ribbon cable** with locking connectors. It replaces the stacked header because the fuse holders (F1/F2) sit inside the stack rectangle and would collide with a daughter board.
 
-Motherboard J2 is `LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid` on the same holes as the old IDC header. KiCad `PinSocket_2x10` is the wrong footprint for a same-coordinate stack. A GH 1.25 mm cable connector (v1.9 CN4) is not used on the motherboard: it is rated about 1 A and has no keying against an off-by-one plug.
+| Item       | Motherboard                                                                                          | Daughter                                                                                                                             |
+| ---------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Part class | **2×10, 2.54 mm header for ribbon**, vertical, top side, `LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid` | The same footprint, so both ends of the ribbon share one pad grid and one orientation                                               |
+| Keying     | Pin 1 on silk; ribbon key and latch                                                                  | Same pin-1 corner. A ribbon cannot be reversed without force                                                                          |
+| Footprint  | Pad grid of `PinHeader_2x10_P2.54mm_Vertical`: **pad 2 at +2.54 mm**. Do not use KiCad `PinSocket_2x10`, which mirrors pad 2 to −2.54 mm | Same footprint. It carries no net on a daughter, so the schematic symbol alone assigns the pins                                  |
+| Rating     | 2–3 A per contact                                                                                    | Same                                                                                                                                  |
+| Fixing     | Four M3 standoffs carry the daughter (§6); the connector carries no load; zip-tie strain relief       | Same                                                                                                                                  |
+
+The cable stays inside the enclosure and 150 mm or shorter. Current budget is in §4.
 
 ## 2. Pins
 
@@ -100,7 +102,7 @@ A daughter must not pull any connector pin above 3.3 V. A 5 V or 12 V signal is 
 | Keep-outs           | Whatever the motherboard keeps on this outline (CN1, USB, antenna). A daughter may not place a part that fouls a motherboard connector or the ESP32 antenna                                                                    |
 | Daughter holes      | Same four M3 as the motherboard: H1 (146.4, 38.75), H2 (191.6, 38.72), H3 (191.6, 99.12), H4 (146.45, 99.15)                                                                                                                    |
 | Stack height        | About 11 mm board to board. Standoffs carry the load                                                                                                                                                                           |
-| Connector position  | J2 / J1 at **(191.4, 70.72) rot 180**, F.Cu. Pin 1 world XY (191.40, 70.72), pin 2 (188.86, 70.72). Odd pins at x=191.40, even pins at x=188.86, numbering toward decreasing Y                                                  |
+| Connector position  | J2 / J1 at **(188.55, 69.54) rot 180**, F.Cu, footprint `LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid`. Pin 1 world XY (188.55, 69.54), pin 2 (186.01, 69.54). Odd pins at x=188.55, even pins at x=186.01, numbering toward decreasing Y                                                  |
 | Light pipe          | Daughter `LP1`: NPTH Ø5.2 mm at **(183.415, 43.6)**, over motherboard WS2812 D5. Lid rod is Ø5.0 mm (Technical Specs enclosure). Motherboard has the LED, not a hole                                            |
 
 Side-mounted daughters (the fridge spec's east bay option) use the same pins through a short 2×10 ribbon instead of stacking. That choice is per daughter.
@@ -156,7 +158,7 @@ The watermaker's flow pulses, interrupt and heartbeat sit on CN4 GPIOs in both b
 
 ## 10. Adapter: a v1.9-built daughter on the motherboard
 
-Decision D3: the fridge daughter built for v1.9 CN4 also fits the motherboard. The adapter is a small board that plugs **into the motherboard's 2×10 socket** with the same male 2×10 a daughter uses. It carries a JST GH 10 receptacle wired like v1.9 CN4, and a JST SH 4 (Qwiic) receptacle, so the daughter's existing cables plug in unchanged.
+Decision D3: the fridge daughter built for v1.9 CN4 also fits the motherboard. The adapter is a small board that plugs **into the motherboard's ribbon connector** with the same 2×10 ribbon a daughter uses. It carries a JST GH 10 receptacle wired like v1.9 CN4, and a JST SH 4 (Qwiic) receptacle, so the daughter's existing cables plug in unchanged.
 
 | Motherboard pin         | Adapter side                                                                                          |
 | ----------------------- | ----------------------------------------------------------------------------------------------------- |

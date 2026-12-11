@@ -46,19 +46,18 @@ def flag(n, net):
 
 
 POWER = [
-    ("CN1", "Connector_Generic:Conn_01x02", "MKDSN 1,5/ 2-5,08", "LCSC:CONN-TH_2P-P5.08_1729128", None, {"1": "GND", "2": "+12V BAT"}),
+    ("CN1", "Connector_Generic:Conn_01x02", "DB125-3.5-2P", "LCSC:CONN-TH_2P-P3.50_L7.4-W7.0", None, {"1": "GND", "2": "+12V BAT"}),  # same size as the other two-screw terminators (U4/U7/U9/U13 style)
     ("D50", "Device:D_TVS", "SM8S18CAHE3", "", None, {"1": "+12V BAT", "2": "GND"}, {"MPN": "SM8S18CAHE3", "Manufacturer": "MCC"}),
     C("C42", "0.1uF 50V", "+12V BAT", "GND"),
-    ("D14", "Device:D_Schottky", "SS56", "Diode_SMD:D_SMA", None, {"1": "VIN_RP", "2": "+12V BAT"}),
-    ("F1", "Device:Fuse", "2A", XF, None, {"1": "VIN_RP", "2": "VIN_FUSED"}),
+    ("D14", "Device:D_Schottky", "SS56", "Diode_SMD:D_SMA", None, {"1": "VIN_RP", "2": "+12V BAT"}),  # 5 A class
+    ("F1", "Device:Fuse", "5A", XF, None, {"1": "VIN_RP", "2": "VIN_FUSED"}),  # 5 A class (current design)
     ("D6", "Device:D_Zener", "SMBJ18A", "Diode_SMD:D_SMB", None, {"1": "VIN_FUSED", "2": "GND"}),
     C("C19", "0.1uF 50V", "VIN_FUSED", "GND"),
-    L("L2", "22uH", "VIN_FUSED", "VIN_FILT", "LCSC:IND-SMD_L12.5-W12.5_B82477P4XX"),
+    L("L2", "22uH", "VIN_FUSED", "VIN_FILT", "IND-SMD_L10.2-W10.0"),  # smaller 10.2x10.0 mm shielded 22 µH (LCSC:C883073 for 6A version); current for the 5 A class
     C("C15", "47uF 35V", "VIN_FILT", "C15_ESR", "Capacitor_SMD:C_1206_3216Metric"),
     R("R11", "200m", "GND", "C15_ESR", "Resistor_SMD:R_0201_0603Metric"),
     L("L3", "BLM21PG121SN1D", "VIN_FILT", "VIN_BUCK"),
     C("C16", "4.7uF 50V", "GND", "VIN_BUCK", "Capacitor_SMD:C_1206_3216Metric"),
-    C("C17", "10uF 50V", "VIN_BUCK", "GND", "Capacitor_SMD:C_1206_3216Metric"),
     L("L4", "BLM21PG121SN1D", "VIN_BUCK", "+12V"),
     C("C13", "10uF 50V", "+12V", "GND", C0805),
     C("C14", "0.1uF 50V", "+12V", "GND"),

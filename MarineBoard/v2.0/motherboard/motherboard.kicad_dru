@@ -1,10 +1,10 @@
 (version 1)
-# Current-carrying minimums for the net classes in motherboard.kicad_pro.
-# Class names encode max voltage + fused/design current: <ROLE>_<V>_<A> (e.g. FIELD_15V_10A).
+# Current-carrying minimums for the net classes in motherboard.kicad_pro (5 A class for the motherboard 12 V line — buck input + sensor/signal only; heavy switched loads moved to daughters with their own terminals).
+# Class names encode max voltage + fused/design current: <ROLE>_<V>_<A> (e.g. VIN_15V_5A).
 # Class track_width = IPC-2221 external, 1 oz (35 um, per stackup), 10 C rise — the routing target.
 # These rules are the hard floor = same current at a 30 C rise (outer) / IPC-2221 internal (inner).
 # Tracks inside a footprint courtyard are exempt so small pads (R31 0805, U23 DFN) can neck down.
-# BAT_15V_12A / GND_12A have no track floor: they must be pours (their small branches carry mA).
+# BAT_15V_5A / GND_5A have no track floor: they must be pours (their small branches carry mA).
 # Regenerate the Quilter CSV after any class change: python3 MarineBoard/quilter_nets.py
 
 (rule "FIELD/RELAY 10A min width (outer)"
@@ -16,6 +16,26 @@
 	(layer inner)
 	(condition "(A.hasNetclass('FIELD_15V_10A') || A.hasNetclass('RELAY_15V_10A')) && !A.intersectsCourtyard('*')")
 	(constraint track_width (min 9.6mm)))
+
+(rule "VIN_15V_5A min width (outer)"
+	(layer outer)
+	(condition "A.hasNetclass('VIN_15V_5A') && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 1.5mm)))
+
+(rule "VIN_15V_5A min width (inner)"
+	(layer inner)
+	(condition "A.hasNetclass('VIN_15V_5A') && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 4.0mm)))
+
+(rule "BAT_15V_5A min width (outer)"
+	(layer outer)
+	(condition "A.hasNetclass('BAT_15V_5A') && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 2.0mm)))
+
+(rule "BAT_15V_5A min width (inner)"
+	(layer inner)
+	(condition "A.hasNetclass('BAT_15V_5A') && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 5.0mm)))
 
 (rule "2A min width (outer)"
 	(layer outer)
@@ -44,7 +64,7 @@
 
 # High-current pours: thick thermal spokes so reliefs don't choke the pad.
 (rule "High-current thermal spokes"
-	(condition "A.hasNetclass('BAT_15V_12A') || A.hasNetclass('GND_12A') || A.hasNetclass('FIELD_15V_10A') || A.hasNetclass('RELAY_15V_10A')")
+	(condition "A.hasNetclass('BAT_15V_5A') || A.hasNetclass('GND_5A') || A.hasNetclass('VIN_15V_5A') || A.hasNetclass('FIELD_15V_10A') || A.hasNetclass('RELAY_15V_10A')")
 	(constraint thermal_spoke_width (min 1mm)))
 
 
