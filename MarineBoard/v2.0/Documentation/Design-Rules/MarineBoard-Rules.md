@@ -108,6 +108,30 @@ If the board is also a USB device, the capacitance connected directly to VBUS is
 
 **Source.** ESP32-S3-WROOM-2 Datasheet v1.7, Tables 6-4, 6-5, and 6-6. Active transmit peaks are 355 mA (802.11b, 1 Mbps, 20.5 dBm), 297 mA (802.11g, 54 Mbps), 286 mA (802.11n HT20 MCS7), and 285 mA (HT40 MCS7). Receive is 95 mA (HT20) and 97 mA (HT40). Modem-sleep with the CPU idle at 240 MHz is 32.9 mA with peripheral clocks off and 47.6 mA with them on. Light-sleep is typically 240 µA with the GPIOs high-Z, plus the in-package PSRAM (the sheet's example is 140 µA for 8 MB octal PSRAM at 3.3 V). Deep-sleep is 7 µA to 8 µA for RTC memory, higher with the ULP running. EN held low is typically 1 µA. Those are module figures. The board measurement is the one that counts.
 
+### 3.5a A tantalum is derated, or it is a polymer
+
+**Rule.** A solid manganese-dioxide tantalum runs at no more than half its rated voltage, and no more than a third on a rail that can see a surge. Put a series resistance in front of it to bound the inrush. Where the circuit does not need that part's ESR, fit a polymer tantalum or a ceramic instead.
+
+**Why.** The manganese-dioxide layer is an oxidizer. A short inside the part, which the inrush of a power-up can start, then heats a mixture that can sustain its own reaction. The failure is a fire, not a drift. Polymer replaces that layer with a conductive polymer; the part can still short, but there is no oxidizer to burn.
+
+**Source.** KEMET T498 and KEMET *Tantalum Capacitors* technical notes on voltage derating and surge. AVX technical summary on polymer versus MnO2 failure modes.
+
+### 3.5b The dielectric code is part of the part number
+
+**Rule.** Y5V and Z5U ceramics are not supply bypass and not bulk capacitance on this board. Use X7R or X5R for bypass and bulk, and C0G/NP0 for anything whose value sets a frequency or a time. Write the dielectric in the description, not only the capacitance.
+
+**Why.** Y5V may lose 82% of its capacitance across its rated temperature range and Z5U about 56%, before the DC-bias loss of section 3.2 is counted. A "10 µF" Y5V in a hot enclosure is a 2 µF capacitor, and a compensation loop designed around 10 µF is not the loop that was built.
+
+**Source.** The dielectric's EIA temperature characteristic (EIA-198). Murata, TDK, and Samsung datasheets print the permitted drift per code.
+
+### 3.5c A switcher inductor is shielded, and its saturation is a number
+
+**Rule.** Every switching inductor on this board is shielded or semi-shielded. Its saturation current at the operating temperature is above the regulator's peak current limit plus the ripple, and its DCR is the loss budget, not a footnote. The datasheet is the part's own, not the module vendor's summary.
+
+**Why.** An unshielded drum radiates the switching field into adjacent traces, the ADC front end, and the module's own antenna keep-out. That shows up as noise in a pre-compliance scan, on a thermocouple, or in the INA226 reading, long after layout is frozen. Saturation below the current limit means the inductance collapses under a fault and the switch node sees a much larger di/dt than the loop was compensated for.
+
+**Source.** The inductor datasheet for Isat, Irms, DCR, and shielding. TPS5430 SLVS632 and SY8089 AN_SY8089A1 for the current limit that sets the requirement.
+
 ### 3.6 Two bucks, and USB as a second source of the rail between them
 
 **Rule.** The vessel inlet feeds a wide-input buck that makes 5 V. A USB-C receptacle is a second source of that same 5 V, joined through a diode-OR, not a wire. A second buck takes the merged 5 V down to the module's 3.3 V. USB does not connect to the first buck's input. The parts named for this chain in the production BOM are a TI TPS5430DDA, a Silergy SY8089A1AAC, and an HCTL HC-TYPE-C-16P-01A USB 2.0 Type-C receptacle. Sections 3.7 to 3.11 are what those datasheets require. They are the checks. A later pass compares the schematic and the PCB to them.
@@ -492,6 +516,7 @@ The notes this file was written against say the things in the first column. The 
 | EU law requires USB-C on this board. | Directive (EU) 2022/2380 applies to listed consumer radio equipment placed on the Union market. A private vessel controller is outside that list. Avoid Micro-B because the receptacle tongue is fragile. | Directive (EU) 2022/2380. |
 | 10 kΩ is the required gate pull-down. | No standard sets that value. The module sheet does print 10 kΩ and 1 µF as the usual EN delay, to be adjusted to the real ramp. A gate pull is sized to hold the MOSFET off while the pin is high-Z, and to stay out of the strap sample. | Module datasheet section 9. Table 6-3. |
 | On-chip ESD diodes replace a TVS at the connector. | The pad clamp is rated for factory HBM and CDM. An IEC strike into a GPIO destroys the pad. The TVS also does not stand in for load-dump energy. | IEC 61000-4-2. ISO 16750-2. Module datasheet section 12.2. |
+| The 25-parts 'never use' list applies to this board. | It is a consumer-product list: pouch cells, 2G modems, mains power supplies, AMOLED panels. This board uses none of them. Its three watch-list items that do apply are the ceramic dielectric, the shielded inductor, and the tantalum derating, which are sections 3.2, 3.5a to 3.5c. | `Documentation/Design-Rules/10 Components You Should NEVER Use in a Product.md` is a prompt, not a source. |
 | The supply only has to cover the average current. | Table 6-2 requires an external supply of at least 0.5 A. Table 6-4 publish transmit peaks up to 355 mA for the module alone, at 100% duty. | Module datasheet Tables 6-2 and 6-4. |
 
 ## Documents
