@@ -202,7 +202,7 @@ DLINES = [("GPIO38", 9), ("GPIO4", 10), ("GPIO8", 11), ("GPIO7", 12), ("GPIO9", 
 J2 = {"1": "+3V3_DTR", "2": "+5V_DTR", "3": "GND", "4": "GND", "5": "SDA", "6": "SCL", "7": "GND", "20": "GND"}
 J2.update({str(pin): f"J_{net}" for net, pin in DLINES})
 DAUGHTER = [
-    ("J2", "Connector_Generic:Conn_02x10_Odd_Even", "Daughter 2x10 keyed", "Connector_IDC:IDC-Header_2x10_P2.54mm_Vertical", None, J2),
+    ("J2", "Connector_Generic:Conn_02x10_Odd_Even", "Daughter 2x10 female", "LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid", None, J2),
     ("U50", "Sisu:TPS3813K33-Q1", "TPS3813K33-Q1", "Package_TO_SOT_SMD:SOT-23-6", None,
      {"1": "WD_HEARTBEAT", "2": "GND", "3": "+3.3V", "4": "+3.3V", "5": "GND", "6": "WD_OK"}),
     C("C50", "0.1uF", "+3.3V", "GND"),

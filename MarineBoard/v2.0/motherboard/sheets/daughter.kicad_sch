@@ -6398,7 +6398,7 @@
 				)
 			)
 		)
-		(property "Value" "Daughter 2x10 keyed"
+		(property "Value" "Daughter 2x10 female"
 			(at 236.22 213.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6408,7 +6408,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_IDC:IDC-Header_2x10_P2.54mm_Vertical"
+		(property "Footprint" "LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid"
 			(at 236.22 195.58 0)
 			(hide yes)
 			(show_name no)

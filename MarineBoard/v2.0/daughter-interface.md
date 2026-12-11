@@ -17,7 +17,7 @@ Every daughter designs to this file. If a daughter needs something this file doe
 | Rating     | 2–3 A per contact class                                                                             | Same                                                                                                                              |
 | Fixing     | Four M3 standoffs carry the daughter (§6); the connector carries no load                            | Same                                                                                                                              |
 
-The motherboard layout still has J2 as an IDC **male** box header on those holes. Swap that part for a female 2x10; do not move the holes. KiCad `PinSocket_2x10` is the wrong footprint for a same-coordinate stack. A GH 1.25 mm cable connector (v1.9 CN4) is not used on the motherboard: it is rated about 1 A and has no keying against an off-by-one plug.
+Motherboard J2 is `LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid` on the same holes as the old IDC header. KiCad `PinSocket_2x10` is the wrong footprint for a same-coordinate stack. A GH 1.25 mm cable connector (v1.9 CN4) is not used on the motherboard: it is rated about 1 A and has no keying against an off-by-one plug.
 
 ## 2. Pins
 
@@ -95,13 +95,13 @@ A daughter must not pull any connector pin above 3.3 V. A 5 V or 12 V signal is 
 
 | Item                | Value                                                                                                                                                                                                                          |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Motherboard outline | `(gr_rect 131, 35.17)–(195.15, 102.67)` → **64.15 × 67.5 mm**. This is the layout on `motherboard.kicad_pcb` (the old 83 × 67.5 mm v1.9 outline is retired)                                                                     |
+| Motherboard outline | `(gr_rect 142.9, 35.17)–(195.15, 102.67)` → **52.25 × 67.5 mm**. Copied from the current `motherboard.kicad_pcb` layout (the 83 × 67.5 mm v1.9 outline is retired)                                                                     |
 | Daughter outline    | **Same rectangle, same coordinates** on every `daughter-*.kicad_pcb`. Stacked boards share one XY frame so screws and J1/J2 line up                                                                                            |
 | Keep-outs           | Whatever the motherboard keeps on this outline (CN1, USB, antenna). A daughter may not place a part that fouls a motherboard connector or the ESP32 antenna                                                                    |
-| Daughter holes      | Same four M3 as the motherboard: H1 (134.5, 38.62), H2 (191.6, 38.72), H3 (191.6, 99.12), H4 (134.5, 99.22)                                                                                                                    |
+| Daughter holes      | Same four M3 as the motherboard: H1 (146.4, 38.75), H2 (191.6, 38.72), H3 (191.6, 99.12), H4 (146.45, 99.15)                                                                                                                    |
 | Stack height        | About 11 mm board to board. Standoffs carry the load                                                                                                                                                                           |
 | Connector position  | J2 / J1 at **(191.4, 70.72) rot 180**, F.Cu. Pin 1 world XY (191.40, 70.72), pin 2 (188.86, 70.72). Odd pins at x=191.40, even pins at x=188.86, numbering toward decreasing Y                                                  |
-| Open                | Motherboard J2 is still the IDC male footprint. Replace with a female 2x10 on the same pads. D50 (inlet TVS) is in the schematic but has no footprint, so Update PCB did not add it                                            |
+| Light pipe          | Daughter `LP1`: NPTH Ø5.2 mm at **(183.415, 43.6)**, over motherboard WS2812 D5. Lid rod is Ø5.0 mm (Technical Specs enclosure). Motherboard has the LED, not a hole                                            |
 
 Side-mounted daughters (the fridge spec's east bay option) use the same pins through a short 2×10 ribbon instead of stacking. That choice is per daughter.
 
@@ -156,7 +156,7 @@ The watermaker's flow pulses, interrupt and heartbeat sit on CN4 GPIOs in both b
 
 ## 10. Adapter: a v1.9-built daughter on the motherboard
 
-Decision D3: the fridge daughter built for v1.9 CN4 also fits the motherboard. The adapter is a small board that plugs **onto the motherboard's 2×10 header** with the same keyed receptacle a daughter uses. It carries a JST GH 10 receptacle wired like v1.9 CN4, and a JST SH 4 (Qwiic) receptacle, so the daughter's existing cables plug in unchanged.
+Decision D3: the fridge daughter built for v1.9 CN4 also fits the motherboard. The adapter is a small board that plugs **into the motherboard's 2×10 socket** with the same male 2×10 a daughter uses. It carries a JST GH 10 receptacle wired like v1.9 CN4, and a JST SH 4 (Qwiic) receptacle, so the daughter's existing cables plug in unchanged.
 
 | Motherboard pin         | Adapter side                                                                                          |
 | ----------------------- | ----------------------------------------------------------------------------------------------------- |
