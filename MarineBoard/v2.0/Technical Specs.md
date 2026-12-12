@@ -34,12 +34,12 @@ The main board is the baseline and interface contract: 12 V input, field PWM, re
 | `power`           | CN1, inlet TVS D50 (#239), D14, F1, D6, 12 V filter, TPS5430 5 V buck with the ENA divider R56/R57 and TP7 (#240), F2                                                                                                                                                                                                                                                                                                                                                           |
 | `rail_3v3`        | SY8089 3.3 V buck with C4/C8 0805, R8 22.1 k, C6 22 pF (#243); outlet PPTCs F5 (`+3V3_OUT`), F6 (`+3V3_DTR`), F7 (`+5V_DTR`) (#246)                                                                                                                                                                                                                                                                                                                                             |
 | `esp32`           | ESP32-S3, USB-C, Reset/Flash, WS2812 D5, buzzer with Q3 MMBT5551 (#239), UART0 pads TP8/TP9 (#247). **No separate power LED:** `D16`/`R33` were deleted in Dec 2026 and the WS2812 `D5` carries both the status and the power indication                                                                                                                                                                                                                                                                                                                                                                   |
-| `can`             | SN65HVD230, choke, PESD1CAN, JP1 termination, U7                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `can`             | SN65HVD230, choke, PESD1CAN, JP4 termination, U7                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `battery_monitor` | INA226 U2, shunt terminal U4, solder jumpers JP2 (`+12V BAT` to `SH+`) and JP3 (`SH+` to `SH-`): close both to read the CN1 voltage with no shunt wired (D6); open both when U4 is wired                                                                                                                                                                                                                                                                                        |
 | `io`              | I²C series resistors, pull-ups and ESD, Qwiic CN3, 1-Wire U13 (now +3V3_OUT / TMP1 / GND), aux power U9                                                                                                                                                                                                                                                                                                                                                                         |
 | `daughter`        | J2 2×10 daughter connector per [`daughter-interface.md`](daughter-interface.md), 220 Ω series resistors and ESD on every signal, TPS3813K33-Q1 window watchdog U50 on GPIO21 (D4; WDT to VDD gives the 2.5 s timeout, WDR to GND). U51 (74LVC1G175) latches `DAUGHTER_EN`: TPS3813 `RESET` is only a 25 ms pulse, so it clears the latch; the next heartbeat rising edge sets it. Power-up and a missed window therefore hold `DAUGHTER_EN` low until firmware is beating again |
 
-Not yet in the draft: #242 (USB inrush and VBUS clamp), the L1 DCR item of #243, #244 (CAN isolation, owner decision), and a DO-218AB footprint for D50. ESD diodes (D9/D11/D13 and the daughter clamps) have the anode on GND and the cathode on the signal.
+Settled since the first draft: the D50 footprint is assigned (`LCSC:DO-218AB`) and every part on every sheet has a resolving footprint. #244 CAN isolation is decided below: non-isolated, with a documented single-point ground. Still open, both needing a part choice and a bench measurement rather than a drawing change: #242 (USB inrush limiter and the VBUS TVS) and the L1 DCR item of #243. ESD diodes (D9/D11/D13 and the daughter clamps) have the anode on GND and the cathode on the signal.
 
 | Fault                                              | `DAUGHTER_EN`         | Why                                                                                        |
 | -------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------ |
@@ -263,10 +263,27 @@ USB-C: CC 5.1 kΩ sink, ESD on D±, Schottky on VBUS (no back-feed).
 | MCU pins    | **GPIO5 TX**, **GPIO6 RX** (not UART0 — boot log) |
 | Speed       | 250 kbps                                          |
 | Protection  | PESD1CAN + DLW21SN900SQ2L CMC + 47 nF bus caps    |
-| Termination | **JP1** + 120 Ω (only if this board is a bus end) |
+| Termination | **JP4** + 120 Ω (only if this board is a bus end) |
 | Connector   | **U7** DB125-3.5-3P: pin 1 CANH, 2 CANL, 3 GND    |
 
 SeaTalkNG: use a commercial spur adapter; only **two** 120 Ω terminations per backbone.
+
+#### CAN isolation and shield (decided, #244)
+
+**Chosen: non-isolated transceiver, with a single-point ground and the cable shield bonded at one end only.**
+
+`U11` is the ground-referenced SN65HVD230 and `U7` is a 3-pin CANH/CANL/GND terminal, so the drop cable has no shield pin on the board. The alternative — an isolated transceiver plus an isolated DC-DC and a fourth connector pin — buys a galvanic barrier this boat does not need: the Marine Board and the backbone already share the battery return, and there is no second CAN node to separate from.
+
+The rule that goes with it, and that the install docs repeat:
+
+| Item | Rule |
+| --- | --- |
+| Drop-cable shield | Bond it to vessel ground at the **backbone** end only. Do not land it on `U7` pin 3 at the board |
+| `U7` pin 3 | Signal ground and the single reference for CANH/CANL. It is board `GND` |
+| Other grounds | No USB, 12 V return or sensor screen may be tied to the CAN drop |
+| Termination | 120 Ω (`JP4` + `R21`) only when this board is a backbone end |
+
+Revisit if a second CAN node is added, or if engine-room-to-helm offsets are measured on the bus.
 
 ### PWM output
 
@@ -366,7 +383,7 @@ Every power net is a **named** net (no auto `Net-(…)` names) and belongs to a 
 | Item          | Value                                                                                                                                                                                                                                                                                                                                                                  |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Board outline | **83.0 × 67.5 mm** rectangle (Edge.Cuts (193.75, 37.75) → (276.75, 105.25))                                                                                                                                                                                                                                                                                            |
-| Mounting      | 4 × 3.2 mm NPTH (M3) — H1–H4, ~3.5 mm in from the edges                                                                                                                                                                                                                                                                                                                |
+| Mounting      | 4 × 3.2 mm NPTH (M3) — H1–H4, ~3.5 mm in from the edges. `LP1` is the Ø5.2 mm NPTH light-pipe hole over **D5**, on the `power` sheet beside H1–H4                                                                                                                                                                                                                                                                                                                |
 | Stackup       | 4 layers, 1.6 mm FR4: **F.Cu** signal + pours · **In1 GND** plane · **In2 power** (split: +12V BAT, +12V, +3.3V, PWM, PWM_DRIVE) · **B.Cu** signal + pours                                                                                                                                                                                                             |
 | Copper        | **1 oz** all layers (current ratings in the net classes assume it)                                                                                                                                                                                                                                                                                                     |
 | Finish        | **ENIG** (0.5 mm-pitch INA226 / USB-C / MCP1407; flat pads; marine corrosion)                                                                                                                                                                                                                                                                                          |
@@ -376,7 +393,7 @@ Every power net is a **named** net (no auto `Net-(…)` names) and belongs to a 
 | Silkscreen    | Sisu sails + wordmark logo, "MARINE BOARD" + board version (footprint **LOGO1**, `LCSC:Sisu_Logo`; version = its Value field — bump per spin) left of U8; **RESET** / **FLASH** labels above the buttons. All connectors and fuse holders are on the top side                                                                                                          |
 | Order sheet   | `PCB Manufacturing Process Specification.xlsx`                                                                                                                                                                                                                                                                                                                         |
 
-F1–F4 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade fuse (10.9 mm). The fuse is inserted into the soldered holder, and the JP1 shunt is fitted on the header. `fab_package.py` appends those rows on every build: Eaton Bussmann ATM-2 (2 A, F1), ATM-1 (1 A, F2), ATM-10 (10 A, F3 and F4), and BOOMELE 1.27 (LCSC C150949, the 1.27 mm shunt on JP1). Littelfuse MINI series 297 starts at 2 A, so the four blades are one Eaton series. 0297001.WXNV is not a real 1 A part.
+F1–F4 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade fuse (10.9 mm). The fuse is inserted into the soldered holder. `fab_package.py` appends those rows on every build: Eaton Bussmann ATM-2 (2 A, F1), ATM-1 (1 A, F2), ATM-10 (10 A, F3 and F4). Littelfuse MINI series 297 starts at 2 A, so the four blades are one Eaton series. 0297001.WXNV is not a real 1 A part. `JP2`, `JP3` and `JP4` are 1.3 mm open solder jumpers on the PCB, not bought parts; there is no `JP1` and no shunt header on v2.0.
 
 ## Enclosure
 
@@ -476,7 +493,7 @@ Smoke test: turn **Buzzer** on from the device page; you should hear a tone.
 1. USB-C flash (Boot + Reset)
 2. Status LED (RGB on v1.9+) / buzzer smoke test (turn **Buzzer** on from the device web UI — see **Buzzer** above)
 3. I²C scan → 0x40, 0x41, 0x45
-4. CAN silent monitor on NMEA backbone (termination JP1 only if end node)
+4. CAN silent monitor on NMEA backbone (termination JP4 only if end node)
 5. PWM / relay only with 12 V applied and safe load
 
 ### Status LED firmware (v1.9)
@@ -655,7 +672,7 @@ The ENA divider starts the buck at **at most 9.0 V** (the datasheet gives only t
 ## Known limitations
 
 - USB-C does **not** power 12 V loads (relay, PWM output stage, loop supply)
-- CAN termination (**JP1**) only at backbone ends
+- CAN termination (**JP4**) only at backbone ends
 - All ESP32 GPIOs are **3.3 V**
 - Shunt sense is mV-level — twisted Kelvin pair required
 - CN4 3.3 V share is limited by the SY8089 budget (ESP + CAN + INA + display); CN4 5 V shares F2 (1 A) with the status LED

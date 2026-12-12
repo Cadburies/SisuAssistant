@@ -159,7 +159,7 @@ for sch in $erc_roots; do
     # pin types are passive where the vendor symbol is output. Both are library
     # hygiene, not connectivity; the board spec's ERC section says the same.
     (*/daughter-watermaker.kicad_sch)
-      ERC_EXPECT='footprint_link_issues=5 pin_to_pin=7' ;;
+      ERC_EXPECT='pin_to_pin=7' ;;
     (*) ERC_EXPECT='' ;;
   esac
   cli="${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}"

@@ -1,4 +1,10 @@
-"""Net table for the fridge daughter board first draft (#229).
+"""STALE - DO NOT REGENERATE.
+The .kicad_sch beside this file has been hand-edited in KiCad (sheet grouping,
+added parts, refdes changes). Running draft_sch.py over it would overwrite that
+work. Per the convention below, the .kicad_sch is now the source.
+Kept only as a readable net table. Delete it when it stops being useful.
+
+Net table for the fridge daughter board first draft (#229).
 
 Read by MarineBoard/v2.0/kicad-skills/scripts/draft_sch.py. Each part:
     (ref, "Lib:Symbol", value, footprint, (x, y) in mm on the sheet, {pin number: net or None})

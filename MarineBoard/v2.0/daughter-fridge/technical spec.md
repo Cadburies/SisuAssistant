@@ -109,11 +109,11 @@ CN4 has no protection of any kind, and the parent spec says to keep it on a shor
 
 Check pin 1 to pin 1 with a meter before the first power-up. GH cables come in both pin orders. A reversed cable puts 5 V on the 3.3 V net and ties a GPIO to ground.
 
-### v2.0 ribbon (J7) and `DAUGHTER_EN`
+### v2.0 ribbon (J1) and `DAUGHTER_EN`
 
-Decision D3 targets both boards, so the sheet carries the v2.0 2×10 ribbon as **`J7`** alongside the v1.9 GH 10-pin `J1`. Build with `J1` for a v1.9 Marine Board, or `J7` for the v2.0 motherboard.
+Decision D3 targets both boards, so the sheet carries the v2.0 2×10 ribbon as **`J1`** — the connector name every daughter uses for the board-to-board link — alongside the v1.9 GH 10-pin **`J8`**. Build with `J8` for a v1.9 Marine Board, or `J1` for the v2.0 motherboard.
 
-| J7 pin | Net | Why |
+| J1 pin | Net | Why |
 | --- | --- | --- |
 | 1 | `+3.3V` | Logic |
 | 3, 4, 7, 20 | `GND` | Return |
@@ -131,7 +131,7 @@ Pins 2 (`+5V`), 5 (`SDA`), 6 (`SCL`) and 15-17, 19 are no-connects: this board h
 ```text
 WDOG_OK (U2.5) --+
                   +--> U3 74LVC1G08 --> RELAY_EN --> K1..K4 LED supply
-DAUGHTER_EN -----+        (J7.8, 10 kΩ pull-up R40)
+DAUGHTER_EN -----+        (J1.8, 10 kΩ pull-up R40)
 ```
 
 A dead ESP drops `WDOG_OK`; an unplugged ribbon pulls `DAUGHTER_EN` low through R40's absence. Either one removes the relay LED supply, releasing all four relays, so the compressor runs at 3,500 rpm — the dead-ESP rule the freezer plan sets. On a v1.9 build, `J7.8` is not fitted and `R40` holds `DAUGHTER_EN` high, so the board behaves exactly as the CN4 table above describes.
@@ -305,7 +305,9 @@ Ratings marked "confirm" are from memory of the datasheet. Check them when the p
 | ESD | ESD5Z3.3T1G | Yes | On `OW2` |
 | TVS | Bidirectional, SMCJ33CA | SMCJ33CA is there | M1 = 6.88 V open circuit, so 33 V is ample. A 12–15 V part would clamp lower; optional |
 | Fuse | Resettable, about 100 mA hold | No | Probe supply |
-| J1 | BM10B-GHS-TBT or SM10B-GHS-TB | Footprints yes | Vertical or right angle, set by the mounting |
+| J8 | BM10B-GHS-TBT or SM10B-GHS-TB | Footprints yes | Vertical or right angle, set by the mounting. The v1.9 CN4 link |
+| J1 | Socket_2x10, 2.54 mm, `LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid` | Footprints yes | The v2.0 ribbon mate, per `daughter-interface.md` |
+| LP1 | Ø5.2 mm NPTH light pipe (`LCSC:NPTH_5.2mm`) | Footprints yes | Light pipe hole, beside H1–H4 |
 | Terminals | DB125-3.5-2P, DB125-3.5-3P | Yes | |
 | Test pads | GND, +3.3V, WDOG_OK, both ends of the loop | Yes | For the bench test in phase 4 |
 

@@ -216,8 +216,9 @@ Schematic authority: `MarineBoard/` (PNGs + `Technical Specs.md`).
 
 1. Confirm **default field off** before connecting field coil (PWM low, ENBL open).  
 2. Never feed 5 V into ESP GPIOs.  
-3. CAN termination (**JP1**) only if this node is a bus end.  
-4. Keep documentation PNGs in sync after schematic edits.
+3. CAN termination (**JP4**) only if this node is a bus end.  
+4. **CAN shield and ground (#244):** bond the drop-cable shield to vessel ground at the **backbone** end only. Never land it on `U7` pin 3. `U7` pin 3 is signal ground and the single reference for CANH/CANL; no USB, 12 V return or sensor screen may be tied to the CAN drop. Rationale: `MarineBoard/v2.0/Technical Specs.md` § CAN isolation and shield.  
+5. Keep documentation PNGs in sync after schematic edits.
 
 ### 5.6 Troubleshooting (board)
 

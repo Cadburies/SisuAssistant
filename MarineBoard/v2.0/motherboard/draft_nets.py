@@ -1,4 +1,10 @@
-"""Net table for the v2.0 motherboard (#269), drawn by kicad-skills/scripts/draft_sch.py.
+"""STALE - DO NOT REGENERATE.
+The .kicad_sch beside this file has been hand-edited in KiCad (sheet grouping,
+added parts, refdes changes). Running draft_sch.py over it would overwrite that
+work. Per the convention below, the .kicad_sch is now the source.
+Kept only as a readable net table. Delete it when it stops being useful.
+
+Net table for the v2.0 motherboard (#269), drawn by kicad-skills/scripts/draft_sch.py.
 
 Source: the v1.10 one-sheet schematic (git 80ea4b3, motherboard/motherboard.kicad_sch),
 minus the blocks that move to daughters (mother-daughter-plan.md §3), plus the corrections

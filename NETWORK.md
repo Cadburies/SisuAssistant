@@ -21,6 +21,7 @@ Related: `Technical Specifications.md`, `MarineBoard/v2.0/Technical Specs.md`, `
 4. **ESPs** on **192.168.10.x** (Sisu-IoT).  
 5. **MQTT kernel** on HA Green; **Signal K + Grafana** on TerraMaster F8 (Ethernet).
 6. **NMEA 2000 / SeaTalkNG** for helm (e.g. Veratron OL43), independent of Wi‑Fi.
+7. **NMEA 2000 CAN shield and ground (#244):** the drop-cable shield bonds to vessel ground at the **backbone** end only, never at the Marine Board. `U7` pin 3 is signal ground and the single CANH/CANL reference; no USB, 12 V return or sensor screen may tie to the CAN drop. The board is not isolated — see `MarineBoard/v2.0/Technical Specs.md` § CAN isolation and shield.
 
 ---
 

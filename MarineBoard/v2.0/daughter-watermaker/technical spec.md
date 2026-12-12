@@ -108,14 +108,25 @@ These are #270's open items. No value below is a design decision yet.
 
 ## 8. ERC
 
-`kicad-cli sch erc --severity-all` reports **0 errors, 12 warnings**:
+`kicad-cli sch erc --severity-all` reports **0 errors, 7 warnings**:
 
 | Tag | Count | Why |
 | --- | --- | --- |
-| `footprint_link_issues` | 5 | The generator's generic symbols name footprints whose library nickname is not in this project's `fp-lib-table` |
 | `pin_to_pin` | 7 | Vendor symbols carry `Unspecified` pins meeting passive ones |
 
-Both are library hygiene, not connectivity. `scripts/verify.sh` baselines exactly these two tags for this project and leaves every other board strict.
+Only library hygiene, not connectivity. `scripts/verify.sh` baselines that one tag for this project and leaves every other board strict.
+
+The five `footprint_link_issues` this sheet used to carry are gone. Each part pointed at a footprint that does not exist, so none of them could have been laid out:
+
+| Ref | Was | Now |
+| --- | --- | --- |
+| `J1` | `Connector_Generic:Conn_02x10_Odd_Even` — a symbol name, not a footprint | `LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid`, the contract part |
+| `CN2` | `Connector_Wire:SolderWire-0.5sqmm_1x04_P4.0mm_D1.8mm_OD3.0mm_Relief` — wrong variant | `…P4.6mm_D0.9mm_OD2.1mm`, the variant KiCad ships |
+| `L1` | `Inductor_SMD:L_Bourns-SRN6045` — name mismatch | `Inductor_SMD:L_Bourns_SRN6045TA`, the real Bourns part |
+| `CN12` | `LCSC:CONN-TH_4P-P3.50_L7.4-W14.0` — not in `Lib/` | `TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal` |
+| `CN13` | `LCSC:CONN-TH_5P-P3.50_L7.4-W17.5` — not in `Lib/` | `TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-5_1x05_P5.00mm_Horizontal` |
+
+The two field terminals move from 3.50 mm to 5.00 mm pitch, because `Lib/EasyEDA.pretty` has no 4- or 5-pin 3.50 mm footprint and nothing on this board is laid out yet.
 
 ## 9. Open items
 
