@@ -313,19 +313,9 @@ Revisit if a second CAN node is added, or if engine-room-to-helm offsets are mea
 | TMP1 (DS18B20 1-Wire) | `TMP1_GPIO`              | 15   | 10 kΩ pull-up + ESD + 120 Ω series (see IO PROTECTION)                                                                                                                    |
 | Connector             | **U13**: ENBL, RPM, TMP1 |      |                                                                                                                                                                           |
 
-### 4–20 mA levels
+### 4–20 mA levels (moved to the levels daughter)
 
-| Loop | Connector                    | INA226 | Address |
-| ---- | ---------------------------- | ------ | ------- |
-| LVL1 | **U5** (pin 1 +12 V, 2 LVL1) | U18    | 0x41    |
-| LVL2 | **U6** (pin 1 LVL2, 2 +12 V) | U19    | 0x45    |
-
-| Path   | Refs     | Value    | Footprint                        |
-| ------ | -------- | -------- | -------------------------------- |
-| Series | R35, R36 | 10 Ω ±5% | `Resistor_SMD:R_0805_2012Metric` |
-| Shunt  | R38, R39 | 3.9 Ω    | `Resistor_SMD:R_0805_2012Metric` |
-
-At 20 mA the pair drops 0.278 V (0.200 V series + 0.078 V shunt), leaving 11.72 V for a 12 V sensor; at 4 mA the drop is 0.056 V. The shunt sees 78 mV at 20 mA, within ±81.92 mV. A loop short leaves 13.9 Ω, so 0.86 A at 12 V; a shunt short leaves 10 Ω, so 1.2 A. All four are 0805 parts (0.125 W class), so a sustained short overloads them. There is no series fuse; fit an external fuse or PTC in the loop if a short is credible. Target sensors: SW-LT100 class 2-wire 12 V loop.
+The two tank loops left the motherboard for [`daughter-levels/`](daughter-levels/technical%20spec.md) (#273). That board keeps the v1.9 `U18`/`U19` INA226 addresses (0x41 / 0x45, so `waterlevels.yaml` is unchanged) and adds the per-loop protection #237 found missing — a 100 mA PPTC, a reverse-blocking SS14 and an SMBJ18A TVS per loop, with the fault table in `daughter-levels/technical spec.md` §2–§3 and the decision record in § 4–20 mA loop protection (#237) below. The loops are no longer unprotected on the motherboard.
 
 ### Battery shunt
 
