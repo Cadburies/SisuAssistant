@@ -164,7 +164,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a n
 
 From `kicad-cli sch export netlist` on this schematic:
 
-- 36 components, no duplicate references, **no single-pin nets**. `Q5`/`Q6`/`Q7`/`R42`/`R43` are gone.
+- 35 components, no duplicate references, **no single-pin nets**. `Q5`/`Q6`/`Q7`/`R42`/`R43` are gone, and the v1.9 SCL pullup `R20` is dropped (its SCL side is a no-connect on this sheet).
 - Rails: `+12V` = `C33.2`, `U23.1`, `U23.8`. `U23` is powered whenever the board is.
 - `PWM_DRV_IN` = `R50.1`, `U23.2`. `PWM_GATE` = `D21.2`, `Q4.1`, `R40.1`, `U23.6`, `U23.7`.
 - Connector: `J1.1` `+3.3V`, `J1.3`/`4`/`7`/`20` `GND`. `J1.8` is a no-connect.
