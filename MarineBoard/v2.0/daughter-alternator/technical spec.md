@@ -6,7 +6,7 @@ The board that drives one alternator's field. It carries the field PWM driver, t
 
 The circuit is the reviewed v1.9 one, lifted rather than redesigned. The schematic was generated from `MarineBoard/v1.9/MarineBoard.kicad_sch` and its netlist, so it is not a redrawing by eye.
 
-**Status at Rev 0.1: the circuit is complete and ERC-clean, but it is not signed off for fabrication.** Every net has at least two members, `DAUGHTER_EN` is fitted (§5) and the connector carries power (§8). What is outstanding is review, not design: the EE sign-off on the rating choices (§3, §4) and the measurements listed on issue 272. The thermal note in §4 stays a placeholder until the rotor field current is measured.
+**Status at Rev 0.1: the circuit is complete and ERC-clean, but it is not signed off for fabrication.** Every net has at least two members and the connector carries power (§8). `DAUGHTER_EN` does **not** cut the field (§5): the owner wants the alternator able to charge if the ESP hangs, and has switches on the field and the controller power. Outstanding is review, not design: the EE sign-off on the rating choices (§3, §4) and the measurements listed on issue 272. The thermal note in §4 stays a placeholder until the rotor field current is measured.
 
 ## 1. What it does
 
@@ -51,7 +51,7 @@ Issue 272 asks for these three to be resolved *on this board* and named in the s
 
 | Issue | What it asks for | On this board |
 | --- | --- | --- |
-| [#238](https://github.com/Cadburies/SisuAssistant/issues/238) | Fail-off enable; `U16` collector behind a fuse; gate-source TVS | **Not fitted.** `U16.4` is on `+12V BAT` with no fuse, and there is no gate-source TVS across `Q4.1`/`Q4.3`. The enable does not exist (§5) |
+| [#238](https://github.com/Cadburies/SisuAssistant/issues/238) | Fail-off enable; `U16` collector behind a fuse; gate-source TVS | **Enable not fitted, by owner decision.** The field stays live so the machine can charge if the ESP hangs; off is the operator's field and power switches (§5). `D21` is the gate-source TVS. `U16.4` is still on `+12V BAT` with no fuse |
 | [#245](https://github.com/Cadburies/SisuAssistant/issues/245) | `CN2` connector and `F3` margin at 10 A, derated at 65 °C | **Not verified.** `CN2` is `MKDSN 1,5/2-5,08` and `F3` is 10 A. The terminal's 65 °C derating has not been checked against 10 A |
 | [#230](https://github.com/Cadburies/SisuAssistant/issues/230) | `R22` (1 kΩ 0402, ENBL LED series) runs 2–3× its rating on 12 V | **Carried over, not fixed.** `R22` and `D12` are on this sheet and wired (`U13.1` to `R22.1` to `D12_K` to `U14.1`), so the same 1 kΩ 0402 sits across 12 V here. It needs the larger rating #230 asks for before this board is built |
 
@@ -74,59 +74,38 @@ The field current is **not** the 250 A hard ceiling. [`ALTERNATOR_LIMITS.md`](..
 
 ## 5. `DAUGHTER_EN`
 
-**Fitted.** The interface contract (§3 of [`daughter-interface.md`](../daughter-interface.md)) requires every harmful daughter output to be gated by `DAUGHTER_EN` in hardware. On an alternator board that gate is the difference between a hung ESP leaving the field at its last duty and the field going off.
+**Not used on this board.** The interface contract still carries the pin, and the other daughters still gate on it. This board does not.
 
-### 5.1 The circuit
+The owner wants the alternator able to charge in an emergency if the ESP hangs. There are already switches on the field line and on the controller power; those are the off path. A watchdog that drops `DAUGHTER_EN` would take the field away at the moment charging is most needed.
 
-`U23`'s supply is the switch point, not its input. Cutting `VDD` makes the MCP1407 output high-impedance, and `R40` (10 kΩ to GND) then holds `Q4.1` low. That covers a stuck `U23` output as well as a shorted `U16`, which an AND gate ahead of `U23` would not.
+So:
 
-| Part | Value | Role |
-| --- | --- | --- |
-| `Q5` | BSS84 (P-channel, SOT-23) | High-side switch in series with `U23`'s `VDD` |
-| `Q6` | 2N7002 (N-channel, SOT-23) | Pulls `Q5`'s gate down when `DAUGHTER_EN` is high |
-| `Q7` | 2N7002 (N-channel, SOT-23) | Pulls `PWM_DRV_IN` to GND when the gate is off, so `U16`'s emitter cannot back-power `U23` |
-| `R42` | 100 kΩ | Pull-up from `Q5`'s gate to `+12V`: the default is off |
-| `R43` | 10 kΩ | Pull-down on `DAUGHTER_EN`, so an unplugged ribbon reads low (§5.2) |
-| `C33` | 1 µF | On `U23_VDD`, not `+12V`: the MCP1407's gate pulses need local charge |
+- `U23` is powered from `+12V` whenever the board is powered. `C33` (1 µF) sits on that rail at the driver.
+- The field follows PWM. A hung ESP that leaves GPIO38 high leaves the field on until the operator opens a switch.
+- `J1.8` is a no-connect. There is no pull-down and no high-side switch on this sheet.
+- `D21` (P6SMB16CA, bidirectional, SMB) still sits across `Q4.1`/`Q4.3` on `PWM_GATE`. That is a clamp, not an enable.
 
 ```text
-+12V ──► Q5 (S→D) ──► U23_VDD ──► U23 ──► PWM_GATE ──► Q4 ──► field
-         │  gate                                    │
-         ├── R42 100k ──► +12V        D21 TVS ──► GND
-         ├── Q6 drain
-         └── Q7 gate
-DAUGHTER_EN ──► Q6 gate (R43 10k to GND)
-PWM_DRV_IN  ──► Q7 drain
++12V ──► U23.1/8 ──► U23 ──► PWM_GATE ──► Q4 ──► field
+                         │
+            C33 1µF ──► GND
+            D21 TVS ──► GND
+            R40 10k ──► GND
 ```
-
-### 5.2 What each state does
-
-| `DAUGHTER_EN` | `Q6` | `P_GATE` | `Q5` | `Q7` | `U23_VDD` | Field |
-| --- | --- | --- | --- | --- | --- | --- |
-| Low (hung ESP, tripped watchdog, unplugged ribbon) | off | `+12V` via `R42` | **off** | **on** (grounds `PWM_DRV_IN`) | dead | **off** |
-| High (healthy ESP, watchdog alive) | on | ~0 V | on | off | live | follows PWM |
-
-An unplugged ribbon leaves `DAUGHTER_EN` floating; `R43` holds it low, so the field is off.
-
-### 5.3 Gate-source TVS
-
-`D21` (P6SMB16CA, bidirectional, SMB) sits across `Q4.1`/`Q4.3` on `PWM_GATE`. `PWM_GATE` crosses ~12 mm from the driver to the gate; a FET gate is a small capacitor and a long trace rings without a clamp. The TVS is bidirectional because `PWM_GATE` swings 0-12 V and the clamp must not conduct in normal operation.
 
 ## 6. Failure table
 
-Required by #272. Every row ends with the field **off**, which is the acceptance condition.
+Required by #272. This table is honest about the owner's always-on choice: several rows now end with the field **on**. Off is the operator's field switch and the controller power switch, not this sheet.
 
 | Failure | Effect | Ends with field… | How |
 | --- | --- | --- | --- |
-| Opto `U16` output shorted (collector-emitter) | `R32`/`R50` pull `U23`'s input to `+12V BAT` | **OFF** | `Q7` shorts `PWM_DRV_IN` to GND whenever the gate is off, and `Q5` has cut `U23_VDD`. Both must fail together for the field to stay on |
+| Opto `U16` output shorted (collector-emitter) | `R32`/`R50` pull `U23`'s input to `+12V BAT` | **ON** | No enable in front of `U23`. Operator switch |
 | Opto `U16` LED open | No drive to `U23` | OFF | No PWM |
-| ESP32 GPIO38 stuck high | PWM line held high through `R29` | **OFF** | The gate is driven by `DAUGHTER_EN`, not by the PWM line. A stuck PWM pin cannot hold the field on once the heartbeat stops |
-| ESP32 dead | No PWM and no heartbeat | OFF | `R32` holds `U23`'s input low, and the watchdog drops `DAUGHTER_EN` |
-| ESP32 hung, PWM parked high | Line stays high | **OFF** | The heartbeat stops, the watchdog drops `DAUGHTER_EN`, `Q6` goes off, `R42` raises `P_GATE`, `Q5` cuts `U23_VDD` and `Q7` grounds the input |
-| Daughter unplugged | `J1` carries the only drive | OFF | `R43` holds `DAUGHTER_EN` low, which is the same state as a tripped watchdog |
-| `U23` stuck high at its output | Driver output held at `+12V` | **OFF** | Covered only when the gate is off. With the gate on, a stuck `U23` does drive `Q4`; the firmware ceilings and the watchdog are the defence |
-
-The last row is the honest limit of this circuit: `DAUGHTER_EN` removes the driver's supply, so it cannot help while the driver is legitimately powered. That is the #238 residual, and it needs the EE review named on issue 272.
+| ESP32 GPIO38 stuck high | PWM line held high through `R29` | **ON** | Field follows PWM |
+| ESP32 dead | No PWM | OFF | `R32` holds `U23`'s input low |
+| ESP32 hung, PWM parked high | Line stays high | **ON** | That is the emergency-charge case |
+| Daughter unplugged | `J1` carries the only PWM | OFF | No LED drive |
+| `U23` stuck high at its output | Driver output held at `+12V` | **ON** | `R40` cannot win against a driven output. Operator switch |
 
 ## 7. Net completeness
 
@@ -144,7 +123,7 @@ The last row is the honest limit of this circuit: `DAUGHTER_EN` removes the driv
 
 `U13` (the 3-way terminal), `R22`, `D12`, `R23` and `R49` are on this sheet, so the ENBL and RPM chains carry the same pin members as `MarineBoard/v1.9/MarineBoard.kicad_sch`. `U13.3`, the third terminal position, is a deliberate no-connect: the ENBL input is opto-isolated, so the 12 V wetting common is not used here.
 
-The board is powered through the connector: `J1.1` on `+3.3V`, `J1.3`/`4`/`7`/`20` on `GND`, and `J1.8` on `DAUGHTER_EN`.
+The board is powered through the connector: `J1.1` on `+3.3V`, `J1.3`/`4`/`7`/`20` on `GND`. `J1.8` is a no-connect (§5).
 
 ## 8. Connector (J1)
 
@@ -154,7 +133,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a n
 | --- | --- | --- |
 | 1 | `+3.3V` | Logic supply |
 | 3, 4, 7, 20 | `GND` | Return |
-| 8 | `DAUGHTER_EN` | The watchdog gate in §5 |
+| 8 | (no-connect) | `DAUGHTER_EN` is not used on this board (§5) |
 | 9 | `PWM1_GPIO` | Drives `R29`, the PWM opto's LED |
 | 10 | `RPM_GPIO` | `R49` to the ESP32 on GPIO4 |
 | 11 | `ENBL_GPIO` | `R23` to the ESP32 on GPIO8 |
@@ -174,34 +153,30 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a n
 
 ## 10. ERC
 
-`kicad-cli sch erc --severity-all` reports **0 errors, 21 warnings**, both classes baselined in `scripts/verify.sh` for this project only:
+`kicad-cli sch erc --severity-all` reports **0 errors, 24 warnings**, both classes baselined in `scripts/verify.sh` for this project only:
 
 | Tag | Count | Why |
 | --- | --- | --- |
-| `lib_symbol_issues` | 17 | The v1.9 cache symbols carry no `Library:` prefix. Prefixing them makes KiCad 10 refuse the file |
-| `isolated_pin_label` | 4 | Off-sheet ports: `RPM`, `D12_K`, `RPM_SENSE`, `PWM1_GPIO` |
-
-`isolated_pin_label` is the ERC view of §7 — it is counting the same defect, so the baseline must not be read as "these are fine".
+| `lib_symbol_issues` | 20 | The v1.9 cache symbols carry no `Library:` prefix. Prefixing them makes KiCad 10 refuse the file |
+| `pin_to_pin` | 4 | Unspecified vs Passive on the lifted v1.9 pins (`U13`, `D12`) |
 
 ## 11. Verification
 
-From `kicad-cli sch export netlist` on the committed schematic:
+From `kicad-cli sch export netlist` on this schematic:
 
-- 41 components, no duplicate references, **no single-pin nets**.
-- The alternator net groups match `MarineBoard/v1.9/MarineBoard.kicad_sch` pin for pin, with `D12`/`R22` and the RPM tap now on this sheet (§7).
-- Rails separate: `+12V BAT` = `CN2.1`, `D8.2`, `U16.4`; `PWM` = `CN2.2`, `F3.1`.
-- Gate: `+12V` = `Q5.3`, `R42.1` and **no `U23` pin**, so `Q5`'s body diode cannot power the driver when off. `U23_VDD` = `C33.2`, `Q5.2`, `U23.1`, `U23.8`.
-- `PWM_GATE` = `D21.2`, `Q4.1`, `R40.1`, `U23.6`, `U23.7`.
-- Connector: `J1.1` `+3.3V`, `J1.3`/`4`/`7`/`20` `GND`, `J1.8` `DAUGHTER_EN`.
+- 36 components, no duplicate references, **no single-pin nets**. `Q5`/`Q6`/`Q7`/`R42`/`R43` are gone.
+- Rails: `+12V` = `C33.2`, `U23.1`, `U23.8`. `U23` is powered whenever the board is.
+- `PWM_DRV_IN` = `R50.1`, `U23.2`. `PWM_GATE` = `D21.2`, `Q4.1`, `R40.1`, `U23.6`, `U23.7`.
+- Connector: `J1.1` `+3.3V`, `J1.3`/`4`/`7`/`20` `GND`. `J1.8` is a no-connect.
 - `U23.3` is a no-connect, as on v1.9.
-- ERC: 0 errors, 24 warnings, all library hygiene (§10).
+- ERC: 0 errors, 24 warnings, library hygiene at the verify.sh baseline (`lib_symbol_issues=20`, `pin_to_pin=4`).
 
 ## 12. Open items
 
 | Item | State |
 | --- | --- |
-| `DAUGHTER_EN` gate, pull-down and TVS (§5) | **Fitted.** EE sign-off still wanted |
-| `J1.1` `+3V3`, `J1` `GND` and `J1.8` wired (§8) | **Fitted** |
+| `DAUGHTER_EN` field-off gate | **Not fitted**, owner decision: emergency charge. Off is the field and power switches |
+| `J1.1` `+3V3` and `J1` `GND` wired | **Fitted** |
 | ENBL and RPM chains on this sheet (§7) | **Fitted** |
 | `R22` rating on the ENBL LED at 12 V (#230) | Open, #230 |
 | `CN2`/`F3` current margin at 65 °C (§3) | Open, #245 |

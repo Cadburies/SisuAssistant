@@ -62,14 +62,14 @@ The motherboard's watchdog heartbeat uses a GPIO that is **not** on the connecto
 | Drive         | Push-pull 3.3 V from the motherboard, through a series resistor and the same ESD clamp as a GPIO                                   |
 | Daughter side | 10 kΩ pull-down, so an unplugged, unpowered or broken line reads low                                                               |
 | Timeout       | Set in #269 (about 2 s, the fridge spec's figure). Long enough for an OTA reboot to be visible, not for a hung ESP to hold outputs |
-| Use           | Every daughter output that can do harm is gated by `DAUGHTER_EN` in hardware, never only in firmware                               |
+| Use           | Harmful outputs are gated by `DAUGHTER_EN` in hardware, never only in firmware. **Exception: the alternator field is not gated.** The operator has switches on the field and the controller power, and wants the machine able to charge if the ESP hangs |
 
 What low means is each daughter's decision, written in its spec:
 
 | Daughter   | `DAUGHTER_EN` low                                                    |
 | ---------- | -------------------------------------------------------------------- |
 | Fridge     | K1–K4 released: the compressor runs at 3,500 rpm (the dead-ESP rule) |
-| Alternator | Field gate held off: field off                                       |
+| Alternator | **Not used.** Field follows PWM. Off is the operator's field and power switches |
 | Watermaker | Every output off: the Spectra plan §4.1 safe state                   |
 | Levels     | Nothing (inputs only)                                                |
 
@@ -149,7 +149,7 @@ Each daughter spec lists the addresses it uses and checks them against this tabl
 | Inputs         | Fault on 14; second 1-Wire on 9                         | RPM on 4; ENBL on 8; field gate monitor on 7 (#238, ADC1) | Flow pulses on 9 and 11; interrupt on 10; contactor-coil break (RLY1) on 7, outside the watchdog path; Tank Full on 8 (v2.0 build); opto inputs on the TCA9535 | —                    |
 | Analog         | —                                                       | Gate monitor on 7                                         | ADS1115 and INA226 loops (I²C)                                                                                                                                 | INA226 loops (I²C)   |
 | I²C            | None                                                    | ID EEPROM                                                 | ID EEPROM, TCA9535, ADS1115, INA226, EZO-EC                                                                                                                    | ID EEPROM, INA226 ×4 |
-| Watchdog       | Own, on GPIO18, always fitted (no `DAUGHTER_EN` on CN4) | `DAUGHTER_EN`                                             | Own on 18 for the v1.9 build; `DAUGHTER_EN` on v2.0                                                                                                            | Not needed           |
+| Watchdog       | Own, on GPIO18, always fitted (no `DAUGHTER_EN` on CN4) | Pin is on the connector; this board does not gate the field on it | Own on 18 for the v1.9 build; `DAUGHTER_EN` on v2.0                                                                                                            | Not needed           |
 | Free pins left | 4, 7, 8, 38 (not on CN4 anyway)                         | 9–14, 18                                                  | 4, 12–14, 38; 18 on v2.0                                                                                                                                       | all                  |
 
 Every daughter fits. The fridge's pin use is exactly its v1.9 CN4 table (fridge spec §4), so the same board runs on a v1.9 board directly and on the motherboard through the adapter in §10.
