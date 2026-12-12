@@ -109,6 +109,33 @@ CN4 has no protection of any kind, and the parent spec says to keep it on a shor
 
 Check pin 1 to pin 1 with a meter before the first power-up. GH cables come in both pin orders. A reversed cable puts 5 V on the 3.3 V net and ties a GPIO to ground.
 
+### v2.0 ribbon (J7) and `DAUGHTER_EN`
+
+Decision D3 targets both boards, so the sheet carries the v2.0 2×10 ribbon as **`J7`** alongside the v1.9 GH 10-pin `J1`. Build with `J1` for a v1.9 Marine Board, or `J7` for the v2.0 motherboard.
+
+| J7 pin | Net | Why |
+| --- | --- | --- |
+| 1 | `+3.3V` | Logic |
+| 3, 4, 7, 20 | `GND` | Return |
+| 8 | `DAUGHTER_EN` | Watchdog enable from the motherboard |
+| 9 | `OW2` | Second 1-Wire bus |
+| 10 | `STOP_N` | K4 stop |
+| 11-13 | `SPD_2000_N`, `SPD_2500_N`, `SPD_3000_N` | K1-K3 speed selection |
+| 14 | `FAULT_N` | Fault input |
+| 18 | `HEARTBEAT` | Watchdog heartbeat |
+
+Pins 2 (`+5V`), 5 (`SDA`), 6 (`SCL`) and 15-17, 19 are no-connects: this board has no I²C device and draws no 5 V (contract §9 lists its I²C as "None").
+
+`DAUGHTER_EN` is gated in hardware, not only in firmware:
+
+```text
+WDOG_OK (U2.5) --+
+                  +--> U3 74LVC1G08 --> RELAY_EN --> K1..K4 LED supply
+DAUGHTER_EN -----+        (J7.8, 10 kΩ pull-up R40)
+```
+
+A dead ESP drops `WDOG_OK`; an unplugged ribbon pulls `DAUGHTER_EN` low through R40's absence. Either one removes the relay LED supply, releasing all four relays, so the compressor runs at 3,500 rpm — the dead-ESP rule the freezer plan sets. On a v1.9 build, `J7.8` is not fitted and `R40` holds `DAUGHTER_EN` high, so the board behaves exactly as the CN4 table above describes.
+
 ### CN4 pin use
 
 | CN4 pin | Marine Board net | GPIO | Daughter board net | Direction | Use |

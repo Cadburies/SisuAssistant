@@ -32,6 +32,19 @@ PARTS = [
      {"1": "+3.3V", "2": "GND", "3": "SPD_2500_N", "4": "SPD_2000_N", "5": "SPD_3000_N",
       "6": "STOP_N", "7": "OW2", "8": "FAULT_N", "9": "HEARTBEAT", "10": None}),
 
+    # --- v2.0 ribbon to the motherboard (daughter-interface.md 2) ---
+    ("J7", "Connector_Generic:Conn_02x10_Odd_Even", "Ribbon 2x10 mate", "LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid", (45.72, 152.4),
+     {"1": "+3.3V", "2": None, "3": "GND", "4": "GND", "5": None, "6": None, "7": "GND",
+      "8": "DAUGHTER_EN", "9": "OW2", "10": "STOP_N", "11": "SPD_2000_N",
+      "12": "SPD_2500_N", "13": "SPD_3000_N", "14": "FAULT_N", "15": None,
+      "16": None, "17": None, "18": "HEARTBEAT", "19": None, "20": "GND"}),
+
+    # U3 ANDs the watchdog with DAUGHTER_EN: on v1.9 pin 8 floats high through
+    # R40, on v2.0 the motherboard drives it. Either way a dead ESP drops both.
+    ("U3", "74xGxx:74LVC1G08", "74LVC1G08", "Package_TO_SOT_SMD:SOT-23-5", (139.7, 152.4),
+     {"1": "WDOG_OK", "2": "DAUGHTER_EN", "3": "GND", "4": "RELAY_EN", "5": "+3.3V"}),
+    ("R40", "Device:R", "10k", R0805, (127.0, 152.4), {"1": "DAUGHTER_EN", "2": "+3.3V"}),
+
     # --- Watchdog ---
     ("U2", "74xGxx:74LVC1G123", "74LVC1G123DP", "Package_SO:TSSOP-8_3x3mm_P0.65mm", (114.3, 76.2),
      {"1": "GND", "2": "HEARTBEAT", "3": "+3.3V", "5": "WDOG_OK", "6": "WD_CEXT", "7": "WD_RCEXT",
@@ -43,13 +56,13 @@ PARTS = [
 
     # --- Speed and stop relays (LED supply = WDOG_OK, GPIO open drain pulls low = on) ---
     ("K1", "Relay_SolidState:CPC1017N", "CPC1017N", SOP4, (213.36, 50.8),
-     {"1": "WDOG_OK", "2": "K1_LED", "3": "DANFOSS_C", "4": "LOOP_3"}),
+     {"1": "RELAY_EN", "2": "K1_LED", "3": "DANFOSS_C", "4": "LOOP_3"}),
     ("K2", "Relay_SolidState:CPC1017N", "CPC1017N", SOP4, (213.36, 78.74),
-     {"1": "WDOG_OK", "2": "K2_LED", "3": "LOOP_1", "4": "LOOP_3"}),
+     {"1": "RELAY_EN", "2": "K2_LED", "3": "LOOP_1", "4": "LOOP_3"}),
     ("K3", "Relay_SolidState:CPC1017N", "CPC1017N", SOP4, (213.36, 106.68),
-     {"1": "WDOG_OK", "2": "K3_LED", "3": "LOOP_2", "4": "LOOP_3"}),
+     {"1": "RELAY_EN", "2": "K3_LED", "3": "LOOP_2", "4": "LOOP_3"}),
     ("K4", "Relay_SolidState:CPC1117N", "CPC1117N", SOP4, (213.36, 134.62),
-     {"1": "WDOG_OK", "2": "K4_LED", "3": "LOOP_3", "4": "LOOP_4"}),
+     {"1": "RELAY_EN", "2": "K4_LED", "3": "LOOP_3", "4": "LOOP_4"}),
     ("R11", "Device:R", "470", R0805, (187.96, 50.8), {"1": "SPD_2000_N", "2": "K1_LED"}),
     ("R12", "Device:R", "470", R0805, (187.96, 78.74), {"1": "SPD_2500_N", "2": "K2_LED"}),
     ("R13", "Device:R", "470", R0805, (187.96, 106.68), {"1": "SPD_3000_N", "2": "K3_LED"}),
