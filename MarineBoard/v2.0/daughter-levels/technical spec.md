@@ -21,23 +21,27 @@ Addresses are set by `A1`/`A0` straps, not by a config file. They sit inside the
 
 One channel, left to right:
 
-```text
-LVL1 terminal (U5)
-  │
-  ├─ F5  100 mA PPTC, 1206                         #237 short protection
-  ├─ D23 SS14 Schottky                             #237 reverse protection
-  ├─ D25 SMBJ18A TVS to GND                        #237 transient clamp
-  ├─ R35 10 Ω 0805                                 inrush limit
-  ├─ L9  BLM21PG331 ferrite                        noise, and the VS filter pair with C31
-  ├─ R38 3.9 Ω 0805 shunt  ──┬── U18 Vin+ (10)
-  │                          └── U18 Vin- (9)
-  │        L9.2 ── C31 0.1 µF ── U18 VS (6)        supply for the current-sense amplifier
-  └─ loop return to GND
+The chain below is the netlist, not an intention: `LVL1` → `LVL1_PROT` → `LVL1_FILT` → `LVL1_SENSE`. `L9`/`L10` are **not** in the loop; they feed `VS` from `+3V3` as the sense amplifier's supply filter.
 
-D18 ESD5Z3.3 clamps the field side. C38 0.1 µF across the loop.
+```text
+LVL1 terminal (U5.2)
+  │
+  ├─ F5   100 mA PPTC, 1206                        #237 short protection   → LVL1_PROT
+  ├─ D23  SS14 Schottky                            #237 reverse protection
+  ├─ D25  SMBJ18A TVS to GND                       #237 transient clamp
+  ├─ R35  10 Ω 0805                                inrush limit            → LVL1_FILT
+  │
+  └─ R38  3.9 Ω 0805 shunt                         → LVL1_SENSE
+          ├─ U18 Vin+ (10)                          the INA226 measures across it
+          ├─ U18 Vin- (9)
+          ├─ R35.2                                  one end of the loop
+          ├─ D18  ESD5Z3.3 to GND                   clamps the shunt node
+          └─ C38  0.1 µF to GND                     loop filter
+
++3V3 ── L9 BLM21PG331 ── C31 0.1 µF ── U18 VS (6)   sense-amplifier supply filter
 ```
 
-`D18`/`D19` keep their v1.9 position on the shunt node.
+`D18`/`D19` keep their v1.9 position on the shunt node, as the v1.9 netlist has them.
 
 ## 3. Why the protection exists (#237)
 
@@ -87,17 +91,34 @@ The one consequence to state plainly: with `DAUGHTER_EN` low the tank reading st
 | Resistive-sender front end (240–33 Ω, 0–190 Ω) | **Not fitted.** Which senders Sisu has is a vessel survey item; a resistive sender needs a different front end, not a jumper |
 | Fuel sender type and range | **Survey item, open** |
 
-## 8. ERC
+## 8. The connector (J1)
 
-`kicad-cli sch erc --severity-all` reports **0 errors, 32 warnings**:
+J1 is the ribbon mate to the motherboard header ([`daughter-interface.md`](../daughter-interface.md) §1-2). The pins this board connects:
+
+| J1 pin | Net | Why |
+| --- | --- | --- |
+| 1 | `+3V3` | Logic supply for the INA226s |
+| 3, 4, 7, 20 | `GND` | Return, including between the I²C pair and the control lines |
+| 5 | `SDA` | The bus the two INA226s answer on |
+| 6 | `SCL` | Same bus |
+
+Everything else on J1 is a deliberate no-connect: this board has no outputs, no 5 V load and no GPIO use. Pin 8 (`DAUGHTER_EN`) is left open because an inputs-only board has nothing for the watchdog to gate. It still must **not** be driven low at the daughter: the pin is unused, so the gate is dormant rather than disabled.
+
+`SDA`/`SCL` are the contract names. v1.9 called the same nets `S_GPIO+`/`S_GPIO-`, and the INA226s were lifted with those names, which left the connector and the sensors on two separate buses. The board uses the contract names throughout.
+
+## 9. ERC
+
+`kicad-cli sch erc --severity-all` reports **0 errors, 14 warnings**:
 
 | Tag | Count | Why |
 | --- | --- | --- |
 | `lib_symbol_issues` | 12 | The v1.9 cache symbols carry no `Library:` prefix. Prefixing them makes KiCad 10 refuse the file |
 | `lib_symbol_mismatch` | 2 | `INA226` differs from the copy in the `Sensor_Energy` library |
-| `pin_to_pin` | 18 | Passive and passive-type pins on one net. Informational for a resistor/capacitor network |
 
-## 9. Verification
+Both are library hygiene, not connectivity. `scripts/verify.sh` baselines exactly these two tags for this project and leaves every other board at 0 errors / 0 warnings.
 
-- Netlist connectivity of the v1.9 loop parts is **identical** to `MarineBoard/v1.9/MarineBoard.kicad_sch`, with `R35`/`R36` now behind the protection chain.
+## 10. Verification
+
+- The loop chain matches the v1.9 netlist part for part; `R35`/`R36` now sit behind the protection, so `U5.2`/`U6.1` reach the shunt through `F5`/`D23` rather than directly.
+- J1 shares `SDA`/`SCL` with both INA226s and carries `+3V3` and `GND` in the exported netlist.
 - Both INA226 addresses checked against `homeassistant/esphome/waterlevels.yaml` lines 85 and 120.
