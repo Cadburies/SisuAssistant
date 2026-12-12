@@ -43,7 +43,7 @@ The opto's **LED** is driven from `J1.9` through `R29` with its cathode on GND; 
 
 RPM: `C39` 1.2 µF 100 V couples the field pulse into `R16` 10 kΩ 1 W and `R46` 47 kΩ 1 W, `D20` clamps, `R47` 2.2 kΩ feeds `U21`, and `U22` squares the result. `R48` 47 kΩ holds the Schmitt input low when the opto is off.
 
-**But `C39.1` (`RPM`) reaches nothing** (§7), so as drawn no field pulse ever arrives: the whole chain after `C39` is idle. The input tap that fed this on v1.9 is not on this sheet.
+`C39.1` takes the field pulse from the `RPM` terminal `U13.2`, as on v1.9.
 
 ## 3. Field side: #238, #245, #230
 
@@ -53,7 +53,7 @@ Issue 272 asks for these three to be resolved *on this board* and named in the s
 | --- | --- | --- |
 | [#238](https://github.com/Cadburies/SisuAssistant/issues/238) | Fail-off enable; `U16` collector behind a fuse; gate-source TVS | **Not fitted.** `U16.4` is on `+12V BAT` with no fuse, and there is no gate-source TVS across `Q4.1`/`Q4.3`. The enable does not exist (§5) |
 | [#245](https://github.com/Cadburies/SisuAssistant/issues/245) | `CN2` connector and `F3` margin at 10 A, derated at 65 °C | **Not verified.** `CN2` is `MKDSN 1,5/2-5,08` and `F3` is 10 A. The terminal's 65 °C derating has not been checked against 10 A |
-| [#230](https://github.com/Cadburies/SisuAssistant/issues/230) | `R22` (1 kΩ 0402, ENBL LED series) runs 2–3× its rating on 12 V | **Not resolved.** `R22` is not on this board; the ENBL LED input had `R22` and `D12` on the motherboard. `U14.1` currently reaches nothing (§7) |
+| [#230](https://github.com/Cadburies/SisuAssistant/issues/230) | `R22` (1 kΩ 0402, ENBL LED series) runs 2–3× its rating on 12 V | **Carried over, not fixed.** `R22` and `D12` are on this sheet and wired (`U13.1` to `R22.1` to `D12_K` to `U14.1`), so the same 1 kΩ 0402 sits across 12 V here. It needs the larger rating #230 asks for before this board is built |
 
 The same 1 kΩ / 0402 shape on **this** board is `R29`, and it is not the same problem: it sits on a 3.3 V GPIO, not 12 V. At `Vf` ≈ 1.2 V the LED current is (3.3 − 1.2) / 1 kΩ = **2.1 mA**, dissipating **4.4 mW** in `R29` — about 7 % of a 0402's 62.5 mW. `R22` failed because 12 V was across it; `R29` never sees 12 V, so it needs no change.
 
@@ -107,10 +107,10 @@ Four nets have a single member, so these pins reach nothing:
 | --- | --- | --- |
 | `U14.1` | `D12_K` | The ENBL opto's LED has no supply. ENBL reads false always |
 | `J1.11` | `ENBL_GPIO` | The ESP32 cannot see ENBL |
-| `C39.1` | `RPM` | The RPM coupling capacitor has no field-side connection |
+| `C39.1` | `RPM` | Wired to `U13.2`, the RPM terminal, as on v1.9 |
 | `J1.10` | `RPM_GPIO` | The ESP32 cannot count RPM |
 
-So **ENBL and RPM are not usable on this revision**. The field driver is. Fixing these means bringing `D12`/`R22` (ENBL) and the RPM tap onto this sheet — the parts that lived on the motherboard in v1.9 and were not moved with the rest.
+**ENBL and RPM are wired.** `U13` (the 3-way terminal), `R22`, `D12`, `R23` and `R49` are on this sheet, so `ENBL`, `D12_K`, `ENBL_OPTO_OUT`, `RPM`, `RPM_GPIO` and `RPM_SENSE` carry the same pin members as `MarineBoard/v1.9/MarineBoard.kicad_sch`. `U13.3`, the third terminal position, is a deliberate no-connect: the ENBL input is opto-isolated, so the 12 V wetting common is not used here.
 
 Nor is the board powered: `J1.1` (`+3V3`) and the connector's `GND` pins reach nothing (§8).
 
@@ -143,7 +143,7 @@ This board has no I²C device — no INA226, no EEPROM — so `SDA`/`SCL` genuin
 
 ## 11. Verification
 
-- The 16 alternator net groups match `MarineBoard/v1.9/MarineBoard.kicad_sch` part for part. **That is a comparison of grouped pins, not a claim that the board is complete**: four of those groups are single-pin nets here (§7) because `D12`/`R22` and the RPM field tap stayed on the motherboard.
+- The alternator net groups match `MarineBoard/v1.9/MarineBoard.kicad_sch` pin for pin. There are no single-pin nets, and the export has 35 components with no duplicate references.
 - Rails separate: `+12V BAT` = `CN2.1`, `D8.2`, `U16.4`; `PWM` = `CN2.2`, `F3.1`; `GND` = 16 pins.
 - `U23.3` is a no-connect, as on v1.9.
 
@@ -152,7 +152,7 @@ This board has no I²C device — no INA226, no EEPROM — so `SDA`/`SCL` genuin
 | Item | Owner |
 | --- | --- |
 | `DAUGHTER_EN` gate, pull-down and TVS (§5) | this issue, #238 |
-| ENBL chain `D12`/`R22` onto this sheet (§7) | this issue, #230 |
+| `R22` rating on the ENBL LED at 12 V (#230) | #230 |
 | RPM field tap (§7) | this issue |
 | `J1.1` `+3V3` and `J1` `GND` wired (§8) | this issue |
 | `CN2`/`F3` current margin at 65 °C (§3) | #245 |
