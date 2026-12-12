@@ -619,7 +619,7 @@ Supporting changes: U16 collector moves from `+12V BAT` to protected `+12V`; add
 
 ### 4–20 mA loop protection (#237)
 
-**As built.** `+12V` → U5/U6 pin 1 → sensor → `LVL1`/`LVL2` → R35/R36 10 Ω → R38/R39 3.9 Ω shunt → GND. There is no series fuse, no reverse blocking and no TVS at the connector. A loop short leaves 13.9 Ω and draws 0.86 A; a shunt short leaves 10 Ω and draws 1.2 A. R35/R36 dissipate 7.4 W and R38/R39 2.9 W in 0805 bodies; F1 (2 A) never clears. D18/D19 (ESD5Z3.3) conduct on the shunt node under that fault.
+**As built on v1.9.** `+12V` → U5/U6 pin 1 → sensor → `LVL1`/`LVL2` → R35/R36 10 Ω → R38/R39 3.9 Ω shunt → GND. On that board there was no series fuse, no reverse blocking and no TVS at the connector. A loop short left 13.9 Ω and drew 0.86 A; a shunt short left 10 Ω and drew 1.2 A. R35/R36 dissipated 7.4 W and R38/R39 2.9 W in 0805 bodies; F1 (2 A) never cleared. D18/D19 (ESD5Z3.3) conducted on the shunt node under that fault.
 
 **Decision.** Add the same protection to each loop:
 
@@ -632,7 +632,9 @@ Supporting changes: U16 collector moves from `+12V BAT` to protected `+12V`; add
 
 **Normal operation.** At 20 mA the added drop is ≈0.28–0.37 V (PPTC + diode); adding the existing 0.278 V in R35/R36 + R38/R39 gives ≈0.56–0.65 V total, so the sensor sees ≈11.35–11.44 V at a 12 V feed. The shunt still sees 78 mV (inside ±81.92 mV) and the INA226 calibration is unchanged: the PPTC and diode are outside the shunt. Check the sensor's minimum operating voltage before release; the SW-LT100 data sheet gives 12 V nominal with no tolerance, so a sensor that needs 12 V minimum needs a lower-drop feed (P-MOSFET current limit) instead of the PPTC.
 
-**Fault.** A short or reverse loop draws 0.86 A. The 1206L010 holds 0.10 A and trips at 0.25 A, so 0.86 A is over trip — but the **time to trip at 0.86 A is not specified in this record**. Read the datasheet's time-to-trip curve and gate the design on the 1-minute short/reverse test; until that test, R35's 7.4 W pulse energy is unverified. If the trip is too slow, use the 50 mA-hold `1206L005/60WR` or a current-limited feed. The short/reverse 1-minute test and the production rebuild/DRC stay open until the next spin and a board in hand.
+**Fault.** A short or reverse loop draws 0.86 A. The 1206L010 holds 0.10 A and trips at 0.25 A, so 0.86 A is over trip — but the **time to trip at 0.86 A is not specified in this record**. Read the datasheet's time-to-trip curve and gate the design on the 1-minute short/reverse test; until that test, R35's 7.4 W pulse energy is unverified. If the trip is too slow, use the 50 mA-hold `1206L005/60WR` or a current-limited feed.
+
+**Fitted.** The loops moved to the levels daughter ([`daughter-levels/technical spec.md`](daughter-levels/technical%20spec.md), #273), which carries this protection per loop: a 100 mA PPTC (F5/F6), the SS14 reverse block (D23/D24) and the connector TVS (D25/D26, SMBJ18A — the daughter settled on 18 V standoff, not the 15 V in the table above). The v1.9 unprotected-loop fault cannot recur on the daughter. The short/reverse 1-minute bench test and the production rebuild/DRC remain phase-5 (#274) work, and stay open until a board is in hand.
 
 ### TPS5430 battery UVLO and ENA test point (#240)
 
