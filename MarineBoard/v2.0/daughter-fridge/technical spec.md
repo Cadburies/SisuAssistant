@@ -118,13 +118,17 @@ Decision D3 targets both boards, so the sheet carries the v2.0 2×10 ribbon as *
 | 1 | `+3.3V` | Logic |
 | 3, 4, 7, 20 | `GND` | Return |
 | 8 | `DAUGHTER_EN` | Watchdog enable from the motherboard |
-| 9 | `OW2` | Second 1-Wire bus |
-| 10 | `STOP_N` | K4 stop |
-| 11-13 | `SPD_2000_N`, `SPD_2500_N`, `SPD_3000_N` | K1-K3 speed selection |
-| 14 | `FAULT_N` | Fault input |
-| 18 | `HEARTBEAT` | Watchdog heartbeat |
+| 13 | `OW2` | Second 1-Wire bus (GPIO9, contract §2 pin 13) |
+| 14 | `STOP_N` | K4 stop (GPIO10) |
+| 15 | `SPD_2000_N` | K1 (GPIO11) |
+| 16 | `SPD_2500_N` | K2 (GPIO12) |
+| 17 | `SPD_3000_N` | K3 (GPIO13) |
+| 18 | `FAULT_N` | Fault input (GPIO14) |
+| 19 | `HEARTBEAT` | Watchdog heartbeat (GPIO18) |
 
-Pins 2 (`+5V`), 5 (`SDA`), 6 (`SCL`) and 15-17, 19 are no-connects: this board has no I²C device and draws no 5 V (contract §9 lists its I²C as "None").
+The ribbon follows `daughter-interface.md` §2 pin-for-pin: this board's signals sit on the pins the contract reserves for GPIO9-14 and 18, not on the v1.9 CN4 numbering.
+
+Pins 2 (`+5V`), 5 (`SDA`), 6 (`SCL`), and 9-12 (GPIO38/4/8/7) are no-connects: this board has no I²C device, draws no 5 V, and does not use the alternator GPIOs.
 
 `DAUGHTER_EN` is gated in hardware, not only in firmware:
 
