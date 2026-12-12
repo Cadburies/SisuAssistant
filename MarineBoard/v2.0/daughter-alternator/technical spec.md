@@ -74,15 +74,43 @@ The field current is **not** the 250 A hard ceiling. [`ALTERNATOR_LIMITS.md`](..
 
 ## 5. `DAUGHTER_EN`
 
-**Not fitted on this revision.** The interface contract (§3 of [`daughter-interface.md`](../daughter-interface.md)) makes every harmful daughter output gated by `DAUGHTER_EN` in hardware. On an alternator board that gate is the difference between a hung ESP leaving the field at its last duty and the field going off.
+**Fitted.** The interface contract (§3 of [`daughter-interface.md`](../daughter-interface.md)) requires every harmful daughter output to be gated by `DAUGHTER_EN` in hardware. On an alternator board that gate is the difference between a hung ESP leaving the field at its last duty and the field going off.
 
-Today the only path from the ESP32 to the field is `PWM1_GPIO` → `R29` → `U16` → `U23` → `Q4`. If the ESP hangs with the PWM line high, the field stays on. That is the #238 failure mode and it is still present.
+### 5.1 The circuit
 
-Closing it needs, on this sheet:
+`U23`'s supply is the switch point, not its input. Cutting `VDD` makes the MCP1407 output high-impedance, and `R40` (10 kΩ to GND) then holds `Q4.1` low. That covers a stuck `U23` output as well as a shorted `U16`, which an AND gate ahead of `U23` would not.
 
-1. `DAUGHTER_EN` (J1 pin 8) in series with the gate path, such that low forces `Q4` off regardless of `U23`'s output.
-2. A pull-down on that node so an unplugged ribbon reads low.
-3. A gate-source TVS across `Q4.1`/`Q4.3`.
+| Part | Value | Role |
+| --- | --- | --- |
+| `Q5` | BSS84 (P-channel, SOT-23) | High-side switch in series with `U23`'s `VDD` |
+| `Q6` | 2N7002 (N-channel, SOT-23) | Pulls `Q5`'s gate down when `DAUGHTER_EN` is high |
+| `Q7` | 2N7002 (N-channel, SOT-23) | Pulls `PWM_DRV_IN` to GND when the gate is off, so `U16`'s emitter cannot back-power `U23` |
+| `R42` | 100 kΩ | Pull-up from `Q5`'s gate to `+12V`: the default is off |
+| `R43` | 10 kΩ | Pull-down on `DAUGHTER_EN`, so an unplugged ribbon reads low (§5.2) |
+| `C33` | 1 µF | On `U23_VDD`, not `+12V`: the MCP1407's gate pulses need local charge |
+
+```text
++12V ──► Q5 (S→D) ──► U23_VDD ──► U23 ──► PWM_GATE ──► Q4 ──► field
+         │  gate                                    │
+         ├── R42 100k ──► +12V        D21 TVS ──► GND
+         ├── Q6 drain
+         └── Q7 gate
+DAUGHTER_EN ──► Q6 gate (R43 10k to GND)
+PWM_DRV_IN  ──► Q7 drain
+```
+
+### 5.2 What each state does
+
+| `DAUGHTER_EN` | `Q6` | `P_GATE` | `Q5` | `Q7` | `U23_VDD` | Field |
+| --- | --- | --- | --- | --- | --- | --- |
+| Low (hung ESP, tripped watchdog, unplugged ribbon) | off | `+12V` via `R42` | **off** | **on** (grounds `PWM_DRV_IN`) | dead | **off** |
+| High (healthy ESP, watchdog alive) | on | ~0 V | on | off | live | follows PWM |
+
+An unplugged ribbon leaves `DAUGHTER_EN` floating; `R43` holds it low, so the field is off.
+
+### 5.3 Gate-source TVS
+
+`D21` (P6SMB16CA, bidirectional, SMB) sits across `Q4.1`/`Q4.3` on `PWM_GATE`. `PWM_GATE` crosses ~12 mm from the driver to the gate; a FET gate is a small capacitor and a long trace rings without a clamp. The TVS is bidirectional because `PWM_GATE` swings 0-12 V and the clamp must not conduct in normal operation.
 
 ## 6. Failure table
 
