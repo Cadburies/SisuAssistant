@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.3,
+          "drill": 0.0,
           "height": 0.6,
-          "width": 0.6
+          "width": 0.3
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -255,7 +255,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "2.0"
     },
     "layer_pairs": [
       {
@@ -1351,13 +1351,41 @@
         "uuid": "b64a79a8-4f4a-4acb-9115-e844dceb0e9d"
       }
     ],
-    "used_designators": "D17,C10,C41,CN4",
+    "used_designators": "R72-73,C10,C21,JP4,U5,CN1",
     "variants": []
   },
   "sheets": [
     [
       "b64a79a8-4f4a-4acb-9115-e844dceb0e9d",
       "motherboard"
+    ],
+    [
+      "d7601768-1562-58e8-9ba0-8b41cbcb0e28",
+      "power"
+    ],
+    [
+      "72a8cc01-0702-50b4-adf8-57eedf7ab581",
+      "rail_3v3"
+    ],
+    [
+      "b6adc94f-a623-5457-b5e4-8d452e4c10b9",
+      "esp32"
+    ],
+    [
+      "079f58ca-50c5-5a4e-a888-4278718c8eb8",
+      "can"
+    ],
+    [
+      "1dc6dbc5-87e8-5bda-9134-e457e732b966",
+      "battery_monitor"
+    ],
+    [
+      "486e5b4a-aea4-5673-80b8-cb80e6ccae9f",
+      "io"
+    ],
+    [
+      "cd1c6573-dab8-59a6-af4a-e47e84a0a417",
+      "daughter"
     ]
   ],
   "text_variables": {},

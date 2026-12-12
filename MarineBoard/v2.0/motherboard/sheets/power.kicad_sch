@@ -2101,6 +2101,12 @@
 		(uuid "267eb22c-b356-4767-82c5-0ad72b79148d")
 	)
 	(junction
+		(at 181.61 138.43)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "27888bfb-df98-41be-947d-5c79e9664e15")
+	)
+	(junction
 		(at 82.55 130.81)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2201,6 +2207,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ad7e4a83-efaa-4802-a852-67c94c93e6a8")
+	)
+	(junction
+		(at 269.24 118.11)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b3cc47ed-8a91-45a8-9f29-2527c7c06bd2")
 	)
 	(junction
 		(at 208.28 138.43)
@@ -2391,6 +2403,16 @@
 			(type default)
 		)
 		(uuid "129ef578-e803-4c12-8dbf-0c7f44a8f795")
+	)
+	(wire
+		(pts
+			(xy 269.24 118.11) (xy 270.51 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14502171-d2dd-4d5a-b946-42c2f906c776")
 	)
 	(wire
 		(pts
@@ -2594,7 +2616,7 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 138.43) (xy 186.69 138.43)
+			(xy 153.67 138.43) (xy 181.61 138.43)
 		)
 		(stroke
 			(width 0)
@@ -2654,7 +2676,7 @@
 	)
 	(wire
 		(pts
-			(xy 267.97 118.11) (xy 270.51 118.11)
+			(xy 267.97 118.11) (xy 269.24 118.11)
 		)
 		(stroke
 			(width 0)
@@ -2971,6 +2993,16 @@
 			(type default)
 		)
 		(uuid "a75825f0-1bee-4708-b0ab-a054e9676ae8")
+	)
+	(wire
+		(pts
+			(xy 181.61 138.43) (xy 186.69 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac6960dd-16ea-40f9-bb2f-32e26713447d")
 	)
 	(wire
 		(pts
@@ -3382,30 +3414,6 @@
 		)
 		(uuid "5fecdb2e-d298-58a0-9344-0c2981021774")
 	)
-	(global_label "+12V"
-		(shape bidirectional)
-		(at 129.54 176.53 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6d1a2197-f1c5-5b48-9e02-bd23c0708c73")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 129.54 167.7435 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(label "U3_BOOT"
 		(at 186.69 107.95 90)
 		(effects
@@ -3435,30 +3443,6 @@
 			(justify right bottom)
 		)
 		(uuid "b41d9dbc-c2b2-5737-ac5a-a1e4e3f43bd1")
-	)
-	(global_label "+12V"
-		(shape bidirectional)
-		(at 168.91 74.93 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "bf0be484-4b8c-550e-a5ba-737654629ada")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 168.91 83.7165 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 	)
 	(label "VIN_FILT"
 		(at 102.87 106.68 90)
@@ -3535,6 +3519,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "+12V"
+		(shape bidirectional)
+		(at 129.54 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6d1a2197-f1c5-5b48-9e02-bd23c0708c73")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 129.54 167.7435 270)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -3731,84 +3739,6 @@
 			(project "motherboard"
 				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
 					(reference "R10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 24.13 110.49 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0f10848a-8424-544d-8c96-d2930811a255")
-		(property "Reference" "CN1"
-			(at 24.638 113.792 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MKDSN 1,5/ 2-5,08"
-			(at 20.828 109.982 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LCSC:CONN-TH_2P-P5.08_1729128"
-			(at 24.13 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 24.13 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 24.13 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "59c3db4a-2051-5a92-8fed-14156dfeaf37")
-		)
-		(pin "2"
-			(uuid "ce9ee71a-14e0-56d6-aa98-fe7d6fe0c48f")
-		)
-		(instances
-			(project "motherboard"
-				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
-					(reference "CN1")
 					(unit 1)
 				)
 			)
@@ -4627,7 +4557,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LCSC:IND-SMD_L12.5-W12.5_B82477P4XX"
+		(property "Footprint" "LCSC:IND-SMD_L10.2-W10.0"
 			(at 93.98 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -5147,6 +5077,85 @@
 			(project "motherboard"
 				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
 					(reference "D7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 24.13 107.95 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5a4fd74d-bd1b-474b-a0d2-2b7da7ace6d4")
+		(property "Reference" "U5"
+			(at 23.876 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DB125-3.5-2P"
+			(at 21.082 115.062 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LCSC:CONN-TH_2P-P3.50_L7.4-W7.0"
+			(at 24.13 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24.13 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 24.13 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "41fe5053-6b5d-41c7-802c-0116cb712093")
+		)
+		(pin "2"
+			(uuid "38fcd34e-ec1c-4a06-b3a6-f6bcd41711f6")
+		)
+		(instances
+			(project "motherboard"
+				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
+					(reference "U5")
 					(unit 1)
 				)
 			)

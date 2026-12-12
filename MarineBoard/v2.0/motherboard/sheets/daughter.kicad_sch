@@ -6398,7 +6398,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x10_P2.54mm_Horizontal"
 			(at 236.22 195.58 0)
 			(hide yes)
 			(show_name no)
