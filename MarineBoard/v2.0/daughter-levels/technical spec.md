@@ -1,0 +1,103 @@
+# Sisu levels daughter board
+
+**Rev 0.2 · 2026-12-12 · issue [#273](https://github.com/Cadburies/SisuAssistant/issues/273)**
+
+The board that carries Sisu's 4–20 mA tank loops. It replaces the loop circuitry on v1.9 `U18`/`U19` and adds the per-loop protection that [#237](https://github.com/Cadburies/SisuAssistant/issues/237) found missing.
+
+Project: [`daughter-levels.kicad_sch`](daughter-levels.kicad_sch). Interface: [`../daughter-interface.md`](../daughter-interface.md).
+
+## 1. What it does
+
+Two 4–20 mA loops, each measured by an INA226 across a 3.9 Ω shunt. The same two addresses as v1.9, so `homeassistant/esphome/waterlevels.yaml` keeps its sensors unchanged.
+
+| Channel | Monitor | I²C | v1.9 part |
+| --- | --- | --- | --- |
+| LVL1 | U18 | **0x41** (A1 = GND, A0 = 3V3) | U18 |
+| LVL2 | U19 | **0x45** (A1 = 3V3, A0 = 3V3) | U19 |
+
+Addresses are set by `A1`/`A0` straps, not by a config file. They sit inside the contract's `0x41`–`0x4F` daughter range ([`../daughter-interface.md`](../daughter-interface.md) §8).
+
+## 2. Channel circuit
+
+One channel, left to right:
+
+```text
+LVL1 terminal (U5)
+  │
+  ├─ F5  100 mA PPTC, 1206                         #237 short protection
+  ├─ D23 SS14 Schottky                             #237 reverse protection
+  ├─ D25 SMBJ18A TVS to GND                        #237 transient clamp
+  ├─ R35 10 Ω 0805                                 inrush limit
+  ├─ L9  BLM21PG331 ferrite                        noise, and the VS filter pair with C31
+  ├─ R38 3.9 Ω 0805 shunt  ──┬── U18 Vin+ (10)
+  │                          └── U18 Vin- (9)
+  │        L9.2 ── C31 0.1 µF ── U18 VS (6)        supply for the current-sense amplifier
+  └─ loop return to GND
+
+D18 ESD5Z3.3 clamps the field side. C38 0.1 µF across the loop.
+```
+
+`D18`/`D19` keep their v1.9 position on the shunt node.
+
+## 3. Why the protection exists (#237)
+
+The v1.9 loops had no current limit and no reverse protection. A shorted or reverse-wired loop drew about **0.86 A** through `R35`'s 10 Ω 0805 — roughly **7.4 W** in a part rated far below that — and `F1` at 2 A never cleared. `D18`/`D19` conducted under the same fault.
+
+At 20 mA the loop current is 200 mA²·10 Ω = **40 mW** in R35 and 780 µW in the shunt, so normal operation is well inside every part's rating.
+
+| Fault | Before | Now |
+| --- | --- | --- |
+| Loop shorted to GND | 0.86 A, 7.4 W in R35, F1 never clears | F5 trips at ~100 mA; R35 sees ≤ 0.1 W |
+| Loop wired in reverse | D18 conducts, 0.86 A | D23 blocks; F5 never trips |
+| Transient on the field wiring | D18 clamps at 3.3 V only | D25 clamps at 18 V before D18 or U18 see it |
+
+**The PPTC is the fitted part.** `Device:Polyfuse` with a 1206 land, 100 mA hold. A 250 mA MINI blade was considered and rejected: the `XF-506P` holder already on the board is a blade fuse holder, not a resettable device, and a one-time fuse that must be physically replaced is the wrong choice inside an enclosure for a sensor loop.
+
+## 4. INA226 range
+
+The part's full scale is ±81.92 mV across the shunt.
+
+- 4 mA → 15.6 mV, 20 mA → 78 mV. Both inside range, with 20 mA at 95 % of full scale.
+- Resolution at the default 1.25 mV LSB: about 0.32 mA, roughly 0.02 mA of loop current per count after the 3.9 Ω.
+- Sensor compliance: the loop supply is the daughter's own fused 12 V terminal, so a transmitter needing 12 V plus 3.9 Ω × 20 mA = 78 mV of drop still has headroom. **Confirm per transmitter before layout.**
+
+## 5. Safe state
+
+The daughter has **inputs only**. `DAUGHTER_EN` low changes nothing: no output, no relay, no pump. A tripped watchdog on the motherboard therefore cannot move water.
+
+The one consequence to state plainly: with `DAUGHTER_EN` low the tank reading stops updating. Firmware must treat a stale level as *unknown*, never as *full* or *empty* — a stale-full reading would stop a fill that should continue.
+
+## 6. Failure table
+
+| Failure | Result | Why it is safe |
+| --- | --- | --- |
+| Dead ESP | No I²C traffic; the INA226 keep their last conversion | Inputs only; no output is gated by this board |
+| Hung ESP | Same | Same |
+| Daughter unplugged | The motherboard loses 0x41 and 0x45 | Firmware sees the sensors vanish and must alarm, not assume a level |
+| I²C stuck (SDA held low) | No readings from either channel; the shared bus also loses the motherboard INA226 at 0x40 | The bus is one wire; pulling it low takes the whole bus down. The motherboard's pull-ups and ESD are per [`../daughter-interface.md`](../daughter-interface.md) §5 |
+| Loop shorted | F5 trips | §3 |
+| Loop reversed | D23 blocks | §3 |
+| Sensor open circuit | 0 mA, INA226 reads ~0 | Reads as an empty/absent loop, not full |
+
+## 7. Fitted options and open items
+
+| Item | State |
+| --- | --- |
+| Up to four channels | The project carries two, matching v1.9. Two more INA226 at 0x42/0x43 would need their own shunts and terminals, and [daughter-interface.md](../daughter-interface.md) §8 leaves the range reserved for them |
+| Resistive-sender front end (240–33 Ω, 0–190 Ω) | **Not fitted.** Which senders Sisu has is a vessel survey item; a resistive sender needs a different front end, not a jumper |
+| Fuel sender type and range | **Survey item, open** |
+
+## 8. ERC
+
+`kicad-cli sch erc --severity-all` reports **0 errors, 32 warnings**:
+
+| Tag | Count | Why |
+| --- | --- | --- |
+| `lib_symbol_issues` | 12 | The v1.9 cache symbols carry no `Library:` prefix. Prefixing them makes KiCad 10 refuse the file |
+| `lib_symbol_mismatch` | 2 | `INA226` differs from the copy in the `Sensor_Energy` library |
+| `pin_to_pin` | 18 | Passive and passive-type pins on one net. Informational for a resistor/capacitor network |
+
+## 9. Verification
+
+- Netlist connectivity of the v1.9 loop parts is **identical** to `MarineBoard/v1.9/MarineBoard.kicad_sch`, with `R35`/`R36` now behind the protection chain.
+- Both INA226 addresses checked against `homeassistant/esphome/waterlevels.yaml` lines 85 and 120.

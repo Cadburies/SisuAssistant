@@ -147,6 +147,12 @@ for sch in $erc_roots; do
   case "$sch" in
     (*/daughter-alternator.kicad_sch)
       ERC_EXPECT='lib_symbol_issues=17 isolated_pin_label=4' ;;
+    # The levels daughter is lifted from the v1.9 cache for the same reason: the
+    # vendor symbols have no "Library:" prefix, and the two INA226 differ from
+    # the copy in the Sensor_Energy library. Both are library-hygiene tags, not
+    # connectivity findings, and both are documented in that board's spec §8.
+    (*/daughter-levels.kicad_sch)
+      ERC_EXPECT='lib_symbol_issues=12 lib_symbol_mismatch=2' ;;
     (*) ERC_EXPECT='' ;;
   esac
   cli="${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}"
