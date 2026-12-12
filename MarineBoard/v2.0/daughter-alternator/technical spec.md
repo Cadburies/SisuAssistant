@@ -24,22 +24,26 @@ The field current enters and leaves on `CN2` and never crosses `J1`.
 Every connection below is from `kicad-cli sch export netlist` on this sheet.
 
 ```text
-ESP32 GPIO38 (J1.9) ── R29 1K ── U16 LED ── +12V BAT
-                                  │
-                                  └─ R32 10K to GND ── R50 120 ── U23.2 (MCP1407 in)
-                                                                     │
-                                              U23.7/6 out ───────────┤
-                                                                     ▼
-                                    PWM_GATE ── R40 10K to GND ── Q4 gate (BUK762R4-60E)
-                                                                     │
-                        +12V BAT ── CN2.1 ── D8.2 (VS-43CTQ100S, common cathode) │
-                                    F3 10A ── CN2.2 ── PWM ── U23.1/8 (+12V, bypassed C33 1uF) │
-                                                                     ▼
-                                                              Q4 drain/ source ── PWM_DRIVE
-                                                     R31 100 + C36 0.1uF snubber to GND
+PWM1_GPIO (J1.9) ── R29 1K ── U16.1 (LED anode)
+                               U16.2 (LED cathode) ── GND
+
++12V BAT ── U16.4 (collector) ── U16.3 (emitter) ── PWM_OPTO_OUT
+                                                      │
+                                    R32 10K to GND ───┴── R50 120 ── U23.2 (MCP1407 input)
+
++12V ── U23.1/8 (bypassed by C33 1uF to GND)
+U23.6/7 (output) ── PWM_GATE ── R40 10K to GND ── Q4 gate (BUK762R4-60E)
+
++12V BAT ── CN2.1 ── D8.2 (freewheel, common cathode)
+            F3 10A ── CN2.2 ── PWM ── Q4 drain/source ── PWM_DRIVE to the field
+                                    R31 100 + C36 0.1uF snubber to GND
 ```
 
+The opto's **LED** is driven from `J1.9` through `R29` with its cathode on GND; the **transistor** side sits across `+12V BAT`, so a shorted output pulls `R32`/`R50` high — the #238 failure in §6.
+
 RPM: `C39` 1.2 µF 100 V couples the field pulse into `R16` 10 kΩ 1 W and `R46` 47 kΩ 1 W, `D20` clamps, `R47` 2.2 kΩ feeds `U21`, and `U22` squares the result. `R48` 47 kΩ holds the Schmitt input low when the opto is off.
+
+**But `C39.1` (`RPM`) reaches nothing** (§7), so as drawn no field pulse ever arrives: the whole chain after `C39` is idle. The input tap that fed this on v1.9 is not on this sheet.
 
 ## 3. Field side: #238, #245, #230
 
@@ -108,9 +112,11 @@ Nor is the board powered: `J1.1` (`+3V3`) and the connector's `GND` pins reach n
 
 ## 8. Connector (J1)
 
-Per [`daughter-interface.md`](../daughter-interface.md) §2. Wired: `GPIO38` (J1.9), `GPIO4` (J1.10), `GPIO8` (J1.11), `GPIO7` (J1.12).
+Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a net on this sheet: `GPIO38` (J1.9, to `R29`), `GPIO4` (J1.10), `GPIO8` (J1.11), `GPIO7` (J1.12, to `U22.4`).
 
-`GPIO38`, `GPIO4` and `GPIO8` keep their v1.9 roles, so `marine_alternator.yaml` keeps its pins. `GPIO7` is the field gate monitor from #238 and is not yet wired.
+**Only two of those go anywhere useful.** `J1.9` drives the opto LED. `J1.12` reaches `U22.4` (`RPM_SENSE`), the Schmitt output side. `J1.10` (`RPM_GPIO`) and `J1.11` (`ENBL_GPIO`) each touch nothing else — they are single-member nets (§7), so the ESP32 sees no RPM and no ENBL.
+
+`GPIO38`, `GPIO4` and `GPIO8` are the pin numbers `marine_alternator.yaml` uses, and the connector preserves them. That keeps the firmware's pin assignments valid; it does not make the inputs work, which §7 covers. `GPIO7` is the #238 field gate monitor and is not wired at all.
 
 **The contract's power and I²C pins are not connected on this board.** `J1.1` (`+3V3`), the `GND` pins (3, 4, 7, 20), `SDA` (5), `SCL` (6) and `DAUGHTER_EN` (8) reach nothing. The sheet's `+3.3V` and `GND` nets exist internally but do not touch the connector.
 
@@ -133,7 +139,7 @@ This board has no I²C device — no INA226, no EEPROM — so `SDA`/`SCL` genuin
 
 ## 11. Verification
 
-- Netlist connectivity of the 16 alternator net groups is identical to `MarineBoard/v1.9/MarineBoard.kicad_sch`.
+- The 16 alternator net groups match `MarineBoard/v1.9/MarineBoard.kicad_sch` part for part. **That is a comparison of grouped pins, not a claim that the board is complete**: four of those groups are single-pin nets here (§7) because `D12`/`R22` and the RPM field tap stayed on the motherboard.
 - Rails separate: `+12V BAT` = `CN2.1`, `D8.2`, `U16.4`; `PWM` = `CN2.2`, `F3.1`; `GND` = 16 pins.
 - `U23.3` is a no-connect, as on v1.9.
 
