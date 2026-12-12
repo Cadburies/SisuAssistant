@@ -13091,10 +13091,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "e7e45c51-3075-4ffc-8f25-bbc72df27410")
+			(uuid "d8717faf-8063-49f5-8896-0ddd001ef39e")
 		)
 		(pin "2"
-			(uuid "fe43959e-580c-4c94-8bfe-8e3fbb1146ed")
+			(uuid "ce2b526e-079a-461d-b325-c7250d44cf1e")
 		)
 		(instances
 			(project "daughter-alternator"
