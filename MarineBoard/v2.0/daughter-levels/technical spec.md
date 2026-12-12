@@ -63,8 +63,8 @@ The part's full scale is ±81.92 mV across the shunt.
 
 - 4 mA → 15.6 mV, 20 mA → 78 mV. Both inside range, with 20 mA at 95 % of full scale.
 - Resolution at the default 1.25 mV LSB: about 0.32 mA, roughly 0.02 mA of loop current per count after the 3.9 Ω.
-- Sensor compliance: `U5.1`/`U6.2` sit on the motherboard's `+12V` rail. A transmitter needing 12 V plus 3.9 Ω × 20 mA = 78 mV of drop still has headroom. **Confirm per transmitter before layout.**
-- **The 12 V feed itself is not fused on this board.** `F5`/`F6` protect each loop *downstream* of its terminal, so a fault before them is cleared by the motherboard's fuse, not here. Whether the supply should carry its own inlet fuse is open under #237.
+- Sensor compliance: a transmitter needing 12 V plus 3.9 Ω × 20 mA = 78 mV of drop still has headroom. **Confirm per transmitter before layout.**
+- **The 12 V feed is the daughter's own inlet, not the connector.** [`daughter-interface.md`](../daughter-interface.md) §4 puts 12 V *off* the ribbon, so a board that runs a load brings its own fused terminal: `CN5` (2-way 3.5 mm) → `F7` (1 A) → `+12V`, which feeds `U5.1`, `U6.2`, `U18.8` and `U19.8`. Without it `+12V` had four pins and no source. `CN5.2` returns on `GND`, which meets the motherboard only at the connector's GND pins.
 
 ## 5. Safe state
 
@@ -109,11 +109,11 @@ Everything else on J1 is a deliberate no-connect: this board has no outputs, no 
 
 ## 9. ERC
 
-`kicad-cli sch erc --severity-all` reports **0 errors, 14 warnings**:
+`kicad-cli sch erc --severity-all` reports **0 errors, 15 warnings**:
 
 | Tag | Count | Why |
 | --- | --- | --- |
-| `lib_symbol_issues` | 12 | The v1.9 cache symbols carry no `Library:` prefix. Prefixing them makes KiCad 10 refuse the file |
+| `lib_symbol_issues` | 13 | The v1.9 cache symbols carry no `Library:` prefix. Prefixing them makes KiCad 10 refuse the file |
 | `lib_symbol_mismatch` | 2 | `INA226` differs from the copy in the `Sensor_Energy` library |
 
 Both are library hygiene, not connectivity. `scripts/verify.sh` baselines exactly these two tags for this project and leaves every other board at 0 errors / 0 warnings.
@@ -122,4 +122,5 @@ Both are library hygiene, not connectivity. `scripts/verify.sh` baselines exactl
 
 - The loop chain matches the v1.9 netlist part for part; `R35`/`R36` now sit behind the protection, so `U5.2`/`U6.1` reach the shunt through `F5`/`D23` rather than directly.
 - J1 shares `SDA`/`SCL` with both INA226s and carries `+3V3` and `GND` in the exported netlist.
+- `+12V` reaches the loops only through the board's own inlet (`CN5.1` -> `F7` -> `+12V`), so the net has a source and no connector pin.
 - Both INA226 addresses checked against `homeassistant/esphome/waterlevels.yaml` lines 85 and 120.
