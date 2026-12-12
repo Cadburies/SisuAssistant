@@ -55,6 +55,8 @@ Issue 272 asks for these three to be resolved *on this board* and named in the s
 | [#245](https://github.com/Cadburies/SisuAssistant/issues/245) | `CN2` connector and `F3` margin at 10 A, derated at 65 °C | **Not verified.** `CN2` is `MKDSN 1,5/2-5,08` and `F3` is 10 A. The terminal's 65 °C derating has not been checked against 10 A |
 | [#230](https://github.com/Cadburies/SisuAssistant/issues/230) | `R22` (1 kΩ 0402, ENBL LED series) runs 2–3× its rating on 12 V | **Not resolved.** `R22` is not on this board; the ENBL LED input had `R22` and `D12` on the motherboard. `U14.1` currently reaches nothing (§7) |
 
+The same 1 kΩ / 0402 shape on **this** board is `R29`, and it is not the same problem: it sits on a 3.3 V GPIO, not 12 V. At `Vf` ≈ 1.2 V the LED current is (3.3 − 1.2) / 1 kΩ = **2.1 mA**, dissipating **4.4 mW** in `R29` — about 7 % of a 0402's 62.5 mW. `R22` failed because 12 V was across it; `R29` never sees 12 V, so it needs no change.
+
 This is the honest position: **none of the three is closed by this revision.** Writing them up as done would put a safety-critical board in front of a fabricator with known open hazards. They close by adding parts to this sheet, which is the next change on this issue.
 
 ## 4. Thermal: Q4 and D8 at rated field current
@@ -67,6 +69,8 @@ Not measured. What the parts are, and what the calculation must show before layo
 | `D8` VS-43CTQ100S | D2PAK, common cathode | `Vf` ~0.5 V per leg at rated current; the freewheel diode carries the field current during PWM off-time |
 
 Both need the winding current and duty cycle from the alternator being driven, and a copper area on the layout before the junction temperature means anything. **This section is a placeholder, not a thermal sign-off.**
+
+The field current is **not** the 250 A hard ceiling. [`ALTERNATOR_LIMITS.md`](../../../homeassistant/docs/ALTERNATOR_LIMITS.md) gives the machine's *output* current (150 A per alt nominal, 250 A hard cut); the rotor field is a different, much smaller quantity that no document in this repo records. It comes from the alternator's own spec sheet or from measuring `CN2` with the engine running, which is a vessel task. Writing a junction temperature before that exists would be invention.
 
 ## 5. `DAUGHTER_EN`
 
@@ -116,7 +120,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a n
 
 **Only two of those go anywhere useful.** `J1.9` drives the opto LED. `J1.12` reaches `U22.4` (`RPM_SENSE`), the Schmitt output side. `J1.10` (`RPM_GPIO`) and `J1.11` (`ENBL_GPIO`) each touch nothing else — they are single-member nets (§7), so the ESP32 sees no RPM and no ENBL.
 
-`GPIO38`, `GPIO4` and `GPIO8` are the pin numbers `marine_alternator.yaml` uses, and the connector preserves them. That keeps the firmware's pin assignments valid; it does not make the inputs work, which §7 covers. `GPIO7` is the #238 field gate monitor and is not wired at all.
+`GPIO38`, `GPIO4` and `GPIO8` are the pin numbers `marine_alternator.yaml` uses, and the connector preserves those **numbers** on the header. That keeps the firmware's pin assignments syntactically valid; it does not make the inputs work, which §7 covers. `GPIO7` (J1.12) is not the #238 field gate monitor as the v1.9 notes proposed — it carries `RPM_SENSE` into `U22.4` instead, and the gate monitor is not fitted at all.
 
 **The contract's power and I²C pins are not connected on this board.** `J1.1` (`+3V3`), the `GND` pins (3, 4, 7, 20), `SDA` (5), `SCL` (6) and `DAUGHTER_EN` (8) reach nothing. The sheet's `+3.3V` and `GND` nets exist internally but do not touch the connector.
 
