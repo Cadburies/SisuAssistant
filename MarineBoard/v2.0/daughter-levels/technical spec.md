@@ -63,7 +63,8 @@ The part's full scale is ±81.92 mV across the shunt.
 
 - 4 mA → 15.6 mV, 20 mA → 78 mV. Both inside range, with 20 mA at 95 % of full scale.
 - Resolution at the default 1.25 mV LSB: about 0.32 mA, roughly 0.02 mA of loop current per count after the 3.9 Ω.
-- Sensor compliance: the loop supply is the daughter's own fused 12 V terminal, so a transmitter needing 12 V plus 3.9 Ω × 20 mA = 78 mV of drop still has headroom. **Confirm per transmitter before layout.**
+- Sensor compliance: `U5.1`/`U6.2` sit on the motherboard's `+12V` rail. A transmitter needing 12 V plus 3.9 Ω × 20 mA = 78 mV of drop still has headroom. **Confirm per transmitter before layout.**
+- **The 12 V feed itself is not fused on this board.** `F5`/`F6` protect each loop *downstream* of its terminal, so a fault before them is cleared by the motherboard's fuse, not here. Whether the supply should carry its own inlet fuse is open under #237.
 
 ## 5. Safe state
 
