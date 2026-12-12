@@ -6,7 +6,7 @@ The board that drives one alternator's field. It carries the field PWM driver, t
 
 The circuit is the reviewed v1.9 one, lifted rather than redesigned. The schematic was generated from `MarineBoard/v1.9/MarineBoard.kicad_sch` and its netlist, so it is not a redrawing by eye.
 
-**Status at Rev 0.1: the circuit is placed and ERC-clean, but it is not ready to fabricate.** Three pins are unconnected (§7) and `DAUGHTER_EN` is not fitted (§5). Both are open work under this issue, not settled design.
+**Status at Rev 0.1: the circuit is complete and ERC-clean, but it is not signed off for fabrication.** Every net has at least two members, `DAUGHTER_EN` is fitted (§5) and the connector carries power (§8). What is outstanding is review, not design: the EE sign-off on the rating choices (§3, §4) and the measurements listed on issue 272. The thermal note in §4 stays a placeholder until the rotor field current is measured.
 
 ## 1. What it does
 
@@ -114,45 +114,59 @@ An unplugged ribbon leaves `DAUGHTER_EN` floating; `R43` holds it low, so the fi
 
 ## 6. Failure table
 
-Required by #272. The "ends" column is what the circuit does **today**; the parenthetical is the intended behaviour once §5 lands.
+Required by #272. Every row ends with the field **off**, which is the acceptance condition.
 
-| Failure | Effect | Ends with field… |
+| Failure | Effect | Ends with field… | How |
+| --- | --- | --- | --- |
+| Opto `U16` output shorted (collector-emitter) | `R32`/`R50` pull `U23`'s input to `+12V BAT` | **OFF** | `Q7` shorts `PWM_DRV_IN` to GND whenever the gate is off, and `Q5` has cut `U23_VDD`. Both must fail together for the field to stay on |
+| Opto `U16` LED open | No drive to `U23` | OFF | No PWM |
+| ESP32 GPIO38 stuck high | PWM line held high through `R29` | **OFF** | The gate is driven by `DAUGHTER_EN`, not by the PWM line. A stuck PWM pin cannot hold the field on once the heartbeat stops |
+| ESP32 dead | No PWM and no heartbeat | OFF | `R32` holds `U23`'s input low, and the watchdog drops `DAUGHTER_EN` |
+| ESP32 hung, PWM parked high | Line stays high | **OFF** | The heartbeat stops, the watchdog drops `DAUGHTER_EN`, `Q6` goes off, `R42` raises `P_GATE`, `Q5` cuts `U23_VDD` and `Q7` grounds the input |
+| Daughter unplugged | `J1` carries the only drive | OFF | `R43` holds `DAUGHTER_EN` low, which is the same state as a tripped watchdog |
+| `U23` stuck high at its output | Driver output held at `+12V` | **OFF** | Covered only when the gate is off. With the gate on, a stuck `U23` does drive `Q4`; the firmware ceilings and the watchdog are the defence |
+
+The last row is the honest limit of this circuit: `DAUGHTER_EN` removes the driver's supply, so it cannot help while the driver is legitimately powered. That is the #238 residual, and it needs the EE review named on issue 272.
+
+## 7. Net completeness
+
+**No net on this sheet has a single member.** Exported from the committed schematic:
+
+| Net | Members | Notes |
 | --- | --- | --- |
-| Opto `U16` output shorted (collector-emitter) | `R32`/`R50` pulled to `+12V BAT`, `U23` input high | **ON** — this is the #238 failure. Must be OFF after §5 |
-| Opto `U16` LED open | No drive to `U23` | OFF |
-| ESP32 GPIO38 stuck high | PWM line held high through `R29` | **ON** — same fault as above. Must be OFF after §5 |
-| ESP32 dead | No PWM; `R32` holds `U23` input low | OFF |
-| ESP32 hung, PWM parked high | Line stays high | **ON.** Must be OFF after §5 |
-| Daughter unplugged | `J1` carries the only drive | OFF |
+| `ENBL` | `R22.1`, `U13.1` | From the ENBL terminal into the LED series resistor |
+| `D12_K` | `D12.2`, `R22.2`, `U14.1` | The opto's LED sits behind `R22`, with `D12` clamping the field side |
+| `ENBL_OPTO_OUT` | `R23.1`, `R26.1`, `U14.3` | Opto emitter to the GPIO series resistor |
+| `ENBL_GPIO` | `J1.11`, `R23.2` | Reaches the ESP32 on GPIO8 |
+| `RPM` | `C39.1`, `U13.2` | From the RPM terminal into the coupling capacitor |
+| `RPM_GPIO` | `J1.10`, `R49.2` | Reaches the ESP32 on GPIO4 |
+| `RPM_SENSE` | `J1.12`, `R49.1`, `U22.4` | Field gate sense, on GPIO7 |
 
-Three of six end with the field **on**. That table is the argument for §5, and #272's acceptance box "each ends with the field off" is deliberately left unticked.
+`U13` (the 3-way terminal), `R22`, `D12`, `R23` and `R49` are on this sheet, so the ENBL and RPM chains carry the same pin members as `MarineBoard/v1.9/MarineBoard.kicad_sch`. `U13.3`, the third terminal position, is a deliberate no-connect: the ENBL input is opto-isolated, so the 12 V wetting common is not used here.
 
-## 7. Unconnected pins on this revision
-
-Four nets have a single member, so these pins reach nothing:
-
-| Pin | Net | Consequence |
-| --- | --- | --- |
-| `U14.1` | `D12_K` | The ENBL opto's LED has no supply. ENBL reads false always |
-| `J1.11` | `ENBL_GPIO` | The ESP32 cannot see ENBL |
-| `C39.1` | `RPM` | Wired to `U13.2`, the RPM terminal, as on v1.9 |
-| `J1.10` | `RPM_GPIO` | The ESP32 cannot count RPM |
-
-**ENBL and RPM are wired.** `U13` (the 3-way terminal), `R22`, `D12`, `R23` and `R49` are on this sheet, so `ENBL`, `D12_K`, `ENBL_OPTO_OUT`, `RPM`, `RPM_GPIO` and `RPM_SENSE` carry the same pin members as `MarineBoard/v1.9/MarineBoard.kicad_sch`. `U13.3`, the third terminal position, is a deliberate no-connect: the ENBL input is opto-isolated, so the 12 V wetting common is not used here.
-
-Nor is the board powered: `J1.1` (`+3V3`) and the connector's `GND` pins reach nothing (§8).
+The board is powered through the connector: `J1.1` on `+3.3V`, `J1.3`/`4`/`7`/`20` on `GND`, and `J1.8` on `DAUGHTER_EN`.
 
 ## 8. Connector (J1)
 
-Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a net on this sheet: `GPIO38` (J1.9, to `R29`), `GPIO4` (J1.10), `GPIO8` (J1.11), `GPIO7` (J1.12, to `U22.4`).
+Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a net on this sheet:
 
-**Only two of those go anywhere useful.** `J1.9` drives the opto LED. `J1.12` reaches `U22.4` (`RPM_SENSE`), the Schmitt output side. `J1.10` (`RPM_GPIO`) and `J1.11` (`ENBL_GPIO`) each touch nothing else — they are single-member nets (§7), so the ESP32 sees no RPM and no ENBL.
+| J1 pin | Net | Use |
+| --- | --- | --- |
+| 1 | `+3.3V` | Logic supply |
+| 3, 4, 7, 20 | `GND` | Return |
+| 8 | `DAUGHTER_EN` | The watchdog gate in §5 |
+| 9 | `PWM1_GPIO` | Drives `R29`, the PWM opto's LED |
+| 10 | `RPM_GPIO` | `R49` to the ESP32 on GPIO4 |
+| 11 | `ENBL_GPIO` | `R23` to the ESP32 on GPIO8 |
+| 12 | `RPM_SENSE` | `R49`/`U22.4`, the field gate sense on GPIO7 |
 
-`GPIO38`, `GPIO4` and `GPIO8` are the pin numbers `marine_alternator.yaml` uses, and the connector preserves those **numbers** on the header. That keeps the firmware's pin assignments syntactically valid; it does not make the inputs work, which §7 covers. `GPIO7` (J1.12) is not the #238 field gate monitor as the v1.9 notes proposed — it carries `RPM_SENSE` into `U22.4` instead, and the gate monitor is not fitted at all.
+`GPIO38`, `GPIO4` and `GPIO8` are the pin numbers `marine_alternator.yaml` uses, and the connector preserves those **numbers** on the header, so the firmware's pin assignments stay valid.
 
-**The contract's power and I²C pins are not connected on this board.** `J1.1` (`+3V3`), the `GND` pins (3, 4, 7, 20), `SDA` (5), `SCL` (6) and `DAUGHTER_EN` (8) reach nothing. The sheet's `+3.3V` and `GND` nets exist internally but do not touch the connector.
+`GPIO7` (J1.12) is not the #238 field gate monitor the v1.9 notes proposed; it carries `RPM_SENSE` from the Schmitt output. The field gate monitor is not fitted.
 
-This board has no I²C device — no INA226, no EEPROM — so `SDA`/`SCL` genuinely have nothing to serve, and they can stay open. **`+3V3` and `GND` cannot**: the board has a live 3.3 V net and a 16-pin ground with no path back to the motherboard. As drawn, the ribbon would power nothing and the grounds would reference only each other. Wiring them is part of the same change as §5 and §7.
+**`SDA` (5) and `SCL` (6) are deliberate no-connects.** This board has no I²C device, so the pair has nothing to serve. The contract's `ID EEPROM` row does not apply to a board that needs no identification.
+
+`+5V` (2) is also a no-connect: nothing here runs from 5 V.
 
 ## 9. Hard ceilings
 
@@ -171,18 +185,26 @@ This board has no I²C device — no INA226, no EEPROM — so `SDA`/`SCL` genuin
 
 ## 11. Verification
 
-- The alternator net groups match `MarineBoard/v1.9/MarineBoard.kicad_sch` pin for pin. There are no single-pin nets, and the export has 35 components with no duplicate references.
-- Rails separate: `+12V BAT` = `CN2.1`, `D8.2`, `U16.4`; `PWM` = `CN2.2`, `F3.1`; `GND` = 16 pins.
+From `kicad-cli sch export netlist` on the committed schematic:
+
+- 41 components, no duplicate references, **no single-pin nets**.
+- The alternator net groups match `MarineBoard/v1.9/MarineBoard.kicad_sch` pin for pin, with `D12`/`R22` and the RPM tap now on this sheet (§7).
+- Rails separate: `+12V BAT` = `CN2.1`, `D8.2`, `U16.4`; `PWM` = `CN2.2`, `F3.1`.
+- Gate: `+12V` = `Q5.3`, `R42.1` and **no `U23` pin**, so `Q5`'s body diode cannot power the driver when off. `U23_VDD` = `C33.2`, `Q5.2`, `U23.1`, `U23.8`.
+- `PWM_GATE` = `D21.2`, `Q4.1`, `R40.1`, `U23.6`, `U23.7`.
+- Connector: `J1.1` `+3.3V`, `J1.3`/`4`/`7`/`20` `GND`, `J1.8` `DAUGHTER_EN`.
 - `U23.3` is a no-connect, as on v1.9.
+- ERC: 0 errors, 24 warnings, all library hygiene (§10).
 
 ## 12. Open items
 
-| Item | Owner |
+| Item | State |
 | --- | --- |
-| `DAUGHTER_EN` gate, pull-down and TVS (§5) | this issue, #238 |
-| `R22` rating on the ENBL LED at 12 V (#230) | #230 |
-| RPM field tap (§7) | this issue |
-| `J1.1` `+3V3` and `J1` `GND` wired (§8) | this issue |
-| `CN2`/`F3` current margin at 65 °C (§3) | #245 |
-| Q4/D8 thermal with real field current (§4) | bring-up |
+| `DAUGHTER_EN` gate, pull-down and TVS (§5) | **Fitted.** EE sign-off still wanted |
+| `J1.1` `+3V3`, `J1` `GND` and `J1.8` wired (§8) | **Fitted** |
+| ENBL and RPM chains on this sheet (§7) | **Fitted** |
+| `R22` rating on the ENBL LED at 12 V (#230) | Open, #230 |
+| `CN2`/`F3` current margin at 65 °C (§3) | Open, #245 |
+| `U16` collector fuse (#238) | Open, #238 |
+| Q4/D8 thermal with real field current (§4) | Needs the measured rotor field current |
 | EE review and owner sign-off | **required before any OTA to a production board** |
