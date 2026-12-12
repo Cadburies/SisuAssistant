@@ -153,6 +153,13 @@ for sch in $erc_roots; do
     # connectivity findings, and both are documented in that board's spec §8.
     (*/daughter-levels.kicad_sch)
       ERC_EXPECT='lib_symbol_issues=13 lib_symbol_mismatch=2' ;;
+    # The watermaker daughter mixes categories the same way: the four power
+    # stages and the expander are generic symbols drawn by the generator, so
+    # their Library: prefix does not resolve from this project, and the BTS7004
+    # pin types are passive where the vendor symbol is output. Both are library
+    # hygiene, not connectivity; the board spec's ERC section says the same.
+    (*/daughter-watermaker.kicad_sch)
+      ERC_EXPECT='footprint_link_issues=5 pin_to_pin=7' ;;
     (*) ERC_EXPECT='' ;;
   esac
   cli="${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}"

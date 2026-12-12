@@ -1736,7 +1736,7 @@
 					)
 				)
 			)
-			(pin power_out line
+			(pin passive line
 				(at 10.16 2.54 180)
 				(length 2.54)
 				(name "OUT"
@@ -1754,7 +1754,7 @@
 					)
 				)
 			)
-			(pin power_out line
+			(pin passive line
 				(at 10.16 0 180)
 				(length 2.54)
 				(name "OUT"
@@ -1772,7 +1772,7 @@
 					)
 				)
 			)
-			(pin power_out line
+			(pin passive line
 				(at 10.16 -2.54 180)
 				(length 2.54)
 				(name "OUT"

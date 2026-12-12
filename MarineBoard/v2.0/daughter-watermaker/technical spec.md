@@ -1,0 +1,127 @@
+# Sisu watermaker daughter board
+
+**Rev 0.1 draft · 2026-12-12 · issue [#270](https://github.com/Cadburies/SisuAssistant/issues/270)**
+
+The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and diversion valves, the main contactor, the speed relays, the sensor inputs and the Atlas EZO-EC carrier.
+
+**Every current and rating on this board is an assumption until #270's measurement list is closed.** It is drawn so the topology and the gating can be reviewed; it is not a fabrication release.
+
+## 1. What it does
+
+| Function | Parts | Notes |
+| --- | --- | --- |
+| Inlet and protection | `CN1`, `F1` 15 A, `Q1` reverse-PFET, `D1` TVS, `C1` | 12 V battery in, fused at the source |
+| 5 V sensor supply | `U1` TPS5430 buck, `L1`, `D2`, `C2`, `R1`/`R2` divider, `C9` boot | 12 V to 5 V, 1 A |
+| Sensor ports | `F3`-`F7` PTC 100 mA, `R8`-`R11`, `CN10`-`CN13` | Six ports, per-port PTC (plan §3.3) |
+| Boost pump | `U4` BTS50015-1TAD, `R3`/`R4`, `CN3` | IS sense into ADS1115 A3 |
+| Flush / divert / contactor / spares | `U5`-`U9` BTS7004-1EPP, `CN4`-`CN8` | 2-3 A each, `DEN` tied to the watchdog |
+| Speed relays | `K1`-`K3` dry contacts, `CN9` | 2,000 / 2,500 / 3,000 rpm selection |
+| I/O expansion | `U2` TCA9535 (0x20) | Every output bit, plus the opto and Tank Full inputs |
+| Analog | `U3` ADS1115 (0x48) | A0-A2 sensor, A3 boost current sense |
+| Opto inputs | `U12`-`U14` PC817, `R12`-`R14`, `CN12` | 12 V wetted dry contacts |
+| Flow pulses | `U10`, `U11` 74LVC1G17, `R8`/`R9` | Schmitt buffers to GPIO9 and GPIO11 |
+| Watchdog | `U15` TPS3431, `C6`, `R21`/`R22`, `J2` | Fed by GPIO18, gates every output |
+| Output gating | `U16`-`U22` 74LVC1G08 | Each driver's `IN` ANDed with the watchdog |
+| I²C | `CN2` Qwiic, `CN3` EZO-EC carrier | 10 kΩ pull-ups on the motherboard |
+
+## 2. The gating chain
+
+Every output that moves water is gated in hardware, never only in firmware. This is the plan's §4.1 safe state.
+
+```text
+DAUGHTER_EN (J1.8) --+
+                     +--> U16 74LVC1G08 --> WDOG_OUT_EN
+WDOG_OK (U15.7) -----+
+
+WDOG_OUT_EN --+
+              +--> U17..U22 --> each BTS7004 IN / U4 IN / relay drives
+expander bit -+
+```
+
+| Condition | `DAUGHTER_EN` | `WDOG_OK` | `WDOG_OUT_EN` | Outputs |
+| --- | --- | --- | --- | --- |
+| Normal | high | high | high | follow the expander |
+| ESP32 hung, watchdog trips | high | low | low | all off |
+| ESP32 dead or rebooting | low | low | low | all off |
+| Daughter unplugged | low (pull-down) | low | low | all off |
+
+## 3. Connector (J1)
+
+Per [`daughter-interface.md`](../daughter-interface.md) §2.
+
+| J1 pin | Net | Why |
+| --- | --- | --- |
+| 1 | `+3V3` | Logic and I²C pull-up reference |
+| 2 | `+5V` | Sensor ports, through the per-port PTCs |
+| 3, 4, 7, 20 | `GND` | Return |
+| 5 | `SDA` | Expander, ADC, EZO-EC |
+| 6 | `SCL` | Same bus |
+| 8 | `DAUGHTER_EN` | Watchdog enable from the motherboard |
+| 11 | `GPIO8` | Tank Full opto input |
+| 12 | `GPIO7` | Contactor-coil break sense |
+| 13 | `GPIO9` | Flow pulse 1, through `U10` |
+| 14 | `GPIO10` | Expander interrupt |
+| 15 | `GPIO11` | Flow pulse 2, through `U11` |
+| 19 | `GPIO18` | Watchdog heartbeat |
+
+`GPIO4`, `GPIO12`, `GPIO13`, `GPIO14` and `GPIO38` (J1 pins 10, 16, 17, 18 and 9) are deliberately no-connects on this board: §9 of the contract lists them as free for the watermaker.
+
+## 4. Addresses
+
+| Device | Address | Straps |
+| --- | --- | --- |
+| TCA9535 | 0x20 | `A0`-`A2` to GND |
+| ADS1115 | 0x48 | `ADDR` to GND |
+| EZO-EC | 0x64 | Carrier default |
+| ID EEPROM | 0x50 | Per the contract §7 |
+
+## 5. Safe state
+
+`DAUGHTER_EN` low, or `WDOG_OK` low, turns **everything** off: boost pump, feed pump through the contactor, flush valve closed, diversion de-energised (product to reject), speed relays open, spares off. The plan's §4.1 list is met by construction because every driver's `IN` passes through an AND gate fed by `WDOG_OUT_EN`.
+
+## 6. Failure table
+
+| Fault | Effect | Field |
+| --- | --- | --- |
+| ESP32 hung, PWM held | Watchdog misses its window, `WDOG_OK` low | **OFF** |
+| ESP32 dead | `DAUGHTER_EN` low | **OFF** |
+| Daughter unplugged | `DAUGHTER_EN` pull-down reads low | **OFF** |
+| I²C bus stuck | Expander holds its last state; the watchdog still gates it | **OFF** on timeout |
+| One AND gate fails open | That one output follows its expander bit only | That output, not the rest |
+| `U4` IN shorted high | Boost pump runs while `WDOG_OUT_EN` is high | Gated, not fail-safe alone |
+
+## 7. What must be measured before fabrication
+
+These are #270's open items. No value below is a design decision yet.
+
+| Item | Why it is open |
+| --- | --- |
+| Boost pump running current | Sizes `U4`'s heat sinking and `F1`; the BTS50015 is 1.5 mΩ, so dissipation is I² × 1.5 mΩ |
+| Valve and flush solenoid currents | Sizes the BTS7004 choice (2-3 A) and the PTC ratings |
+| Flow-pulse pull-up | `R8`/`R9` are 4.7 kΩ per the plan; a slow Hall sender may need less |
+| Optical input wetting current | `R12`-`R14` are 2.2 kΩ on 12 V; confirm against the dry contact's rating |
+| `F1` rating | 15 A is the plan's figure, not a measurement |
+| Watchdog timeout capacitor | `C6` sets ~2 s; measure the actual window on the built board |
+| EZO-EC isolation | The carrier's isolated supply is a module choice, not drawn here |
+| Contactor coil | `CN6` drives it through the BTS7004; coil current not yet measured |
+| Sensor-port PTC hold current | 100 mA per port is the plan's figure |
+
+## 8. ERC
+
+`kicad-cli sch erc --severity-all` reports **0 errors, 12 warnings**:
+
+| Tag | Count | Why |
+| --- | --- | --- |
+| `footprint_link_issues` | 5 | The generator's generic symbols name footprints whose library nickname is not in this project's `fp-lib-table` |
+| `pin_to_pin` | 7 | Vendor symbols carry `Unspecified` pins meeting passive ones |
+
+Both are library hygiene, not connectivity. `scripts/verify.sh` baselines exactly these two tags for this project and leaves every other board strict.
+
+## 9. Open items
+
+| Item | Issue |
+| --- | --- |
+| Every current and rating in §7 | #270 |
+| Boost pump and valve currents | #204 |
+| Layout, DRC, fab package | #274 |
+| Owner review of the circuit | #270 |
