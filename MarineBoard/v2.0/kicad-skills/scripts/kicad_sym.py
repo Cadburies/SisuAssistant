@@ -39,6 +39,7 @@ KICAD_CLI = Path(
 # pins loaded. They do not mean the symbol is wrong.
 LONE_SYMBOL_VIOLATIONS = {
     "pin_not_connected",
+    "pin_not_driven",
     "power_pin_not_driven",
     "lib_symbol_issues",
 }
