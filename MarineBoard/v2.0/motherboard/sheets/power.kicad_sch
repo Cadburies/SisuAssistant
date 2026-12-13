@@ -2113,12 +2113,6 @@
 		(uuid "2e1a2cb8-377e-4905-911e-f853b6e216e0")
 	)
 	(junction
-		(at 168.91 74.93)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2eb0908a-cbaf-406b-b50f-55dce481744f")
-	)
-	(junction
 		(at 68.58 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2183,12 +2177,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7669e4e2-5ea0-4b2b-bed5-29bce398d43f")
-	)
-	(junction
-		(at 151.13 74.93)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9c841199-4e79-4a7a-bec8-5f2cbf0285b8")
 	)
 	(junction
 		(at 186.69 118.11)
@@ -2280,12 +2268,6 @@
 		(color 0 0 0 0)
 		(uuid "f81a6908-4935-43dd-ab6a-e7b64cba6dec")
 	)
-	(junction
-		(at 168.91 85.09)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "fe1bf1f0-89e6-4ddc-9998-bcaa5ce26b2e")
-	)
 	(no_connect
 		(at 143.51 120.65)
 		(uuid "825a4924-09ed-5c1f-9a52-6e18abef8893")
@@ -2366,16 +2348,6 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 74.93) (xy 151.13 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0c8a32cf-5c3f-443e-b122-30a689730723")
-	)
-	(wire
-		(pts
 			(xy 149.86 173.99) (xy 149.86 176.53)
 		)
 		(stroke
@@ -2423,16 +2395,6 @@
 			(type default)
 		)
 		(uuid "177ab89c-b98a-45df-878b-b1f7b8305373")
-	)
-	(wire
-		(pts
-			(xy 125.73 90.17) (xy 125.73 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1a327293-1378-57ed-95f0-16021c1c0dce")
 	)
 	(wire
 		(pts
@@ -2556,16 +2518,6 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 97.79) (xy 125.73 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34b3f768-e8db-58f4-b4ac-ab3df2ac0336")
-	)
-	(wire
-		(pts
 			(xy 140.97 123.19) (xy 138.43 123.19)
 		)
 		(stroke
@@ -2623,16 +2575,6 @@
 			(type default)
 		)
 		(uuid "3f67da84-b501-4436-b6e5-82371df01e26")
-	)
-	(wire
-		(pts
-			(xy 151.13 77.47) (xy 151.13 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fcca1a9-ef61-525d-8cf9-ba6521c8ec62")
 	)
 	(wire
 		(pts
@@ -2793,16 +2735,6 @@
 			(type default)
 		)
 		(uuid "6f7c86a2-0e5b-5e26-8627-cf593985df6f")
-	)
-	(wire
-		(pts
-			(xy 151.13 85.09) (xy 168.91 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "75ff1543-57c6-4d33-a9af-3982c8d68ab7")
 	)
 	(wire
 		(pts
@@ -3036,16 +2968,6 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 173.99) (xy 129.54 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "adfafb46-087c-509b-981f-f281805717ed")
-	)
-	(wire
-		(pts
 			(xy 102.87 116.84) (xy 102.87 119.38)
 		)
 		(stroke
@@ -3113,16 +3035,6 @@
 			(type default)
 		)
 		(uuid "c4e9a174-211d-4f3f-9da4-4fc4d7cc7915")
-	)
-	(wire
-		(pts
-			(xy 168.91 77.47) (xy 168.91 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5ad7c21-70a5-594f-a0cb-1af13cd873ef")
 	)
 	(wire
 		(pts
@@ -3236,16 +3148,6 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 72.39) (xy 181.61 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e72a897c-5213-4747-9cb7-8df818f76363")
-	)
-	(wire
-		(pts
 			(xy 74.93 129.54) (xy 74.93 130.81)
 		)
 		(stroke
@@ -3256,16 +3158,6 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 74.93) (xy 168.91 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ecbdf40a-b80c-4a5d-8c68-fa9ebc24c1c2")
-	)
-	(wire
-		(pts
 			(xy 245.11 118.11) (xy 246.38 118.11)
 		)
 		(stroke
@@ -3273,16 +3165,6 @@
 			(type default)
 		)
 		(uuid "f0996851-2369-4e17-b38d-4da212c38e6e")
-	)
-	(wire
-		(pts
-			(xy 168.91 74.93) (xy 181.61 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f0c5a7c5-fce3-4662-ac1c-28d873013b6c")
 	)
 	(wire
 		(pts
@@ -3303,16 +3185,6 @@
 			(type default)
 		)
 		(uuid "f6bce565-46d5-4cb4-8cb0-fdc4b5a180fd")
-	)
-	(wire
-		(pts
-			(xy 168.91 85.09) (xy 168.91 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fc6e3fec-87da-504f-a5a6-b07afe147073")
 	)
 	(wire
 		(pts
@@ -3498,54 +3370,6 @@
 			)
 		)
 	)
-	(global_label "+12V"
-		(shape bidirectional)
-		(at 181.61 74.93 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "4376c293-17f3-48be-9f0e-2bbf4baf9e01")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 190.7865 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "+12V"
-		(shape bidirectional)
-		(at 129.54 176.53 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6d1a2197-f1c5-5b48-9e02-bd23c0708c73")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 129.54 167.7435 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "GND"
 		(shape bidirectional)
 		(at 30.48 132.08 270)
@@ -3567,29 +3391,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 168.91 87.63 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c420b8ab-b01e-57ea-b248-eaba0b30e27c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 168.91 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 	)
@@ -3998,7 +3799,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1A"
+		(property "Value" "2A"
 			(at 253.492 120.396 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4051,81 +3852,6 @@
 			(project "motherboard"
 				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
 					(reference "F2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 129.54 173.99 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2a3137d0-97e4-53de-b52a-5f6d18888db4")
-		(property "Reference" "TP2"
-			(at 130.81 173.482 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+12V"
-			(at 132.842 173.228 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 129.54 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 129.54 173.99 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "04918fc2-aace-5599-a7ef-751a96008d56")
-		)
-		(instances
-			(project "motherboard"
-				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
-					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -4925,86 +4651,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 168.91 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "580d0fde-7080-592b-8819-fb36afcd5f55")
-		(property "Reference" "C13"
-			(at 171.45 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10uF 50V"
-			(at 171.45 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 168.91 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 168.91 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d0b24b7c-dc4e-5de9-a419-48e88f60785b")
-		)
-		(pin "2"
-			(uuid "25dd7e63-0a07-55bd-9c3d-00cf78694204")
-		)
-		(instances
-			(project "motherboard"
-				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
-					(reference "C13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:D_Schottky")
 		(at 186.69 121.92 270)
 		(unit 1)
@@ -5587,7 +5233,7 @@
 				)
 			)
 		)
-		(property "Value" "SS14"
+		(property "Value" "SS34"
 			(at 264.668 123.952 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5619,7 +5265,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3 A 40 V Schottky, SMA (OR-ing diode, 2 A F2 budget)"
 			(at 264.16 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5639,86 +5285,6 @@
 			(project "motherboard"
 				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
 					(reference "D4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:L")
-		(at 125.73 93.98 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "91206985-16c7-5ddf-9695-089de00cdcbe")
-		(property "Reference" "L4"
-			(at 120.396 96.774 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "BLM21PG121SN1D"
-			(at 122.936 96.774 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Inductor_SMD:L_0805_2012Metric"
-			(at 125.73 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 125.73 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 125.73 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bf6fccd4-e960-50e0-9e89-e80bcc4d0da5")
-		)
-		(pin "2"
-			(uuid "7924976d-b387-55de-9c0e-000d771bbc9c")
-		)
-		(instances
-			(project "motherboard"
-				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
-					(reference "L4")
 					(unit 1)
 				)
 			)
@@ -6029,86 +5595,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 151.13 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9b3107d6-0512-5672-af03-12f3ff7eb185")
-		(property "Reference" "C14"
-			(at 153.67 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0.1uF 50V"
-			(at 153.67 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 151.13 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 151.13 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 151.13 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2d183467-07ff-505a-88f1-496edfb35c84")
-		)
-		(pin "2"
-			(uuid "5e59c6de-4cc0-5e76-be79-e4b0f76bbdff")
-		)
-		(instances
-			(project "motherboard"
-				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
-					(reference "C14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 102.87 123.19 0)
 		(unit 1)
@@ -6338,82 +5824,6 @@
 			(project "motherboard"
 				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
 					(reference "TP3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 181.61 72.39 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d2433ea4-887e-4f79-a8ff-5139ca1ba061")
-		(property "Reference" "#FLG08"
-			(at 191.77 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 189.484 72.39 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 181.61 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 181.61 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 181.61 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "48c20da4-8073-4aad-b03b-b97c831ca82e")
-		)
-		(instances
-			(project "motherboard"
-				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
-					(reference "#FLG08")
 					(unit 1)
 				)
 			)

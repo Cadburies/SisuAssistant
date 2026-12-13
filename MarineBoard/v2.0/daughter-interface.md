@@ -78,7 +78,7 @@ What low means is each daughter's decision, written in its spec:
 | Rail   | From                     | Budget for the daughter | Why                                                                                                       |
 | ------ | ------------------------ | ----------------------- | --------------------------------------------------------------------------------------------------------- |
 | `+3V3` | SY8089, about 2 A total  | **300 mA**              | ESP32 peaks, CAN, INA226s and logic share the rest                                                        |
-| `+5V`  | TPS5430 through F2 (1 A) | **400 mA**              | F2 also feeds the 3.3 V buck and the RGB LED                                                              |
+| `+5V`  | TPS5430 through F2 (2 A) | **400 mA**              | F2 also feeds the 3.3 V buck, the aux 5 V port (F8) and the RGB LED                                       |
 | 12 V   | **Not on the connector** | —                       | Load current never crosses the connector. A daughter that switches a load has its own fused 12 V terminal |
 
 A daughter that needs more than this budget carries its own regulator from its own 12 V terminal. Its ground then still meets the motherboard at the connector GND pins only, unless the daughter spec says otherwise (the fridge daughter's loop side is isolated, its spec §6.9).

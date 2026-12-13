@@ -8843,7 +8843,7 @@
 				)
 			)
 		)
-		(property "Value" "SS14"
+		(property "Value" "SS34"
 			(at 230.886 99.568 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8875,7 +8875,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3 A 40 V Schottky, SMA (OR-ing diode, 2 A F2 budget)"
 			(at 231.14 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)

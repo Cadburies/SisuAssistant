@@ -37,12 +37,12 @@ The motherboard carries power and protection, the ESP32-S3, CAN, the battery mon
 
 | Sheet             | Contents                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `power`           | U5 battery inlet (CN1 on v1.9), inlet TVS D50 (#239), D14, F1, D6, 12 V filter, TPS5430 5 V buck with the ENA divider R56/R57 and TP7 (#240), F2                                                                                                                                                                                                                                                                                                                                                           |
+| `power`           | U5 battery inlet (CN1 on v1.9), inlet TVS D50 (#239), D14, F1, D6, 12 V filter, TPS5430 5 V buck with the ENA divider R56/R57 and TP7 (#240), F2 2 A. The unused `+12V` rail (L4, C13, C14, TP2) is deleted (#281)                                                                                                                                                                                                                                                                                                                                                           |
 | `rail_3v3`        | SY8089 3.3 V buck with L1 XGL4020-102MEC, C4/C8 0805, R8 22.1 k, C6 22 pF (#243); outlet PPTCs F5 (`+3V3_OUT`), F6 (`+3V3_DTR`), F7 (`+5V_DTR`) (#246)                                                                                                                                                                                                                                                                                                                                             |
 | `esp32`           | ESP32-S3, USB-C with VBUS TVS D22 (#242), Reset/Flash, WS2812 D5, buzzer with Q3 MMBT5551 (#239), UART0 pads TP8/TP9 (#247). **No separate power LED:** `D16`/`R33` were deleted in Dec 2026 and the WS2812 `D5` carries both the status and the power indication                                                                                                                                                                                                                                                                                                                                                                   |
 | `can`             | SN65HVD230, choke, PESD1CAN, JP4 termination, U7                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `battery_monitor` | INA226 U2, shunt terminal U4, solder jumpers JP2 (`+12V BAT` to `SH+`) and JP3 (`SH+` to `SH-`): close both to read the U5 battery-inlet voltage with no shunt wired (D6); open both when U4 is wired                                                                                                                                                                                                                                                                                        |
-| `io`              | I²C series resistors, pull-ups and ESD, Qwiic CN3, 1-Wire U13 (now +3V3_OUT / TMP1 / GND), aux power U9                                                                                                                                                                                                                                                                                                                                                                         |
+| `io`              | I²C series resistors, pull-ups and ESD, Qwiic CN3, 1-Wire U13 (now +3V3_OUT / TMP1 / GND), aux power U9 with the 0.5 A PPTC F8 on its 5 V pin (`+5V_OUT`, #281)                                                                                                                                                                                                                                                                                                                                                                         |
 | `daughter`        | J2 2×10 daughter connector per [`daughter-interface.md`](daughter-interface.md), 220 Ω series resistors and ESD on every signal, TPS3813K33-Q1 window watchdog U50 on GPIO21 (D4; WDT to VDD gives the 2.5 s typical timeout, WDR to GND). U51 (74LVC1G175) latches `DAUGHTER_EN`: TPS3813 `RESET` is only a 25 ms pulse, so it clears the latch; the next heartbeat rising edge sets it. Power-up and a missed window therefore hold `DAUGHTER_EN` low until firmware is beating again |
 
 Settled since the first draft: the D50 footprint is assigned (`LCSC:DO-218AB`) and every part on every sheet has a resolving footprint. #244 CAN isolation is decided below: non-isolated, with a documented single-point ground. Still open: the #242 plug-in inrush and ESD bench checks (the VBUS TVS D22 is fitted, *USB VBUS protection*), and the C4/C8 bias-curve part numbers plus the load-step bench check of #243 (L1 is fitted, *3.3 V buck passives*). ESD diodes (D9/D11/D13 and the daughter clamps) have the anode on GND and the cathode on the signal.
@@ -174,7 +174,7 @@ USB-C VBUS  ──────────────────────�
 | Rail      | Source             | Max (IC)       | Used by                                               |
 | --------- | ------------------ | -------------- | ----------------------------------------------------- |
 | +12 V BAT | Battery (filtered) | Fuse-limited (F1 2 A) | TPS5430 buck input + sensor/signal (heavy loads on daughters) |
-| VCC5V     | TPS5430 or VBUS    | ~3 A (TPS5430) | SY8089 input                                          |
+| VCC5V     | TPS5430 or VBUS    | F2 2 A (TPS5430 can give 3 A) | SY8089 input, F7 daughter 5 V, F8 aux 5 V   |
 | +3.3 V    | SY8089             | ~2 A           | ESP32, CAN, INA226, logic; outlets F5 `+3V3_OUT` (U9, U13, CN3) and F6 `+3V3_DTR` (`J2`) |
 
 ### Protection (12 V input)
@@ -186,17 +186,29 @@ USB-C VBUS  ──────────────────────�
 | SMBJ18A TVS (D6) | Local transient clamp on `VIN_FUSED`, after F1/D14. **Not** a load-dump part: 600 W, 10/1000 µs class. The load-dump clamp is **D50** (SM8S18CAHE3) on `+12V BAT` at the U5 inlet (#239) — see *Inlet clamp* under § Design decisions. |
 | LC + damping     | Differential filter before buck                                                                                                                                                    |
 
+### Protection (outputs)
+
+Every connector output pin is behind its own PPTC (#281). F8 is new: `U9.2` used to sit straight on `+5V_VCC`.
+
+| Outlet | Net | PPTC | Hold / trip |
+| --- | --- | --- | --- |
+| `U9.1` | `+3V3_OUT` | F5 | 0.35 A / 0.75 A |
+| `U13.1`, `CN3.2` | `+3V3_OUT` | F5 | same net as U9.1 |
+| `J2.1` | `+3V3_DTR` | F6 | 0.35 A / 0.75 A |
+| `J2.2` | `+5V_DTR` | F7 | 0.5 A / 1.0 A |
+| `U9.2` | `+5V_OUT` | **F8 1206L050/15** | 0.5 A / 1.0 A, 15 V |
+
 ### 12 V line current
 
 Heavy switched loads (alternator field PWM, relay contacts, watermaker outputs, level pump) have their own fused 12 V terminal on the daughter; 12 V does not cross `J2`. The motherboard's 12 V rail supplies the TPS5430 buck input (for the 5 V and 3.3 V logic rails) and the motherboard's own sensor/signal current.
 
 **Motherboard 12 V line current (logic only — heavy loads on daughters):**
 
-The 5 V rail is fused by **F2 = 1 A**, which caps the buck's 5 V output at 1 A (5 W). At 12 V in and ~85 % efficiency the TPS5430 input is therefore ≈ **0.5 A**, not its 3 A output capability. The 12 V line draws:
+The 5 V rail is fused by **F2 = 2 A**, which caps the buck's 5 V output at 2 A (10 W). At 12 V in and ~85 % efficiency the TPS5430 input is therefore ≈ **1 A**, not its 3 A output capability. F2 must hold every downstream fuse at once (#281): F7 0.5 A + F8 0.5 A + the SY8089 feed behind F5/F6 (0.7 A of 3.3 V loads is ≈ 0.54 A at 5 V) + the status LED 0.04 A ≈ **1.6 A**, so 1 A was too small and 2 A is the coordinated value. Both OR-ing diodes into `+5V_VCC` are **SS34** (3 A, 40 V, SMA): D4 from the buck and D1 from VBUS, since either path can now carry the 2 A budget. The 12 V line draws:
 
-- TPS5430 input ≈ 0.5 A (F2-capped)
+- TPS5430 input ≈ 1 A (F2-capped)
 - Sensor/signal on the motherboard (1-Wire pull-up, no loops — they moved to the levels daughter) < 0.1 A
-- **Total ≈ 0.6 A worst case**
+- **Total ≈ 1.1 A worst case**
 
 **Current components on the 12 V line:**
 
@@ -293,7 +305,7 @@ The two tank loops are on [`daughter-levels/`](daughter-levels/technical%20spec.
 | **U4**  | Shunt sense     | 1 `SH−`, 2 `SH+`                                            |
 | **U7**  | CAN             | 1 CANH, 2 CANL, 3 GND                                       |
 | **U13** | 1-Wire          | 1 `+3V3_OUT`, 2 `TMP1`, 3 GND                               |
-| **U9**  | Logic power out | 1 `+3V3_OUT`, 2 `+5V_VCC`, 3 GND                            |
+| **U9**  | Logic power out | 1 `+3V3_OUT` (F5), 2 `+5V_OUT` (F8), 3 GND                   |
 | **CN3** | Qwiic           | 1 GND, 2 `+3V3_OUT`, 3 SDA, 4 SCL                           |
 | **J1**  | USB-C           | Program / serial / optional 5 V in                          |
 | **J2**  | Daughter        | 2×10 IDC — see *Daughter connector* above                   |
@@ -312,14 +324,13 @@ Motherboard classes, IPC-2221 1 oz external 10 °C for `track_width`, 30 °C out
 | --- | --- | --- | --- |
 | `BAT_15V_5A` | `+12V BAT` | unfused inlet to F1 (vessel feeder) | 2.8 mm |
 | `GND_12A` | `GND` | board return; pour | 9.3 mm |
-| `VIN_15V_2A` | `/power/VIN_*`, `+12V` | F1 2 A | 0.8 mm |
+| `VIN_15V_2A` | `/power/VIN_*` | F1 2 A | 0.8 mm |
 | `SW_15V_3A` | `/power/SW_5V` | TPS5430 3 A, no pour | 1.4 mm |
 | `RAIL_5V_3A` | `/power/5V_BUCK`, `/power/5V_FILT` | U3 before F2 | 1.4 mm |
-| `RAIL_5V_2A` | `+5V_VCC`, `/esp32/VBUS` | F2 1 A OR USB | 0.8 mm |
+| `RAIL_5V_2A` | `+5V_VCC`, `/esp32/VBUS`, `/power/5V_FUSED` | F2 2 A OR USB | 0.8 mm |
 | `SW_5V_2A` | `/rail_3v3/SW_3V3` | SY8089 2 A, no pour | 0.8 mm |
 | `RAIL_3V3_2A` | `+3.3V`, `/esp32/ESP_3V3` | SY8089 2 A | 0.8 mm |
-| `RAIL_5V_1A` | `/power/5V_FUSED` | F2 1 A | 0.35 mm |
-| `OUT_5V_1A` | `+3V3_OUT`, `+3V3_DTR`, `+5V_DTR` | F5/F6/F7 PPTC | 0.35 mm |
+| `OUT_5V_1A` | `+3V3_OUT`, `+3V3_DTR`, `+5V_DTR`, `+5V_OUT` | F5/F6/F7/F8 PPTC | 0.35 mm |
 
 Dead v1.9 `FIELD_15V_10A`, `RELAY_15V_10A` and `GATE_15V_1A5` are gone from the motherboard. Field/gate classes live on [`daughter-alternator/`](daughter-alternator/technical%20spec.md); 15 A inlet/load classes on [`daughter-watermaker/`](daughter-watermaker/technical%20spec.md); 1 A inlet on [`daughter-levels/`](daughter-levels/technical%20spec.md); fridge `LOOP_30V_0A1` patterns are `/DANFOSS_*` and `/LOOP_*`.
 
@@ -337,16 +348,16 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 
 | Board | Net | Class | Actual | Safety | Margin | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| Motherboard | `+12V BAT` (U5) | `BAT_15V_5A` | ≈ 0.6 A | vessel feeder (unset); F1 2 A downstream; U5 10 A | class is the unfused inlet | power sheet |
-| Motherboard | `VIN_*`, `+12V` | `VIN_15V_2A` | ≈ 0.5 A | F1 2 A | ~4× | power sheet |
+| Motherboard | `+12V BAT` (U5) | `BAT_15V_5A` | ≈ 1.1 A | vessel feeder (unset); F1 2 A downstream; U5 10 A | class is the unfused inlet | power sheet |
+| Motherboard | `VIN_*` | `VIN_15V_2A` | ≈ 1 A | F1 2 A | ~2× | power sheet |
 | Motherboard | `SW_5V` | `SW_15V_3A` | inductor peak | U3 3 A | — | power sheet |
-| Motherboard | `5V_BUCK`, `5V_FILT` | `RAIL_5V_3A` | ≈ 1 A | U3 3 A before F2 | ~3× | power sheet |
-| Motherboard | `5V_FUSED` | `RAIL_5V_1A` | ≈ 1 A | F2 1 A | ~1× | power sheet |
-| Motherboard | `+5V_VCC` | `RAIL_5V_2A` | ≈ 1 A (SY8089 + loads + daughter 400 mA) | F2 1 A via D4; USB via D1 | **~1× F2, tight** (#281) | power sheet, interface §4 |
+| Motherboard | `5V_BUCK`, `5V_FILT` | `RAIL_5V_3A` | ≈ 1.6 A worst case | U3 3 A before F2 | ~1.9× | power sheet |
+| Motherboard | `5V_FUSED` | `RAIL_5V_2A` | ≈ 1.6 A worst case (all downstream holds) | F2 2 A | ~1.25× (#281) | power sheet |
+| Motherboard | `+5V_VCC` | `RAIL_5V_2A` | ≈ 1.6 A worst case | F2 2 A via D4; USB via D1 | ~1.25× (#281) | power sheet, interface §4 |
 | Motherboard | `VBUS` | `RAIL_5V_2A` | USB host, not a board load | D22 TVS; USB-C does not power daughters | — | esp32 sheet |
 | Motherboard | `SW_3V3` | `SW_5V_2A` | inductor peak | U1 2 A | — | rail_3v3 |
 | Motherboard | `+3.3V`, `ESP_3V3` | `RAIL_3V3_2A` | ≈ 0.6 A | SY8089 2 A | ~3× | rail_3v3, interface §4 |
-| Motherboard | `+3V3_OUT` / `_DTR` / `+5V_DTR` | `OUT_5V_1A` | 300 / 400 mA budget | F5 0.35 / F6 0.35 / F7 0.5 A hold | PPTC | interface §4 |
+| Motherboard | `+3V3_OUT` / `_DTR` / `+5V_DTR` / `+5V_OUT` | `OUT_5V_1A` | 300 / 400 / 500 mA budget | F5 0.35 / F6 0.35 / F7 0.5 / F8 0.5 A hold | PPTC | interface §4 |
 | Alternator | `+12V BAT`, `PWM`, `PWM_DRIVE` | `FIELD_15V_10A` | **unmeasured** (rotor field) | F3 10 A; CN2 17.5 A | unknown until measured | #272 §4 |
 | Alternator | `GND` | `GND_10A` | field return | F3 10 A; **return is through J1 today** (#278) | — | #278 |
 | Alternator | `PWM_GATE`, `+12V` | `GATE_15V_1A5` | < 50 mA | no fused +12 V yet (#272) | — | #272 |
@@ -362,7 +373,7 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 
 | Connector | Part | Rating | 65 °C derating |
 | --- | --- | --- | --- |
-| U5 battery-in, U4/U7/U13 terminals | **DB125-3.5** (2P/3P) | 10 A / 300 V | DORABO publishes no 65 °C curve; actual load (≤ 0.6 A) is far below 10 A |
+| U5 battery-in, U4/U7/U13 terminals | **DB125-3.5** (2P/3P) | 10 A / 300 V | DORABO publishes no 65 °C curve; actual load (≤ 1.1 A) is far below 10 A |
 | Alternator daughter `CN2` | **MKDSN 1,5/2-5,08** (Phoenix 1729128) | 17.5 A / 400 V, 1.5 mm² | Room-temperature rating only; the 65 °C derating curve is not published in the BOM record, so the derated figure is unverified. The field current is unmeasured (#272), which sizes `F3`'s margin, not the terminal's |
 | Daughter board-to-board `J1` | 2×10 IDC box header | 2–3 A per contact | Logic only (300 mA 3.3 V, 400 mA 5 V); 12 V never crosses the connector |
 
@@ -386,7 +397,7 @@ The v1.9 `CN1` was an `MKDSN 1,5/2-5,08` (17.5 A) carrying the field through `CN
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Board outline | **52.25 × 67.5 mm** rectangle (Edge.Cuts (142.9, 35.17) → (195.15, 102.67)); every daughter uses the same rectangle (`daughter-interface.md` §6). The v1.9 board was 83.0 × 67.5 mm                                                                                                                                                                                    |
 | Mounting      | 4 × 3.2 mm NPTH (M3): H1 (146.4, 38.75), H2 (191.6, 38.72), H3 (191.6, 99.12), H4 (146.45, 99.15). The motherboard has no light-pipe hole: `LP1` is on the daughter, over **D5** (183.415, 43.6)                                                                                                                                                                      |
-| Stackup       | 4 layers, 1.6 mm FR4: **F.Cu** signal + pours · **In1 GND** plane · **In2 power** (split: +12V BAT, +12V, +3.3V) · **B.Cu** signal + pours                                                                                                                                                                                                                             |
+| Stackup       | 4 layers, 1.6 mm FR4: **F.Cu** signal + pours · **In1 GND** plane · **In2 power** (split: +12V BAT, +3.3V) · **B.Cu** signal + pours                                                                                                                                                                                                                             |
 | Copper        | **1 oz** all layers (current ratings in the net classes assume it)                                                                                                                                                                                                                                                                                                     |
 | Finish        | **ENIG** (0.5 mm-pitch INA226 / USB-C; flat pads; marine corrosion)                                                                                                                                                                                                                                                                                                    |
 | Vias          | 0.6/0.3 mm default, 0.8/0.4 mm high-current, 0.554/0.254 mm tight spots; **all vias resin-filled + copper-capped (POFV / VIPPO)** — the v1.9 order (PCBWay Sep 2026) needed it for thermal via arrays in pads (Q4 / D8 / U23, now on the alternator daughter; U3 / U8 here); capping keeps those pads flat and stops solder wicking                                    |
@@ -395,7 +406,7 @@ The v1.9 `CN1` was an `MKDSN 1,5/2-5,08` (17.5 A) carrying the field through `CN
 | Silkscreen    | Sisu sails + wordmark logo, "MARINE BOARD" + board version (footprint **LOGO1**, `LCSC:Sisu_Logo`; version = its Value field — bump per spin) left of U8; **RESET** / **FLASH** labels above the buttons. All connectors and fuse holders are on the top side                                                                                                          |
 | Order sheet   | `PCB Manufacturing Process Specification.xlsx`                                                                                                                                                                                                                                                                                                                         |
 
-F1 and F2 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade fuse (10.9 mm), inserted into the soldered holder: Eaton Bussmann ATM-2 (2 A, F1) and ATM-1 (1 A, F2). Littelfuse MINI series 297 starts at 2 A, so both blades are one Eaton series; 0297001.WXNV is not a real 1 A part. F5–F7 are 1206 PPTCs, soldered. `JP2`, `JP3` and `JP4` are 1.3 mm open solder jumpers on the PCB, not bought parts; there is no `JP1` and no shunt header on v2.0. **Open:** `fab_package.py` `PLUG_IN` still appends the v1.9 F3/F4 ATM-10 blades and a JP1 shunt to the BOM; drop those rows before the v2.0 order (#269).
+F1 and F2 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade fuse (10.9 mm), inserted into the soldered holder: Eaton Bussmann **ATM-2 (2 A) in both F1 and F2** (#281). Littelfuse MINI series 297 starts at 2 A, so both blades are one Eaton series; 0297001.WXNV is not a real 1 A part. F5–F8 are 1206 PPTCs, soldered. `JP2`, `JP3` and `JP4` are 1.3 mm open solder jumpers on the PCB, not bought parts; there is no `JP1` and no shunt header on v2.0. **Open:** `fab_package.py` `PLUG_IN` still appends the v1.9 F3/F4 ATM-10 blades and a JP1 shunt to the BOM; drop those rows before the v2.0 order (#269).
 
 ## Enclosure
 
@@ -681,7 +692,7 @@ The 0.75 A ripple and 2.4 A peak at a 2 A load ([`findings-report.md`](Documenta
 
 ### USB VBUS protection (#242)
 
-**On v1.9.** D+/D− have H5VL10B clamps; VBUS has none. VBUS carries C1 10 µF + C7 0.1 µF and feeds `+5V_VCC` through D1 (SS14), where C8 22 µF sits at the SY8089 input (6 V absolute maximum, 5.5 V operating).
+**On v1.9.** D+/D− have H5VL10B clamps; VBUS has none. VBUS carries C1 10 µF + C7 0.1 µF and feeds `+5V_VCC` through D1 (SS14 on v1.9, **SS34** on v2.0 per #281), where C8 22 µF sits at the SY8089 input (6 V absolute maximum, 5.5 V operating).
 
 **Decision (owner 2026-12-13, option a).** No load switch. Keep C1/C7 on the VBUS side of D1 and add a power-line TVS at the receptacle. **Fitted on the motherboard** (`esp32` sheet): **D22 ST ESDA7P120-1U1M**, cathode (pin 1) on `VBUS`, anode on GND, footprint `Diode_SMD:ST_QFN-2L_1.6x1.0mm`. ST AN4871 §3 names the ESDA7P60/ESDA7P120 for a 5 V VBUS; the P120 is the one with a 5.5 V standoff.
 
@@ -703,7 +714,7 @@ The 0.75 A ripple and 2.4 A peak at a 2 A load ([`findings-report.md`](Documenta
 - CAN termination (**JP4**) only at backbone ends
 - All ESP32 GPIOs are **3.3 V**; a daughter must level-shift or isolate anything higher (`daughter-interface.md` §5)
 - Shunt sense is mV-level — twisted Kelvin pair required
-- A daughter's 3.3 V and 5 V are limited to 300 mA / 400 mA (F6/F7, `daughter-interface.md` §4); 5 V shares F2 (1 A) with the 3.3 V buck and the status LED
+- A daughter's 3.3 V and 5 V are limited to 300 mA / 400 mA (F6/F7, `daughter-interface.md` §4); 5 V shares F2 (2 A) with the 3.3 V buck, the aux 5 V port (F8) and the status LED
 - The motherboard inlet clamp D50 does not protect a daughter's own 12 V terminal (§ *Inlet clamp*)
 - `Documentation/*.png` are v1.9 exports; the v2.0 schematic record is `motherboard/docs/motherboard-schematic.pdf`
 - v1.9 board faults, solderless temp fixes, and risks: [temp-fix-v1.9.md](../temp-fix-v1.9.md)
@@ -792,6 +803,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | 2.0  | Dec 2026 | **Per-net current ratings (#245).** Corrected the motherboard 12 V line from a wrong "5 A class / F1 5 A" to the as-built F1 2 A (≈ 0.6 A actual), recorded every board's net actual-vs-safety current and the connector 65 °C ratings, and fixed the `motherboard.kicad_pro` `+12V BAT` class reference from the nonexistent `BAT_15V_12A` to `BAT_15V_5A`. No copper change. |
 | 2.0  | Dec 2026 | **Spec describes the motherboard (#269).** GPIO map, interfaces, connectors, outline (52.25 × 67.5 mm), stackup, fuses, firmware notes and bring-up rewritten from the v2.0 netlist; CN4, PWM, relay, RPM/ENBL and loop sections replaced by `J2` and daughter links. *Next spin* became *Design decisions since v1.9* with fitted/open state per item; the superseded single-board #238 design is replaced by its as-fitted split. Open items recorded: U23 rating and the alternator daughter's inlet clamp (#239), D21 clamp part and U16 fuse (#238), stale netclasses and `fab_package.py` plug-in rows, the v1.9-sized enclosure. No copper change. |
 | 2.0  | Dec 2026 | **Power LED removed; `D5` covers both roles.** The owner deleted `D16` (KT-0603R, red) and its series `R33` 470 Ω from `motherboard/sheets/esp32.kicad_sch`. The WS2812 `D5` is now the only indicator, carrying status and power together, which also removes the always-on LED current. No other sheet content changed |
+| 2.0  | Dec 2026 | **5 V fuse coordination (#281).** F2 1 A → **2 A** (ATM-2), because F7 0.5 A + F8 0.5 A + the SY8089 feed ≈ 1.6 A exceeded it. The OR-ing diodes **D4 and D1 went SS14 → SS34** (3 A) because both now carry that budget. New **F8** PPTC on `U9.2` (`+5V_OUT`, 0.5 A hold 1206L050/15). Deleted the unloaded **`+12V`** rail (L4, C13, C14, TP2) and its net class pattern, and dropped `+12V` from the In2 split. `RAIL_5V_1A` folded into `RAIL_5V_2A`. No copper routed yet. |
 | 2.0  | Dec 2026 | **Net classes reach the hierarchical nets (#280).** Patterns use `/power/VIN_*` and `/esp32/VBUS`; dead field/relay/gate classes left the motherboard; each daughter has classes for its source limits. IPC-2221 1 oz 10 °C widths and 30 °C DRU floors. No copper routed yet. |
 
 ---
