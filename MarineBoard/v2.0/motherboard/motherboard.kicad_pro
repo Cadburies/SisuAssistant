@@ -714,7 +714,7 @@
     "netclass_assignments": null,
     "netclass_patterns": [
       {
-        "netclass": "BAT_15V_12A",
+        "netclass": "BAT_15V_5A",
         "pattern": "+12V BAT"
       },
       {

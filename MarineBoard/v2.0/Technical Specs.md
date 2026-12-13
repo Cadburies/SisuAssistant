@@ -214,7 +214,7 @@ USB-C VBUS  ──────────────────────�
 
 | Rail      | Source             | Max (IC)       | Used by                                               |
 | --------- | ------------------ | -------------- | ----------------------------------------------------- |
-| +12 V BAT | Battery (filtered) | Fuse-limited   | Relay coil domain, PWM load side, 4–20 mA loop supply |
+| +12 V BAT | Battery (filtered) | Fuse-limited (F1 2 A) | TPS5430 buck input + sensor/signal (heavy loads on daughters) |
 | VCC5V     | TPS5430 or VBUS    | ~3 A (TPS5430) | SY8089 input                                          |
 | +3.3 V    | SY8089             | ~2 A           | ESP32, CAN, INA226, logic, CN4 3V3                    |
 
@@ -227,24 +227,26 @@ USB-C VBUS  ──────────────────────�
 | SMBJ18A TVS (D6) | Local transient clamp on `VIN_FUSED`, after F1/D14. **Not** a load-dump part: 600 W, 10/1000 µs class. No load-dump clamp is fitted on v1.9 — see *Next spin — inlet clamp* below. |
 | LC + damping     | Differential filter before buck                                                                                                                                                    |
 
-### After heavy currents moved to daughters (5 A class — current design)
+### After heavy currents moved to daughters (2 A logic-only — current design)
 
 Heavy switched loads (alternator field PWM, relay contacts, watermaker outputs, level pump) now have their own fused +12 V BAT terminal on the daughter. The motherboard's 12 V rail now only supplies the TPS5430 buck input (for the 5 V and 3.3 V logic rails) + sensor/signal current for all daughters.
 
-**5 A class current budget on the motherboard 12 V line:**
+**Motherboard 12 V line current (logic only — heavy loads on daughters):**
 
-- TPS5430 input for the 5 V rail (SY8089 + 5 V loads + daughter 5 V budget) ≈ 3–4 A
-- Sensor/signal (4–20 mA loops, optos) < 0.2 A
-- **Total ~5 A max** (one or two active daughters; the connector contract budgets 300 mA on 3.3 V and 400 mA on 5 V per daughter).
+The 5 V rail is fused by **F2 = 1 A**, which caps the buck's 5 V output at 1 A (5 W). At 12 V in and ~85 % efficiency the TPS5430 input is therefore ≈ **0.5 A**, not its 3 A output capability. The 12 V line draws:
 
-**Current components on the 12 V line (5 A class):**
+- TPS5430 input ≈ 0.5 A (F2-capped)
+- Sensor/signal on the motherboard (1-Wire pull-up, no loops — they moved to the levels daughter) < 0.1 A
+- **Total ≈ 0.6 A worst case**
 
-- CN1: same 3.5 mm pitch two-screw terminator as the other DB125 terminals.
+**Current components on the 12 V line:**
+
+- U5 battery-in: **DB125-3.5-2P**, 10 A / 300 V (not the v1.9 MKDSN).
 - L2: 10.2 × 10.0 mm shielded 22 µH (5–6 A saturation).
-- F1: 5 A MINI blade.
-- D14: 5 A Schottky.
-- D50: kept for load-dump (TVS).
-- Tracks: `VIN_15V_5A` / `BAT_15V_5A` class (~2.0 mm outer).
+- F1: **2 A** blade (matches the schematic; the "5 A" figure this section previously stated was wrong).
+- D14: SS56, 5 A Schottky.
+- D50: SM8S18CAHE3 load-dump TVS.
+- Net classes: `BAT_15V_5A` / `VIN_15V_2A` (see *Net classes* below).
 
 **TPS5430 buck (U3):** ENA (pin 5) left floating, so it auto-starts via the internal pull-up (ENA abs max 7 V, so never tie it to VIN). Output filter L5 15 µH + C20 220 µF **OS-CON polymer (ESR ≤ 40 mΩ)**, which is TI's internal-compensation reference design (datasheet SLVS632 §7.2.1). The ceramic-cap add-on network (TI Fig 7-11, a 3.3 V / 100 µF ceramic design) has been **removed** (was C21/C22/R13/C23). Only add one back if C20 becomes ceramic, recalculated for 5 V per datasheet eq 17–23. Feedback node net is `VSENSE` (TP6).
 
@@ -346,7 +348,7 @@ The two tank loops left the motherboard for [`daughter-levels/`](daughter-levels
 
 ### Net classes (current / voltage ratings)
 
-Every power net is a **named** net (no auto `Net-(…)` names) and belongs to a net class named `<ROLE>_<Vmax>_<Amps>` — e.g. `FIELD_15V_10A`, `RAIL_3V3_1A5` (1A5 = 1.5 A). Amps are the **fuse / source limit** for that copper (F1 2 A, F2 1 A, F3 10 A, F4 10 A), not typical draw; `+12V BAT` / `GND` carry F3 + F1 = 12 A.
+Every power net is a **named** net (no auto `Net-(…)` names) and belongs to a net class named `<ROLE>_<Vmax>_<Amps>` — e.g. `RAIL_3V3_1A5` (1A5 = 1.5 A). Amps are the **fuse / source limit** for that copper, not typical draw. Heavy switched loads (field, relay contacts, watermaker outputs) live on the daughters, so the motherboard's `+12V BAT` no longer carries them: it carries F1 (2 A) only, and `GND` carries the board return. The field, relay and `FIELD_15V_10A` / `RELAY_15V_10A` / `SW_15V_2A` / `GATE_15V_1A5` classes belong to [`daughter-alternator/`](daughter-alternator/technical%20spec.md) (#272), not this board.
 
 | What                                             | Where                                                                                                                              |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -354,7 +356,37 @@ Every power net is a **named** net (no auto `Net-(…)` names) and belongs to a 
 | Min-width / thermal-spoke rules (IPC-2221, 1 oz) | [`motherboard.kicad_dru`](motherboard/motherboard.kicad_dru)                                                                       |
 | Quilter high-current CSV                         | `python3 MarineBoard/quilter_nets.py` → `motherboard/production/quilter_high_current_nets.csv` (regenerate after any class change) |
 
-`+12V BAT`, `GND`, `PWM`, `PWM_DRIVE` and the relay nets must be **pours** on 1 oz copper (10–12 A needs ≥ 4.75 mm as a track). Switch nodes (`SW_5V`, `SW_3V3`) and `PWM_GATE` stay short and compact — no pour.
+On the motherboard `+12V BAT` and `GND` are pours on 1 oz copper; the high-current field/relay pours (`PWM`, `PWM_DRIVE`, relay nets, 10–12 A ≥ 4.75 mm) are on the alternator daughter, not here. Switch nodes (`SW_5V`, `SW_3V3`) stay short and compact — no pour.
+
+### Per-net current ratings (all boards)
+
+Actual vs safety for every power net, as-built. "Safety" is the fuse or connector rating that limits the net; "actual" is the worst-case operating draw. Unmeasured figures are marked and stay open on their issue.
+
+| Board | Net | Actual | Safety (fuse / connector) | Margin | Source |
+| --- | --- | --- | --- | --- | --- |
+| Motherboard | `+12V BAT` (U5 inlet) | ≈ 0.6 A (buck 0.5 A + signal <0.1 A) | F1 2 A blade; U5 DB125 10 A / 300 V | ~3× fuse, ~16× terminal | power sheet |
+| Motherboard | `VIN_FUSED` → `VIN_BUCK` | ≈ 0.5 A | F1 2 A | ~4× | power sheet |
+| Motherboard | `+5V_VCC` (5 V rail) | ≈ 1 A (SY8089 + 5 V loads + daughter 400 mA) | F2 1 A; TPS5430 3 A | ~1× F2 | power sheet, interface §4 |
+| Motherboard | `+3.3V` / `ESP_3V3` | ≈ 0.6 A (ESP32 + CAN + INA226 + logic + daughter 300 mA) | SY8089 2 A; F5/F6/F7 PPTC 0.35/0.35/0.5 A hold | ~3× | rail_3v3, interface §4 |
+| Alternator | field `CN2` → `F3` → `Q4` → `PWM_DRIVE` | **unmeasured** (rotor field current, not the 250 A output ceiling) | F3 10 A; CN2 MKDSN 17.5 A / 400 V | unknown until measured | #272 §4 |
+| Alternator | `+12V` (U23 driver supply) | < 50 mA (gate drive) | `+12V BAT` → D8, no fuse | — | #272 |
+| Levels | `LVL1` / `LVL2` loop | 4–20 mA per loop (40 mA total) | F5/F6 100 mA PPTC per loop | ~5× | #273 §2 |
+| Levels | `+12V` (CN5 inlet) | 40 mA (two loops) | F7 1 A inlet | ~25× | #273 §4 |
+| Fridge | C–T speed loop | 2–5 mA | relay contacts; 1.5 mm isolation gap | signal only | #271 §1, §6.9 |
+| Fridge | `+3.3V` logic | < 30 mA | F1 0.1 A PPTC (probe supply) | — | #271 §4 |
+| Watermaker | 12 V inlet (CN1) | **unmeasured** (boost pump + valves) | F1 15 A blade | unknown until measured | #270 §7 |
+| Watermaker | boost pump / valves | **unmeasured** | BTS50015 / BTS7004 2–3 A each | unknown until measured | #270 §7 |
+| Watermaker | sensor ports | < 100 mA per port | F2–F7 100 mA PTC | — | #270 §1 |
+
+### Connector current ratings and 65 °C derating
+
+| Connector | Part | Rating | 65 °C derating |
+| --- | --- | --- | --- |
+| U5 battery-in, U4/U7/U13 terminals | **DB125-3.5** (2P/3P) | 10 A / 300 V | DORABO publishes no 65 °C curve; actual load (≤ 0.6 A) is far below 10 A |
+| Alternator daughter `CN2` | **MKDSN 1,5/2-5,08** (Phoenix 1729128) | 17.5 A / 400 V, 1.5 mm² | Phoenix derates to ~70 % at 65 °C ≈ 12 A, still above the 10 A F3 fuse; field current is unmeasured (#272) |
+| Daughter board-to-board `J1` | 2×10 IDC box header | 2–3 A per contact | Logic only (300 mA 3.3 V, 400 mA 5 V); 12 V never crosses the connector |
+
+The v1.9 `CN1` was an `MKDSN 1,5/2-5,08` (17.5 A) carrying the field through `CN2` plus F1 — the #245 premise. That overlap no longer exists: the motherboard inlet is now a 10 A DB125 carrying logic only, and the field lives on the alternator daughter's own 17.5 A terminal. The only remaining #245 item is the alternator daughter's field-current measurement (#272 §4), which sizes `F3`'s margin; the connector itself is rated for it.
 
 ## Electrical ratings
 
@@ -754,6 +786,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | Next | —        | **Next-spin decision (#237):** 100 mA PPTC + series Schottky + SMBJ15A on each 4–20 mA loop. Not fitted on v1.9; no copper change.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | Next | —        | **Next-spin decision (#240):** TPS5430 ENA divider 61.9 kΩ / 10 kΩ for a ~9 V start, TP7 on ENA. Not fitted on v1.9; no copper change.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Next | —        | **Next-spin decision (2026-12-09):** motherboard + per-role daughter boards; field driver, optos, relay and level loops move to daughters ([`mother-daughter-plan.md`](mother-daughter-plan.md), #267–#274). Not fitted on v1.9; no copper change.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| 2.0  | Dec 2026 | **Per-net current ratings (#245).** Corrected the motherboard 12 V line from a wrong "5 A class / F1 5 A" to the as-built F1 2 A (≈ 0.6 A actual), recorded every board's net actual-vs-safety current and the connector 65 °C ratings, and fixed the `motherboard.kicad_pro` `+12V BAT` class reference from the nonexistent `BAT_15V_12A` to `BAT_15V_5A`. No copper change. |
 | 2.0  | Dec 2026 | **Power LED removed; `D5` covers both roles.** The owner deleted `D16` (KT-0603R, red) and its series `R33` 470 Ω from `motherboard/sheets/esp32.kicad_sch`. The WS2812 `D5` is now the only indicator, carrying status and power together, which also removes the always-on LED current. No other sheet content changed |
 
 ---
