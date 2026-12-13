@@ -257,7 +257,9 @@ def check_esphome(files):
         if "esphome:" not in text and "packages:" not in text:
             continue
         merged = text
-        for pkg in re.findall(r"(packages/[\w.-]+\.ya?ml)", text):
+        # Include lines only — a package named in a YAML comment is not an
+        # include (#222). Strip comments, then match `!include packages/...`.
+        for pkg in re.findall(r"!include\s+(packages/[\w.-]+\.ya?ml)", re.sub(r"#.*", "", text)):
             merged += "\n" + read("homeassistant/esphome/" + pkg)
         # Safety-critical: drives machinery (alternator field, watermaker pumps/valves).
         crit = re.search(r"alternator|watermaker", os.path.basename(f)) is not None or "packages/marine_alternator.yaml" in re.sub(r"#.*", "", text)

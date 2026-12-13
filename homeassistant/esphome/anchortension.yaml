@@ -70,6 +70,10 @@ captive_portal:
 web_server:
   port: 80
   local: true
+  # Login required (#222) — same user as the Marine Boards, separate password.
+  auth:
+    username: sisu
+    password: !secret aux_web_password
 
 globals:
   - id: anchor_tension_peak_value
