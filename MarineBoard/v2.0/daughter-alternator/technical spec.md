@@ -93,6 +93,8 @@ So:
             R40 10k ──► GND
 ```
 
+`+12V` has no source on this sheet yet. Owner 2026-12-13 on #272: a separate filtered +12 V inlet, not drawn.
+
 ## 6. Failure table
 
 Required by #272. This table is honest about the owner's always-on choice: several rows now end with the field **on**. Off is the operator's field switch and the controller power switch, not this sheet.
@@ -119,7 +121,7 @@ Required by #272. This table is honest about the owner's always-on choice: sever
 | `ENBL_GPIO` | `J1.11`, `R23.2` | Reaches the ESP32 on GPIO8 |
 | `RPM` | `C39.1`, `U13.2` | From the RPM terminal into the coupling capacitor |
 | `RPM_GPIO` | `J1.10`, `R49.2` | Reaches the ESP32 on GPIO4 |
-| `RPM_SENSE` | `J1.12`, `R49.1`, `U22.4` | Field gate sense, on GPIO7 |
+| `RPM_SENSE` | `J1.12`, `R49.1`, `U22.4` | Schmitt RPM to GPIO7. Gate monitor not fitted |
 
 `U13` (the 3-way terminal), `R22`, `D12`, `R23` and `R49` are on this sheet, so the ENBL and RPM chains carry the same pin members as `MarineBoard/v1.9/MarineBoard.kicad_sch`. `U13.3`, the third terminal position, is a deliberate no-connect: the ENBL input is opto-isolated, so the 12 V wetting common is not used here.
 
@@ -137,7 +139,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a n
 | 9 | `PWM1_GPIO` | Drives `R29`, the PWM opto's LED |
 | 10 | `RPM_GPIO` | `R49` to the ESP32 on GPIO4 |
 | 11 | `ENBL_GPIO` | `R23` to the ESP32 on GPIO8 |
-| 12 | `RPM_SENSE` | `R49`/`U22.4`, the field gate sense on GPIO7 |
+| 12 | `RPM_SENSE` | `R49`/`U22.4`, Schmitt RPM on GPIO7 |
 
 `GPIO38`, `GPIO4` and `GPIO8` are the pin numbers `marine_alternator.yaml` uses, and the connector preserves those **numbers** on the header, so the firmware's pin assignments stay valid.
 

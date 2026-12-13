@@ -40,7 +40,7 @@ Directions are the **ESP32's view**, so a daughter reads "out" as a signal it re
 | 9   | `GPIO38`      | 38               | out                    | v1.9 `PWM1_GPIO`. LEDC PWM. Alternator field drive                           |
 | 10  | `GPIO4`       | 4                | in                     | v1.9 `RPM_GPIO`. Pulse counter capable. ADC1                                 |
 | 11  | `GPIO8`       | 8                | in                     | v1.9 `ENBL_GPIO`. ADC1                                                       |
-| 12  | `GPIO7`       | 7                | either                 | v1.9 `RLY1_GPIO`. ADC1. Alternator: field gate monitor input (§9)            |
+| 12  | `GPIO7`       | 7                | either                 | v1.9 `RLY1_GPIO`. ADC1. Alternator: `RPM_SENSE` (Schmitt RPM)                |
 | 13  | `GPIO9`       | 9                | either                 | v1.9 CN4 pin 7. ADC1                                                         |
 | 14  | `GPIO10`      | 10               | either                 | v1.9 CN4 pin 6. ADC1                                                         |
 | 15  | `GPIO11`      | 11               | either                 | v1.9 CN4 pin 4                                                               |
@@ -52,7 +52,7 @@ Directions are the **ESP32's view**, so a daughter reads "out" as a signal it re
 
 Every GPIO keeps its v1.9 number, so a role's ESPHome package keeps its pins. Analog inputs on a daughter use ADC1 pins only (4, 7, 8, 9, 10): ADC2 does not work while Wi-Fi is on.
 
-The motherboard's watchdog heartbeat is **GPIO21** (`WD_HEARTBEAT`), which is not on the connector (#269). The #238 field gate monitor that the first #238 design put on GPIO21 moves to the alternator daughter on GPIO7 (§9).
+The motherboard's watchdog heartbeat is **GPIO21** (`WD_HEARTBEAT`), which is not on the connector (#269). The field gate monitor from the first #238 design is not fitted; GPIO7 on the alternator daughter is `RPM_SENSE`.
 
 ## 3. `DAUGHTER_EN`
 
@@ -61,7 +61,7 @@ The motherboard's watchdog heartbeat is **GPIO21** (`WD_HEARTBEAT`), which is no
 | Source        | Motherboard hardware watchdog output. It is high only while the ESP32 toggles the heartbeat inside the timeout                     |
 | Drive         | Push-pull 3.3 V from the motherboard, through a series resistor and the same ESD clamp as a GPIO                                   |
 | Daughter side | 10 kΩ pull-down, so an unplugged, unpowered or broken line reads low                                                               |
-| Timeout       | Set in #269 (about 2 s, the fridge spec's figure). Long enough for an OTA reboot to be visible, not for a hung ESP to hold outputs |
+| Timeout       | Motherboard U50 TPS3813 (WDT = VDD): 2.0–3.0 s (2.5 s typ). See Technical Specs *Watchdog heartbeat*. Long enough for an OTA reboot to be visible, not for a hung ESP to hold outputs |
 | Use           | Harmful outputs are gated by `DAUGHTER_EN` in hardware, never only in firmware. **Exception: the alternator field is not gated.** The operator has switches on the field and the controller power, and wants the machine able to charge if the ESP hangs |
 
 What low means is each daughter's decision, written in its spec:
@@ -146,8 +146,8 @@ Each daughter spec lists the addresses it uses and checks them against this tabl
 | Signal need    | Fridge (v1.9 CN4 build)                                 | Alternator                                                | Watermaker                                                                                                                                                     | Levels               |
 | -------------- | ------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
 | Outputs        | K1–K3 on 11, 12, 13; K4 stop on 10                      | Field PWM on 38                                           | Through the TCA9535 (I²C), gated by its watchdog and, on v2.0, `DAUGHTER_EN`                                                                                   | —                    |
-| Inputs         | Fault on 14; second 1-Wire on 9                         | RPM on 4; ENBL on 8; field gate monitor on 7 (#238, ADC1) | Flow pulses on 9 and 11; interrupt on 10; contactor-coil break (RLY1) on 7, outside the watchdog path; Tank Full on 8 (v2.0 build); opto inputs on the TCA9535 | —                    |
-| Analog         | —                                                       | Gate monitor on 7                                         | ADS1115 and INA226 loops (I²C)                                                                                                                                 | INA226 loops (I²C)   |
+| Inputs         | Fault on 14; second 1-Wire on 9                         | RPM on 4; ENBL on 8; `RPM_SENSE` on 7                     | Flow pulses on 9 and 11; interrupt on 10; contactor-coil break (RLY1) on 7, outside the watchdog path; Tank Full on 8 (v2.0 build); opto inputs on the TCA9535 | —                    |
+| Analog         | —                                                       | — (gate monitor not fitted)                               | ADS1115 and INA226 loops (I²C)                                                                                                                                 | INA226 loops (I²C)   |
 | I²C            | None                                                    | ID EEPROM                                                 | ID EEPROM, TCA9535, ADS1115, INA226, EZO-EC                                                                                                                    | ID EEPROM, INA226 ×4 |
 | Watchdog       | Own, on GPIO18, always fitted (no `DAUGHTER_EN` on CN4) | Pin is on the connector; this board does not gate the field on it | Own on 18 for the v1.9 build; `DAUGHTER_EN` on v2.0                                                                                                            | Not needed           |
 | Free pins left | 4, 7, 8, 38 (not on CN4 anyway)                         | 9–14, 18                                                  | 4, 12–14, 38; 18 on v2.0                                                                                                                                       | all                  |

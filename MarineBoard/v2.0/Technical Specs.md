@@ -581,7 +581,7 @@ The SM8S18CAHE3 is in the 6.6 kW DO-218AB load-dump family, 18 V standoff / 29.2
 | INA226 (U18, U19)            | `+12V`                   | 36 V VBUS        | OK                                                        |
 | C19, C42                     | `VIN_FUSED` / `+12V BAT` | 50 V             | OK                                                        |
 | BUK762R4-60E (Q4)            | `PWM_DRIVE`              | 60 V             | OK                                                        |
-| **S8050 (Q2, Q3)**           | `+12V` / buzzer          | **25 V VCEO**    | **FAIL**                                                  |
+| **S8050 (Q2, Q3)**           | `+12V` / buzzer          | **25 V VCEO**    | **FAIL** on v1.9. **v2.0:** Q2 gone; Q3 is MMBT5551 (160 V) on 3.3 V, **PASS** |
 | **MCP1407 (U23)**            | `+12V`                   | **20 V abs max** | **FAIL**                                                  |
 
 The two failures were part of this decision: replace Q2/Q3 with a 40 V+ NPN and U23 with a 35 V+ gate driver (e.g. IXDN609, 4.5–35 V). A local clamp/regulator on U23's feed is the fallback, not preferred. Do not run a v1.9 board into a load dump; the inlet TVS temp fix in `temp-fix-v1.9.md` limits the exposure but does not change the U23/Q2 ratings.
