@@ -3582,6 +3582,158 @@
 		)
 		(embedded_fonts no)
 	)
+	(symbol "Device:Fuse"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "F"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fuse"
+			(at -1.905 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fuse"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "fuse"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "*Fuse*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Fuse_0_1"
+			(rectangle
+				(start -0.762 -2.54)
+				(end 0.762 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Fuse_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 	(symbol "Device:L"
 		(pin_numbers
 			(hide yes)
@@ -7260,8 +7412,7 @@
 (symbol (lib_id "Connector_Generic:Conn_02x10_Odd_Even") (at 43.18 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0589c1cc-ce40-5e40-9307-12da9c5cfe12") (property "Reference" "J1" (at 43.18 33.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "Ribbon 2x10 mate" (at 43.18 53.34 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal" (at 43.18 43.18 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 43.18 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "f424bdc1-432c-5d5b-8d63-de1b148bfe87")) (pin "2" (uuid "376d3fa5-acd6-5dbf-8d62-98a860e143c9")) (pin "3" (uuid "14aea70c-43b9-5ed8-a456-b49022332404")) (pin "4" (uuid "f9818f76-8251-5adf-8b85-59879e0c6cf6")) (pin "5" (uuid "84f297d6-fae3-500a-9946-158e16e92f7b")) (pin "6" (uuid "24d4a5ae-5d03-569e-bba0-e12f4b766f88")) (pin "7" (uuid "90fdf283-e8d2-5f6c-aabd-021cb044e192")) (pin "8" (uuid "6a2a1341-8d92-5f6e-bf41-4dbfd553cf42")) (pin "9" (uuid "78ea0625-9a61-570d-af0e-c363998b043a")) (pin "10" (uuid "cb195c63-f237-5ac6-ab76-e3fd069d7f49")) (pin "11" (uuid "334a3208-980c-55c1-b95b-5374d26b8179")) (pin "12" (uuid "d748a431-149c-558d-bb8a-20e75dbee414")) (pin "13" (uuid "e7798837-96ea-5763-b879-f4a68762e0db")) (pin "14" (uuid "288458d7-ce68-5a04-ba99-644ce18ae895")) (pin "15" (uuid "414bda01-5deb-5c33-b7c4-0570de00f4bb")) (pin "16" (uuid "5a441127-46cf-5466-a7bb-152a521ddf4b")) (pin "17" (uuid "46592b1e-29e5-5f8a-b88a-431263e0685b")) (pin "18" (uuid "ca0898d5-f1a3-5230-be7c-5e0b68e64f6b")) (pin "19" (uuid "a84469c5-5290-5d01-9535-6c50aafd37e1")) (pin "20" (uuid "ad12c8be-9622-5bcf-ae0c-86e2b47d0dba")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "J1") (unit 1)))))
 (wire (pts (xy 38.10 33.02) (xy 35.56 33.02)) (stroke (width 0) (type default)) (uuid "6a8ba90f-dbbd-5e2a-acae-ef3a4383d020"))
 (label "+3V3" (at 35.56 33.02 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f137e8f5-7c1d-5c45-ac98-5a7cc77e6231"))
-(wire (pts (xy 50.80 33.02) (xy 53.34 33.02)) (stroke (width 0) (type default)) (uuid "b5c67c0c-1888-591e-8e8f-dafa84633c68"))
-(label "+5V" (at 53.34 33.02 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b53b1042-4efc-5cc5-b520-ce32a757e2ca"))
+(no_connect (at 50.80 33.02) (uuid "b53b1042-4efc-5cc5-b520-ce32a757e2ca"))
 (wire (pts (xy 38.10 35.56) (xy 35.56 35.56)) (stroke (width 0) (type default)) (uuid "0d518241-3212-5f9f-98cd-d229eb29c93f"))
 (label "GND" (at 35.56 35.56 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8c0fe066-9cb0-568e-a41a-18012623346f"))
 (wire (pts (xy 50.80 35.56) (xy 53.34 35.56)) (stroke (width 0) (type default)) (uuid "e67e9278-299e-525a-9898-210bef01c9a0"))
@@ -7298,14 +7449,17 @@
 (symbol (lib_id "Mechanical:MountingHole") (at 99.06 33.02 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "8c6c9da8-7f17-5e96-9468-1418a773dcf1") (property "Reference" "H3" (at 99.06 22.86 0) (effects (font (size 1.27 1.27)))) (property "Value" "M3" (at 99.06 43.18 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 99.06 33.02 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 99.06 33.02 0) (effects (font (size 1.27 1.27))) (hide yes))   (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "H3") (unit 1)))))
 (symbol (lib_id "Mechanical:MountingHole") (at 109.22 33.02 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "2928346d-091d-538f-9cf9-e7eddce48625") (property "Reference" "H4" (at 109.22 22.86 0) (effects (font (size 1.27 1.27)))) (property "Value" "M3" (at 109.22 43.18 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 109.22 33.02 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 109.22 33.02 0) (effects (font (size 1.27 1.27))) (hide yes))   (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "H4") (unit 1)))))
 (symbol (lib_id "Connector:Screw_Terminal_01x02") (at 134.62 33.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0f86e1f5-004a-5803-93c3-027266054928") (property "Reference" "CN1" (at 134.62 22.86 0) (effects (font (size 1.27 1.27)))) (property "Value" "12V IN" (at 134.62 43.18 0) (effects (font (size 1.27 1.27))))
-		(property "Description" "2-pin 3.5 mm terminal, 10 A" (at 134.62 43.18 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "DORABO" (at 134.62 43.18 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "MPN" "DB125-3.5-2P-GN-S" (at 134.62 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "LCSC:CONN-TH_2P-P3.50_L7.4-W7.0" (at 134.62 33.02 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 134.62 33.02 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "dae07fc9-3c6b-527a-9a07-b1438ac45035")) (pin "2" (uuid "4270575f-3b50-526a-ab13-7d5549b3feaa")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "CN1") (unit 1)))))
+		(property "Description" "MKDSN 1,5/2-5,08 2-pin 5.08 mm terminal, 17.5 A" (at 134.62 43.18 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Phoenix Contact" (at 134.62 43.18 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "1729128" (at 134.62 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "LCSC:CONN-TH_2P-P5.08_1729128" (at 134.62 33.02 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 134.62 33.02 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "dae07fc9-3c6b-527a-9a07-b1438ac45035")) (pin "2" (uuid "4270575f-3b50-526a-ab13-7d5549b3feaa")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "CN1") (unit 1)))))
 (wire (pts (xy 129.54 33.02) (xy 127.00 33.02)) (stroke (width 0) (type default)) (uuid "7a34da52-585f-5c90-aa49-7b11fb4207c7"))
 (label "VIN_12" (at 127.00 33.02 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c4b85de3-da16-5fe1-91f3-68b4fcdbd109"))
 (wire (pts (xy 129.54 35.56) (xy 127.00 35.56)) (stroke (width 0) (type default)) (uuid "a3b330de-8696-5685-8b75-0ad2059b48fe"))
 (label "GND" (at 127.00 35.56 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c095242b-6194-545b-96cb-2f1663dd43d6"))
-(symbol (lib_id "Device:Polyfuse") (at 144.78 50.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e1b14da5-456e-544f-92be-464719e1ff7b") (property "Reference" "F1" (at 147.32 49.53 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "15A blade" (at 147.32 52.07 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 144.78 50.80 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 144.78 50.80 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "783b0fe1-dd83-5261-944c-b29045ecd6e4")) (pin "2" (uuid "2ef45213-61b5-54ee-aba4-e35a0b7d4ca7")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "F1") (unit 1)))))
+(symbol (lib_id "Device:Fuse") (at 144.78 50.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e1b14da5-456e-544f-92be-464719e1ff7b") (property "Reference" "F1" (at 147.32 49.53 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "15A" (at 147.32 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Description" "MINI blade fuse 15 A 32 V in the XF-506P holder" (at 147.32 52.07 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Manufacturer" "Eaton Bussmann" (at 147.32 52.07 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "MPN" "ATM-15" (at 147.32 52.07 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "LCSC:FUSE-TH_XF-506P" (at 144.78 50.80 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 144.78 50.80 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "783b0fe1-dd83-5261-944c-b29045ecd6e4")) (pin "2" (uuid "2ef45213-61b5-54ee-aba4-e35a0b7d4ca7")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "F1") (unit 1)))))
 (wire (pts (xy 144.78 46.99) (xy 144.78 44.45)) (stroke (width 0) (type default)) (uuid "f7aaa348-576f-54bc-9c07-7367ffe2a998"))
 (label "VIN_12" (at 144.78 44.45 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7d9942a7-0836-5366-b94d-e0794ababefd"))
 (wire (pts (xy 144.78 54.61) (xy 144.78 57.15)) (stroke (width 0) (type default)) (uuid "297a36df-42a5-539f-bc9f-7a724352814d"))
@@ -7363,9 +7517,9 @@
 		(property "Manufacturer" "MCC" (at 332.74 43.18 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "MPN" "SS34" (at 332.74 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SMA" (at 332.74 33.02 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 332.74 33.02 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "6ae95e45-9584-5387-89c0-fab3bd5587ce")) (pin "2" (uuid "70b688b7-bece-5271-87eb-2ced74499132")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "D2") (unit 1)))))
 (wire (pts (xy 328.93 33.02) (xy 326.39 33.02)) (stroke (width 0) (type default)) (uuid "a5ff920a-3b79-5747-8bdc-8d7a14a565cc"))
-(label "GND" (at 326.39 33.02 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cb6acd81-7c27-5c8a-af86-72f47202dc86"))
+(label "5V_SW" (at 326.39 33.02 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cb6acd81-7c27-5c8a-af86-72f47202dc86"))
 (wire (pts (xy 336.55 33.02) (xy 339.09 33.02)) (stroke (width 0) (type default)) (uuid "12efa49c-8c52-5923-aa44-8c6e8b937e70"))
-(label "5V_SW" (at 339.09 33.02 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "16fac54f-0795-58b3-936a-13639ad4b09d"))
+(label "GND" (at 339.09 33.02 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "16fac54f-0795-58b3-936a-13639ad4b09d"))
 (symbol (lib_id "Device:C") (at 355.60 50.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "15bab852-ac7d-58d7-877f-b7e0392ca6ae") (property "Reference" "C2" (at 358.14 49.53 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "22uF 16V" (at 358.14 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Description" "22 uF 25 V X5R 1206 (covers 16 V)" (at 358.14 52.07 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Manufacturer" "Samsung Electro-Mechanics" (at 358.14 52.07 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
@@ -7403,7 +7557,7 @@
 		(property "Manufacturer" "Littelfuse" (at 43.18 97.79 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "MPN" "1206L010/60WR" (at 43.18 97.79 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 40.64 96.52 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 40.64 96.52 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "ec8ef9ac-8560-5428-ad05-8dd8187fe596")) (pin "2" (uuid "9f860a1d-d124-56a2-a68e-ee3130f84784")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "F2") (unit 1)))))
 (wire (pts (xy 40.64 92.71) (xy 40.64 90.17)) (stroke (width 0) (type default)) (uuid "ef85621f-380c-5872-81e3-81aec4c9d960"))
-(label "5V_SW" (at 40.64 90.17 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8161481f-2fc0-5729-ae67-473bda48ad2f"))
+(label "5V_SENS" (at 40.64 90.17 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8161481f-2fc0-5729-ae67-473bda48ad2f"))
 (wire (pts (xy 40.64 100.33) (xy 40.64 102.87)) (stroke (width 0) (type default)) (uuid "f8c35f59-3357-5ac0-8276-d9f4f2c680f6"))
 (label "+5V" (at 40.64 102.87 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ab8ee743-e76a-5abf-bace-e5ffa06ef036"))
 (symbol (lib_id "Device:Polyfuse") (at 55.88 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3663ca56-584c-5bd0-bd42-5762a4ff82f1") (property "Reference" "F3" (at 58.42 92.71 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100mA" (at 58.42 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -7578,9 +7732,9 @@
 (wire (pts (xy 93.98 194.31) (xy 93.98 196.85)) (stroke (width 0) (type default)) (uuid "e7fb3a31-4491-5bb3-a2e1-e3580bf42bee"))
 (label "GND" (at 93.98 196.85 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3108f71f-2685-577b-ab89-ff453c9f31a0"))
 (symbol (lib_id "Connector:Screw_Terminal_01x02") (at 127.00 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "587ba6e2-8549-5cb2-9d91-7e6761235e5f") (property "Reference" "CN3" (at 127.00 157.48 0) (effects (font (size 1.27 1.27)))) (property "Value" "BOOST PUMP" (at 127.00 177.80 0) (effects (font (size 1.27 1.27))))
-		(property "Description" "2-pin 3.5 mm terminal, 10 A" (at 127.00 177.80 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "DORABO" (at 127.00 177.80 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "MPN" "DB125-3.5-2P-GN-S" (at 127.00 177.80 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "LCSC:CONN-TH_2P-P3.50_L7.4-W7.0" (at 127.00 167.64 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 127.00 167.64 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "710646e3-4cf4-5fdf-9fce-228406e5d68b")) (pin "2" (uuid "291b2ce8-3c69-51f0-8600-18beeba016d0")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "CN3") (unit 1)))))
+		(property "Description" "MKDSN 1,5/2-5,08 2-pin 5.08 mm terminal, 17.5 A" (at 127.00 177.80 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Phoenix Contact" (at 127.00 177.80 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "1729128" (at 127.00 177.80 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "LCSC:CONN-TH_2P-P5.08_1729128" (at 127.00 167.64 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 127.00 167.64 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "710646e3-4cf4-5fdf-9fce-228406e5d68b")) (pin "2" (uuid "291b2ce8-3c69-51f0-8600-18beeba016d0")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "CN3") (unit 1)))))
 (wire (pts (xy 121.92 167.64) (xy 119.38 167.64)) (stroke (width 0) (type default)) (uuid "92611ef1-c4c7-59d3-8e13-26da3933ea87"))
 (label "BP_OUT" (at 119.38 167.64 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e655d632-2193-50ff-87dc-0cfbacafb63a"))
 (wire (pts (xy 121.92 170.18) (xy 119.38 170.18)) (stroke (width 0) (type default)) (uuid "ce91f6ac-3313-514a-8727-eb2aa170eb29"))

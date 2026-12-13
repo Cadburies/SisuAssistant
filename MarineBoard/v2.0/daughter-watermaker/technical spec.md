@@ -10,8 +10,8 @@ The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and d
 
 | Function | Parts | Notes |
 | --- | --- | --- |
-| Inlet and protection | `CN1`, `F1` 15 A, `Q1` reverse-PFET, `D1` TVS, `C1` | 12 V battery in, fused at the source |
-| 5 V sensor supply | `U1` TPS5430 buck, `L1` = Bourns **SRN6045TA-150M** 15 µH, `D2`, `C2`, `R1`/`R2` divider, `C9` boot | 12 V to 5 V, 1 A |
+| Inlet and protection | `CN1`, `F1` **ATM-15 blade in the `XF-506P` holder**, `Q1` reverse-PFET, `D1` TVS, `C1` | 12 V battery in, fused at the source (#279) |
+| 5 V sensor supply | `U1` TPS5430 buck, `L1` = Bourns **SRN6045TA-150M** 15 µH, `D2` catch diode, `C2`, `R1`/`R2` divider, `C9` boot, `F2` 100 mA on the output | 12 V to 5 V, 1 A; `F2` sits between the buck output and the port PTCs (#279) |
 | Sensor ports | `F3`-`F7` PTC 100 mA, `R8`-`R11`, `CN10`-`CN13` | Six ports, per-port PTC (plan §3.3) |
 | Boost pump | `U4` BTS50015-1TAD, `R3`/`R4`, `CN3` | IS sense into ADS1115 A3 |
 | Flush / divert / contactor / spares | `U5`-`U9` BTS7004-1EPP, `CN4`-`CN8` | 2-3 A each, `DEN` tied to the watchdog |
@@ -52,7 +52,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 | J1 pin | Net | Why |
 | --- | --- | --- |
 | 1 | `+3V3` | Logic and I²C pull-up reference |
-| 2 | `+5V` | Sensor ports, through the per-port PTCs |
+| 2 | **no-connect** | Nothing. The sensor ports run from the on-board TPS5430 through `F2`, never from the motherboard's 5 V (#279) |
 | 3, 4, 7, 20 | `GND` | Return |
 | 5 | `SDA` | Expander, ADC, EZO-EC |
 | 6 | `SCL` | Same bus |
@@ -64,7 +64,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 | 15 | `GPIO11` | Flow pulse 2, through `U11` |
 | 19 | `GPIO18` | Watchdog heartbeat |
 
-`GPIO4`, `GPIO12`, `GPIO13`, `GPIO14` and `GPIO38` (J1 pins 10, 16, 17, 18 and 9) are deliberately no-connects on this board: §9 of the contract lists them as free for the watermaker.
+`GPIO4`, `GPIO12`, `GPIO13`, `GPIO14` and `GPIO38` (J1 pins 10, 16, 17, 18 and 9) are deliberately no-connects on this board: §9 of the contract lists them as free for the watermaker. **`+5V` (pin 2) is a no-connect too (#279):** this board makes its own 5 V, and tying the two supplies together also broke the 400 mA connector budget.
 
 ## 4. Addresses
 
@@ -90,7 +90,18 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 | One AND gate fails open | That one output follows its expander bit only | That output, not the rest |
 | `U4` IN shorted high | Boost pump runs while `WDOG_OUT_EN` is high | Gated, not fail-safe alone |
 
-## 7. What must be measured before fabrication
+## 7. Inlet particulars (#279)
+
+| Item | Choice | Why |
+| --- | --- | --- |
+| `F1` | **`XF-506P` holder + Eaton Bussmann `ATM-15`** (MINI blade, 15 A / 32 V) | A 1206 pad cannot hold a blade or carry 15 A. Same holder family as the motherboard's F1/F2 |
+| `CN1` (12 V in), `CN3` (boost pump) | Phoenix Contact **MKDSN 1,5/2-5,08** (`1729128`), 17.5 A / 400 V, footprint `LCSC:CONN-TH_2P-P5.08_1729128` (the alternator `CN2` part) | Both carry the full 15 A pump path. The DB125 3.5 mm terminal they replaced is 10 A, below the fuse at any temperature |
+| `Q1` | **Still the SOT-23 placeholder.** Needs a P-channel reverse FET ≥ 30 V, ≤ 5 mΩ in D2PAK / PowerPAK with a gate zener and resistor: about 1.1 W at 15 A and 5 mΩ. Part choice is the owner's, recorded on #279 | A SOT-23 PFET is rated about 2–4 A, so it cannot sit in the 15 A inlet. Do not lay out the board with it |
+| `D2` | SS34, **cathode on `5V_SW`, anode on `GND`** | It was reversed: cathode on `GND` conducts every time `U1` PH goes high and shorts the switch node |
+| `F2` | 1206L010/60WR, `F2.1` on **`5V_SENS`**, `F2.2` on `+5V` | It sat on the switch node, so the buck output fed nothing and the port bus was fed only from the motherboard |
+| `J1.2` | **No-connect** | It tied the motherboard `+5V` to this board's 5 V bus. Two supplies on one net, and six 100 mA ports exceed the 400 mA `+5V` budget in `daughter-interface.md` §4 |
+
+## 8. What must be measured before fabrication
 
 These are #270's open items. No value below is a design decision yet.
 
@@ -106,7 +117,7 @@ These are #270's open items. No value below is a design decision yet.
 | Contactor coil | `CN6` drives it through the BTS7004; coil current not yet measured |
 | Sensor-port PTC hold current | 100 mA per port is the plan's figure |
 
-## 8. ERC
+## 9. ERC
 
 `kicad-cli sch erc --severity-all` reports **0 errors, 7 warnings**:
 
@@ -128,11 +139,11 @@ The five `footprint_link_issues` this sheet used to carry are gone. Each part po
 
 The two field terminals move from 3.50 mm to 5.00 mm pitch, because `Lib/EasyEDA.pretty` has no 4- or 5-pin 3.50 mm footprint and nothing on this board is laid out yet.
 
-## 9. Open items
+## 10. Open items
 
 | Item | Issue |
 | --- | --- |
-| Every current and rating in §7 | #270 |
+| Every current and rating in §8 | #270 |
 | Boost pump and valve currents | #204 |
 | Layout, DRC, fab package | #274 |
 | Owner review of the circuit | #270 |
