@@ -37,7 +37,7 @@ Path → mode, first match wins (Touches, diffs, the reviewer):
 | --- | --- |
 | `MarineBoard/**`, `scripts/marineboard-version-bump.py` | `marineboard` |
 | `homeassistant/esphome/**`, `scripts/esphome_web_client.py` | `esphome` |
-| `homeassistant/{signalk,grafana*,influx*,mosquitto,nmea_wind_daemon,addons}/**`; `homeassistant/` + `automations.yaml`, `packages/source_health.yaml`, `packages/trending_influxdb.yaml`, `python_scripts/nmea_gateways.py`; `scripts/{signalk-inject-mqtt-creds,ha-kernel-mqtt}.sh` | `data` |
+| `homeassistant/{signalk,grafana*,influx*,mosquitto,nmea_wind_daemon,addons}/**`; `homeassistant/{automations.yaml,packages/source_health.yaml,packages/trending_influxdb.yaml,python_scripts/nmea_gateways.py}`; `scripts/{signalk-inject-mqtt-creds,ha-kernel-mqtt}.sh` | `data` |
 | `homeassistant/docker-compose*.yml`, `NETWORK.md`, `OPS.md`, `SECURITY.md`, `scripts/**`, `.github/**`, `.githooks/**`, `.claude/**` | `ops` |
 | other `homeassistant/**` | `homeassistant` |
 | `sisu-nav/**` | `sisu-nav` |
