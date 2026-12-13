@@ -5,7 +5,7 @@
 # NOT a vessel role. Do not flash this as Port/Stbd/Levels (.41–.43).
 # PWM1 is a mapping test, not alternator field control. All actuators boot OFF.
 #
-# Pin map: MarineBoard/v2.0/Technical Specs.md (schematic nets).
+# Pin map: MarineBoard/v1.9/MarineBoard.kicad_sch (v1.9 nets; the v2.0 spec is the motherboard).
 # Web UI: http://<dhcp-on-Sisu-IoT>:80  or  http://bench-marine-board.local/
 # Fallback AP: "MarineBoard-Bench" (password !secret ap_password).
 #

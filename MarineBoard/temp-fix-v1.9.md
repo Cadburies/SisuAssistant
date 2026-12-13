@@ -2,7 +2,7 @@
 
 Rule: [`AGENTS.md`](../AGENTS.md) rule 18. Read this before powering or wiring a v1.9 board.
 
-**Authority:** this is the active v1.9 document. Board identity and manufacturing record: [`v1.9/README.md`](v1.9/README.md). Current design (v2.0, no board): [`v2.0/Technical Specs.md`](v2.0/Technical%20Specs.md). Future corrections in the current spec's [§ Next spin](v2.0/Technical%20Specs.md#next-spin--decided-changes-not-fitted-on-v19) are **not fitted on v1.9**.
+**Authority:** this is the active v1.9 document. Board identity and manufacturing record: [`v1.9/README.md`](v1.9/README.md). Current design (v2.0, no board): [`v2.0/Technical Specs.md`](v2.0/Technical%20Specs.md). Corrections in the current spec's [§ Design decisions since v1.9](v2.0/Technical%20Specs.md#design-decisions-since-v19) are **not fitted on v1.9**.
 
 ## Which boards this covers
 
@@ -42,11 +42,11 @@ These boards are alternator-controller test units. The field-fail-on risk (#238)
 | **RPM input** | Use only a **phase-lead tap** through the on-board C39/R16 front end; do not improvise a tap on a raw winding outside that design basis. Bench-verify clean pulses idle→max RPM (#26). |
 | **Recovery** | There are no UART0 test pads (#247). Keep USB-C recovery and a known-good image. |
 
-## Exposures vs future corrections
+## Exposures vs v2.0 corrections
 
-A next-spin correction is not present on v1.9. Use this matrix to separate what the physical board has from what the future board is planned to fix.
+A v2.0 correction is not present on v1.9. Use this matrix to separate what the physical board has from what v2.0 fixes.
 
-| Exposure | v1.9 action | Future correction |
+| Exposure | v1.9 action | v2.0 correction |
 |---|---|---|
 | **#238 field drive can fail on** | Accepted by the operator: hard controller-power breaker + hard field switch | #238 watchdog/ENBL **not fitted on v1.9** |
 | **#239 load dump reaches CN1/CN2/U16** | External TVS at CN1; no battery disconnect under field; no deliberate load dump | #239 inlet clamp **not fitted on v1.9** |
@@ -55,7 +55,7 @@ A next-spin correction is not present on v1.9. Use this matrix to separate what 
 | **#240 no battery UVLO** | BMS/battery cutoff; keep the bank above 9 V; bench-validate the start threshold | #240 ENA divider **not fitted on v1.9** |
 | **#245 CN1/CN2 thermal margin** | Total CN1 + CN2 load below 10 A; external load-side fuse; thermal-check after a loaded run | Connectors rated (DB125 10 A, MKDSN 17.5 A) per `Technical Specs.md`; field-current measurement on #272 §4 |
 
-The detailed rows below are the operative v1.9 instructions. Future-board changes and their rationale stay in the current spec's [§ Next spin](v2.0/Technical%20Specs.md#next-spin--decided-changes-not-fitted-on-v19).
+The detailed rows below are the operative v1.9 instructions. v2.0 changes and their rationale are in the current spec's [§ Design decisions since v1.9](v2.0/Technical%20Specs.md#design-decisions-since-v19).
 
 ## Accepted residual risks
 

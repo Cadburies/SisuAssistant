@@ -8,7 +8,7 @@
 | Source tag | `marineboard-v1.9` |
 | Archive commit | `c7cd9fce82173eaabc6744c6bca5570d2f024bfb` |
 | Board revision | v1.9, post-#183 build |
-| Current design | **v1.10** — no board; see [`../Technical Specs.md`](../Technical%20Specs.md) |
+| Current design | **v2.0** — no board; see [`../v2.0/Technical Specs.md`](../v2.0/Technical%20Specs.md) |
 
 ## Artifacts
 
@@ -32,8 +32,8 @@ Do not edit this folder. It is the manufacturing record for the five boards, not
 ## What to read for a v1.9 board
 
 - **Install / test / exposure:** [`../temp-fix-v1.9.md`](../temp-fix-v1.9.md) — the active v1.9 risk and solderless-mitigation document.
-- **Current design:** [`../Technical Specs.md`](../Technical%20Specs.md) — describes **v1.10** source, no board.
-- **Future corrections:** the current spec's [Next spin](../Technical%20Specs.md#next-spin--decided-changes-not-fitted-on-v19) section — **not fitted on v1.9**.
+- **Current design:** [`../v2.0/Technical Specs.md`](../v2.0/Technical%20Specs.md) — describes the **v2.0** motherboard source, no board.
+- **v2.0 corrections:** the current spec's [Design decisions since v1.9](../v2.0/Technical%20Specs.md#design-decisions-since-v19) section — **not fitted on v1.9**.
 - **Design history:** git history at the archive commit above. This folder carries no second prose spec.
 
-**Copper identity:** the archived v1.9 gerbers are byte-identical in copper to the current v1.10 source; re-check the hashes above before relying on that. No v1.10 board exists.
+**Copper identity:** the archived v1.9 gerbers in this folder are the v1.9 copper; re-check the hashes above before relying on them. The v2.0 motherboard is a different board (52.25 × 67.5 mm, daughters), and no v1.10 or v2.0 board exists.

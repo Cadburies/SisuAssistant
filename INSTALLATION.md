@@ -9,7 +9,8 @@
 | `NETWORK.md` | Router, SSIDs, IPs, firewall |
 | `OPS.md` | Agent deploy, HA Green access |
 | `Technical Specifications.md` | System-level functional specs |
-| `MarineBoard/v2.0/Technical Specs.md` | PCB pins, connectors, ratings |
+| `MarineBoard/v2.0/Technical Specs.md` | v2.0 motherboard (no board yet): pins, connectors, ratings, daughter links |
+| `MarineBoard/v1.9/README.md` + `MarineBoard/temp-fix-v1.9.md` | v1.9 boards (the ones that exist): identity, connectors, test actions |
 | `MarineBoard/v2.0/Documentation/Freezer-Replacement-Plan.md` | Weekender freezer: replace the failed National Luna panel. Firmware #221 is full speed or stop. Wire NC only after that build is flashed |
 | `homeassistant/docs/ALTERNATOR_LIMITS.md` | Scale / hard / user setpoint policy |
 | `homeassistant/docs/ALTERNATOR_TUNING.md` | How to step-test / retune cascaded PI (keep the law) |
@@ -180,9 +181,9 @@ HA Green is the vessel’s automation host: dashboards, ESPHome integration, Spe
 
 The **Sisu Marine Board** (ESP32-S3-WROOM-2-N32R16V) is the vessel I/O node for **alternators** and **tank levels**. It is not a display host.
 
-Schematic authority: `MarineBoard/` (PNGs + `Technical Specs.md`).
+Schematic authority for the v1.9 boards: `MarineBoard/v1.9/MarineBoard.kicad_sch` and `MarineBoard/v1.9/Schematics/`; the v1.9 prose spec is `MarineBoard/Technical Specs.md` at git tag `marineboard-v1.9`. The v2.0 motherboard (`MarineBoard/v2.0/Technical Specs.md`) uses **different refs** — on v2.0, U5 is the battery inlet — so never wire a v1.9 board from the v2.0 spec.
 
-### 5.2 Key connectors
+### 5.2 Key connectors (v1.9 board)
 
 | Ref | Function |
 |-----|----------|

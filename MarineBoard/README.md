@@ -32,9 +32,9 @@ Perfect for motor control, sensor hubs, marine/RV systems, automotive projects, 
 |---|---|
 | “What is the current design?” | [`v2.0/Technical Specs.md`](v2.0/Technical%20Specs.md) — **v2.0 source**, no board |
 | “What board do I have / install / test?” | [`v1.9/README.md`](v1.9/README.md) for identity; [`temp-fix-v1.9.md`](temp-fix-v1.9.md) for v1.9 actions and accepted risks |
-| “What changes are planned for the next board?” | [Technical Specs.md § Next spin](v2.0/Technical%20Specs.md#next-spin--decided-changes-not-fitted-on-v19) — **not fitted on v1.9** |
+| “What changed since v1.9, and is it fitted?” | [Technical Specs.md § Design decisions since v1.9](v2.0/Technical%20Specs.md#design-decisions-since-v19) — **not fitted on v1.9** |
 
-A v1.9 answer must separate **fitted v1.9 hardware + its mitigations** from **future next-spin corrections**. Do not answer a v1.9 install question from the current v2.0 design alone.
+A v1.9 answer must separate **fitted v1.9 hardware + its mitigations** from **v2.0 corrections**. Do not answer a v1.9 install question from the current v2.0 design alone.
 
 ### Main board and daughter boards
 

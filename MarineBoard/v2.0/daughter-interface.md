@@ -52,7 +52,7 @@ Directions are the **ESP32's view**, so a daughter reads "out" as a signal it re
 
 Every GPIO keeps its v1.9 number, so a role's ESPHome package keeps its pins. Analog inputs on a daughter use ADC1 pins only (4, 7, 8, 9, 10): ADC2 does not work while Wi-Fi is on.
 
-The motherboard's watchdog heartbeat uses a GPIO that is **not** on the connector (one of 16, 17, 21, 39, 42; chosen in #269). The #238 field gate monitor that the next-spin notes put on GPIO21 moves to the alternator daughter on GPIO7 (§9), so GPIO21 is free for this.
+The motherboard's watchdog heartbeat is **GPIO21** (`WD_HEARTBEAT`), which is not on the connector (#269). The #238 field gate monitor that the first #238 design put on GPIO21 moves to the alternator daughter on GPIO7 (§9).
 
 ## 3. `DAUGHTER_EN`
 
@@ -87,7 +87,7 @@ A daughter that needs more than this budget carries its own regulator from its o
 
 | Line                        | Protection                                                                                                        |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Each GPIO and `DAUGHTER_EN` | Series resistor (100–330 Ω, chosen in #269) plus a low-capacitance ESD clamp to GND                               |
+| Each GPIO and `DAUGHTER_EN` | 220 Ω series resistor (R60–R71, #269) plus a low-capacitance ESD clamp to GND (D60–D71)                           |
 | SDA, SCL                    | ESD clamp; existing 10 kΩ pull-ups; no series resistor beyond the existing ones                                   |
 | `+3V3`, `+5V`               | Each through its own resettable fuse or current limit sized to §4, so a daughter short cannot drop the ESP32 rail |
 
@@ -171,4 +171,4 @@ Decision D3: the fridge daughter built for v1.9 CN4 also fits the motherboard. T
 | 9–12 (GPIO 38, 4, 8, 7) | Not connected: CN4 has no such pins                                                                   |
 | 13–19 (GPIO 9–14, 18)   | GH pins 7, 6, 4, 3, 5, 8, 9 in that order                                                             |
 
-The pin order of the GH receptacle is the v1.9 CN4 order ([`Technical Specs.md` § CN4](Technical%20Specs.md#cn4--spi-display--peripheral-header-not-base-firmware)); the SH order is Qwiic (GND, 3V3, SDA, SCL). Keep the cable inside the enclosure, 150 mm or shorter, as the fridge spec says.
+The pin order of the GH receptacle is the v1.9 CN4 order (`MarineBoard/v1.9/MarineBoard.kicad_sch`); the SH order is Qwiic (GND, 3V3, SDA, SCL). Keep the cable inside the enclosure, 150 mm or shorter, as the fridge spec says.

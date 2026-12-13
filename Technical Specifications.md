@@ -188,7 +188,7 @@ Exact gains/constants change as the loop is tuned — `packages/marine_alternato
 | `esphome/waterlevels.yaml` | Levels entrypoint + tank sensors |
 | `esphome/freezer_marineboard.yaml` | Freezer controller on Marine Board (`marine_board_base` package) |
 | `esphome/freezer_display.yaml` | Freezer display on LilyGo S3 AMOLED (HA mirrors, no I/O) |
-| `MarineBoard/v2.0/Technical Specs.md` | PCB GPIO, power, connectors, CN4 display header, fab |
+| `MarineBoard/v2.0/Technical Specs.md` | v2.0 motherboard: GPIO, power, connectors, `J2` daughter connector and daughter links, fab |
 
 Alternator base uses **esp-idf**, I²C **GPIO40/41**, INA226 @ **0x40**, one-wire **GPIO15**, PWM **GPIO38**.
 
@@ -254,9 +254,9 @@ House voltage SK: `electrical.batteries.house.voltage.{port|starboard|saloon}`.
 
 Levels device: **House Voltage**, **Fresh Water · Aft**, **Fresh Water · Fwd**.
 
-### 5.3 Marine Board field connectors (summary)
+### 5.3 Marine Board field connectors (v1.9 board, summary)
 
-Full table: **MarineBoard** HEADER PINS / Technical Specs.
+These are the v1.9 refs. Full v1.9 table: `MarineBoard/v1.9/` schematic and `MarineBoard/Technical Specs.md` at tag `marineboard-v1.9`. On the v2.0 motherboard the field, relay, loop and CN4 connectors move to daughters and U5 becomes the battery inlet (`MarineBoard/v2.0/Technical Specs.md` § Connectors).
 
 | Connector | Typical use (alts / levels) |
 |-----------|------------------------------|
@@ -363,7 +363,7 @@ Infrastructure detail: **`NETWORK.md`**.
 | Document | Content |
 |----------|---------|
 | **[`MarineBoard/`](MarineBoard/)** folder | KiCad hardware project — schematic, PCB, BOM, backups |
-| **[`MarineBoard/v2.0/Technical Specs.md`](MarineBoard/v2.0/Technical%20Specs.md)** | PCB power, GPIO map, connectors, CN4 display header, INA addresses, mechanical/fab (83.0 × 67.5 mm, 4-layer, ENIG), schematic symbol libraries |
+| **[`MarineBoard/v2.0/Technical Specs.md`](MarineBoard/v2.0/Technical%20Specs.md)** | v2.0 motherboard: power, GPIO map, connectors, `J2` daughter connector and daughter links, INA address, mechanical/fab (52.25 × 67.5 mm, 4-layer, ENIG), schematic symbol libraries |
 | **[`MarineBoard/v2.0/kicad-skills/README.md`](MarineBoard/v2.0/kicad-skills/README.md)** | Find a part, draw a KiCad 10 symbol, place footprints, and check the sheet and the board |
 | **[`MarineBoard/v2.0/Documentation/`](MarineBoard/v2.0/Documentation/)** | Replacement plans, datasheets, order sheets. The v1.9-era schematic-section PNGs stay in [`MarineBoard/Documentation/Schematics/`](MarineBoard/Documentation/Schematics/) |
 | [`homeassistant/esphome/packages/marine_alternator.yaml`](homeassistant/esphome/packages/marine_alternator.yaml) | Live alternator safety + charge logic (authoritative) |
