@@ -27,6 +27,10 @@ Marine automation for sailing vessel **Sisu**: dual alternators, tanks, freezer,
 | **[`sisu-nav/`](sisu-nav/)** | Chart + AIS + windex + weather + isochrone routing — `http://192.168.0.21:8088`. Install: **[`sisu-nav/INSTALLATION.md`](sisu-nav/INSTALLATION.md)** · Usage: **[`sisu-nav/USER_GUIDE.md`](sisu-nav/USER_GUIDE.md)** · Dev: **[`sisu-nav/DEVELOPER.md`](sisu-nav/DEVELOPER.md)** · issues label **[sisu-nav](https://github.com/Cadburies/SisuAssistant/issues?q=label%3Asisu-nav)** |
 | **[Wiki](https://github.com/Cadburies/SisuAssistant/wiki)** · [`.ai_context/feature_map/`](.ai_context/feature_map/) | **Feature guide** — one page per screen/control/device (how to reach it, what it does, what to expect); regenerated automatically from the feature map on every push. Format: [`DESIGN.md`](.ai_context/feature_map/DESIGN.md) |
 
+## Working with an AI agent
+
+Open a session with the subproject you want, so the agent loads only that part of the repo. Lead with a mode name (`mode: nav …` or `[nav] …`) or just name the topic (`check the CN4 fuse rating on the Marine Board`, `add a Grafana panel for tank level`). Modes: `marineboard`, `esphome`, `homeassistant`, `data` (Signal K, MQTT, NMEA, Influx, Grafana), `sisu-nav`, `ops` (network, F8, deploy, security), and `general` for the backlog and agent docs. The agent picks the mode from [`.ai_context/INDEX.md`](.ai_context/INDEX.md) § Modes, reads that mode's file from [`.ai_context/modes/`](.ai_context/modes/), and names the mode in its first reply. A task that spans subprojects (say, monitoring a watermaker run: board I/O and sensors, firmware timing, HA dashboard) pulls in the other modes as it needs them. Rules for every mode: [`AGENTS.md`](AGENTS.md).
+
 ## Network (summary)
 
 **Router:** **GL.iNet GL-BE9300 (Flint 3)** Wi‑Fi 7

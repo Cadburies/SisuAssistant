@@ -65,7 +65,7 @@ Keep a file under ~20 lines. If it needs more, it is two features.
 
 ## Policy
 
-- **Tier B, search-only, never session-loaded.** Holds non-derivable "how to reach / what to expect"; everything derivable is a `Source` pointer. `INDEX.md` has one Read-Next row pointing here.
+- **Tier B, search-only, never session-loaded.** Holds non-derivable "how to reach / what to expect"; everything derivable is a `Source` pointer. `INDEX.md` § General has one row pointing here.
 - **Self-heal:** a change that adds/removes/moves a dashboard card, Sisu Nav plugin/route, or ESPHome control updates or creates the matching file pair in the same change.
 - `hw/` is documentation only; nothing under `MarineBoard/**` is ever modified by Feature Map work.
 - Build-out is tracked in #140–#160 (tree + dependencies in #139).

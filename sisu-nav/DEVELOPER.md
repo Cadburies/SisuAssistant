@@ -46,7 +46,7 @@ land plugins in the same wave without merge conflicts on one shared file.
    `api/Dockerfile` next to its siblings.
 5. Update `sisu-nav/README.md`'s plugin table (one row), and
    `USER_GUIDE.md` / `DEVELOPER.md` / `INSTALLATION.md` per the cascade in
-   `AGENTS.md`'s "Sisu Nav docs" section.
+   `.ai_context/modes/sisu-nav.md` § Rules.
 
 That's the whole surface. No plugin registry to edit by hand, no router
 config, no `App.tsx` diff.

@@ -20,7 +20,7 @@ A pointer does two jobs: say what the material is, and list the **branches** tha
 - **Cut identity the body already carries.**
 - A must-have target behind a weak pointer is a variance bug: sharpen the wording first; inline only if sharpening fails.
 
-Sisu pointers are `AGENTS.md` paths, `.ai_context/INDEX.md` Read-Next rows, and skill descriptions. Keep them short; every always-loaded word costs every turn.
+Sisu pointers are `AGENTS.md` paths, `.ai_context/INDEX.md` mode rows, mode-file Open rows, and skill descriptions. Keep them short; every always-loaded word costs every turn.
 
 ## The two loads
 
@@ -60,7 +60,7 @@ A **leading word** is a compact, pretrained concept the agent thinks with (`red`
 - **The environment is a source of truth** — scripts, config, `--help`, directory layout. A doc that restates a one-command lookup is a cache that goes stale. Cache only the unwritten convention, the reason, or the gotcha.
 - **Relevance** — delete lines that no longer bear on the task. Without pruning, documents accumulate **sediment**: stale layers kept because removing feels risky.
 - **No-ops** — if the model already does it by default, the sentence changes nothing. Delete the sentence, not just words. Test by running the document, not by debating the default.
-- Keep Sisu's budget: `AGENTS.md` is a pointer-heavy contract, `.ai_context/INDEX.md` is the only always-read context file, and a skill that only restates a script should call the script instead.
+- Keep Sisu's budget: `AGENTS.md` holds only what every mode needs, `.ai_context/INDEX.md` routes to one `.ai_context/modes/<mode>.md` per session, branch-only detail sits in that mode file, and a skill that only restates a script should call the script instead.
 
 ## Skill-specific mechanics
 

@@ -69,7 +69,7 @@ Deploy and OTA are not pre-approved. The permission prompt is the human allow. A
 
 ## 7. Context, release, commit
 
-1. Self-heal Tier A/B you contradicted. Update onboarding docs / sisu-nav docs / feature map in the **same** change (`AGENTS.md` §Self-heal). Keep `INDEX.md` NEXT ≤ 6 lines. Delete resolved `risks.md` rows.
+1. Self-heal Tier A/B you contradicted. Update onboarding docs / sisu-nav docs / feature map / mode file in the **same** change (`AGENTS.md` §Self-heal). Keep the mode file's `## Now` and `INDEX.md` NEXT ≤ 6 lines each. Delete resolved `risks.md` rows.
    - A decision that is expensive to reverse or safety-relevant — hardware role or pinout, protocol/broker topology, persistence schema, ceiling/fuse values, deploy ownership — gets its **why and the rejected option** recorded in the matching `.ai_context/` doc or `MarineBoard/v2.0/Documentation/`, not just in the issue or commit. An ADR-style section is enough; do not add a Tier C mirror.
 2. `unslop` the commit message and the summary.
 3. `./scripts/release.sh N --as <you> --summary /tmp/verify-N.md [--close]`. It always drops the claim label. Close only if every Acceptance box is met.

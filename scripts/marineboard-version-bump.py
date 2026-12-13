@@ -58,7 +58,7 @@ CURRENT_DOCS = [
     "INSTALLATION.md",
     "NETWORK.md",
     "OPS.md",
-    ".ai_context/INDEX.md",
+    ".ai_context/modes/marineboard.md",
     ".ai_context/safety.md",
     ".ai_context/feature_map/esp/freezer/index.md",
     ".ai_context/feature_map/hw/marine-board/index.md",
@@ -320,7 +320,7 @@ def main() -> int:
             f"The earlier **v{old}** design is archived in [`MarineBoard/{archive_name}/`](MarineBoard/{archive_name}/)"
             " with its `production/` fab package, `PCBWay/` order files, schematic renders, and enclosure sources.",
         ),
-        ".ai_context/INDEX.md": (
+        ".ai_context/modes/marineboard.md": (
             r"v[0-9][^\s]* design archived \(`MarineBoard/[^`]+/`\)",
             f"v{old} design archived (`MarineBoard/{archive_name}/`)",
         ),

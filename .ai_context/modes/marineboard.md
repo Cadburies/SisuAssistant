@@ -1,0 +1,31 @@
+# Mode: marineboard
+
+Marine Board hardware: KiCad schematic and PCB, BOM, fab package, enclosure, daughter boards, v1.9 temp fixes. Issue labels `marineboard`, `safety-critical`. Firmware for the board is `esphome` mode.
+
+## Rules
+
+- **Revisions.** Five **v1.9** boards are in production, not yet aboard. The current design is **v2.0** (working folder `MarineBoard/v2.0/`: motherboard + daughters, no board yet); v1.9 design archived (`MarineBoard/v1.9/`); v1.00 prototype retired (`MarineBoard/v1.00/`, U3 burnt, #218). Its spec's Next spin is not fitted. The version bumps only after a board spin (`scripts/marineboard-version-bump.py`), never for a docs, issue or firmware change.
+- **Temp fixes (rule 18).** Every fault that can break or damage a v1.9 board gets a row in `MarineBoard/temp-fix-v1.9.md`: a solderless patch or temp fix (inline fuse/PTC, external clamp, wiring change, firmware/config). No solderless fix → record the risk and the operating mitigation. Same change as the issue or the fix.
+- **Decisions** that are expensive to reverse (pinout, fuse values, hardware role) record the why and the rejected option in `Technical Specs.md` § Design decisions since v1.9 or `MarineBoard/v2.0/Documentation/`.
+- **KiCad procedures:** `MarineBoard/v2.0/kicad-skills/README.md`. ERC baseline: `scripts/verify.sh` §7.
+
+## Now
+
+- Decisions for **#237/#238/#239/#240** are in `Technical Specs.md` § Design decisions since v1.9, with fitted/open state per item; v1.9 is not reworked.
+- Fridge daughter **#229** (`MarineBoard/v2.0/daughter-fridge/`): schematic draft 0.1; owner review and decisions 5–8 open. The ENBL opto cannot read Danfoss D (cathode on GND).
+- Mother/daughter phases **#267–#274** (`MarineBoard/v2.0/mother-daughter-plan.md`), all `needs-human`.
+
+## Open (task → start here)
+
+| Task | Open | Source first |
+| --- | --- | --- |
+| Board I/O, GPIO, connectors, errata | [`Technical Specs.md`](../../MarineBoard/v2.0/Technical%20Specs.md) | `MarineBoard/v2.0/motherboard/motherboard.kicad_sch` |
+| Mother/daughter split, daughter connector | `MarineBoard/v2.0/mother-daughter-plan.md` | `MarineBoard/v2.0/daughter-interface.md` |
+| Fridge daughter (speeds, fault input, watchdog) | `MarineBoard/v2.0/daughter-fridge/technical spec.md` | nets via `kicad-cli sch export netlist` |
+| Watermaker controller (Spectra board failing) | `MarineBoard/v2.0/Documentation/Spectra-Replacement-Plan.md` | `Technical Specs.md` (board I/O) |
+| Weekender freezer panel | `MarineBoard/v2.0/Documentation/Freezer-Replacement-Plan.md` | `Technical Specs.md` (relay, ENBL, TMP1) |
+| Radar / sonar / Axiom takeover | `MarineBoard/v2.0/Documentation/Axiom-Replacement-Plan.md` | software side → `sisu-nav` mode |
+| ENBL, field drive, limits | `.ai_context/safety.md` § Hard fail-safes | `homeassistant/docs/ALTERNATOR_LIMITS.md` |
+| Layout rules | `MarineBoard/v2.0/best-practices.md` | — |
+| Fab package, BOM, order | — | `MarineBoard/v2.0/fab_package.py`; `MarineBoard/production/` is the v1.9 order package |
+| Enclosure | `Technical Specs.md` § Enclosure | `MarineBoard/v2.0/enclosure/` |
