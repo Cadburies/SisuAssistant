@@ -53,7 +53,7 @@ Issue 272 asks for these three to be resolved *on this board* and named in the s
 | --- | --- | --- |
 | [#238](https://github.com/Cadburies/SisuAssistant/issues/238) | Fail-off enable; `U16` collector behind a fuse; gate-source TVS | **Enable not fitted, by owner decision.** The field stays live so the machine can charge if the ESP hangs; off is the operator's field and power switches (§5). `D21` is the gate-source TVS. `U16.4` is still on `+12V BAT` with no fuse |
 | [#245](https://github.com/Cadburies/SisuAssistant/issues/245) | `CN2` connector and `F3` margin at 10 A, derated at 65 °C | **Not verified.** `CN2` is `MKDSN 1,5/2-5,08` and `F3` is 10 A. The terminal's 65 °C derating has not been checked against 10 A |
-| [#230](https://github.com/Cadburies/SisuAssistant/issues/230) | `R22` (1 kΩ 0402, ENBL LED series) runs 2–3× its rating on 12 V | **Carried over, not fixed.** `R22` and `D12` are on this sheet and wired (`U13.1` to `R22.1` to `D12_K` to `U14.1`), so the same 1 kΩ 0402 sits across 12 V here. It needs the larger rating #230 asks for before this board is built |
+| [#230](https://github.com/Cadburies/SisuAssistant/issues/230) | `R22` (1 kΩ 0402, ENBL LED series) runs 2–3× its rating on 12 V | **Decided: `R22` → 2.2 kΩ 0805** (owner 2026-12-13). At 14.4 V the LED current drops to (14.4 − 1.2)/2.2 k ≈ 6 mA and `R22` dissipates ≈ 79 mW in an 0805 (125 mW) — inside rating, and the PC817 still switches. **Schematic edit pending** (the sheet is mid-placement; the value/footprint change lands when ERC returns to baseline). The five v1.9 boards keep the external-series-resistor action in [`temp-fix-v1.9.md`](../temp-fix-v1.9.md) |
 
 The same 1 kΩ / 0402 shape on **this** board is `R29`, and it is not the same problem: it sits on a 3.3 V GPIO, not 12 V. At `Vf` ≈ 1.2 V the LED current is (3.3 − 1.2) / 1 kΩ = **2.1 mA**, dissipating **4.4 mW** in `R29` — about 7 % of a 0402's 62.5 mW. `R22` failed because 12 V was across it; `R29` never sees 12 V, so it needs no change.
 
@@ -178,8 +178,8 @@ From `kicad-cli sch export netlist` on this schematic:
 | `DAUGHTER_EN` field-off gate | **Not fitted**, owner decision: emergency charge. Off is the field and power switches |
 | `J1.1` `+3V3` and `J1` `GND` wired | **Fitted** |
 | ENBL and RPM chains on this sheet (§7) | **Fitted** |
-| `R22` rating on the ENBL LED at 12 V (#230) | Open, #230 |
-| `CN2`/`F3` current margin at 65 °C (§3) | Open, #245 |
+| `R22` rating on the ENBL LED at 12 V (#230) | **Decided: 2.2 kΩ 0805**; schematic value/footprint edit pending (sheet mid-placement). v1.9 keeps the external-resistor action |
+| `CN2`/`F3` current margin at 65 °C (§3) | Connector rated (MKDSN 17.5 A) per `Technical Specs.md` *Per-net current ratings*; field-current measurement still on #272 §4 |
 | `U16` collector fuse (#238) | Open, #238 |
 | Q4/D8 thermal with real field current (§4) | Needs the measured rotor field current |
 | EE review and owner sign-off | **required before any OTA to a production board** |

@@ -50,10 +50,10 @@ A next-spin correction is not present on v1.9. Use this matrix to separate what 
 |---|---|---|
 | **#238 field drive can fail on** | Accepted by the operator: hard controller-power breaker + hard field switch | #238 watchdog/ENBL **not fitted on v1.9** |
 | **#239 load dump reaches CN1/CN2/U16** | External TVS at CN1; no battery disconnect under field; no deliberate load dump | #239 inlet clamp **not fitted on v1.9** |
-| **#230 ENBL R22 dissipation** | External 1.5–2.2 kΩ series resistor; never raw 12 V through R22 | No next-spin change recorded; the v1.9 action still applies |
+| **#230 ENBL R22 dissipation** | External 1.5–2.2 kΩ series resistor; never raw 12 V through R22 | **R22 → 2.2 kΩ 0805** decided (#230); the edit lands on the alternator daughter when its ERC returns to baseline |
 | **#237 4–20 mA loops** | Leave disconnected for alternator-only tests; if wired, external PPTC + Schottky + SMBJ15A per loop | #237 loop protection **not fitted on v1.9** |
 | **#240 no battery UVLO** | BMS/battery cutoff; keep the bank above 9 V; bench-validate the start threshold | #240 ENA divider **not fitted on v1.9** |
-| **#245 CN1/CN2 thermal margin** | Total CN1 + CN2 load below 10 A; external load-side fuse; thermal-check after a loaded run | No next-spin change recorded; the v1.9 action still applies |
+| **#245 CN1/CN2 thermal margin** | Total CN1 + CN2 load below 10 A; external load-side fuse; thermal-check after a loaded run | Connectors rated (DB125 10 A, MKDSN 17.5 A) per `Technical Specs.md`; field-current measurement on #272 §4 |
 
 The detailed rows below are the operative v1.9 instructions. Future-board changes and their rationale stay in the current spec's [§ Next spin](v2.0/Technical%20Specs.md#next-spin--decided-changes-not-fitted-on-v19).
 

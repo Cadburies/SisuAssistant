@@ -298,6 +298,7 @@ Firmware: `packages/marine_alternator.yaml`.
 2. Opto input: respect field-side LED polarity on the ENBL circuit.
 3. Opening ENBL must force firmware field **0** (already implemented — `marine_alternator.yaml`, `enabled` check).
 4. If a future board revision adds a second physical interlock input, firmware would then be able to report *which* condition is missing (e.g. "engine run, no charge-allow") — until then, ENBL going false is reported simply as `Disabled: ...` with no reason breakdown, so the AND-gate wiring above is what keeps the vessel safe, not firmware status text.
+5. **On a v1.9 board, do not feed raw 12 V through the on-board 1 kΩ `R22`.** Put a **2.2 kΩ 0.25 W** resistor in series in the field-side ENBL wire (or drive ENBL from 3.3 V) — `R22` is a 0402 running at 2–3× its power rating at 12 V and opens on overload (#230, [`MarineBoard/temp-fix-v1.9.md`](MarineBoard/temp-fix-v1.9.md)). The next spin carries `R22` = 2.2 kΩ 0805, so this external resistor is a v1.9-only step.
 
 #### 6.3.6 Victron BMS NG coordination
 
