@@ -563,11 +563,30 @@
         "line_style": 0,
         "microvia_diameter": 0.6858,
         "microvia_drill": 0.3302,
-        "name": "RAIL_3V3_0A5",
+        "name": "RAIL_3V3_1A",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.4,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.127,
+        "diff_pair_gap": 0.254,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1524,
+        "line_style": 0,
+        "microvia_diameter": 0.6858,
+        "microvia_drill": 0.3302,
+        "name": "GND_1A",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.35,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -582,19 +601,27 @@
     "netclass_patterns": [
       {
         "netclass": "LOOP_30V_0A1",
-        "pattern": "DANFOSS_*"
+        "pattern": "/DANFOSS_*"
       },
       {
         "netclass": "LOOP_30V_0A1",
-        "pattern": "LOOP_*"
+        "pattern": "/LOOP_*"
       },
       {
-        "netclass": "RAIL_3V3_0A5",
-        "pattern": "+3.3V"
+        "netclass": "RAIL_3V3_1A",
+        "pattern": "/+3.3V"
       },
       {
-        "netclass": "RAIL_3V3_0A5",
-        "pattern": "WDOG_OK"
+        "netclass": "RAIL_3V3_1A",
+        "pattern": "/WDOG_OK"
+      },
+      {
+        "netclass": "RAIL_3V3_1A",
+        "pattern": "/PROBE_3V3"
+      },
+      {
+        "netclass": "GND_1A",
+        "pattern": "/GND"
       }
     ]
   },

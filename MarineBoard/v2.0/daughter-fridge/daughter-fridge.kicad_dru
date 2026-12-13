@@ -1,6 +1,6 @@
 (version 1)
 # Fridge daughter board. Net classes live in daughter-fridge.kicad_pro and follow the
-# Marine Board naming: <ROLE>_<Vmax>_<Amps> (LOOP_30V_0A1 = 100 mA, RAIL_3V3_0A5 = 0.5 A).
+# Marine Board naming: <ROLE>_<Vmax>_<Amps> (LOOP_30V_0A1 = 100 mA, RAIL_3V3_1A = 1 A).
 
 # The Danfoss side (C, T, P, D and the + tap) must not touch the logic side. The only
 # parts that bridge the gap are the MOSFET relays and the fault optocoupler.

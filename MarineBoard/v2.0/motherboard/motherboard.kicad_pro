@@ -546,50 +546,12 @@
         "microvia_drill": 0.3302,
         "name": "BAT_15V_5A",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
+        "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 2.0,
+        "track_width": 2.8,
         "tuning_profile": "",
         "via_diameter": 0.8,
         "via_drill": 0.4,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.254,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.1524,
-        "line_style": 0,
-        "microvia_diameter": 0.6858,
-        "microvia_drill": 0.3302,
-        "name": "FIELD_15V_10A",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 3,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 7.2,
-        "tuning_profile": "",
-        "via_diameter": 0.8,
-        "via_drill": 0.4,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.127,
-        "diff_pair_gap": 0.254,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.1524,
-        "line_style": 0,
-        "microvia_diameter": 0.6858,
-        "microvia_drill": 0.3302,
-        "name": "GATE_15V_1A5",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 9,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.55,
-        "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
         "wire_width": 6
       },
       {
@@ -603,7 +565,7 @@
         "microvia_drill": 0.3302,
         "name": "GND_12A",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
+        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 9.3,
         "tuning_profile": "",
@@ -620,11 +582,11 @@
         "line_style": 0,
         "microvia_diameter": 0.6858,
         "microvia_drill": 0.3302,
-        "name": "RAIL_3V3_1A5",
+        "name": "VIN_15V_2A",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 8,
+        "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.55,
+        "track_width": 0.8,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -639,11 +601,11 @@
         "line_style": 0,
         "microvia_diameter": 0.6858,
         "microvia_drill": 0.3302,
-        "name": "RAIL_5V_1A",
+        "name": "SW_15V_3A",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 7,
+        "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.35,
+        "track_width": 1.4,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -651,21 +613,21 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
+        "clearance": 0.127,
         "diff_pair_gap": 0.254,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.1524,
         "line_style": 0,
         "microvia_diameter": 0.6858,
         "microvia_drill": 0.3302,
-        "name": "RELAY_15V_10A",
+        "name": "RAIL_5V_3A",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 7.2,
+        "track_width": 1.4,
         "tuning_profile": "",
-        "via_diameter": 0.8,
-        "via_drill": 0.4,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
@@ -677,7 +639,26 @@
         "line_style": 0,
         "microvia_diameter": 0.6858,
         "microvia_drill": 0.3302,
-        "name": "SW_15V_2A",
+        "name": "RAIL_5V_2A",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 5,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.8,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.127,
+        "diff_pair_gap": 0.254,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1524,
+        "line_style": 0,
+        "microvia_diameter": 0.6858,
+        "microvia_drill": 0.3302,
+        "name": "SW_5V_2A",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 6,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
@@ -696,11 +677,49 @@
         "line_style": 0,
         "microvia_diameter": 0.6858,
         "microvia_drill": 0.3302,
-        "name": "VIN_15V_2A",
+        "name": "RAIL_3V3_2A",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 5,
+        "priority": 7,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.8,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.127,
+        "diff_pair_gap": 0.254,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1524,
+        "line_style": 0,
+        "microvia_diameter": 0.6858,
+        "microvia_drill": 0.3302,
+        "name": "RAIL_5V_1A",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 8,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.35,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.127,
+        "diff_pair_gap": 0.254,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1524,
+        "line_style": 0,
+        "microvia_diameter": 0.6858,
+        "microvia_drill": 0.3302,
+        "name": "OUT_5V_1A",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 9,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.35,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -722,88 +741,60 @@
         "pattern": "GND"
       },
       {
-        "netclass": "FIELD_15V_10A",
-        "pattern": "PWM"
-      },
-      {
-        "netclass": "FIELD_15V_10A",
-        "pattern": "PWM_DRIVE"
-      },
-      {
-        "netclass": "RELAY_15V_10A",
-        "pattern": "CO1"
-      },
-      {
-        "netclass": "RELAY_15V_10A",
-        "pattern": "NO1"
-      },
-      {
-        "netclass": "RELAY_15V_10A",
-        "pattern": "NC1"
-      },
-      {
-        "netclass": "RELAY_15V_10A",
-        "pattern": "RLY1_COM"
-      },
-      {
         "netclass": "VIN_15V_2A",
-        "pattern": "VIN_RP"
-      },
-      {
-        "netclass": "VIN_15V_2A",
-        "pattern": "VIN_FUSED"
-      },
-      {
-        "netclass": "VIN_15V_2A",
-        "pattern": "VIN_FILT"
-      },
-      {
-        "netclass": "VIN_15V_2A",
-        "pattern": "VIN_BUCK"
+        "pattern": "/power/VIN_*"
       },
       {
         "netclass": "VIN_15V_2A",
         "pattern": "+12V"
       },
       {
-        "netclass": "SW_15V_2A",
-        "pattern": "SW_5V"
+        "netclass": "SW_15V_3A",
+        "pattern": "/power/SW_5V"
       },
       {
-        "netclass": "SW_15V_2A",
-        "pattern": "SW_3V3"
+        "netclass": "RAIL_5V_3A",
+        "pattern": "/power/5V_BUCK"
       },
       {
-        "netclass": "RAIL_5V_1A",
-        "pattern": "5V_BUCK"
+        "netclass": "RAIL_5V_3A",
+        "pattern": "/power/5V_FILT"
       },
       {
-        "netclass": "RAIL_5V_1A",
-        "pattern": "5V_FILT"
-      },
-      {
-        "netclass": "RAIL_5V_1A",
-        "pattern": "5V_FUSED"
-      },
-      {
-        "netclass": "RAIL_5V_1A",
-        "pattern": "VBUS"
-      },
-      {
-        "netclass": "RAIL_5V_1A",
+        "netclass": "RAIL_5V_2A",
         "pattern": "+5V_VCC"
       },
       {
-        "netclass": "RAIL_3V3_1A5",
+        "netclass": "RAIL_5V_2A",
+        "pattern": "/esp32/VBUS"
+      },
+      {
+        "netclass": "SW_5V_2A",
+        "pattern": "/rail_3v3/SW_3V3"
+      },
+      {
+        "netclass": "RAIL_3V3_2A",
         "pattern": "+3.3V"
       },
       {
-        "netclass": "RAIL_3V3_1A5",
-        "pattern": "ESP_3V3"
+        "netclass": "RAIL_3V3_2A",
+        "pattern": "/esp32/ESP_3V3"
       },
       {
-        "netclass": "GATE_15V_1A5",
-        "pattern": "PWM_GATE"
+        "netclass": "RAIL_5V_1A",
+        "pattern": "/power/5V_FUSED"
+      },
+      {
+        "netclass": "OUT_5V_1A",
+        "pattern": "+3V3_OUT"
+      },
+      {
+        "netclass": "OUT_5V_1A",
+        "pattern": "+3V3_DTR"
+      },
+      {
+        "netclass": "OUT_5V_1A",
+        "pattern": "+5V_DTR"
       }
     ]
   },

@@ -1,5 +1,32 @@
 (version 1)
 # Sisu watermaker daughter board. Board-specific rules go above the PCBWay block.
+# Floors: IPC-2221, 1 oz, 30 C rise (outer / inner) for the classes in the .kicad_pro. Class track_width is the 10 C target.
+# GND_* classes have no track floor: they are pours, and their small branches carry mA.
+
+(rule "15A min width (outer)"
+	(layer outer)
+	(condition "(A.hasNetclass('VIN_15V_15A') || A.hasNetclass('LOAD_15V_15A')) && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 6.5mm)))
+
+(rule "15A min width (inner)"
+	(layer inner)
+	(condition "(A.hasNetclass('VIN_15V_15A') || A.hasNetclass('LOAD_15V_15A')) && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 16.85mm)))
+
+(rule "3A min width (outer)"
+	(layer outer)
+	(condition "(A.hasNetclass('SW_15V_3A') || A.hasNetclass('RAIL_5V_3A')) && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 0.75mm)))
+
+(rule "3A min width (inner)"
+	(layer inner)
+	(condition "(A.hasNetclass('SW_15V_3A') || A.hasNetclass('RAIL_5V_3A')) && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 1.85mm)))
+
+# High-current pours: thick thermal spokes so reliefs do not choke the pad.
+(rule "High-current thermal spokes"
+	(condition "A.hasNetclass('VIN_15V_15A') || A.hasNetclass('LOAD_15V_15A') || A.hasNetclass('GND_15A')")
+	(constraint thermal_spoke_width (min 1mm)))
 
 
 # --- PCBWay limits that the global Board Setup rules can't express (pcbway.com/capabilities.html) ---

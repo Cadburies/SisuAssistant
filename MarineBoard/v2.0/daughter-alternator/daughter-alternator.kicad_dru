@@ -1,5 +1,22 @@
 (version 1)
 # Sisu alternator daughter board. Board-specific rules go above the PCBWay block.
+# Floors: IPC-2221, 1 oz, 30 C rise (outer / inner) for the classes in the .kicad_pro. Class track_width is the 10 C target.
+# GND_* classes have no track floor: they are pours, and their small branches carry mA.
+
+(rule "10A min width (outer)"
+	(layer outer)
+	(condition "A.hasNetclass('FIELD_15V_10A') && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 3.7mm)))
+
+(rule "10A min width (inner)"
+	(layer inner)
+	(condition "A.hasNetclass('FIELD_15V_10A') && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 9.65mm)))
+
+# High-current pours: thick thermal spokes so reliefs do not choke the pad.
+(rule "High-current thermal spokes"
+	(condition "A.hasNetclass('FIELD_15V_10A') || A.hasNetclass('GND_10A')")
+	(constraint thermal_spoke_width (min 1mm)))
 
 
 # --- PCBWay limits that the global Board Setup rules can't express (pcbway.com/capabilities.html) ---

@@ -14,6 +14,7 @@ Marine Board hardware: KiCad schematic and PCB, BOM, fab package, enclosure, dau
 - Decisions for **#237/#238/#239/#240** are in `Technical Specs.md` § Design decisions since v1.9, with fitted/open state per item; v1.9 is not reworked. #238 decided (no fail-off enable; fit the opto collector fuse on #272). #239 inlet TVS (D50) chosen; the load-dump energy check stays open (needs the alternator's Us/Ri/td).
 - Fridge daughter **#229** (`MarineBoard/v2.0/daughter-fridge/`): decisions 5–8 settled 2026-12-13 (battery floor Low · ≈2 s watchdog · 20 A/75 mV shunt on U4 · PCBWay assembles). The ENBL opto cannot read Danfoss D (cathode on GND).
 - Mother/daughter phases **#267–#274** (`MarineBoard/v2.0/mother-daughter-plan.md`): schematics + spec landed; owner KiCad layout in progress. Still `needs-human`: **#274** (phase 5), **#239** (inlet clamp energy check), **#230** (R22 board confirm).
+- Net classes **#280** fitted: hierarchical patterns (`/power/VIN_*`) and IPC-2221 widths on all five boards. Power-audit follow-ups: **#278** (field return through J1, P1 `needs-human`), **#279** watermaker inlet, **#281** F2 1 A budget, **#282** file issues, **#283** datasheets/MPN, **#284** spec drift.
 
 ## Open (task → start here)
 

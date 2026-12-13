@@ -1,70 +1,46 @@
 (version 1)
-# Current-carrying minimums for the net classes in motherboard.kicad_pro (5 A class for the motherboard 12 V line — buck input + sensor/signal only; heavy switched loads moved to daughters with their own terminals).
-# Class names encode max voltage + fused/design current: <ROLE>_<V>_<A> (e.g. VIN_15V_5A).
-# Class track_width = IPC-2221 external, 1 oz (35 um, per stackup), 10 C rise — the routing target.
-# These rules are the hard floor = same current at a 30 C rise (outer) / IPC-2221 internal (inner).
-# Tracks inside a footprint courtyard are exempt so small pads (R31 0805, U23 DFN) can neck down.
-# BAT_15V_5A / GND_5A have no track floor: they must be pours (their small branches carry mA).
+# Current-carrying minimums for the net classes in motherboard.kicad_pro.
+# Class names encode max voltage + the source limit of that copper: <ROLE>_<V>_<A> (e.g. RAIL_5V_2A).
+# Class track_width = IPC-2221 external, 1 oz (35 um), 10 C rise: the routing target.
+# These rules are the hard floor = the same current at a 30 C rise, outer and inner.
+# Tracks inside a footprint courtyard are exempt so small pads can neck down.
+# Patterns must use the full hierarchical net name (/power/VIN_FUSED), not the bare label.
 # Regenerate the Quilter CSV after any class change: python3 MarineBoard/quilter_nets.py
+# GND_* classes have no track floor: they are pours, and their small branches carry mA.
 
-(rule "FIELD/RELAY 10A min width (outer)"
+(rule "5A min width (outer)"
 	(layer outer)
-	(condition "(A.hasNetclass('FIELD_15V_10A') || A.hasNetclass('RELAY_15V_10A')) && !A.intersectsCourtyard('*')")
+	(condition "A.hasNetclass('BAT_15V_5A') && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 1.45mm)))
+
+(rule "5A min width (inner)"
+	(layer inner)
+	(condition "A.hasNetclass('BAT_15V_5A') && !A.intersectsCourtyard('*')")
 	(constraint track_width (min 3.7mm)))
 
-(rule "FIELD/RELAY 10A min width (inner)"
-	(layer inner)
-	(condition "(A.hasNetclass('FIELD_15V_10A') || A.hasNetclass('RELAY_15V_10A')) && !A.intersectsCourtyard('*')")
-	(constraint track_width (min 9.6mm)))
-
-(rule "VIN_15V_5A min width (outer)"
+(rule "3A min width (outer)"
 	(layer outer)
-	(condition "A.hasNetclass('VIN_15V_5A') && !A.intersectsCourtyard('*')")
-	(constraint track_width (min 1.5mm)))
+	(condition "(A.hasNetclass('SW_15V_3A') || A.hasNetclass('RAIL_5V_3A')) && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 0.75mm)))
 
-(rule "VIN_15V_5A min width (inner)"
+(rule "3A min width (inner)"
 	(layer inner)
-	(condition "A.hasNetclass('VIN_15V_5A') && !A.intersectsCourtyard('*')")
-	(constraint track_width (min 4.0mm)))
-
-(rule "BAT_15V_5A min width (outer)"
-	(layer outer)
-	(condition "A.hasNetclass('BAT_15V_5A') && !A.intersectsCourtyard('*')")
-	(constraint track_width (min 2.0mm)))
-
-(rule "BAT_15V_5A min width (inner)"
-	(layer inner)
-	(condition "A.hasNetclass('BAT_15V_5A') && !A.intersectsCourtyard('*')")
-	(constraint track_width (min 5.0mm)))
+	(condition "(A.hasNetclass('SW_15V_3A') || A.hasNetclass('RAIL_5V_3A')) && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 1.85mm)))
 
 (rule "2A min width (outer)"
 	(layer outer)
-	(condition "(A.hasNetclass('VIN_15V_2A') || A.hasNetclass('SW_15V_2A')) && !A.intersectsCourtyard('*')")
-	(constraint track_width (min 0.4mm)))
+	(condition "(A.hasNetclass('VIN_15V_2A') || A.hasNetclass('RAIL_5V_2A') || A.hasNetclass('SW_5V_2A') || A.hasNetclass('RAIL_3V3_2A')) && !A.intersectsCourtyard('*')")
+	(constraint track_width (min 0.45mm)))
 
 (rule "2A min width (inner)"
 	(layer inner)
-	(condition "(A.hasNetclass('VIN_15V_2A') || A.hasNetclass('SW_15V_2A')) && !A.intersectsCourtyard('*')")
+	(condition "(A.hasNetclass('VIN_15V_2A') || A.hasNetclass('RAIL_5V_2A') || A.hasNetclass('SW_5V_2A') || A.hasNetclass('RAIL_3V3_2A')) && !A.intersectsCourtyard('*')")
 	(constraint track_width (min 1.05mm)))
 
-(rule "1.5A min width (outer)"
-	(layer outer)
-	(condition "(A.hasNetclass('RAIL_3V3_1A5') || A.hasNetclass('GATE_15V_1A5')) && !A.intersectsCourtyard('*')")
-	(constraint track_width (min 0.27mm)))
-
-(rule "1.5A min width (inner)"
-	(layer inner)
-	(condition "(A.hasNetclass('RAIL_3V3_1A5') || A.hasNetclass('GATE_15V_1A5')) && !A.intersectsCourtyard('*')")
-	(constraint track_width (min 0.7mm)))
-
-(rule "1A min width (inner)"
-	(layer inner)
-	(condition "A.hasNetclass('RAIL_5V_1A') && !A.intersectsCourtyard('*')")
-	(constraint track_width (min 0.4mm)))
-
-# High-current pours: thick thermal spokes so reliefs don't choke the pad.
+# High-current pours: thick thermal spokes so reliefs do not choke the pad.
 (rule "High-current thermal spokes"
-	(condition "A.hasNetclass('BAT_15V_5A') || A.hasNetclass('GND_5A') || A.hasNetclass('VIN_15V_5A') || A.hasNetclass('FIELD_15V_10A') || A.hasNetclass('RELAY_15V_10A')")
+	(condition "A.hasNetclass('BAT_15V_5A') || A.hasNetclass('GND_12A')")
 	(constraint thermal_spoke_width (min 1mm)))
 
 

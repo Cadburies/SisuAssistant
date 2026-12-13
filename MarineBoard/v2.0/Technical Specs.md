@@ -304,7 +304,24 @@ The v1.9 field, relay, level-loop and display connectors (v1.9 refs CN2, U12, U5
 
 ### Net classes (current / voltage ratings)
 
-Every power net is a **named** net (no auto `Net-(…)` names) and belongs to a net class named `<ROLE>_<Vmax>_<Amps>` — e.g. `RAIL_3V3_1A5` (1A5 = 1.5 A). Amps are the **fuse / source limit** for that copper, not typical draw. Heavy switched loads (field, relay contacts, watermaker outputs) live on the daughters, so the motherboard's `+12V BAT` carries F1 (2 A) only, and `GND` carries the board return. The motherboard uses `BAT_15V_5A`, `GND_12A`, `VIN_15V_2A`, `SW_15V_2A` (`SW_5V`, `SW_3V3`), `RAIL_5V_1A` and `RAIL_3V3_1A5`. The field, relay and gate classes belong to [`daughter-alternator/`](daughter-alternator/technical%20spec.md) (#272). **Open:** `motherboard.kicad_pro` still defines `FIELD_15V_10A`, `RELAY_15V_10A` and `GATE_15V_1A5`, with patterns for v1.9 nets (`PWM`, `PWM_DRIVE`, `CO1`, `NO1`, `NC1`, `RLY1_COM`, `PWM_GATE`) that no longer exist here, and `motherboard.kicad_dru` still has rules for them. They match nothing and are removed with the owner's next layout pass (#269).
+Every power net is a **named** net (no auto `Net-(…)` names) and belongs to a net class named `<ROLE>_<Vmax>_<Amps>` — e.g. `RAIL_3V3_2A`. Amps are the **fuse / source limit** for that copper, not typical draw. Patterns use the full hierarchical name (`/power/VIN_FUSED`), not the bare label. Heavy switched loads live on the daughters.
+
+Motherboard classes, IPC-2221 1 oz external 10 °C for `track_width`, 30 °C outer/inner for the `.kicad_dru` floor (GND has no track floor: it is a pour). Fitted (#280):
+
+| Class | Nets | Limit | Width |
+| --- | --- | --- | --- |
+| `BAT_15V_5A` | `+12V BAT` | unfused inlet to F1 (vessel feeder) | 2.8 mm |
+| `GND_12A` | `GND` | board return; pour | 9.3 mm |
+| `VIN_15V_2A` | `/power/VIN_*`, `+12V` | F1 2 A | 0.8 mm |
+| `SW_15V_3A` | `/power/SW_5V` | TPS5430 3 A, no pour | 1.4 mm |
+| `RAIL_5V_3A` | `/power/5V_BUCK`, `/power/5V_FILT` | U3 before F2 | 1.4 mm |
+| `RAIL_5V_2A` | `+5V_VCC`, `/esp32/VBUS` | F2 1 A OR USB | 0.8 mm |
+| `SW_5V_2A` | `/rail_3v3/SW_3V3` | SY8089 2 A, no pour | 0.8 mm |
+| `RAIL_3V3_2A` | `+3.3V`, `/esp32/ESP_3V3` | SY8089 2 A | 0.8 mm |
+| `RAIL_5V_1A` | `/power/5V_FUSED` | F2 1 A | 0.35 mm |
+| `OUT_5V_1A` | `+3V3_OUT`, `+3V3_DTR`, `+5V_DTR` | F5/F6/F7 PPTC | 0.35 mm |
+
+Dead v1.9 `FIELD_15V_10A`, `RELAY_15V_10A` and `GATE_15V_1A5` are gone from the motherboard. Field/gate classes live on [`daughter-alternator/`](daughter-alternator/technical%20spec.md); 15 A inlet/load classes on [`daughter-watermaker/`](daughter-watermaker/technical%20spec.md); 1 A inlet on [`daughter-levels/`](daughter-levels/technical%20spec.md); fridge `LOOP_30V_0A1` patterns are `/DANFOSS_*` and `/LOOP_*`.
 
 | What                                             | Where                                                                                                                              |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -312,27 +329,34 @@ Every power net is a **named** net (no auto `Net-(…)` names) and belongs to a 
 | Min-width / thermal-spoke rules (IPC-2221, 1 oz) | [`motherboard.kicad_dru`](motherboard/motherboard.kicad_dru)                                                                       |
 | Quilter high-current CSV                         | `python3 MarineBoard/quilter_nets.py` → `motherboard/production/quilter_high_current_nets.csv` (regenerate after any class change) |
 
-On the motherboard `+12V BAT` and `GND` are pours on 1 oz copper; the high-current field/relay pours (`PWM`, `PWM_DRIVE`, relay nets, 10–12 A ≥ 4.75 mm) are on the alternator daughter, not here. Switch nodes (`SW_5V`, `SW_3V3`) stay short and compact — no pour.
+On the motherboard `+12V BAT` and `GND` are pours on 1 oz copper. Field pours (`PWM`, `PWM_DRIVE`, 10 A) are on the alternator daughter. Switch nodes stay short — no pour.
 
 ### Per-net current ratings (all boards)
 
 Actual vs safety for every power net, as-built. "Safety" is the fuse or connector rating that limits the net; "actual" is the worst-case operating draw. Unmeasured figures are marked and stay open on their issue.
 
-| Board | Net | Actual | Safety (fuse / connector) | Margin | Source |
-| --- | --- | --- | --- | --- | --- |
-| Motherboard | `+12V BAT` (U5 inlet) | ≈ 0.6 A (buck 0.5 A + signal <0.1 A) | F1 2 A blade; U5 DB125 10 A / 300 V | ~3× fuse, ~16× terminal | power sheet |
-| Motherboard | `VIN_FUSED` → `VIN_BUCK` | ≈ 0.5 A | F1 2 A | ~4× | power sheet |
-| Motherboard | `+5V_VCC` (5 V rail) | ≈ 1 A (SY8089 + 5 V loads + daughter 400 mA) | F2 1 A; TPS5430 3 A | ~1× F2 | power sheet, interface §4 |
-| Motherboard | `+3.3V` / `ESP_3V3` | ≈ 0.6 A (ESP32 + CAN + INA226 + logic + daughter 300 mA) | SY8089 2 A; F5/F6/F7 PPTC 0.35/0.35/0.5 A hold | ~3× | rail_3v3, interface §4 |
-| Alternator | field `CN2` → `F3` → `Q4` → `PWM_DRIVE` | **unmeasured** (rotor field current, not the 250 A output ceiling) | F3 10 A; CN2 MKDSN 17.5 A / 400 V | unknown until measured | #272 §4 |
-| Alternator | `+12V` (U23 driver supply) | < 50 mA (gate drive) | `+12V BAT` → D8, no fuse | — | #272 |
-| Levels | `LVL1` / `LVL2` loop | 4–20 mA per loop (40 mA total) | F5/F6 100 mA PPTC per loop | ~5× | #273 §2 |
-| Levels | `+12V` (CN5 inlet) | 40 mA (two loops) | F7 1 A inlet | ~25× | #273 §4 |
-| Fridge | C–T speed loop | 2–5 mA | relay contacts; 1.5 mm isolation gap | signal only | #271 §1, §6.9 |
-| Fridge | `+3.3V` logic | < 30 mA | F1 0.1 A PPTC (probe supply) | — | #271 §4 |
-| Watermaker | 12 V inlet (CN1) | **unmeasured** (boost pump + valves) | F1 15 A blade | unknown until measured | #270 §7 |
-| Watermaker | boost pump / valves | **unmeasured** | BTS50015 / BTS7004 2–3 A each | unknown until measured | #270 §7 |
-| Watermaker | sensor ports | < 100 mA per port | F2–F7 100 mA PTC | — | #270 §1 |
+| Board | Net | Class | Actual | Safety | Margin | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| Motherboard | `+12V BAT` (U5) | `BAT_15V_5A` | ≈ 0.6 A | vessel feeder (unset); F1 2 A downstream; U5 10 A | class is the unfused inlet | power sheet |
+| Motherboard | `VIN_*`, `+12V` | `VIN_15V_2A` | ≈ 0.5 A | F1 2 A | ~4× | power sheet |
+| Motherboard | `SW_5V` | `SW_15V_3A` | inductor peak | U3 3 A | — | power sheet |
+| Motherboard | `5V_BUCK`, `5V_FILT` | `RAIL_5V_3A` | ≈ 1 A | U3 3 A before F2 | ~3× | power sheet |
+| Motherboard | `5V_FUSED` | `RAIL_5V_1A` | ≈ 1 A | F2 1 A | ~1× | power sheet |
+| Motherboard | `+5V_VCC` | `RAIL_5V_2A` | ≈ 1 A (SY8089 + loads + daughter 400 mA) | F2 1 A via D4; USB via D1 | **~1× F2, tight** (#281) | power sheet, interface §4 |
+| Motherboard | `VBUS` | `RAIL_5V_2A` | USB host, not a board load | D22 TVS; USB-C does not power daughters | — | esp32 sheet |
+| Motherboard | `SW_3V3` | `SW_5V_2A` | inductor peak | U1 2 A | — | rail_3v3 |
+| Motherboard | `+3.3V`, `ESP_3V3` | `RAIL_3V3_2A` | ≈ 0.6 A | SY8089 2 A | ~3× | rail_3v3, interface §4 |
+| Motherboard | `+3V3_OUT` / `_DTR` / `+5V_DTR` | `OUT_5V_1A` | 300 / 400 mA budget | F5 0.35 / F6 0.35 / F7 0.5 A hold | PPTC | interface §4 |
+| Alternator | `+12V BAT`, `PWM`, `PWM_DRIVE` | `FIELD_15V_10A` | **unmeasured** (rotor field) | F3 10 A; CN2 17.5 A | unknown until measured | #272 §4 |
+| Alternator | `GND` | `GND_10A` | field return | F3 10 A; **return is through J1 today** (#278) | — | #278 |
+| Alternator | `PWM_GATE`, `+12V` | `GATE_15V_1A5` | < 50 mA | no fused +12 V yet (#272) | — | #272 |
+| Levels | `VIN_12`, `+12V` | `VIN_15V_1A` | 40 mA | F7 1 A | ~25× | #273 §4 |
+| Levels | `LVL1` / `LVL2` | Default | 4–20 mA per loop | F5/F6 100 mA PPTC | ~5× | #273 §2 |
+| Fridge | `/DANFOSS_*`, `/LOOP_*` | `LOOP_30V_0A1` | 2–5 mA | relay contacts; 1.5 mm isolation | signal only | #271 §1, §6.9 |
+| Fridge | `/+3.3V`, `/WDOG_OK` | `RAIL_3V3_1A` | < 30 mA | motherboard F6 0.35 A (not fridge F1) | — | #271 §4 |
+| Watermaker | `/VIN_12`, `/VIN_F`, `/VIN_PROT` | `VIN_15V_15A` | **unmeasured** | F1 15 A | unknown until measured | #270 §7 |
+| Watermaker | `/BP_OUT`, `/OUT1`–`/OUT5` | `LOAD_15V_15A` | **unmeasured** | F1 15 A shared; per-output fuse open (#279) | pour | #270 §7 |
+| Watermaker | sensor ports `/+5V`, `/+3V3` | `OUT_5V_1A` / `OUT_3V3_1A` | < 100 mA per port | F2–F7 100 mA PTC | — | #270 §1 |
 
 ### Connector current ratings and 65 °C derating
 
@@ -768,6 +792,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | 2.0  | Dec 2026 | **Per-net current ratings (#245).** Corrected the motherboard 12 V line from a wrong "5 A class / F1 5 A" to the as-built F1 2 A (≈ 0.6 A actual), recorded every board's net actual-vs-safety current and the connector 65 °C ratings, and fixed the `motherboard.kicad_pro` `+12V BAT` class reference from the nonexistent `BAT_15V_12A` to `BAT_15V_5A`. No copper change. |
 | 2.0  | Dec 2026 | **Spec describes the motherboard (#269).** GPIO map, interfaces, connectors, outline (52.25 × 67.5 mm), stackup, fuses, firmware notes and bring-up rewritten from the v2.0 netlist; CN4, PWM, relay, RPM/ENBL and loop sections replaced by `J2` and daughter links. *Next spin* became *Design decisions since v1.9* with fitted/open state per item; the superseded single-board #238 design is replaced by its as-fitted split. Open items recorded: U23 rating and the alternator daughter's inlet clamp (#239), D21 clamp part and U16 fuse (#238), stale netclasses and `fab_package.py` plug-in rows, the v1.9-sized enclosure. No copper change. |
 | 2.0  | Dec 2026 | **Power LED removed; `D5` covers both roles.** The owner deleted `D16` (KT-0603R, red) and its series `R33` 470 Ω from `motherboard/sheets/esp32.kicad_sch`. The WS2812 `D5` is now the only indicator, carrying status and power together, which also removes the always-on LED current. No other sheet content changed |
+| 2.0  | Dec 2026 | **Net classes reach the hierarchical nets (#280).** Patterns use `/power/VIN_*` and `/esp32/VBUS`; dead field/relay/gate classes left the motherboard; each daughter has classes for its source limits. IPC-2221 1 oz 10 °C widths and 30 °C DRU floors. No copper routed yet. |
 
 ---
 

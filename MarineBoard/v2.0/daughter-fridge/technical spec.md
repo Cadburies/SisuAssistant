@@ -498,7 +498,7 @@ Not planned: a simple backup thermostat on this board that takes over when the E
 |---|---|
 | `technical spec.md` | This file |
 | [`README.md`](README.md) | Short index and the check commands |
-| `daughter-fridge.kicad_pro` | Project. Board Setup minimums copied from the Marine Board. Net classes `LOOP_30V_0A1` and `RAIL_3V3_0A5` |
+| `daughter-fridge.kicad_pro` | Project. Board Setup minimums copied from the Marine Board. Net classes `LOOP_30V_0A1` (`/DANFOSS_*`, `/LOOP_*`), `RAIL_3V3_1A` (`/+3.3V`, `/WDOG_OK`, `/PROBE_3V3`) and `GND_1A` |
 | `daughter-fridge.kicad_sch` | Schematic. Hand-edited in KiCad, so it is the source. Owner review pending |
 | `draft_nets.py` | Net table of the last generated draft. Marked STALE; never regenerate the sheet from it |
 | `docs/daughter-fridge-schematic.pdf` | PDF of the last generated draft (`a6045ce`), not of the current sheet |

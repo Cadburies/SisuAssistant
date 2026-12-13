@@ -36,7 +36,7 @@ Three decisions that a generic checklist would get wrong here:
 
 **A connector a person can touch gets system ESD, not the module's HBM rating.** The module's ±2000 V is factory HBM and CDM. A finger at a terminal block is IEC 61000-4-2. Different network, different current. Section 6.1.
 
-**The daughter boards carry the load current, not the motherboard.** Field PWM, the relay contact and the watermaker outputs have their own fused 12 V terminal on the daughter. The motherboard's 12 V line is the buck input plus sensor current, sized as a 5 A class. This is why `VIN_15V_5A` and `BAT_15V_5A` exist in `motherboard.kicad_dru` and why the old 10 A field rules are kept only for the seed.
+**The daughter boards carry the load current, not the motherboard.** Field PWM, the relay contact and the watermaker outputs have their own fused 12 V terminal on the daughter. The motherboard inlet `+12V BAT` is `BAT_15V_5A` (unfused to F1); after F1 the copper is `VIN_15V_2A`. Field 10 A classes live on the alternator daughter, 15 A classes on the watermaker daughter (`motherboard.kicad_pro` / each daughter's `.kicad_pro`, #280).
 
 **Board to board is a ribbon, not a stacked header.** The fuse holders sit inside the stack rectangle; a fixed-height header would foul them. The contract is [`daughter-interface.md`](daughter-interface.md), and both ends use the same footprint and pad grid.
 

@@ -46,7 +46,7 @@ Path → mode, first match wins (Touches, diffs, the reviewer):
 ## NEXT
 
 1. **Backlog:** `gh issue list --state open`. Domain state: each mode file's `## Now`.
-2. **P1 #175:** rotate the shared password + Azure key (human).
+2. **P1 #175:** rotate the shared password + Azure key (human). **P1 #278:** alternator field return through the ribbon (`needs-human`).
 3. **No Marine Board aboard**; the v1.9 boards are pending. F8 live (**#6**): Signal K, Grafana, Influx, Sisu Nav on `192.168.0.21` (`OPS.md` §7).
 
 Before ending a session, update the touched mode's `## Now` and this NEXT (≤6 lines each).
