@@ -224,7 +224,7 @@ USB-C VBUS  ──────────────────────�
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Reverse diode    | Reverse polarity                                                                                                                                                                   |
 | Blade fuse F1    | Input overcurrent — **2 A** (logic/buck/loop feed only; field path is fused by F3)                                                                                                 |
-| SMBJ18A TVS (D6) | Local transient clamp on `VIN_FUSED`, after F1/D14. **Not** a load-dump part: 600 W, 10/1000 µs class. No load-dump clamp is fitted on v1.9 — see *Next spin — inlet clamp* below. |
+| SMBJ18A TVS (D6) | Local transient clamp on `VIN_FUSED`, after F1/D14. **Not** a load-dump part: 600 W, 10/1000 µs class. The load-dump clamp is **D50** (SM8S18CAHE3) on `+12V BAT` at the inlet, fitted on this board (#239) — see *Next spin — inlet clamp*. |
 | LC + damping     | Differential filter before buck                                                                                                                                                    |
 
 ### After heavy currents moved to daughters (2 A logic-only — current design)
@@ -248,7 +248,7 @@ The 5 V rail is fused by **F2 = 1 A**, which caps the buck's 5 V output at 1 A (
 - D50: SM8S18CAHE3 load-dump TVS.
 - Net classes: `BAT_15V_5A` / `VIN_15V_2A` (see *Net classes* below).
 
-**TPS5430 buck (U3):** ENA (pin 5) left floating, so it auto-starts via the internal pull-up (ENA abs max 7 V, so never tie it to VIN). Output filter L5 15 µH + C20 220 µF **OS-CON polymer (ESR ≤ 40 mΩ)**, which is TI's internal-compensation reference design (datasheet SLVS632 §7.2.1). The ceramic-cap add-on network (TI Fig 7-11, a 3.3 V / 100 µF ceramic design) has been **removed** (was C21/C22/R13/C23). Only add one back if C20 becomes ceramic, recalculated for 5 V per datasheet eq 17–23. Feedback node net is `VSENSE` (TP6).
+**TPS5430 buck (U3):** ENA (pin 5) is driven by the **R56 61.9 kΩ / R57 10 kΩ** divider from `VIN_FUSED` with **TP7** on ENA — the #240 battery-UVLO (≈ 9.0 V start, ENA abs max 7 V respected: 4.10 V at the 29.2 V clamp). Not floating. Output filter L5 15 µH + C20 220 µF **OS-CON polymer (ESR ≤ 40 mΩ)**, which is TI's internal-compensation reference design (datasheet SLVS632 §7.2.1). The ceramic-cap add-on network (TI Fig 7-11, a 3.3 V / 100 µF ceramic design) has been **removed** (was C21/C22/R13/C23). Only add one back if C20 becomes ceramic, recalculated for 5 V per datasheet eq 17–23. Feedback node net is `VSENSE` (TP6).
 
 USB-C: CC 5.1 kΩ sink, ESD on D±, Schottky on VBUS (no back-feed).  
 **Note:** USB-C powers logic/programming only. Relay, PWM load, and loop supply need **12 V battery**.
@@ -383,7 +383,7 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | Connector | Part | Rating | 65 °C derating |
 | --- | --- | --- | --- |
 | U5 battery-in, U4/U7/U13 terminals | **DB125-3.5** (2P/3P) | 10 A / 300 V | DORABO publishes no 65 °C curve; actual load (≤ 0.6 A) is far below 10 A |
-| Alternator daughter `CN2` | **MKDSN 1,5/2-5,08** (Phoenix 1729128) | 17.5 A / 400 V, 1.5 mm² | Phoenix derates to ~70 % at 65 °C ≈ 12 A, still above the 10 A F3 fuse; field current is unmeasured (#272) |
+| Alternator daughter `CN2` | **MKDSN 1,5/2-5,08** (Phoenix 1729128) | 17.5 A / 400 V, 1.5 mm² | Room-temperature rating only; the 65 °C derating curve is not published in the BOM record, so the derated figure is unverified. The field current is unmeasured (#272), which sizes `F3`'s margin, not the terminal's |
 | Daughter board-to-board `J1` | 2×10 IDC box header | 2–3 A per contact | Logic only (300 mA 3.3 V, 400 mA 5 V); 12 V never crosses the connector |
 
 The v1.9 `CN1` was an `MKDSN 1,5/2-5,08` (17.5 A) carrying the field through `CN2` plus F1 — the #245 premise. That overlap no longer exists: the motherboard inlet is now a 10 A DB125 carrying logic only, and the field lives on the alternator daughter's own 17.5 A terminal. The only remaining #245 item is the alternator daughter's field-current measurement (#272 §4), which sizes `F3`'s margin; the connector itself is rated for it.
