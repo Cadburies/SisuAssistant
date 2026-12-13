@@ -2249,7 +2249,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1uH 3.3A"
+		(property "Value" "XGL4020-102MEC"
 			(at 99.314 53.34 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2260,7 +2260,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_1008_2520Metric"
+		(property "Footprint" "Inductor_SMD:L_Coilcraft_XxL4020"
 			(at 102.87 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -2271,7 +2271,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/getmedia/76c9c081-4945-4c85-9129-9356e1ad6734/xgl4020.pdf"
 			(at 102.87 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -2282,8 +2282,31 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1 uH shielded power inductor, 8.2 mOhm typ / 9.0 mOhm max DCR, Isat 3.8 A (10%), 4.0 x 4.0 mm"
 			(at 102.87 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XGL4020-102MEC"
+			(at 102.87 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Coilcraft"
+			(at 102.87 55.88 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
