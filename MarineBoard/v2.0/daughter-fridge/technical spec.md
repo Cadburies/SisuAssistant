@@ -2,10 +2,10 @@
 
 **Board:** Sisu fridge daughter board, for a Marine Board v1.9
 **Fridge:** National Luna Weekender, Danfoss BD35F compressor, Danfoss 101N0500 electronic unit
-**Version:** 0.4. Schematic draft 0.1 generated, not reviewed.
-**Date:** 2026-11-22
-**Issue:** #229
-**Status:** owner decisions in section 12. Schematic draft 0.1 not reviewed. M1–M3 measured 2026-11-22 and final; M4 not taken. Loop design uses 2 mA.
+**Version:** 0.5. Schematic hand-edited in KiCad; owner schematic review and layout pending (#271).
+**Date:** 2026-12-13
+**Issue:** #229, #271
+**Status:** owner decisions 1–8 in section 12. M1–M3 measured 2026-11-22 and final; M4 not taken. Loop design uses 2 mA.
 
 This board is the "later hardware" that [`Freezer-Replacement-Plan.md`](../Documentation/Freezer-Replacement-Plan.md) leaves open. That plan runs the compressor at full speed or stops it, with the Marine Board relay. This board adds the other speeds, reads the Danfoss fault lamp output, and adds a hardware watchdog. A dead ESP32 still leaves the compressor running at 3,500 rpm. That rule does not change.
 
@@ -61,7 +61,7 @@ The lamp runs between A and C, so C carries real current. It is the module's wor
 |---|---|---|
 | Relay U12, GPIO7 | C-T loop on the NC contact through 1,523 Ω. Coil off runs, coil on stops | Out of the loop by default. See section 6.2 |
 | TMP1 on U13 pin 3, GPIO15 | Cabinet DS18B20, the control probe | Same |
-| U2 INA226 through U4 | Battery voltage, with SH+ and SH- on the 12 V feed | Same. A shunt is an option, section 6.8 |
+| U2 INA226 through U4 | Battery voltage, with SH+ and SH- on the 12 V feed | Same, plus compressor current through the off-board shunt, section 6.8 |
 | ENBL opto on U13 pin 1, GPIO8 | Planned for the Danfoss D flashes | Not used. It cannot do that job, section 3 |
 | Buzzer GPIO2, RGB LED GPIO1 | Local state | Same |
 | Wi-Fi, ESP-NOW | HA and the LilyGo display | Same |
@@ -278,7 +278,7 @@ Screw terminals are the DB125 3.5 mm parts the Marine Board uses. The two-pin an
 
 At the module end the wires need insulated spade receptacles. The existing loom may be reusable. Measure the tab width first, M7.
 
-### 6.8 Optional, and not on this board
+### 6.8 Compressor current shunt (off-board)
 
 A 20 A / 75 mV shunt in the Danfoss + cable, wired to U4, lets U2 measure compressor current as well as voltage. It needs no hardware on the daughter board. The firmware scale changes from `shunt_resistance: 0.0001875` to `0.00375`. Full scale is then about 22 A, above the 15 A fuse. With current, the firmware can tell a compressor that is running from one that was only told to run.
 
@@ -381,7 +381,7 @@ These belong to a later issue. Listed here so the hardware and the firmware agre
 | Heartbeat | GPIO18, toggled every 0.5 s from the control script. Not a PWM output |
 | Fault input | From GPIO8 to GPIO14. Still active low |
 | Probes | A second `one_wire` bus on GPIO9 |
-| Current, if the shunt is fitted | `shunt_resistance: 0.00375` |
+| Compressor current, 20 A / 75 mV shunt | `shunt_resistance: 0.00375` |
 
 New entities, the LilyGo screen, the HA dashboard and the feature map pair follow the usual rules in `AGENTS.md` when that issue is done.
 
@@ -481,11 +481,12 @@ Decided by the owner, 2026-11-15:
 3. **Box:** option A, a fridge variant with a wider east bay. The box mounts inside the fridge, so it sits in cold, damp air: check for condensation and Wi-Fi reach through the cabinet at fit-out.
 4. **Probes:** standard DS18B20 1-Wire, as on the Marine Board. The factory probe is not reused.
 
-Still open:
-5. **Battery floor with a dead ESP.** R4 is 0 Ω for Low, as the freezer plan says. 8.2 kΩ gives Med and 82 kΩ gives High.
-6. **Watchdog timeout.** About 2 seconds, and the compressor runs during OTA updates.
-7. **Shunt.** Add a 20 A / 75 mV shunt on U4 for compressor current, or leave it.
-8. **Assembly.** PCBWay assembles, or hand solder. About 40 parts.
+Decided by the owner, 2026-12-13 (#271):
+
+5. **Battery floor with a dead ESP:** Low. R4 stays 0 Ω, as the freezer plan says. (8.2 kΩ would give Med and 82 kΩ High.)
+6. **Watchdog timeout:** about 2 s from R20 × C20. The watchdog trips during an OTA, so the compressor runs at 3,500 rpm until the ESP beats again. Measure the real window on the built board.
+7. **Shunt:** fitted. A 20 A / 75 mV shunt in the Danfoss + cable on U4 (section 6.8); no part on this board. Firmware scale `shunt_resistance: 0.00375`.
+8. **Assembly:** PCBWay assembles.
 
 Not planned: a simple backup thermostat on this board that takes over when the ESP is dead, so the fridge holds a temperature instead of running flat out. It would change the dead-ESP rule in the freezer plan. Say so if you want it looked at.
 
@@ -498,10 +499,10 @@ Not planned: a simple backup thermostat on this board that takes over when the E
 | `technical spec.md` | This file |
 | [`README.md`](README.md) | Short index and the check commands |
 | `daughter-fridge.kicad_pro` | Project. Board Setup minimums copied from the Marine Board. Net classes `LOOP_30V_0A1` and `RAIL_3V3_0A5` |
-| `daughter-fridge.kicad_sch` | Schematic, draft 0.1, generated from `draft_nets.py`. Not reviewed |
-| `draft_nets.py` | Net table for the draft. Deleted at the first hand edit |
-| `docs/daughter-fridge-schematic.pdf` | PDF of the draft |
-| `daughter-fridge.kicad_pcb` | Two-layer board with the proposed outline and nothing else |
+| `daughter-fridge.kicad_sch` | Schematic. Hand-edited in KiCad, so it is the source. Owner review pending |
+| `draft_nets.py` | Net table of the last generated draft. Marked STALE; never regenerate the sheet from it |
+| `docs/daughter-fridge-schematic.pdf` | PDF of the last generated draft (`a6045ce`), not of the current sheet |
+| `daughter-fridge.kicad_pcb` | Two-layer board: outline, H1–H4, LP1 and J1. The other parts are not yet placed (layout, #271) |
 | `daughter-fridge.kicad_dru` | The isolation rule and the PCBWay rules |
 | `sym-lib-table`, `fp-lib-table` | Point at `../Lib`, so both boards share one library |
 
@@ -521,3 +522,4 @@ Not planned: a simple backup thermostat on this board that takes over when the E
 | 0.2 | 2026-11-15 | Owner decisions in section 12. M5 to M8 dropped. Schematic draft 0.1 generated from `draft_nets.py`: ERC clean, 97 pins on 29 nets match the table. Fault resistor RD is now R16 and battery resistor RP is R4 (references need a number) |
 | 0.3 | 2026-11-22 | M1–M3 measured at the fridge: T–C open circuit 6.88 V, C 5 V above battery minus, C–T through a meter 2 mA. M4 pending. SMCJ33CA confirmed ample; R16 stays 1 kΩ |
 | 0.4 | 2026-11-22 | Owner closed the measurements: use the 2 mA reading, M4 not taken. No loop-side part changes; speed ladder unchanged and checked in phase 4. R16 fixed at 1 kΩ |
+| 0.5 | 2026-12-13 | Section 12 items 5–8 decided by the owner (#271): battery floor Low (R4 0 Ω), ≈2 s watchdog, 20 A / 75 mV shunt on U4, PCBWay assembles. File table: the sheet is hand-edited, `draft_nets.py` is stale |
