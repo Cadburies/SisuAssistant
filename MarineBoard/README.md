@@ -1,6 +1,6 @@
 # Sisu Marine Board
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: CERN-OHL-P](https://img.shields.io/badge/License-CERN--OHL--P--2.0-blue.svg)](https://ohwr.org/cern_ohl_p_v2.txt)
 ![ESP32-S3](https://img.shields.io/badge/ESP32--S3-WROOM--2-blue)
 
 A robust, battery-powered ESP32-S3 board designed for real-world 12 V applications — featuring CAN bus, high-current PWM, relay output, power monitoring, and protected I/O.
@@ -121,7 +121,14 @@ PlatformIO
    Feel free to open an issue or submit a pull request.
 
 9. **📜 License**
-   This project is licensed under the MIT License — see the LICENSE file for details.
+
+   The Marine Board design files (KiCad schematic/PCB, enclosure, BOM, and the design docs under `MarineBoard/`) are licensed under the **CERN Open Hardware Licence Version 2 - Permissive** (**CERN-OHL-P v2**). Full text: [`LICENSE`](LICENSE).
+
+   Licensed under CERN-OHL-P v2 or later.
+
+   This source describes Open Hardware and is licensed under the CERN-OHL-P v2. You may redistribute and modify this source and make products using it under the terms of the CERN-OHL-P v2 (<https://ohwr.org/cern_ohl_p_v2.txt>). This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-P v2 for applicable conditions.
+
+   Software, firmware YAML, configuration and the rest of this repository are Apache-2.0 (see the repo root `LICENSE`).
 
 10. **❤️ Acknowledgments**
 

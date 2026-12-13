@@ -176,6 +176,9 @@ Controls live marine electrics. Bench-test before engine-room OTA. Helm gauges m
 
 ## License
 
-[Apache License 2.0](LICENSE) — covers the original work in this repository (configuration, firmware YAML, scripts, Sisu Nav, documentation, and the Marine Board design files authored for this project).
+Dual-licensed by subject:
+
+- **Software, configuration, firmware YAML, scripts, Sisu Nav, documentation** — [Apache License 2.0](LICENSE).
+- **Marine Board hardware design files** (`MarineBoard/` KiCad schematic/PCB, enclosure, BOM, and design docs) — [CERN Open Hardware Licence v2 - Permissive](MarineBoard/LICENSE) (CERN-OHL-P).
 
 Third-party material vendored here keeps its **own** license and is not relicensed: Espressif KiCad libraries (`MarineBoard/v2.0/Lib/*/com_github_espressif_kicad-libraries/`), the impartGUI KiCad plugin (`MarineBoard/v2.0/Lib/plugins/com_github_Steffen-W_impartGUI/`), JLCPCB library metadata (`MarineBoard/v2.0/Lib/JLCPCB_*`), and EasyEDA/LCSC-derived footprints, symbols and 3D models (`MarineBoard/v2.0/Lib/EasyEDA.*`, `MarineBoard/v2.0/Lib/Models/`). npm dependencies are under their own licenses.
