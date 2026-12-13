@@ -1795,6 +1795,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 124.968 83.82 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 124.968 83.82 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 127 86.36 0)
 			(hide yes)
@@ -1817,8 +1841,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10 kohm +/-1% 0402"
 			(at 127 86.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1873,6 +1898,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "DORABO"
+			(at 173.482 73.406 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DB125-3.5-3P-GN-S"
+			(at 173.482 73.406 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "LCSC:CONN-TH_3P-P3.50_L7.4-W10.5"
 			(at 173.99 66.04 0)
 			(hide yes)
@@ -1895,8 +1942,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3-pin 3.5 mm terminal, 10 A"
 			(at 173.99 66.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1956,6 +2004,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 95.25 59.944 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0805W8F1200T5E"
+			(at 95.25 59.944 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 97.79 54.61 0)
 			(hide yes)
@@ -1978,8 +2050,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "120 ohm +/-1% 0805"
 			(at 97.79 54.61 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2036,6 +2109,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 124.968 95.504 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0805W8F1200T5E"
+			(at 124.968 95.504 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 127 90.17 0)
 			(hide yes)
@@ -2058,8 +2155,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "120 ohm +/-1% 0805"
 			(at 127 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2114,6 +2212,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "DORABO"
+			(at 172.72 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DB125-3.5-3P-GN-S"
+			(at 172.72 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "LCSC:CONN-TH_3P-P3.50_L7.4-W10.5"
 			(at 172.72 86.36 0)
 			(hide yes)
@@ -2136,8 +2256,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3-pin 3.5 mm terminal, 10 A"
 			(at 172.72 86.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2198,6 +2319,30 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 99.568 46.99 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 99.568 46.99 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 97.79 49.53 0)
 			(hide yes)
@@ -2220,8 +2365,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10 kohm +/-1% 0402"
 			(at 97.79 49.53 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2278,6 +2424,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 96.266 25.4 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 96.266 25.4 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 97.79 27.94 0)
 			(hide yes)
@@ -2300,8 +2470,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10 kohm +/-1% 0402"
 			(at 97.79 27.94 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2356,6 +2527,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 110.49 60.452 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 110.49 60.452 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 109.22 54.61 0)
 			(hide yes)
@@ -2378,8 +2571,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 109.22 54.61 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2434,6 +2628,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 127.254 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 127.254 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 127 27.94 0)
 			(hide yes)
@@ -2456,8 +2672,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 127 27.94 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2512,6 +2729,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 138.43 94.996 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 138.43 94.996 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 138.43 90.17 0)
 			(hide yes)
@@ -2534,8 +2773,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 138.43 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2590,6 +2830,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "JST"
+			(at 173.736 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SM04B-SRSS-TB(LF)(SN)"
+			(at 173.736 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "LCSC:CONN-SMD_4P-P1.00_SM04B-SRSS-TB-LF-SN"
 			(at 170.18 35.56 0)
 			(hide yes)
@@ -2612,8 +2874,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Qwiic/STEMMA QT 4-pin 1.0 mm side-entry"
 			(at 170.18 35.56 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2682,6 +2945,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 95.758 39.37 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0805W8F1200T5E"
+			(at 95.758 39.37 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 97.79 34.29 0)
 			(hide yes)
@@ -2704,8 +2991,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "120 ohm +/-1% 0805"
 			(at 97.79 34.29 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

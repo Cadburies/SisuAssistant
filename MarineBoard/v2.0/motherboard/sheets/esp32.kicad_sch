@@ -6295,6 +6295,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Worldsemi"
+			(at 174.498 65.786 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "WS2812B-2020"
+			(at 174.498 65.786 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm"
 			(at 166.37 72.39 0)
 			(hide yes)
@@ -6317,8 +6339,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RGB LED with integrated controller, 2.0 x 2.0 mm"
 			(at 166.37 72.39 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6379,6 +6402,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 248.92 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MMBT5551LT1G"
+			(at 248.92 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 248.92 72.39 0)
 			(hide yes)
@@ -6401,8 +6446,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "160 V NPN, SOT-23"
 			(at 248.92 72.39 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6462,6 +6508,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 45.72 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 45.72 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 48.26 88.9 0)
 			(hide yes)
@@ -6484,8 +6554,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100nF +/-10% 16V Ceramic Capacitor X7R 0402"
 			(at 48.26 88.9 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6542,6 +6613,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 72.644 73.914 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 72.644 73.914 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 78.74 69.85 0)
 			(hide yes)
@@ -6564,8 +6659,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100nF +/-10% 16V Ceramic Capacitor X7R 0402"
 			(at 78.74 69.85 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6645,6 +6741,7 @@
 		)
 		(property "Description" ""
 			(at 67.31 68.58 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6696,6 +6793,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Espressif"
+			(at 63.5 121.666 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESP32-S3-WROOM-2-N32R16V"
+			(at 63.5 121.666 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "RF_Module:ESP32-S3-WROOM-2"
 			(at 69.85 123.19 0)
 			(hide yes)
@@ -6718,8 +6837,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ESP32-S3-WROOM-2-N32R16V, 32 MB octal flash, 16 MB octal PSRAM, PCB antenna"
 			(at 69.85 123.19 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6893,6 +7013,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 50.8 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 50.8 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 48.26 73.66 0)
 			(hide yes)
@@ -6915,8 +7059,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10 kohm +/-1% 0402"
 			(at 48.26 73.66 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6946,7 +7091,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -6995,6 +7140,7 @@
 		)
 		(property "Description" ""
 			(at 40.64 166.37 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7048,6 +7194,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 211.074 139.446 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF330JTCE"
+			(at 211.074 139.446 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 207.01 137.16 0)
 			(hide yes)
@@ -7070,8 +7240,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "33 ohm +/-5% 0402"
 			(at 207.01 137.16 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7128,6 +7299,39 @@
 				(justify right)
 			)
 		)
+		(property "Description" "10 uF 50 V X5R 0805"
+			(at 77.978 60.452 90) (hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 77.978 60.452 90) (hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "GRM21BR61H106KE43L"
+			(at 77.978 60.452 90) (hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 76.2 63.5 0)
 			(hide yes)
@@ -7142,16 +7346,6 @@
 		(property "Datasheet" ""
 			(at 76.2 63.5 0)
 			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 76.2 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7206,6 +7400,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KELIKING"
+			(at 278.384 66.294 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KLJ-4020"
+			(at 278.384 66.294 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "LCSC:BUZ-SMD_L4.0-W4.0-P3.50-L"
 			(at 270.51 64.77 0)
 			(hide yes)
@@ -7228,8 +7444,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "2V~4V 100mA 4kHz 73dB SMD,4x4mm"
 			(at 270.51 64.77 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7284,6 +7501,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Diodes Incorporated"
+			(at 190.246 51.816 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1N4148W-7-F"
+			(at 190.246 51.816 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
 			(at 190.5 54.61 0)
 			(hide yes)
@@ -7306,8 +7545,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "75V 150mA switching diode SOD-123; drops D5 VDD ~0.65 V so 3.3 V data meets WS2812B VIH (#183)"
 			(at 190.5 54.61 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7364,6 +7604,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 99.822 75.438 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 99.822 75.438 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 107.95 73.66 0)
 			(hide yes)
@@ -7386,8 +7650,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100nF +/-10% 16V Ceramic Capacitor X7R 0402"
 			(at 107.95 73.66 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7442,6 +7707,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "R+O"
+			(at 188.976 134.874 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "H5VL10B"
+			(at 188.976 134.874 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-882"
 			(at 185.42 132.08 0)
 			(hide yes)
@@ -7464,8 +7751,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "5V bidirectional ESD diode, DFN1006-2L (SOD-882 land)"
 			(at 185.42 132.08 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7520,6 +7808,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "XKB"
+			(at 118.364 72.898 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TS-1187A-B-A-B"
+			(at 118.364 72.898 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
 			(at 118.11 68.58 0)
 			(hide yes)
@@ -7542,8 +7852,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "TS-1187A tactile switch, 2 pin"
 			(at 118.11 68.58 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7600,6 +7911,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 110.49 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 110.49 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 107.95 62.23 0)
 			(hide yes)
@@ -7622,8 +7957,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10 kohm +/-1% 0402"
 			(at 107.95 62.23 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7678,6 +8014,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "R+O"
+			(at 189.23 142.494 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "H5VL10B"
+			(at 189.23 142.494 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-882"
 			(at 185.42 139.7 0)
 			(hide yes)
@@ -7700,8 +8058,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "5V bidirectional ESD diode, DFN1006-2L (SOD-882 land)"
 			(at 185.42 139.7 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7758,6 +8117,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "muRata"
+			(at 74.168 42.164 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "BLM21PG331SN1D"
+			(at 74.168 42.164 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Inductor_SMD:L_0805_2012Metric"
 			(at 69.85 57.15 0)
 			(hide yes)
@@ -7780,8 +8163,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "330 ohm at 100 MHz ferrite bead, 0805, 1.5A"
 			(at 69.85 57.15 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7838,6 +8222,39 @@
 				(justify left)
 			)
 		)
+		(property "Description" "100 ohm 1% 0402"
+			(at 148.082 77.724 90) (hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 148.082 77.724 90) (hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1000TCE"
+			(at 148.082 77.724 90) (hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 149.86 72.39 0)
 			(hide yes)
@@ -7852,16 +8269,6 @@
 		(property "Datasheet" ""
 			(at 149.86 72.39 0)
 			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 149.86 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7918,6 +8325,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 183.388 126.746 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF5101TCE"
+			(at 183.388 126.746 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 181.61 124.46 0)
 			(hide yes)
@@ -7940,8 +8371,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "5.1 kohm +/-1% 0402"
 			(at 181.61 124.46 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8101,6 +8533,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 220.98 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 220.98 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 218.44 109.22 0)
 			(hide yes)
@@ -8123,8 +8579,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100nF +/-10% 16V Ceramic Capacitor X7R 0402"
 			(at 218.44 109.22 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8181,6 +8638,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 180.34 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 180.34 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 182.88 59.69 0)
 			(hide yes)
@@ -8203,8 +8684,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100nF +/-10% 16V Ceramic Capacitor X7R 0402"
 			(at 182.88 59.69 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8259,6 +8741,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "HCTL"
+			(at 149.86 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "HC-TYPE-C-16P-01A"
+			(at 149.86 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "LCSC:USB_C_Receptacle_HCTL_HC-TYPE-C-16P-01A"
 			(at 149.86 132.08 0)
 			(hide yes)
@@ -8281,8 +8785,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "USB-C 2.0 16P receptacle"
 			(at 149.86 132.08 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8407,6 +8912,7 @@
 		)
 		(property "Description" ""
 			(at 177.8 54.61 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8433,7 +8939,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -8482,6 +8988,7 @@
 		)
 		(property "Description" ""
 			(at 30.48 166.37 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8535,6 +9042,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 182.372 119.126 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF5101TCE"
+			(at 182.372 119.126 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 181.61 121.92 0)
 			(hide yes)
@@ -8557,8 +9088,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "5.1 kohm +/-1% 0402"
 			(at 181.61 121.92 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8615,6 +9147,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 241.554 79.756 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 241.554 79.756 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 240.03 78.74 0)
 			(hide yes)
@@ -8637,8 +9193,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10 kohm +/-1% 0402"
 			(at 240.03 78.74 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8695,6 +9252,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 211.328 131.826 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF330JTCE"
+			(at 211.328 131.826 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 207.01 129.54 0)
 			(hide yes)
@@ -8717,8 +9298,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "33 ohm +/-5% 0402"
 			(at 207.01 129.54 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8775,6 +9357,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 231.648 77.216 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1001TCE"
+			(at 231.648 77.216 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 233.68 72.39 0)
 			(hide yes)
@@ -8797,8 +9403,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1 kohm +/-1% 0402"
 			(at 233.68 72.39 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8853,6 +9460,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "MCC"
+			(at 230.886 99.568 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SS34"
+			(at 230.886 99.568 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SMA"
 			(at 231.14 105.41 0)
 			(hide yes)
@@ -8877,6 +9506,7 @@
 		)
 		(property "Description" "3 A 40 V Schottky, SMA (OR-ing diode, 2 A F2 budget)"
 			(at 231.14 105.41 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8933,6 +9563,39 @@
 				(justify left)
 			)
 		)
+		(property "Description" "10 uF 50 V X5R 0805"
+			(at 205.74 110.49 0) (hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 205.74 110.49 0) (hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GRM21BR61H106KE43L"
+			(at 205.74 110.49 0) (hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 203.2 109.22 0)
 			(hide yes)
@@ -8947,16 +9610,6 @@
 		(property "Datasheet" ""
 			(at 203.2 109.22 0)
 			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 203.2 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9011,6 +9664,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 264.16 65.532 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SS14"
+			(at 264.16 65.532 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SMA"
 			(at 259.08 66.04 0)
 			(hide yes)
@@ -9033,8 +9708,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "40V 1A Schottky diode, SMA (DO-214AC)"
 			(at 259.08 66.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9089,6 +9765,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "XKB"
+			(at 31.75 87.884 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TS-1187A-B-A-B"
+			(at 31.75 87.884 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
 			(at 31.75 82.55 0)
 			(hide yes)
@@ -9111,8 +9809,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "TS-1187A tactile switch, 2 pin"
 			(at 31.75 82.55 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9142,7 +9841,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -9191,6 +9890,7 @@
 		)
 		(property "Description" ""
 			(at 17.78 166.37 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

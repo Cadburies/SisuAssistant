@@ -1554,7 +1554,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -1603,6 +1603,7 @@
 		)
 		(property "Description" ""
 			(at 119.38 60.96 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1657,6 +1658,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI"
+			(at 169.926 73.406 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "INA226AQDGSRQ1"
+			(at 169.926 73.406 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "LCSC:VSSOP-10_3x3mm_P0.5mm"
 			(at 170.18 74.93 0)
 			(hide yes)
@@ -1679,8 +1702,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "High-Side or Low-Side Measurement, Bi-Directional Current and Power Monitor (0-36V) with I2C Compatible Interface, VSSOP-10"
 			(at 170.18 74.93 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1761,6 +1785,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 139.7 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KB5NNNC"
+			(at 139.7 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 142.24 86.36 0)
 			(hide yes)
@@ -1783,8 +1831,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100 nF 50 V X7R 0402"
 			(at 142.24 86.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1814,7 +1863,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -1863,6 +1912,7 @@
 		)
 		(property "Description" ""
 			(at 119.38 73.66 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1919,6 +1969,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "FOJAN"
+			(at 126.238 77.47 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "FRC0805J100 TS"
+			(at 126.238 77.47 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 128.27 80.01 0)
 			(hide yes)
@@ -1941,8 +2015,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10 ohm +/-5% 0805"
 			(at 128.27 80.01 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1999,6 +2074,30 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "FOJAN"
+			(at 125.984 64.77 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "FRC0805J100 TS"
+			(at 125.984 64.77 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 128.27 67.31 0)
 			(hide yes)
@@ -2021,8 +2120,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10 ohm +/-5% 0805"
 			(at 128.27 67.31 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2077,6 +2177,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "DORABO"
+			(at 93.218 80.772 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DB125-3.5-2P-GN-S"
+			(at 93.218 80.772 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "LCSC:CONN-TH_2P-P3.50_L7.4-W7.0"
 			(at 96.52 76.2 0)
 			(hide yes)
@@ -2099,8 +2221,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "2-pin 3.5 mm terminal, 10 A"
 			(at 96.52 76.2 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2157,6 +2280,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 139.7 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 139.7 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 142.24 73.66 0)
 			(hide yes)
@@ -2179,8 +2326,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100nF +/-10% 16V Ceramic Capacitor X7R 0402"
 			(at 142.24 73.66 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2237,6 +2385,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 135.636 48.006 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KB5NNNC"
+			(at 135.636 48.006 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 137.16 52.07 0)
 			(hide yes)
@@ -2259,8 +2431,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100 nF 50 V X7R 0402 (battery-side decoupling)"
 			(at 137.16 52.07 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -2056,7 +2056,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -2105,6 +2105,7 @@
 		)
 		(property "Description" ""
 			(at 152.4 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2161,6 +2162,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 162.56 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 162.56 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 160.02 29.21 0)
 			(hide yes)
@@ -2183,8 +2208,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100nF +/-10% 16V Ceramic Capacitor X7R 0402"
 			(at 160.02 29.21 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2241,6 +2267,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 138.938 39.624 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 138.938 39.624 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 147.32 39.37 0)
 			(hide yes)
@@ -2263,8 +2313,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100nF +/-10% 16V Ceramic Capacitor X7R 0402"
 			(at 147.32 39.37 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2319,6 +2370,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "muRata"
+			(at 132.588 55.372 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DLW21SN900SQ2L"
+			(at 132.588 55.372 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "LCSC:FILTER-SMD_4P-L2.0-W1.2-BL_DLW21H"
 			(at 127 45.72 0)
 			(hide yes)
@@ -2341,8 +2414,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "90 ohm common-mode choke, 0805"
 			(at 127 45.72 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2405,6 +2479,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "muRata"
+			(at 160.02 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GCM155R71H473KE02D"
+			(at 160.02 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 157.48 62.23 0)
 			(hide yes)
@@ -2427,8 +2525,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "47nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 157.48 62.23 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2484,6 +2583,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "DORABO"
+			(at 95.758 55.372 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DB125-3.5-3P-GN-S"
+			(at 95.758 55.372 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "LCSC:CONN-TH_3P-P3.50_L7.4-W10.5"
 			(at 91.44 48.26 0)
 			(hide yes)
@@ -2506,8 +2627,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3-pin 3.5 mm terminal, 10 A"
 			(at 91.44 48.26 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2589,16 +2711,6 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 175.26 29.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "37039fce-cd0e-4b8c-ae51-4e4c9038c6f4")
 		)
@@ -2647,6 +2759,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 148.59 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0805W8F1200T5E"
+			(at 148.59 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 151.13 72.39 0)
 			(hide yes)
@@ -2669,8 +2805,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "120 ohm +/-1% 0805"
 			(at 151.13 72.39 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2725,6 +2862,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "UMW"
+			(at 119.38 77.216 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PESD1CAN"
+			(at 119.38 77.216 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 113.03 66.04 0)
 			(hide yes)
@@ -2747,8 +2906,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "CAN bus ESD protection, SOT-23"
 			(at 113.03 66.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2807,6 +2967,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI"
+			(at 178.816 54.864 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN65HVD230DR"
+			(at 178.816 54.864 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 168.91 45.72 0)
 			(hide yes)
@@ -2829,8 +3011,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "SN65HVD230DR CAN transceiver, SOIC-8"
 			(at 168.91 45.72 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2905,6 +3088,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "muRata"
+			(at 139.954 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GCM155R71H473KE02D"
+			(at 139.954 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 147.32 62.23 0)
 			(hide yes)
@@ -2927,8 +3134,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "47nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 147.32 62.23 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

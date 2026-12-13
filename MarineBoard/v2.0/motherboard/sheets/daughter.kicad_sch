@@ -4086,6 +4086,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 126.746 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 126.746 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 127 161.29 0)
 			(hide yes)
@@ -4108,8 +4130,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 127 161.29 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4167,6 +4190,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 212.09 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 212.09 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 214.63 107.95 0)
 			(hide yes)
@@ -4189,8 +4236,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100 kohm 1% 0402"
 			(at 214.63 107.95 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4246,6 +4294,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 351.282 167.386 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 351.282 167.386 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 351.79 170.18 0)
 			(hide yes)
@@ -4268,8 +4338,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 351.79 170.18 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4326,6 +4397,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "muRata"
+			(at 255.524 175.514 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GRM155R61H105KE05D"
+			(at 255.524 175.514 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 250.19 180.34 0)
 			(hide yes)
@@ -4348,8 +4443,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1uF ±10% 50V Ceramic Capacitor X5R 0402"
 			(at 250.19 180.34 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4404,6 +4500,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia"
+			(at 250.698 115.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "74LVC1G175GW,125"
+			(at 250.698 115.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
 			(at 243.84 102.87 0)
 			(hide yes)
@@ -4426,8 +4544,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "D flip-flop with reset, SC-70-6"
 			(at 243.84 102.87 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4496,6 +4615,30 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 133.096 148.844 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 133.096 148.844 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 135.89 151.13 0)
 			(hide yes)
@@ -4518,8 +4661,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 135.89 151.13 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4574,6 +4718,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 81.534 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 81.534 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 81.28 179.07 0)
 			(hide yes)
@@ -4596,8 +4762,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 81.28 179.07 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4652,6 +4819,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 172.212 139.446 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 172.212 139.446 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 171.45 142.24 0)
 			(hide yes)
@@ -4674,8 +4863,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 171.45 142.24 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4730,6 +4920,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 148.336 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 148.336 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 148.59 151.13 0)
 			(hide yes)
@@ -4752,8 +4964,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 148.59 151.13 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4810,6 +5023,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 339.09 159.004 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 339.09 159.004 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 341.63 161.29 0)
 			(hide yes)
@@ -4832,8 +5069,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 341.63 161.29 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4888,6 +5126,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 305.816 149.098 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 305.816 149.098 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 306.07 152.4 0)
 			(hide yes)
@@ -4910,8 +5170,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 306.07 152.4 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4968,6 +5229,30 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 66.04 176.276 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 66.04 176.276 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 68.58 179.07 0)
 			(hide yes)
@@ -4990,8 +5275,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 68.58 179.07 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5046,6 +5332,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 373.634 177.546 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 373.634 177.546 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 373.38 180.34 0)
 			(hide yes)
@@ -5068,8 +5376,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 373.38 180.34 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5126,6 +5435,30 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 88.646 167.894 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 88.646 167.894 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 91.44 170.18 0)
 			(hide yes)
@@ -5148,8 +5481,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 91.44 170.18 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5204,6 +5538,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 260.096 129.286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 260.096 129.286 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 260.35 133.35 0)
 			(hide yes)
@@ -5226,8 +5582,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 260.35 133.35 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5285,6 +5642,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 362.458 167.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 362.458 167.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 364.49 170.18 0)
 			(hide yes)
@@ -5307,8 +5688,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 364.49 170.18 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5366,6 +5748,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 170.18 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 170.18 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 167.64 95.25 0)
 			(hide yes)
@@ -5388,8 +5794,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100 kohm 1% 0402"
 			(at 167.64 95.25 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5444,6 +5851,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 281.178 138.938 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 281.178 138.938 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 283.21 142.24 0)
 			(hide yes)
@@ -5466,8 +5895,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 283.21 142.24 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5524,6 +5954,30 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 111.76 158.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 111.76 158.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 114.3 161.29 0)
 			(hide yes)
@@ -5546,8 +6000,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 114.3 161.29 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5602,6 +6057,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 103.632 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 103.632 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 104.14 170.18 0)
 			(hide yes)
@@ -5624,8 +6101,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 104.14 170.18 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5682,6 +6160,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 383.54 178.054 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 383.54 178.054 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 386.08 180.34 0)
 			(hide yes)
@@ -5704,8 +6206,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 386.08 180.34 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5760,6 +6263,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 195.834 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 195.834 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 194.31 133.35 0)
 			(hide yes)
@@ -5782,8 +6307,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 194.31 133.35 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5840,6 +6366,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 285.75 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 285.75 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 283.21 104.14 0)
 			(hide yes)
@@ -5862,8 +6412,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100nF +/-10% 16V Ceramic Capacitor X7R 0402"
 			(at 283.21 104.14 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5920,6 +6471,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "muRata"
+			(at 221.234 178.308 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GRM155R61H105KE05D"
+			(at 221.234 178.308 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 226.06 180.34 0)
 			(hide yes)
@@ -5942,8 +6517,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1uF ±10% 50V Ceramic Capacitor X5R 0402"
 			(at 226.06 180.34 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6000,6 +6576,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 316.484 150.114 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 316.484 150.114 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 318.77 152.4 0)
 			(hide yes)
@@ -6022,8 +6622,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 318.77 152.4 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6080,6 +6681,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 149.86 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 149.86 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 147.32 101.6 0)
 			(hide yes)
@@ -6102,8 +6727,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100nF +/-10% 16V Ceramic Capacitor X7R 0402"
 			(at 147.32 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6160,6 +6786,30 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 179.07 130.81 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 179.07 130.81 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 181.61 133.35 0)
 			(hide yes)
@@ -6182,8 +6832,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 181.61 133.35 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6240,6 +6891,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 271.018 130.556 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 271.018 130.556 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 273.05 133.35 0)
 			(hide yes)
@@ -6262,8 +6937,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 273.05 133.35 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6320,6 +6996,30 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 293.37 139.7 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 293.37 139.7 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 295.91 142.24 0)
 			(hide yes)
@@ -6342,8 +7042,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 295.91 142.24 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6422,6 +7123,7 @@
 		)
 		(property "Description" ""
 			(at 236.22 195.58 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6532,6 +7234,30 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 156.464 139.446 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "0402WGF2200TCE"
+			(at 156.464 139.446 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 158.75 142.24 0)
 			(hide yes)
@@ -6554,8 +7280,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "220 ohm 1% 0402"
 			(at 158.75 142.24 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6611,6 +7338,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 192.278 114.554 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS3813K33QDBVRQ1"
+			(at 192.278 114.554 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
 			(at 182.88 105.41 0)
 			(hide yes)
@@ -6633,8 +7382,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "window watchdog, 3.3 V, SOT-23-6"
 			(at 182.88 105.41 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6701,6 +7451,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "onsemi"
+			(at 328.676 158.496 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD5Z3.3T1G"
+			(at 328.676 158.496 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 328.93 161.29 0)
 			(hide yes)
@@ -6723,8 +7495,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V ESD protection diode, SOD-523"
 			(at 328.93 161.29 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
