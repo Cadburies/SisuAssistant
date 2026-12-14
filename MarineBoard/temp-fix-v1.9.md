@@ -38,7 +38,7 @@ These boards are alternator-controller test units. The field-fail-on risk (#238)
 | **4–20 mA level loops (LVL1/LVL2)** | Per loop: **50–100 mA PPTC/fuse**, series Schottky, and **SMBJ15A** at the connector. Verify polarity every time. Reverse 12 V destroys the INA226; a short puts ~7.4 W in R35 and F1 never clears (#237/#250). For alternator-only tests, leave both loops disconnected. |
 | **Relay output** | External **5 A fuse** and an RC snubber at the load; keep the load under 5 A (#241). |
 | **CN3 / CN4 / U9 3.3 V outlets** | Inline **100–500 mA fuse/PPTC** per used run (#246). CN4 has no series resistor, ESD clamp or pull; 3.3 V logic only, short in-enclosure cable, never off-board. |
-| **CAN / NMEA 2000** | Shield bonded at one end only; JP1 termination only if this node is a bus end (#244). |
+| **CAN / NMEA 2000** | Shield bonded at one end only; JP1 termination only if this node is a bus end (#244). **C26/C29 are 47 nF from CANH/CANL to GND** (about 500 times the usual 100 pF; 23.5 nF across the pair rounds the recessive edge, τ ≈ 1.4 µs on a 60 Ω bus). Before the board joins the boat backbone, remove C26 and C29 (two 0402 parts), or keep it off the backbone; scope the CANH/CANL edges on the bench first. Never make it a backbone end until checked (#294). |
 | **RPM input** | Use only a **phase-lead tap** through the on-board C39/R16 front end; do not improvise a tap on a raw winding outside that design basis. Bench-verify clean pulses idle→max RPM (#26). |
 | **Recovery** | There are no UART0 test pads (#247). Keep USB-C recovery and a known-good image. |
 

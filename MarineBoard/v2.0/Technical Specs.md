@@ -235,7 +235,7 @@ USB-C: CC 5.1 kΩ sink, ESD on D±, VBUS TVS D22 ESDA7P120-1U1M (#242), Schottky
 | Transceiver | **SN65HVD230DR** (U11) — 3.3 V                    |
 | MCU pins    | **GPIO5 TX**, **GPIO6 RX** (not UART0 — boot log) |
 | Speed       | 250 kbps                                          |
-| Protection  | PESD1CAN + DLW21SN900SQ2L CMC + 47 nF bus caps    |
+| Protection  | PESD1CAN + DLW21SN900SQ2L CMC + 100 pF C0G line-to-ground caps (C26/C29, #294) |
 | Termination | **JP4** + 120 Ω (only if this board is a bus end) |
 | Connector   | **U7** DB125-3.5-3P: pin 1 CANH, 2 CANL, 3 GND    |
 
@@ -813,6 +813,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | 2.0  | Dec 2026 | **Power LED removed; `D5` covers both roles.** The owner deleted `D16` (KT-0603R, red) and its series `R33` 470 Ω from `motherboard/sheets/esp32.kicad_sch`. The WS2812 `D5` is now the only indicator, carrying status and power together, which also removes the always-on LED current. No other sheet content changed |
 | 2.0  | Dec 2026 | **BOM part numbers (#283).** 294 of 318 in-BOM parts carry MPN + Manufacturer, copied from the v1.9 order BOM only where value **and** footprint match, else from the datasheets on file or the part this spec names. Holes, test pads, solder jumpers and light-pipe holes set `in_bom no`. `mpn_coverage.py` reports the count per reference; 24 parts stay open, each named in *BOM part numbers*. |
 | 2.0  | Dec 2026 | **5 V fuse coordination (#281).** F2 1 A → **2 A** (ATM-2), because F7 0.5 A + F8 0.5 A + the SY8089 feed ≈ 1.6 A exceeded it. The OR-ing diodes **D4 and D1 went SS14 → SS34** (3 A) because both now carry that budget. New **F8** PPTC on `U9.2` (`+5V_OUT`, 0.5 A hold 1206L050/15). Deleted the unloaded **`+12V`** rail (L4, C13, C14, TP2) and its net class pattern, and dropped `+12V` from the In2 split. `RAIL_5V_1A` folded into `RAIL_5V_2A`. No copper routed yet. |
+| 2.0  | Dec 2026 | **CAN line caps (#294).** C26/C29 47 nF X7R → **100 pF C0G** (GCM1555C1H101JA16D); 47 nF per line loaded the backbone with 23.5 nF across the pair. v1.9 rework row in `temp-fix-v1.9.md`. No copper change. |
 | 2.0  | Dec 2026 | **Net classes reach the hierarchical nets (#280).** Patterns use `/power/VIN_*` and `/esp32/VBUS`; dead field/relay/gate classes left the motherboard; each daughter has classes for its source limits. IPC-2221 1 oz 10 °C widths and 30 °C DRU floors. No copper routed yet. |
 
 ---
