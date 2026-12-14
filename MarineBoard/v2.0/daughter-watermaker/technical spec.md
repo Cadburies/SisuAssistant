@@ -11,7 +11,7 @@ The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and d
 | Function | Parts | Notes |
 | --- | --- | --- |
 | Inlet and protection | `CN1`, `F1` **ATM-15 blade in the `XF-506P` holder**, `Q1` reverse-PFET, `D1` TVS, `C1` | 12 V battery in, fused at the source (#279) |
-| 5 V sensor supply | `U1` TPS5430 buck, `L1` = Bourns **SRN6045TA-150M** 15 µH, `D2` catch diode, `C2`, `R1`/`R2` divider, `C9` boot, `F2` 100 mA on the output | 12 V to 5 V, 1 A; `F2` sits between the buck output and the port PTCs (#279) |
+| 5 V sensor supply | `U1` TPS5430 buck, `L1` = Bourns **SRN6045TA-150M** 15 µH, `D2` catch diode, `C2` **220 µF 10 V OS-CON (10SVPE220M)** + `C15` 100 nF, `R2` 10 kΩ / `R1` 3.24 kΩ divider, `C9` 10 nF boot, `F2` 100 mA on the output; ENA (`U1.5`) not connected | 12 V to 5 V, 1 A; `F2` sits between the buck output and the port PTCs (#279). The output stage copies the motherboard's `U3` (internal compensation: LC 2.8 kHz, polymer ESR 20 mΩ), and the divider and BOOT follow SLVS632 §7.2.1.2.5-6. ENA floats on its internal 1.5 MΩ pull-up: SLVS632 §6.3.3 forbids a resistor from ENA to ground, and nothing upstream needs a delayed start (VIN UVLO and soft-start are internal). The old `R25` 100 kΩ from `VIN_PROT` put ENA over its 7 V maximum and is removed (#290) |
 | Sensor ports | `F3`-`F7` PTC 100 mA, `R8`-`R11`, `CN10`-`CN13` | Six ports, per-port PTC (plan §3.3) |
 | Boost pump | `U4` BTS50015-1TAD, `R3`/`R4`, `CN3` | IS sense into ADS1115 A3 |
 | Flush / divert / contactor / spares | `U5`-`U9` BTS7004-1EPP, `CN4`-`CN8` | 2-3 A each, `DEN` tied to the watchdog |
@@ -127,11 +127,11 @@ These are #270's open items. No value below is a design decision yet.
 
 ## 9. ERC
 
-`kicad-cli sch erc --severity-all` reports **0 errors, 7 warnings**:
+`kicad-cli sch erc --severity-all` reports **0 errors, 6 warnings**:
 
 | Tag | Count | Why |
 | --- | --- | --- |
-| `pin_to_pin` | 7 | Vendor symbols carry `Unspecified` pins meeting passive ones |
+| `pin_to_pin` | 6 | The `U1` TPS5430 symbol carries `Unspecified` pins; one warning per net on them |
 
 Only library hygiene, not connectivity. `scripts/verify.sh` baselines that one tag for this project and leaves every other board strict.
 
