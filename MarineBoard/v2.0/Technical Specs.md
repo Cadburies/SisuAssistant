@@ -367,7 +367,7 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | Fridge | `/DANFOSS_*`, `/LOOP_*` | `LOOP_30V_0A1` | 2–5 mA | relay contacts; 1.5 mm isolation | signal only | #271 §1, §6.9 |
 | Fridge | `/+3.3V`, `/WDOG_OK` | `RAIL_3V3_1A` | < 30 mA | motherboard F6 0.35 A (not fridge F1) | — | #271 §4 |
 | Watermaker | `/VIN_12`, `/VIN_F`, `/VIN_PROT` | `VIN_15V_15A` | **unmeasured** | F1 15 A | unknown until measured | #270 §7 |
-| Watermaker | `/BP_OUT`, `/OUT1`–`/OUT5` | `LOAD_15V_15A` | **unmeasured** | F1 15 A shared; per-output fuse open (#279) | pour | #270 §7 |
+| Watermaker | `/BP_OUT`, `/OUT1`–`/OUT5` | `LOAD_15V_15A` | **unmeasured** | F1 15 A shared, no per-output fuse; CN3/CN4–CN8 17.5 A (#297) | pour | #270 §7 |
 | Watermaker | sensor ports `/+5V`, `/+3V3` | `OUT_5V_1A` / `OUT_3V3_1A` | < 100 mA per port | F2–F7 100 mA PTC | — | #270 §1 |
 
 ### Connector current ratings and 65 °C derating

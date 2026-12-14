@@ -104,6 +104,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 | --- | --- | --- |
 | `F1` | **`XF-506P` holder + Eaton Bussmann `ATM-15`** (MINI blade, 15 A / 32 V) | A 1206 pad cannot hold a blade or carry 15 A. Same holder family as the motherboard's F1/F2 |
 | `CN1` (12 V in), `CN3` (boost pump) | Phoenix Contact **MKDSN 1,5/2-5,08** (`1729128`), 17.5 A / 400 V, footprint `LCSC:CONN-TH_2P-P5.08_1729128` (the alternator `CN2` part) | Both carry the full 15 A pump path. The DB125 3.5 mm terminal they replaced is 10 A, below the fuse at any temperature |
+| `CN4`-`CN8` (BTS7004 outputs) | The same MKDSN 1,5/2-5,08 (`1729128`) | Each output is a 15 A BTS7004 behind the one 15 A `F1`, so its copper (`LOAD_15V_15A`) and its terminal are sized for 15 A, not for the 2-3 A load. The DB125 they replaced is 10 A (#297) |
 | `Q1` | **Still the SOT-23 placeholder.** Needs a P-channel reverse FET ≥ 30 V, ≤ 5 mΩ in D2PAK / PowerPAK with a gate zener and resistor: about 1.1 W at 15 A and 5 mΩ. Part choice is the owner's, recorded on #279 | A SOT-23 PFET is rated about 2–4 A, so it cannot sit in the 15 A inlet. Do not lay out the board with it |
 | `D2` | SS34, **cathode on `5V_SW`, anode on `GND`** | It was reversed: cathode on `GND` conducts every time `U1` PH goes high and shorts the switch node |
 | `F2` | 1206L010/60WR, `F2.1` on **`5V_SENS`**, `F2.2` on `+5V` | It sat on the switch node, so the buck output fed nothing and the port bus was fed only from the motherboard |
