@@ -4061,7 +4061,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "3k24"
+		(property "Value" "2k94"
 			(at 214.122 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4084,7 +4084,7 @@
 				(justify right)
 			)
 		)
-		(property "MPN" "0402WGF3241TCE"
+		(property "MPN" "0402WGF2941TCE"
 			(at 214.122 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -4118,7 +4118,7 @@
 				)
 			)
 		)
-		(property "Description" "3.24 kohm +/-1% 0402"
+		(property "Description" "2.94 kohm +/-1% 0402; 5V_BUCK 5.37 V so +5V_VCC is about 4.9 V after D4 (#285)"
 			(at 220.98 133.35 0)
 			(hide yes)
 			(show_name no)

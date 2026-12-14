@@ -135,10 +135,10 @@ Pins 2 (`+5V`), 5 (`SDA`), 6 (`SCL`), and 9-12 (GPIO38/4/8/7) are no-connects: t
 ```text
 WDOG_OK (U2.5) --+
                   +--> U3 74LVC1G08 --> RELAY_EN --> K1..K4 LED supply
-DAUGHTER_EN -----+        (J1.8, 10 kΩ pull-up R40)
+DAUGHTER_EN -----+        (J1.8, 10 kΩ pull-down R40; JP2 to +3.3V on the v1.9 build)
 ```
 
-A dead ESP drops `WDOG_OK`; an unplugged ribbon pulls `DAUGHTER_EN` low through R40's absence. Either one removes the relay LED supply, releasing all four relays, so the compressor runs at 3,500 rpm — the dead-ESP rule the freezer plan sets. On a v1.9 build, `J7.8` is not fitted and `R40` holds `DAUGHTER_EN` high, so the board behaves exactly as the CN4 table above describes.
+A dead ESP drops `WDOG_OK`; an unplugged or broken ribbon leaves `DAUGHTER_EN` to R40, which pulls it low. Either one removes the relay LED supply, releasing all four relays, so the compressor runs at 3,500 rpm — the dead-ESP rule the freezer plan sets. This is the contract §3 standard every gating daughter follows (#285). On a v1.9 build the board runs from `J8` and `J1` is not fitted, so nothing drives `DAUGHTER_EN`: close the `v1.9 EN` solder jumper `JP2` to `+3.3V`, and the board behaves exactly as the CN4 table above describes, with U2 as the only watchdog. `C22` bypasses U3 (U2 has `C21`).
 
 ### CN4 pin use
 
@@ -288,7 +288,7 @@ A 20 A / 75 mV shunt in the Danfoss + cable, wired to U4, lets U2 measure compre
 - Only K1 to K4 and U1 cross between them.
 - `daughter-fridge.kicad_dru` holds the rule: 1.5 mm from any loop net to anything else. No ground pour under the loop side.
 - This is functional isolation. Both sides end up on the same 12 V battery. The gap keeps the module's common away from the Marine Board ground.
-- A bidirectional TVS across C and T protects the relay outputs. SMCJ33CA is fitted; M1 measured 6.88 V open circuit, so 33 V has ample margin.
+- A bidirectional TVS across C and T protects the relay outputs. D2 SMAJ33CA (400 W, SMA) is fitted; M1 measured 6.88 V open circuit and the loop is current-limited, so 33 V has ample margin and an SMA body is enough.
 - Conformal coat the finished board, with the connectors masked.
 
 ### 6.10 Candidate parts
@@ -300,17 +300,19 @@ Ratings marked "confirm" are from memory of the datasheet. Check them when the p
 | K1, K2, K3 | Normally open MOSFET relay, 60 V, 100 mA or more, SOP-4. Littelfuse CPC1017N, or Toshiba TLP172GM, or Panasonic AQY212 | No | Confirm on resistance and LED turn-on current |
 | K4 | Normally closed MOSFET relay, 60 V, 100 mA or more, SOP-4. Littelfuse CPC1117N, or a Panasonic AQY412 or Omron G3VM form B part | No | Confirm it is closed with no LED current |
 | U1 | PC817C-S | Yes | Symbol and SOP-4 footprint |
-| U2 | 74LVC1G123 retriggerable monostable | No | Timing resistor and capacitor set about 2 s |
+| U2 | 74LVC1G123 retriggerable monostable | No | R20 470 kΩ / C20 4.7 µF set the window: tW = K × R × C, with K 1.0-1.1 (TI SN74LVC1G123 datasheet: twOUT 1.0-1.1 ms at 10 kΩ / 0.1 µF). C20 is X7R 16 V and keeps roughly 3.6-4.6 µF at 3.3 V once tolerance and DC bias are counted, so the window is about 1.7-2.4 s; measure it on the built board. Firmware beats at 1 s or faster (#285) |
+| C21, C22 | 100 nF 0805 | Yes | One per IC: C21 at U2, C22 at U3 (#285) |
+| JP2 | `v1.9 EN` solder jumper, open | Yes | Close only on the v1.9 (J8) build (#285) |
 | R1, R2, R3 | 280 Ω, 412 Ω, 825 Ω, 1 %, 0805 | No | E96 values |
 | R4 | 0 Ω 0805 | No | Or 8.2 kΩ, 82 kΩ |
 | R16 | 1 kΩ 1206 | No | 0.25 W. M4 not taken; 1 kΩ fixed |
 | LED resistors | 470 Ω 0805, four | No | About 4 mA per relay LED |
 | Diode | 1N4148W | Yes | Across the U1 LED |
 | ESD | ESD5Z3.3T1G | Yes | On `OW2` |
-| TVS | Bidirectional, SMCJ33CA | SMCJ33CA is there | M1 = 6.88 V open circuit, so 33 V is ample. A 12–15 V part would clamp lower; optional |
+| TVS | Bidirectional, D2 SMAJ33CA (400 W, SMA) | Yes | M1 = 6.88 V open circuit, so 33 V is ample. A 12–15 V part would clamp lower; optional |
 | Fuse | Resettable, about 100 mA hold | No | Probe supply |
 | J8 | BM10B-GHS-TBT or SM10B-GHS-TB | Footprints yes | Vertical or right angle, set by the mounting. The v1.9 CN4 link |
-| J1 | Socket_2x10, 2.54 mm, `LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid` | Footprints yes | The v2.0 ribbon mate, per `daughter-interface.md` |
+| J1 | IDC header 2×10, 2.54 mm, `Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal` | Footprints yes | The v2.0 ribbon mate, per `daughter-interface.md` §1 |
 | LP1 | Ø5.2 mm NPTH light pipe (`LCSC:NPTH_5.2mm`) | Footprints yes | Light pipe hole, beside H1–H4 |
 | Terminals | DB125-3.5-2P, DB125-3.5-3P | Yes | |
 | Test pads | GND, +3.3V, WDOG_OK, both ends of the loop | Yes | For the bench test in phase 4 |
@@ -358,13 +360,13 @@ Two ways to mount this one:
 
 | | A. Fridge box with an east bay | B. Standard box, east gutter |
 |---|---|---|
-| Board | About 30 × 67.5 mm, on four M3 bosses | A strip about 18 × 75 mm, low parts only |
+| Board | 52.25 × 67.5 mm, the common daughter outline (`daughter-interface.md` §6), on four M3 bosses | A strip about 18 × 75 mm, low parts only |
 | Box | New print. `RIGHT` in `make_enclosure.py` grows from 20 to roughly 55 to 65 mm, so the box grows from 129.4 to roughly 165 to 175 mm long | The existing print |
 | Panel connectors | Right for a fridge: one 5-pin for the Danfoss loom, 3-pin probe connectors with a supply pin, correct legends | Reuse the CAN and LVL holes. Legends are wrong |
 | Mounting | Printed bosses | Adhesive standoffs. The floor has no bosses there |
 | Layout | Easy | Tight. The connector bodies sit 11 mm above the floor |
 
-I recommend A. The fridge needs different panel connectors and legends anyway, and the legends are cut into the wall, so a correct fridge box is a new print either way. The skeleton `daughter-fridge.kicad_pcb` carries the 30.0 × 67.5 mm outline of option A as a proposal and nothing else.
+I recommend A. The fridge needs different panel connectors and legends anyway, and the legends are cut into the wall, so a correct fridge box is a new print either way. `daughter-fridge.kicad_pcb` carries the 52.25 × 67.5 mm outline every daughter shares (`daughter-interface.md` §6), with its connector, holes and light pipe (#268).
 
 PCB: 2 layers, 1.6 mm FR4, 1 oz copper, ENIG, parts on the top side. Same fab house and the same Board Setup minimums as the Marine Board. This board has no via-in-pad, so plain vias.
 
@@ -425,7 +427,7 @@ Draft 0.1 uses KiCad's bundled symbols for the parts that are not in `LCSC` yet:
 
 Points to check when reviewing draft 0.1:
 
-- **Watchdog timing.** R20 470 kΩ and C20 4.7 µF are a first guess at about 2 s. Confirm the 74LVC1G123 timing formula and its allowed external R and C range from the datasheet.
+- **Watchdog timing.** R20 470 kΩ and C20 4.7 µF give about 1.7-2.4 s with C20's bias derating (§6.10 U2 row, #285). Measure the window on the built board.
 - **Q drive.** U2 Q supplies all four relay LEDs. In normal use at most two are lit at once, about 9 mA. Confirm that against the 74LVC1G123 output current at 3.3 V.
 - **Unused footprints.** The PCB has no footprints yet. Run Update PCB from Schematic (F8) once the sheet is approved.
 

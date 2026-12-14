@@ -43,7 +43,7 @@ The motherboard carries power and protection, the ESP32-S3, CAN, the battery mon
 | `can`             | SN65HVD230, choke, PESD1CAN, JP4 termination, U7                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `battery_monitor` | INA226 U2, shunt terminal U4, solder jumpers JP2 (`+12V BAT` to `SH+`) and JP3 (`SH+` to `SH-`): close both to read the U5 battery-inlet voltage with no shunt wired (D6); open both when U4 is wired                                                                                                                                                                                                                                                                                        |
 | `io`              | I²C series resistors, pull-ups and ESD, Qwiic CN3, 1-Wire U13 (now +3V3_OUT / TMP1 / GND), aux power U9 with the 0.5 A PPTC F8 on its 5 V pin (`+5V_OUT`, #281)                                                                                                                                                                                                                                                                                                                                                                         |
-| `daughter`        | J2 2×10 daughter connector per [`daughter-interface.md`](daughter-interface.md), 220 Ω series resistors and ESD on every signal, TPS3813K33-Q1 window watchdog U50 on GPIO21 (D4; WDT to VDD gives the 2.5 s typical timeout, WDR to GND). U51 (74LVC1G175) latches `DAUGHTER_EN`: TPS3813 `RESET` is only a 25 ms pulse, so it clears the latch; the next heartbeat rising edge sets it. Power-up and a missed window therefore hold `DAUGHTER_EN` low until firmware is beating again |
+| `daughter`        | J2 2×10 daughter connector per [`daughter-interface.md`](daughter-interface.md), 220 Ω series resistors and ESD on every signal, TPS3813K33-Q1 window watchdog U50 on GPIO21 (D4; WDT to VDD gives the 2.5 s typical timeout, WDR to GND). U51 (74LVC1G175) latches `DAUGHTER_EN`: TPS3813 `RESET` is only a 25 ms pulse, so it clears the latch; the next heartbeat rising edge sets it. Power-up and a missed window therefore hold `DAUGHTER_EN` low until firmware is beating again. U51 drives `DAUGHTER_EN` through a rise delay: R72 33 kΩ / C54 10 µF into U52 (74LVC1G17 Schmitt), with D72 and R73 100 Ω discharging C54 when U51 clears, so a latch set shorter than 120 ms (counting the charge C54 keeps between resets) never reaches a daughter (#285) |
 
 Settled since the first draft: the D50 footprint is assigned (`LCSC:DO-218AB`) and every part on every sheet has a resolving footprint. #244 CAN isolation is decided below: non-isolated, with a documented single-point ground. Still open: the #242 plug-in inrush and ESD bench checks (the VBUS TVS D22 is fitted, *USB VBUS protection*), and the C4/C8 bias-curve part numbers plus the load-step bench check of #243 (L1 is fitted, *3.3 V buck passives*). ESD diodes (D9/D11/D13 and the daughter clamps) have the anode on GND and the cathode on the signal.
 
@@ -52,7 +52,7 @@ Settled since the first draft: the D50 footprint is assigned (`LCSC:DO-218AB`) a
 | Power-on, firmware not beating                     | Low                   | U51 `/CLR` is low through the TPS3813 POR, then stays low until the first WDI edge         |
 | Hung or dead ESP (no WDI edges)                    | Low within 3.0 s      | Window timeout pulses `RESET` for 25 ms, which clears U51; no further edge, so Q stays low |
 | ESP reset or OTA reboot                            | Low within 3.0 s      | Heartbeat stops; same timeout; stays low until the new image beats                         |
-| Heartbeat too fast (inside the ≤ 94 ms lower edge) | Low within one window | TPS3813 treats it as a bad service and pulses `RESET`                                      |
+| Heartbeat too fast (inside the ≤ 94 ms lower edge, edges ≥ 500 µs apart) | Low | After each `RESET` the first window has no lower edge (SPRS288H §7.3.2.1), so one fast edge sets U51 again and the next one resets it: U51 is high for at most one period, under 94 ms. The R72/C54 delay needs 120 ms or more before U52 switches, so `DAUGHTER_EN` stays low (#285). Edges closer than 500 µs may not count as a violation (§7.3.2), so a stuck kHz toggle is not covered here; the firmware rule under *Watchdog heartbeat* closes that case |
 
 ---
 
@@ -79,7 +79,7 @@ ESD and series protection on every off-board signal, dual-source logic power (12
   - 1-Wire `TMP1` (DS18B20) on U13
   - Qwiic I²C (CN3)
   - Daughter connector **J2** (2×10 IDC): eleven ESP32 GPIOs, I²C, 3.3 V and 5 V, `DAUGHTER_EN` — [`daughter-interface.md`](daughter-interface.md)
-- **Watchdog:** TPS3813K33-Q1 window watchdog (U50) + 74LVC1G175 latch (U51) drive `DAUGHTER_EN` from a GPIO21 heartbeat
+- **Watchdog:** TPS3813K33-Q1 window watchdog (U50) + 74LVC1G175 latch (U51), through the R72/C54 delay and U52, drive `DAUGHTER_EN` from a GPIO21 heartbeat
 - **User:** Reset & Boot (Flash) buttons, **RGB status LED** (WS2812B-2020, D5), magnetic buzzer (KLJ-4020). **One indicator only:** the RGB `D5` carries both status and power; `D16` and its 470 Ω `R33` were removed, so there is no always-on red LED and no extra standby current
 - **Programming:** USB-C (native USB)
 
@@ -110,11 +110,11 @@ Use **GPIO numbers** in firmware, not module pin numbers, unless debugging hardw
 | ------ | ---------- | -------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | **EN** | 3          | `RESET`        | Input (module enable) | Reset button to GND; R27 10 kΩ to 3.3 V and C34 1 µF to GND (τ 10 ms, the WROOM-2 datasheet RC). C35 on IO0 is only 1 nF, so the strap settles long before EN rises (#295) |
 | **0**  | 27         | `BOOT`         | Input                 | Boot button to GND; hold + reset → download mode                                                                                           |
-| **1**  | 39         | `LED`          | Output                | RGB status LED **D5** WS2812B-2020 data in (via R34 100 Ω; D5 VDD = +5V_VCC). Not a plain GPIO LED — drive with `esp32_rmt_led_strip`, GRB |
-| **2**  | 38         | `BUZZ`         | Output                | Magnetic buzzer through Q3 MMBT5551. Use firmware helpers (not a static GPIO) — see **Buzzer** below                                      |
+| **1**  | 39         | `LED`          | Output                | RGB status LED **D5** WS2812B-2020: GPIO1 → R34 100 Ω → U53 74AHCT1G125 (TTL input, VIH 2.0 V) → DIN; R74 10 kΩ holds U53's input low while GPIO1 floats through reset and boot. D5 and U53 both run from `+5V_VCC` (about 4.8-4.95 V from the buck, above the LED's 3.7 V minimum), so DIN swings to D5's own VDD and 3.3 V data has margin at every load. D21, which dropped D5's VDD to meet VIH, is removed (#285). On USB power alone `+5V_VCC` is about 4.3-4.55 V, under U53's 4.5 V rating; the LED is cosmetic. Not a plain GPIO LED — drive with `esp32_rmt_led_strip`, GRB |
+| **2**  | 38         | `BUZZ`         | Output                | Magnetic buzzer through Q3 MMBT5551 with R44 330 Ω base (about 8 mA, saturated at 100 mA). Use firmware helpers (not a static GPIO) — see **Buzzer** below |
 | **5**  | 5          | `CAN_TX`       | Output                | To CAN transceiver TXD (moved off GPIO43/U0TXD in 1.9: ROM boot log would hit the bus)                                                     |
 | **6**  | 6          | `CAN_RX`       | Input                 | From CAN transceiver RXD (moved off GPIO44/U0RXD in 1.9)                                                                                   |
-| **15** | 8          | `TMP1_GPIO`    | Input / 1-Wire        | `TMP1` on U13 — intended **DS18B20**; 10 kΩ pull-up + ESD                                                                                  |
+| **15** | 8          | `TMP1_GPIO`    | Input / 1-Wire        | `TMP1` on U13 — intended **DS18B20**; 4.7 kΩ pull-up (R15) + 12 pF ESD (D9)                                                                |
 | **19** | 13         | `USB_D−`       | USB                   | Native USB; programming / CDC                                                                                                              |
 | **20** | 14         | `USB_D+`       | USB                   | Native USB                                                                                                                                 |
 | **21** | 23         | `WD_HEARTBEAT` | Output                | Watchdog heartbeat: U50 WDI and U51 CLK; R50 100 kΩ pull-down, so a dead ESP reads as no heartbeat (§ *Main board and daughter boards*)   |
@@ -135,7 +135,7 @@ GPIO 4, 7, 8, 9, 10, 11, 12, 13, 14, 18 and 38 leave the motherboard on `J2` pin
 
 Every other address on the bus belongs to a daughter or a Qwiic sensor; the reserved map is [`daughter-interface.md`](daughter-interface.md) §8. The v1.9 level INA226s (0x41 / 0x45) are on the levels daughter.
 
-Pull-ups: 10 kΩ on SDA/SCL (R25, R20; reduce to 4.7 kΩ if Fast Mode issues). External devices may hang off **CN3**.
+Pull-ups: 4.7 kΩ on SDA/SCL (R25, R20), the only pull-ups on the bus (daughters carry none). The clamps D11/D13 are TPD1E10B06 (12 pF typ); the ESD5Z3.3 they replaced were 105 pF each, which with 10 kΩ broke the 1 µs Standard-mode rise time once the ribbon and a daughter were added (#285). External devices may hang off **CN3**.
 
 ### INA226 calibration (firmware)
 
@@ -217,9 +217,10 @@ The 5 V rail is fused by **F2 = 2 A**, which caps the buck's 5 V output at 2 A (
 - F1: **2 A** blade.
 - D14: SS56, 5 A Schottky.
 - D50: SM8S18CAHE3 load-dump TVS.
+- **Vessel feeder fuse: 5 A at the battery end** (#285). It must sit above F1 2 A with room for the two to coordinate (2.5×, so a downstream short blows F1 first), above the ≈ 1.1 A worst-case draw, and at or below the inlet copper (`BAT_15V_5A`, 5 A floor) and U5 (10 A). 5 A meets all of these; 3 A sits too close to F1 to coordinate. It also clears a shorted D50, which nothing on the board can. Wire the feeder for at least 5 A.
 - Net classes: `BAT_15V_5A` / `VIN_15V_2A` (see *Net classes* below).
 
-**TPS5430 buck (U3):** ENA (pin 5) is driven by the **R56 61.9 kΩ / R57 10 kΩ** divider from `VIN_FUSED` with **TP7** on ENA — the #240 battery-UVLO (≈ 9.0 V start, ENA abs max 7 V respected: 4.10 V at the 29.2 V clamp). Not floating. Output filter L5 15 µH + C20 220 µF **OS-CON polymer (ESR ≤ 40 mΩ)**, which is TI's internal-compensation reference design (datasheet SLVS632 §7.2.1). The ceramic-cap add-on network (TI Fig 7-11, a 3.3 V / 100 µF ceramic design) has been **removed** (was C21/C22/R13/C23). Only add one back if C20 becomes ceramic, recalculated for 5 V per datasheet eq 17–23. Feedback node net is `VSENSE` (TP6).
+**TPS5430 buck (U3):** ENA (pin 5) is driven by the **R56 61.9 kΩ / R57 10 kΩ** divider from `VIN_FUSED` with **TP7** on ENA — the #240 battery-UVLO (≈ 9.0 V start, ENA abs max 7 V respected: 4.10 V at the 29.2 V clamp). Not floating. Output filter L5 15 µH + C20 220 µF **OS-CON polymer (ESR ≤ 40 mΩ)**, which is TI's internal-compensation reference design (datasheet SLVS632 §7.2.1). The ceramic-cap add-on network (TI Fig 7-11, a 3.3 V / 100 µF ceramic design) has been **removed** (was C21/C22/R13/C23). Only add one back if C20 becomes ceramic, recalculated for 5 V per datasheet eq 17–23. Feedback node net is `VSENSE` (TP6). The divider R10 10 kΩ / R12 2.94 kΩ sets `5V_BUCK` to 5.37 V, so `+5V_VCC` after D4 (SS34, about 0.45 V at 1.6 A) is about 4.9 V; the SY8089 on that rail is rated 6 V absolute maximum (#285).
 
 USB-C: CC 5.1 kΩ sink, ESD on D±, VBUS TVS D22 ESDA7P120-1U1M (#242), Schottky on VBUS (no back-feed).  
 **Note:** USB-C powers logic/programming only. Every daughter load (field, relay, loops, pumps) runs from that daughter's own 12 V terminal.
@@ -263,7 +264,7 @@ Revisit if a second CAN node is added, or if engine-room-to-helm offsets are mea
 | Item      | Spec                                                                          |
 | --------- | ----------------------------------------------------------------------------- |
 | MCU       | **GPIO15** (`TMP1_GPIO`)                                                      |
-| Path      | 120 Ω series + 10 kΩ pull-up + ESD5Z3.3 (D9) on `TMP1`                        |
+| Path      | 120 Ω series + 4.7 kΩ pull-up (R15) + TPD1E10B06 (D9, 12 pF) on `TMP1`        |
 | Connector | **U13** DB125-3.5-3P: 1 `+3V3_OUT`, 2 `TMP1`, 3 GND. Intended **DS18B20**     |
 
 On v1.9, U13 also carried ENBL and RPM; those inputs are on the alternator daughter.
@@ -349,7 +350,7 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 
 | Board | Net | Class | Actual | Safety | Margin | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| Motherboard | `+12V BAT` (U5) | `BAT_15V_5A` | ≈ 1.1 A | vessel feeder (unset); F1 2 A downstream; U5 10 A | class is the unfused inlet | power sheet |
+| Motherboard | `+12V BAT` (U5) | `BAT_15V_5A` | ≈ 1.1 A | vessel feeder 5 A (#285); F1 2 A downstream; U5 10 A | class is the unfused inlet | power sheet |
 | Motherboard | `VIN_*` | `VIN_15V_2A` | ≈ 1 A | F1 2 A | ~2× | power sheet |
 | Motherboard | `SW_5V` | `SW_15V_3A` | inductor peak | U3 3 A | — | power sheet |
 | Motherboard | `5V_BUCK`, `5V_FILT` | `RAIL_5V_3A` | ≈ 1.6 A worst case | U3 3 A before F2 | ~1.9× | power sheet |
@@ -368,7 +369,8 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | Fridge | `/+3.3V`, `/WDOG_OK` | `RAIL_3V3_1A` | < 30 mA | motherboard F6 0.35 A (not fridge F1) | — | #271 §4 |
 | Watermaker | `/VIN_12`, `/VIN_F`, `/VIN_PROT` | `VIN_15V_15A` | **unmeasured** | F1 15 A | unknown until measured | #270 §7 |
 | Watermaker | `/BP_OUT`, `/OUT1`–`/OUT5` | `LOAD_15V_15A` | **unmeasured** | F1 15 A shared, no per-output fuse; CN3/CN4–CN8 17.5 A (#297) | pour | #270 §7 |
-| Watermaker | sensor ports `/+5V`, `/+3V3` | `OUT_5V_1A` / `OUT_3V3_1A` | < 100 mA per port | F2–F7 100 mA PTC | — | #270 §1 |
+| Watermaker | sensor ports `/+5V`, `/+3V3` | `OUT_5V_1A` / `OUT_3V3_1A` | < 100 mA per port | F2 500 mA on the bus; F3/F5/F7 100 mA per port (#285) | — | #270 §1 |
+| Watermaker | `/LOAD_RTN` | `LOAD_15V_15A` | **unmeasured** | F1 15 A (sum of the loads); CN17 17.5 A (#285) | pour | #270 §7 |
 
 ### Connector current ratings and 65 °C derating
 
@@ -489,7 +491,7 @@ BOOT         = GPIO0   # button; usually leave as boot strap
 # J2 daughter GPIOs 4, 7, 8, 9-14, 18, 38: role set by the daughter (daughter-interface.md §9)
 ```
 
-**Watchdog heartbeat.** A daughter with outputs runs only while `DAUGHTER_EN` is high, and that needs GPIO21 edges inside the U50 window: faster than the timeout's **2.0 s minimum** (WDT = VDD: 2.0 / 2.5 / 3.0 s min/typ/max, TPS3813-Q1 SPRS288H §6.7) and slower than the lower window edge's **≈ 94 ms maximum** (WDR = GND, ratio 1:31.8, so 3.0 s / 31.8), with margin to both — e.g. a 0.5–1 s period. Start beating only once the role's control loop is healthy, and stop on any hard fault. The firmware is not written yet: `marine_board_base.yaml` has no GPIO21 heartbeat. The watermaker role also needs a **GPIO18** heartbeat for its on-board TPS3431, faster than its 1.51 s minimum timeout (`daughter-watermaker/technical spec.md` §1, #288).
+**Watchdog heartbeat.** A daughter with outputs runs only while `DAUGHTER_EN` is high, and that needs GPIO21 edges inside the U50 window: faster than the timeout's **2.0 s minimum** (WDT = VDD: 2.0 / 2.5 / 3.0 s min/typ/max, TPS3813-Q1 SPRS288H §6.7) and slower than the lower window edge's **≈ 94 ms maximum** (WDR = GND, ratio 1:32, so 3.0 s / 32), with margin to both — e.g. a 0.5–1 s period. Start beating only once the role's control loop is healthy, and stop on any hard fault. Toggle GPIO21 in software from the control loop itself, never from LEDC, RMT or a hardware timer: those keep running when the CPU hangs, and a toggle faster than 500 µs may not register as a window violation (SPRS288H §7.3.2) (#285). The firmware is not written yet: `marine_board_base.yaml` has no GPIO21 heartbeat. The watermaker role also needs a **GPIO18** heartbeat for its on-board TPS3431, faster than its 1.51 s minimum timeout (`daughter-watermaker/technical spec.md` §1, #288).
 
 ### Buzzer
 
@@ -633,7 +635,7 @@ The two failures were part of this decision: replace Q2/Q3 with a 40 V+ NPN and 
 
 | Part of #238 | Where | State |
 | --- | --- | --- |
-| Hardware watchdog → enable | Motherboard U50 TPS3813K33-Q1 + U51 latch → `DAUGHTER_EN` | **Fitted.** 2.5 s typical timeout (2.0–3.0 s); failure table in § *Main board and daughter boards* |
+| Hardware watchdog → enable | Motherboard U50 TPS3813K33-Q1 + U51 latch → R72/C54 delay → U52 → `DAUGHTER_EN` | **Fitted.** 2.5 s typical timeout (2.0–3.0 s); failure table in § *Main board and daughter boards* |
 | Field gated on `DAUGHTER_EN` | Alternator daughter | **Not fitted, owner decision:** the field stays live so the machine can still charge if the ESP hangs; off is the operator's field and controller-power switches (`daughter-alternator/technical spec.md` §5, failure table §6) |
 | Gate-source clamp on Q4 | Alternator daughter | **Fitted, part open:** D21 is a P6SMB16CA (16 V standoff TVS). The #238 decision was a 12 V zener (BZX84C12) because a 15 V-class TVS clamps above Q4's ±20 V Vgs limit; reconcile on #238 |
 | U16 collector behind a fuse | Alternator daughter | **Open, #238:** `U16.4` is still on unfused `+12V BAT` |

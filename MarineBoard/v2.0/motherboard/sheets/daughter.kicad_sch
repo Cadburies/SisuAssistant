@@ -1573,7 +1573,414 @@
 			)
 			(embedded_fonts no)
 		)
+	
+	(symbol "Device:D"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_0_1"
+			(polyline
+				(pts
+					(xy -1.27 1.27) (xy -1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
 	)
+
+	(symbol "74xGxx:74LVC1G17"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74LVC1G17"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at -2.54 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Single Schmitt Buffer Gate, Low-Voltage CMOS"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Single Gate Buff Schmitt LVC CMOS"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23* SOT?553* Texas?R-PDSO-G5?DCK* Texas?R-PDSO-N5?DRL* Texas?X2SON*0.8x0.8mm*P0.48mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "74LVC1G17_0_1"
+			(polyline
+				(pts
+					(xy -7.62 6.35) (xy -7.62 -6.35) (xy 5.08 0) (xy -7.62 6.35)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 -1.27) (xy -2.54 -1.27) (xy -2.54 1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 -1.27) (xy -1.27 -1.27) (xy -1.27 1.27) (xy 0 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "74LVC1G17_1_1"
+			(pin no_connect line
+				(at -7.62 5.08 180)
+				(length 5.08)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 0 0)
+				(length 5.08)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -5.08 -10.16 90)
+				(length 5.08)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 0 180)
+				(length 5.08)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -5.08 10.16 270)
+				(length 5.08)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
 	(junction
 		(at 312.42 152.4)
 		(diameter 0)
@@ -2262,16 +2669,6 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 97.79) (xy 276.86 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8afaab7e-b05c-45e7-8689-a43d23280a31")
-	)
-	(wire
-		(pts
 			(xy 379.73 180.34) (xy 382.27 180.34)
 		)
 		(stroke
@@ -2459,16 +2856,6 @@
 			(type default)
 		)
 		(uuid "b2c65157-5cb9-5c29-b9f3-6f2fe641333b")
-	)
-	(wire
-		(pts
-			(xy 276.86 97.79) (xy 276.86 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b5d2f9c1-703e-4d22-8f4b-1c8d3e02a552")
 	)
 	(wire
 		(pts
@@ -2900,7 +3287,7 @@
 		)
 		(uuid "7f4656bb-8f33-549d-9be6-f912d084e74f")
 	)
-	(label "DAUGHTER_EN"
+	(label "DEN_LATCH"
 		(at 259.08 97.79 0)
 		(effects
 			(font
@@ -7521,4 +7908,50 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 256.54 97.79) (xy 259.08 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9802808e-5ad1-413e-b2a0-54d4e03bbcc0")
+	)
+	(symbol (lib_id "Device:R") (at 294.64 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5136113d-5d11-42c6-afbc-40a6872c20a6") (property "Reference" "R72" (at 297.18 59.69 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "33k" (at 297.18 62.23 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 294.64 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 294.64 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "0402WGF3302TCE" (at 294.64 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "UNI-ROYAL" (at 294.64 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "33 kohm +/-1% 0402; DAUGHTER_EN rise delay with C54, low enough that U52 input leakage (5 uA max) costs only 0.17 V (#285)" (at 294.64 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "f7d064b5-8b99-4afd-954e-311fe431f60e")) (pin "2" (uuid "6220ee0c-9ac9-4f22-99d0-2ec68cb104a7")) (instances (project "motherboard" (path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/cd1c6573-dab8-59a6-af4a-e47e84a0a417" (reference "R72") (unit 1)))))
+	(wire (pts (xy 294.64 57.15) (xy 294.64 54.61)) (stroke (width 0) (type default)) (uuid "1c937a4d-5046-4d94-857e-f12370bd7513"))
+	(label "DEN_LATCH" (at 294.64 54.61 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0e34dd81-2b46-4b3b-b209-95e06d24cda8"))
+	(wire (pts (xy 294.64 64.77) (xy 294.64 67.31)) (stroke (width 0) (type default)) (uuid "0676b3d0-9a4c-48e9-9552-59211ae4b372"))
+	(label "DEN_RC" (at 294.64 67.31 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3432876b-797a-4352-b1fa-b74011803402"))
+	(symbol (lib_id "Device:C") (at 304.80 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8d712c49-ba10-46ac-8319-da605c3fd88e") (property "Reference" "C54" (at 307.34 59.69 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10uF" (at 307.34 62.23 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 304.80 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 304.80 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "GRM188R61A106KE69D" (at 304.80 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Murata" (at 304.80 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "10uF ±10% 10V X5R 0603; DAUGHTER_EN rise delay (#285)" (at 304.80 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "e8aa8661-aab6-4bb9-b4dd-642e3a186a98")) (pin "2" (uuid "5d072e7e-c2f6-4379-918a-07f9932173fd")) (instances (project "motherboard" (path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/cd1c6573-dab8-59a6-af4a-e47e84a0a417" (reference "C54") (unit 1)))))
+	(wire (pts (xy 304.80 57.15) (xy 304.80 54.61)) (stroke (width 0) (type default)) (uuid "ea590f6c-bc8d-43f3-a416-f51a8000034a"))
+	(label "DEN_RC" (at 304.80 54.61 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "179f0ff2-55b2-4163-8465-eb37041edcfb"))
+	(wire (pts (xy 304.80 64.77) (xy 304.80 67.31)) (stroke (width 0) (type default)) (uuid "3ba71d14-f507-46cc-b88e-a28623647a9d"))
+	(global_label "GND" (shape bidirectional) (at 304.80 67.31 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e3fa4885-0a9b-4862-bebf-1e974e63b877") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 304.80 67.31 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Device:D") (at 327.66 83.82 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4c014047-4c7f-4dc9-8570-e025a99bb1bd") (property "Reference" "D72" (at 327.66 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "1N4148W" (at 327.66 93.98 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SOD-123" (at 327.66 83.82 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 327.66 83.82 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "1N4148W-7-F" (at 327.66 83.82 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Diodes Incorporated" (at 327.66 83.82 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "75V 150mA switching diode SOD-123; discharges the DAUGHTER_EN delay C54 when U51 clears (#285)" (at 327.66 83.82 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "5dcf304e-e09d-4671-b12e-d4fd8d57e1d4")) (pin "2" (uuid "48147ff8-cc0d-4ba2-af73-f68b4966004a")) (instances (project "motherboard" (path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/cd1c6573-dab8-59a6-af4a-e47e84a0a417" (reference "D72") (unit 1)))))
+	(wire (pts (xy 323.85 83.82) (xy 321.31 83.82)) (stroke (width 0) (type default)) (uuid "e3f4cd75-8d0b-429b-9c0e-1690f90e86b5"))
+	(label "DEN_DIS" (at 321.31 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f7acc68b-0c85-4af2-b9a4-ac3fd0939b12"))
+	(wire (pts (xy 331.47 83.82) (xy 334.01 83.82)) (stroke (width 0) (type default)) (uuid "6bf2e4f5-02d8-49cb-8768-fd989b2a13ad"))
+	(label "DEN_RC" (at 334.01 83.82 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6b09d533-6026-4d54-855d-6a7c0eee021c"))
+	(symbol (lib_id "74xGxx:74LVC1G17") (at 358.14 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a27cd28c-ff67-4548-8b28-7aed0eaf3dfb") (property "Reference" "U52" (at 358.14 50.80 0) (effects (font (size 1.27 1.27)))) (property "Value" "74LVC1G17" (at 358.14 71.12 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 358.14 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 358.14 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "SN74LVC1G17DBVR" (at 358.14 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Texas Instruments" (at 358.14 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "single Schmitt buffer, SOT-23-5; drives DAUGHTER_EN from the delayed latch (#285)" (at 358.14 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "930dd8b2-b7bd-455d-bc7e-3721b98b72f9")) (pin "2" (uuid "13621597-17b0-40f1-a280-f2d5f479b5ed")) (pin "3" (uuid "c97cf732-d00e-4ad5-8110-ebda6f1ff5ab")) (pin "4" (uuid "4b4b8c22-c419-48d2-b09c-4182e60150ae")) (pin "5" (uuid "a1b3b729-5675-4ad4-9b6b-aa7de1860e57")) (instances (project "motherboard" (path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/cd1c6573-dab8-59a6-af4a-e47e84a0a417" (reference "U52") (unit 1)))))
+	(no_connect (at 350.52 55.88) (uuid "e8d7e396-f5bb-4be8-af75-3523d6464228"))
+	(wire (pts (xy 345.44 60.96) (xy 342.90 60.96)) (stroke (width 0) (type default)) (uuid "ee0d3ea0-8349-489b-a2bb-ad9324bd8e38"))
+	(label "DEN_RC" (at 342.90 60.96 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "abd2d6b6-7fe6-49a8-9ad2-e168ddade83d"))
+	(wire (pts (xy 353.06 71.12) (xy 353.06 73.66)) (stroke (width 0) (type default)) (uuid "da105edf-3589-4a48-b14a-e82015fa01ec"))
+	(global_label "GND" (shape bidirectional) (at 353.06 73.66 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0c86b31f-f7ff-44bd-995f-75967519b242") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 353.06 73.66 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(wire (pts (xy 368.30 60.96) (xy 370.84 60.96)) (stroke (width 0) (type default)) (uuid "de85f4f4-f674-4700-ade1-95f6b95e53e1"))
+	(label "DAUGHTER_EN" (at 370.84 60.96 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1fef03af-79fd-4782-b533-e7e4a3f89721"))
+	(wire (pts (xy 353.06 50.80) (xy 353.06 48.26)) (stroke (width 0) (type default)) (uuid "8f4cb65d-5d8b-434b-a282-6da8e46fc47e"))
+	(global_label "+3.3V" (shape bidirectional) (at 353.06 48.26 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "75eb219f-cff5-4e6d-909d-438cbe166e18") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 353.06 48.26 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Device:C") (at 386.08 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b4ae7711-caf0-47c4-8463-187f3e187c4d") (property "Reference" "C55" (at 388.62 59.69 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "0.1uF" (at 388.62 62.23 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 386.08 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 386.08 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "CL05B104KB5NNNC" (at 386.08 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Samsung Electro-Mechanics" (at 386.08 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "100 nF 50 V X7R 0402" (at 386.08 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "44d44358-3189-46be-91a1-f26c0de16674")) (pin "2" (uuid "1beebd9a-af60-4f4b-9b51-e4b7b94b2871")) (instances (project "motherboard" (path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/cd1c6573-dab8-59a6-af4a-e47e84a0a417" (reference "C55") (unit 1)))))
+	(wire (pts (xy 386.08 57.15) (xy 386.08 54.61)) (stroke (width 0) (type default)) (uuid "727d960f-a818-45a7-a90f-ed1f3336637d"))
+	(global_label "+3.3V" (shape bidirectional) (at 386.08 54.61 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e3641c29-466c-4143-8b46-fc8b0dd83fef") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 386.08 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(wire (pts (xy 386.08 64.77) (xy 386.08 67.31)) (stroke (width 0) (type default)) (uuid "524a6de7-b307-436c-a36b-54ee49043072"))
+	(global_label "GND" (shape bidirectional) (at 386.08 67.31 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "34d51a3e-272b-4739-9463-193a2713341c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 386.08 67.31 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(text "DAUGHTER_EN DELAY (#285)\nR72 33k / C54 10 uF hold U52 low for 120 ms or more after U51 sets\n(counting the charge C54 keeps between resets),\nlonger than the 94 ms TPS3813 lower window: a too-fast heartbeat\nnever reaches a daughter. D72 + R73 discharge C54 when U51 clears." (exclude_from_sim no) (at 271.78 22.86 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "d4013a80-ac48-44d2-a72d-c88b4145b3ef"))
+	(symbol (lib_id "Device:R") (at 294.64 101.60 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0765369a-044a-4c20-93d3-63c67b2de4f5") (property "Reference" "R73" (at 297.18 100.33 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100R" (at 297.18 102.87 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 294.64 101.60 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 294.64 101.60 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "0402WGF1000TCE" (at 294.64 101.60 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "UNI-ROYAL" (at 294.64 101.60 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "100 ohm 1% 0402; limits the C54 discharge into U51 Q to about 25 mA (#285)" (at 294.64 101.60 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "e2f5aa6b-e6e8-4d34-8864-ac5a22aa2b1a")) (pin "2" (uuid "021a40d3-8971-4e24-a715-7f6765363ce4")) (instances (project "motherboard" (path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/cd1c6573-dab8-59a6-af4a-e47e84a0a417" (reference "R73") (unit 1)))))
+	(wire (pts (xy 294.64 97.79) (xy 294.64 95.25)) (stroke (width 0) (type default)) (uuid "da8e6640-a14b-4919-ae71-86387b104c60"))
+	(label "DEN_DIS" (at 294.64 95.25 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4c430563-7a21-4336-87f1-764433c796f2"))
+	(wire (pts (xy 294.64 105.41) (xy 294.64 107.95)) (stroke (width 0) (type default)) (uuid "00676e01-1acd-4c6e-815f-b0f6db6a1be6"))
+	(label "DEN_LATCH" (at 294.64 107.95 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "852444db-de17-46cb-9b75-274a2bfc5ed1"))
 )

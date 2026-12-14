@@ -199,8 +199,8 @@ Schematic authority for the v1.9 boards: `MarineBoard/v1.9/MarineBoard.kicad_sch
 
 ### 5.3 Power
 
-1. Fit input fuse per design (blade F1 class on 12 V input).  
-2. Connect CN1 to fused house/engine 12 V **after** reverse polarity / TVS protection on board.  
+1. Fuse the feeder at the battery end. On a v1.9 board CN1 also carries the field current to CN2, so that fuse must cover the field plus logic. On a v2.0 motherboard the inlet is **U5** and carries logic only: use a **5 A** fuse at the source, on wire rated for at least 5 A (sizing: `MarineBoard/v2.0/Technical Specs.md` § *12 V line current*).  
+2. Connect CN1 (v1.9) or U5 (v2.0) to that fused house/engine 12 V. The on-board TVS clamps transients only; a shorted TVS is cleared by the feeder fuse, not by the board fuse F1.  
 3. USB-C for flash only until 12 V is applied for PWM/loops.  
 4. Confirm LED/buzzer smoke test after first power-up: on the device web UI, turn **Buzzer** on — you should hear a tone. Helpers: `packages/marine_board_base.yaml` (see `MarineBoard/v2.0/Technical Specs.md` § Buzzer).
 

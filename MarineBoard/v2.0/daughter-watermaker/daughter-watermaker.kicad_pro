@@ -733,15 +733,7 @@
       },
       {
         "netclass": "OUT_5V_1A",
-        "pattern": "/5V_P2"
-      },
-      {
-        "netclass": "OUT_5V_1A",
         "pattern": "/5V_P3"
-      },
-      {
-        "netclass": "OUT_5V_1A",
-        "pattern": "/5V_P4"
       },
       {
         "netclass": "OUT_5V_1A",
@@ -754,6 +746,10 @@
       {
         "netclass": "LOAD_15V_15A",
         "pattern": "/CONT_COIL"
+      },
+      {
+        "netclass": "LOAD_15V_15A",
+        "pattern": "/LOAD_RTN"
       }
     ]
   },

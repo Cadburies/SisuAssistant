@@ -1784,7 +1784,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4k7"
 			(at 124.968 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1807,7 +1807,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF4701TCE"
 			(at 124.968 83.82 90)
 			(hide yes)
 			(show_name no)
@@ -1841,7 +1841,7 @@
 				)
 			)
 		)
-		(property "Description" "10 kohm +/-1% 0402"
+		(property "Description" "4.7 kohm +/-1% 0402; bus pull-up (#285)"
 			(at 127 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -2308,7 +2308,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4k7"
 			(at 99.568 46.99 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2331,7 +2331,7 @@
 				(justify right)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF4701TCE"
 			(at 99.568 46.99 90)
 			(hide yes)
 			(show_name no)
@@ -2365,7 +2365,7 @@
 				)
 			)
 		)
-		(property "Description" "10 kohm +/-1% 0402"
+		(property "Description" "4.7 kohm +/-1% 0402; bus pull-up (#285)"
 			(at 97.79 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -2413,7 +2413,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4k7"
 			(at 96.266 25.4 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2436,7 +2436,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF4701TCE"
 			(at 96.266 25.4 90)
 			(hide yes)
 			(show_name no)
@@ -2470,7 +2470,7 @@
 				)
 			)
 		)
-		(property "Description" "10 kohm +/-1% 0402"
+		(property "Description" "4.7 kohm +/-1% 0402; bus pull-up (#285)"
 			(at 97.79 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -2517,7 +2517,7 @@
 				)
 			)
 		)
-		(property "Value" "ESD5Z3.3T1G"
+		(property "Value" "TPD1E10B06"
 			(at 110.49 60.452 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2527,18 +2527,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "onsemi"
-			(at 110.49 60.452 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ESD5Z3.3T1G"
+		(property "Manufacturer" "Texas Instruments"
 			(at 110.49 60.452 0)
 			(hide yes)
 			(show_name no)
@@ -2549,7 +2538,18 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-523"
+		(property "MPN" "TPD1E10B06DPYR"
+			(at 110.49 60.452 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
 			(at 109.22 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -2571,7 +2571,7 @@
 				)
 			)
 		)
-		(property "Description" "3.3V ESD protection diode, SOD-523"
+		(property "Description" "Bidirectional ESD clamp, 12 pF typ, 6 V breakdown, 5.5 V working, X1SON 0402; low capacitance for the I2C and 1-Wire bus (#285)"
 			(at 109.22 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -2618,7 +2618,7 @@
 				)
 			)
 		)
-		(property "Value" "ESD5Z3.3T1G"
+		(property "Value" "TPD1E10B06"
 			(at 127.254 24.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2628,18 +2628,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "onsemi"
-			(at 127.254 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ESD5Z3.3T1G"
+		(property "Manufacturer" "Texas Instruments"
 			(at 127.254 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -2650,7 +2639,18 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-523"
+		(property "MPN" "TPD1E10B06DPYR"
+			(at 127.254 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
 			(at 127 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -2672,7 +2672,7 @@
 				)
 			)
 		)
-		(property "Description" "3.3V ESD protection diode, SOD-523"
+		(property "Description" "Bidirectional ESD clamp, 12 pF typ, 6 V breakdown, 5.5 V working, X1SON 0402; low capacitance for the I2C and 1-Wire bus (#285)"
 			(at 127 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -2719,7 +2719,7 @@
 				)
 			)
 		)
-		(property "Value" "ESD5Z3.3T1G"
+		(property "Value" "TPD1E10B06"
 			(at 138.43 94.996 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2729,18 +2729,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "onsemi"
-			(at 138.43 94.996 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ESD5Z3.3T1G"
+		(property "Manufacturer" "Texas Instruments"
 			(at 138.43 94.996 0)
 			(hide yes)
 			(show_name no)
@@ -2751,7 +2740,18 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-523"
+		(property "MPN" "TPD1E10B06DPYR"
+			(at 138.43 94.996 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
 			(at 138.43 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2773,7 +2773,7 @@
 				)
 			)
 		)
-		(property "Description" "3.3V ESD protection diode, SOD-523"
+		(property "Description" "Bidirectional ESD clamp, 12 pF typ, 6 V breakdown, 5.5 V working, X1SON 0402; low capacitance for the I2C and 1-Wire bus (#285)"
 			(at 138.43 90.17 0)
 			(hide yes)
 			(show_name no)

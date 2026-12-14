@@ -2,7 +2,7 @@
 
 **Rev 0.1 draft · 2026-12-12 · issue [#270](https://github.com/Cadburies/SisuAssistant/issues/270)**
 
-The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and diversion valves, the main contactor, the speed relays, the sensor inputs and the Atlas EZO-EC carrier.
+The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and diversion valves, the main contactor, the speed relays, the sensor inputs and the Atlas EZO-EC carrier (on the `CN2` Qwiic port).
 
 **Every current and rating on this board is an assumption until #270's measurement list is closed.** It is drawn so the topology and the gating can be reviewed; it is not a fabrication release.
 
@@ -11,10 +11,12 @@ The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and d
 | Function | Parts | Notes |
 | --- | --- | --- |
 | Inlet and protection | `CN1`, `F1` **ATM-15 blade in the `XF-506P` holder**, `Q1` reverse-PFET, `D1` TVS, `C1` | 12 V battery in, fused at the source (#279) |
-| 5 V sensor supply | `U1` TPS5430 buck, `L1` = Bourns **SRN6045TA-150M** 15 µH, `D2` catch diode, `C2` **220 µF 10 V OS-CON (10SVPE220M)** + `C15` 100 nF, `R2` 10 kΩ / `R1` 3.24 kΩ divider, `C9` 10 nF boot, `F2` 100 mA on the output; ENA (`U1.5`) not connected | 12 V to 5 V, 1 A; `F2` sits between the buck output and the port PTCs (#279). The output stage copies the motherboard's `U3` (internal compensation: LC 2.8 kHz, polymer ESR 20 mΩ), and the divider and BOOT follow SLVS632 §7.2.1.2.5-6. ENA floats on its internal 1.5 MΩ pull-up: SLVS632 §6.3.3 forbids a resistor from ENA to ground, and nothing upstream needs a delayed start (VIN UVLO and soft-start are internal). The old `R25` 100 kΩ from `VIN_PROT` put ENA over its 7 V maximum and is removed (#290) |
-| Sensor ports | `F3`-`F7` PTC 100 mA, `R8`-`R11`, `CN10`-`CN13` | Six ports, per-port PTC (plan §3.3) |
+| 5 V sensor supply | `U1` TPS5430 buck, `L1` = Bourns **SRN6045TA-150M** 15 µH, `D2` catch diode, `C2` **220 µF 10 V OS-CON (10SVPE220M)** + `C15` 100 nF, `R2` 10 kΩ / `R1` 3.24 kΩ divider, `C9` 10 nF boot, `F2` 500 mA PTC (`1206L050/15WR`) on the output; ENA (`U1.5`) not connected | 12 V to 5 V, 1 A; `F2` is sized to the bus: three 100 mA ports plus the dividers (#285); `F2` sits between the buck output and the port PTCs (#279). The output stage copies the motherboard's `U3` (internal compensation: LC 2.8 kHz, polymer ESR 20 mΩ), and the divider and BOOT follow SLVS632 §7.2.1.2.5-6. ENA floats on its internal 1.5 MΩ pull-up: SLVS632 §6.3.3 forbids a resistor from ENA to ground, and nothing upstream needs a delayed start (VIN UVLO and soft-start are internal). The old `R25` 100 kΩ from `VIN_PROT` put ENA over its 7 V maximum and is removed (#290) |
+| Sensor ports | `F3`, `F5`, `F7` PTC 100 mA; `CN10`, `CN11` (flow), `CN13` (analog) | Three ports, per-port PTC (plan §3.3) |
+| Flow pulse front end | `R8`/`R9` 4.7 kΩ pull-ups to the port's own 5 V, `R10`/`R11` 10 kΩ in series into `U10`/`U11` | Plan §3.3: the Schmitt input is 5 V tolerant and the series resistor limits its current. `R10`/`R11` used to be second pull-ups fed by their own PTCs (`F4`/`F6`, now deleted) (#285) |
 | Boost pump | `U4` BTS50015-1TAD, `R4` 1 kΩ `R_IS`, `R3` 10 kΩ / `R46` 6.8 kΩ divider, `C16`, `D14` clamp, `CN3` | IS sense into ADS1115 A3. AIN3 = `IIS` × (1 kΩ ∥ 16.8 kΩ) × 6.8/16.8 = `IIS` × 382 Ω. `IIS` = `IL`/`dkILIS` ± `IIS0` (45,300-57,700; `IIS0` −165 to +190 µA, P_6.1.42), so 15 A gives 0.10-0.52 mA and AIN3 reads 0.04-0.20 V. Use the ±0.512 V range: full scale is 52 A or more on any part (±0.256 V would clip at 22 A worst case). Calibrate the offset and gain per board at two known pump currents. A fault drives `IIS(FAULT)` 3.5-8 mA, so AIN3 reads 1.34-3.06 V, past full scale and below 3.3 V (#292) |
-| Flush / divert / contactor / spares | `U5`-`U9` BTS7004-1EPP, `CN4`-`CN8` | 2-3 A each, `DEN` tied to the watchdog |
+| Flush / divert / contactor / spares | `U5`-`U9` BTS7004-1EPP, `CN4`-`CN8` | 2-3 A each. `IN` is gated by the watchdog (§2); `DEN` is the expander bit `WDOG_DEN` and only enables the `IS` diagnostics, which are not connected (#285) |
+| Load return | `CN3`-`CN8` pin 2 on `LOAD_RTN`, out through `CN17` (17.5 A, both poles) to the negative bus bar; the boost-pump clamp `D3` (the pump's turn-off freewheel path) and the contactor freewheel `D13` return to `LOAD_RTN` too | Every load is high-side switched, so its return never needs board `GND`. Board `GND` (`CN1.2`, ribbon `J1.3/4/7/20`) carries only logic, buck and relay-coil current, under 1 A. A loose `CN1.2` therefore cannot send load current through the ribbon, and a loose `CN17` only stops the loads. Wiring rule in §7 (#285) |
 | Contactor-coil break | `K4` Omron G6K-2F DC12 (both poles in parallel) between `U7` `OUT3` and `CN6.1` (`CONT_COIL`); `Q5` MMBT5551, `R31` 1 kΩ, `D12` 1N4148W flyback; `R32` 100 kΩ holds GPIO7 low; `D13` SS14 freewheels the contactor coil | GPIO7 high closes `K4`. Firmware (GPIO7) and the watchdog (`U7` through `WDOG_OUT_EN`) each drop the contactor on their own (plan §3.3). Contactor coil current must stay at or below 1 A, the G6K contact rating. A low-side FET in the `CN6` return was rejected: the 60 V SOT-23 parts in the KiCad library (for example DMN6140L, Vgs(th) up to 3 V) are not specified at a 3.3 V gate (#289) |
 | Speed relays | `K1`-`K3` Omron **G6K-2F DC12** (9.1 mA coil), both poles in parallel as one dry contact; `CN9`, `CN14`, `CN15` one 2-pin terminal (COM, NO) per relay | 2,000 / 2,500 / 3,000 rpm selection. Coil + (pin 1) on `VIN_PROT`, coil - (pin 8) on the `Q2`-`Q4` collector, `D4`-`D6` 1N4148W flyback with the cathode on `VIN_PROT`. Nothing on the contacts touches a board rail. Which pair goes to which Spectra terminal waits for the truth table (#204) (#287) |
 | I/O expansion | `U2` TCA9535 (0x20) | Every output bit, plus the OPT2, OPT3 and Tank Low opto inputs |
@@ -25,7 +27,7 @@ The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and d
 | Watchdog | `U15` TPS3431 (`SET1` high), `C6` 22 nF C0G, `R22` pull-up, `U26` 74LVC1G175 latch, `J2` test point | Fed by GPIO18 (falling edge). Timeout 1.76 s typ, 1.51-2.02 s with the TI 0.905/1.095 limits and the 5 % C0G (SNVSB66A Equations 1, 3, 4): firmware beats faster than 1.5 s. `WDO` only pulses low for 200 ms, so `U26` (CLR = `WDOG_OK`, CLK = GPIO18 rising edge, D = 3V3) holds `WDOG_LATCH` low until a new heartbeat edge. `R30` 100 kΩ holds GPIO18 low while the ESP is in reset, as the motherboard's `R50` does, so a floating line cannot re-arm the latch (#288) |
 | `DAUGHTER_EN` | `R29` 10 kΩ to `GND`, `JP1` solder jumper to `+3V3` (default open) | The contract §3 pull-down. `JP1` is closed only for the v1.9 build, which has no `DAUGHTER_EN` source; there the board relies on `U15`/`U26` alone (#288) |
 | Output gating | `U16`-`U25` 74LVC1G08 | Each driver's `IN` and each relay base drive ANDed with the watchdog. `R26`-`R28` 100 kΩ hold `K1_IN`-`K3_IN` low while the expander powers up with its ports as inputs; `R5`-`R7` 1 kΩ base resistors |
-| I²C | `CN2` Qwiic, `CN3` EZO-EC carrier | 10 kΩ pull-ups on the motherboard |
+| I²C | `CN2` Qwiic to the EZO-EC carrier | 4.7 kΩ pull-ups on the motherboard only (contract §2); this board has none (#285) |
 
 ## 2. The gating chain
 
@@ -80,7 +82,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 | TCA9535 | 0x20 | `A0`-`A2` to GND |
 | ADS1115 | 0x48 | `ADDR` to GND |
 | EZO-EC | 0x64 | Carrier default |
-| ID EEPROM | 0x50 | Per the contract §7 |
+| ID EEPROM | — | Not fitted on this board (#282) |
 
 ## 5. Safe state
 
@@ -104,6 +106,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 | --- | --- | --- |
 | `F1` | **`XF-506P` holder + Eaton Bussmann `ATM-15`** (MINI blade, 15 A / 32 V) | A 1206 pad cannot hold a blade or carry 15 A. Same holder family as the motherboard's F1/F2 |
 | `CN1` (12 V in), `CN3` (boost pump) | Phoenix Contact **MKDSN 1,5/2-5,08** (`1729128`), 17.5 A / 400 V, footprint `LCSC:CONN-TH_2P-P5.08_1729128` (the alternator `CN2` part) | Both carry the full 15 A pump path. The DB125 3.5 mm terminal they replaced is 10 A, below the fuse at any temperature |
+| Grounding (wiring rule) | `CN1.2` and `CN17` each on their own heavy lead to the same negative bus bar as the motherboard's battery negative | With load current on `LOAD_RTN`, the only current that can share the ribbon `GND` is the board's own logic. A diode or fuse in the ribbon `GND` was rejected: it would shift the logic reference of I²C and every GPIO by the drop (#285) |
 | `CN4`-`CN8` (BTS7004 outputs) | The same MKDSN 1,5/2-5,08 (`1729128`) | Each output is a 15 A BTS7004 behind the one 15 A `F1`, so its copper (`LOAD_15V_15A`) and its terminal are sized for 15 A, not for the 2-3 A load. The DB125 they replaced is 10 A (#297) |
 | `Q1` | **Still the SOT-23 placeholder.** Needs a P-channel reverse FET ≥ 30 V, ≤ 5 mΩ in D2PAK / PowerPAK with a gate zener and resistor: about 1.1 W at 15 A and 5 mΩ. Part choice is the owner's, recorded on #279 | A SOT-23 PFET is rated about 2–4 A, so it cannot sit in the 15 A inlet. Do not lay out the board with it |
 | `D2` | SS34, **cathode on `5V_SW`, anode on `GND`** | It was reversed: cathode on `GND` conducts every time `U1` PH goes high and shorts the switch node |
@@ -140,7 +143,7 @@ The five `footprint_link_issues` this sheet used to carry are gone. Each part po
 
 | Ref | Was | Now |
 | --- | --- | --- |
-| `J1` | `Connector_Generic:Conn_02x10_Odd_Even` — a symbol name, not a footprint | `LCSC:Socket_2x10_P2.54mm_Vertical_HeaderGrid`, the contract part |
+| `J1` | `Connector_Generic:Conn_02x10_Odd_Even` — a symbol name, not a footprint | `Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal`, the contract part |
 | `CN2` | `Connector_Wire:SolderWire-0.5sqmm_1x04_P4.0mm_D1.8mm_OD3.0mm_Relief` — solder pads, wrong for a Qwiic port | `LCSC:CONN-SMD_4P-P1.00_SM04B-SRSS-TB-LF-SN`, the JST-SH Qwiic receptacle the motherboard uses for CN3 |
 | `L1` | `Inductor_SMD:L_Bourns-SRN6045` — name mismatch, and the part was unnamed (`Value 15uH`) | `Inductor_SMD:L_Bourns_SRN6045TA`, the land pattern Bourns prints for this series. Part now named: **SRN6045TA-150M**, 15 µH, 71 mΩ DCR, 2.8 A Irms, 6.0 × 6.0 mm |
 | `CN12` | `LCSC:CONN-TH_4P-P3.50_L7.4-W14.0` — not in `Lib/` | `TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal` |

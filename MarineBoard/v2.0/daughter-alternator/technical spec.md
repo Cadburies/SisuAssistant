@@ -80,7 +80,7 @@ The owner wants the alternator able to charge in an emergency if the ESP hangs. 
 
 So:
 
-- `U23` is powered from `+12V` whenever the board is powered. `C33` (1 µF) sits on that rail at the driver.
+- `U23` is powered from `+12V` whenever the board is powered. `C33` (1 µF), `C41` (4.7 µF 25 V X7R 0805) and `C42` (100 nF) sit on that rail at the driver: a 1 µF 0402 keeps only about 0.3 µF at 12 V, too little for the MCP1407's 6 A gate-charge peaks (#285). `C40` (100 nF) bypasses `U22`.
 - The field follows PWM. A hung ESP that leaves GPIO38 high leaves the field on until the operator opens a switch.
 - `J1.8` is a no-connect. There is no pull-down and no high-side switch on this sheet.
 - `D21` (P6SMB16CA, bidirectional, SMB) still sits across `Q4.1`/`Q4.3` on `PWM_GATE`. That is a clamp, not an enable.
@@ -88,7 +88,7 @@ So:
 ```text
 +12V ──► U23.1/8 ──► U23 ──► PWM_GATE ──► Q4 ──► field
                          │
-            C33 1µF ──► GND
+            C33 1µF, C41 4.7µF, C42 100nF ──► GND
             D21 TVS ──► GND
             R40 10k ──► GND
 ```
@@ -155,23 +155,24 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a n
 
 ## 10. ERC
 
-`kicad-cli sch erc --severity-all` reports **0 errors, 24 warnings**, both classes baselined in `scripts/verify.sh` for this project only:
+`kicad-cli sch erc --severity-all` reports **0 errors, 43 warnings**, all three classes baselined in `scripts/verify.sh` for this project only (#285):
 
 | Tag | Count | Why |
 | --- | --- | --- |
-| `lib_symbol_issues` | 20 | The v1.9 cache symbols carry no `Library:` prefix. Prefixing them makes KiCad 10 refuse the file |
+| `lib_symbol_issues` | 21 | The v1.9 cache symbols carry no `Library:` prefix. Prefixing them makes KiCad 10 refuse the file |
 | `pin_to_pin` | 4 | Unspecified vs Passive on the lifted v1.9 pins (`U13`, `D12`) |
+| `endpoint_off_grid` | 18 | Pins and wires of the lifted v1.9 symbols sit off the 1.27 mm grid; geometry only, the owner's layout pass re-places them (#272 / #274) |
 
 ## 11. Verification
 
 From `kicad-cli sch export netlist` on this schematic:
 
-- 35 components, no duplicate references, **no single-pin nets**. `Q5`/`Q6`/`Q7`/`R42`/`R43` are gone, and the v1.9 SCL pullup `R20` is dropped (its SCL side is a no-connect on this sheet).
-- Rails: `+12V` = `C33.2`, `U23.1`, `U23.8`. `U23` is powered whenever the board is.
+- 38 components (35 plus the #285 bypass caps `C40`-`C42`), no duplicate references, **no single-pin nets**. `Q5`/`Q6`/`Q7`/`R42`/`R43` are gone, and the v1.9 SCL pullup `R20` is dropped (its SCL side is a no-connect on this sheet).
+- Rails: `+12V` = `C33.2`, `C41.1`, `C42.1`, `U23.1`, `U23.8`. `U23` is powered whenever the board is.
 - `PWM_DRV_IN` = `R50.1`, `U23.2`. `PWM_GATE` = `D21.2`, `Q4.1`, `R40.1`, `U23.6`, `U23.7`.
-- Connector: `J1.1` `+3.3V`, `J1.3`/`4`/`7`/`20` `GND`. `J1.8` is a no-connect.
+- Connector: `J1.1` `+3.3V`, `J1.3`/`4`/`7`/`20` `GND`. `J1.8` is a no-connect. Footprint `Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal`, the contract §1 part (#285).
 - `U23.3` is a no-connect, as on v1.9.
-- ERC: 0 errors, 24 warnings, library hygiene at the verify.sh baseline (`lib_symbol_issues=20`, `pin_to_pin=4`).
+- ERC: 0 errors, 43 warnings, at the verify.sh baseline (§10).
 
 ## 12. Open items
 

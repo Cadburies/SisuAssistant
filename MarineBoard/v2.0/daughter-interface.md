@@ -59,8 +59,8 @@ The motherboard's watchdog heartbeat is **GPIO21** (`WD_HEARTBEAT`), which is no
 | Item          | Rule                                                                                                                               |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Source        | Motherboard hardware watchdog output. It is high only while the ESP32 toggles the heartbeat inside the timeout                     |
-| Drive         | Push-pull 3.3 V from the motherboard, through a series resistor and the same ESD clamp as a GPIO                                   |
-| Daughter side | 10 kΩ pull-down, so an unplugged, unpowered or broken line reads low                                                               |
+| Drive         | Push-pull 3.3 V from the motherboard (U52 Schmitt buffer after a 120 ms minimum rise delay, so a latch set shorter than that never reaches a daughter), through a series resistor and the same ESD clamp as a GPIO (#285) |
+| Daughter side | **Standard on every daughter that gates an output:** 10 kΩ pull-down, so an unplugged, unpowered or broken line reads low (fail-safe off), and a `v1.9 EN` solder jumper (`Jumper:SolderJumper_2_Open`) from `DAUGHTER_EN` to `+3V3`, open by default. Close it only on a v1.9 build, which has no `DAUGHTER_EN` source; that board then relies on its own on-board watchdog. Never a pull-up: a pull-up turns a broken ribbon into "enabled" (#285) |
 | Timeout       | Motherboard U50 TPS3813 (WDT = VDD): 2.0–3.0 s (2.5 s typ). See Technical Specs *Watchdog heartbeat*. Long enough for an OTA reboot to be visible, not for a hung ESP to hold outputs |
 | Use           | Harmful outputs are gated by `DAUGHTER_EN` in hardware, never only in firmware. **Exception: the alternator field is not gated.** The operator has switches on the field and the controller power, and wants the machine able to charge if the ESP hangs |
 
@@ -81,14 +81,16 @@ What low means is each daughter's decision, written in its spec:
 | `+5V`  | TPS5430 through F2 (2 A) | **400 mA**              | F2 also feeds the 3.3 V buck, the aux 5 V port (F8) and the RGB LED                                       |
 | 12 V   | **Not on the connector** | —                       | Load current never crosses the connector. A daughter that switches a load has its own fused 12 V terminal |
 
-A daughter that needs more than this budget carries its own regulator from its own 12 V terminal. Its ground then still meets the motherboard at the connector GND pins only, unless the daughter spec says otherwise (the fridge daughter's loop side is isolated, its spec §6.9).
+A daughter that needs more than this budget carries its own regulator from its own 12 V terminal. Its ground meets the motherboard at the connector GND pins, and the bus bar through the daughter's own negative lead (watermaker `CN1.2`), unless the daughter spec says otherwise (the fridge daughter's loop side is isolated, its spec §6.9).
+
+**Load current never uses the connector GND.** A daughter that switches a load does it high-side and brings the load's negative back on its own return terminal (`LOAD_RTN`), wired straight to the negative bus bar; freewheel and clamp diodes across the load return there too. Board `GND` then carries only logic, regulator and relay-coil current, so a loose battery negative on the daughter cannot push load current through the ribbon. The daughter's own `GND` lead and the motherboard's battery negative go to the same bus bar. A diode or fuse in the ribbon `GND` is not allowed: it would shift every logic level and the I²C reference by its drop (#285). **Open exception:** the alternator switches its field low-side (`Q4` source on `GND`), so its field current still returns through board `GND`; #278 must bring it to this rule.
 
 ## 5. Protection on the motherboard side
 
 | Line                        | Protection                                                                                                        |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Each GPIO and `DAUGHTER_EN` | 220 Ω series resistor (R60–R71, #269) plus a low-capacitance ESD clamp to GND (D60–D71)                           |
-| SDA, SCL                    | ESD clamp; existing 10 kΩ pull-ups; no series resistor beyond the existing ones                                   |
+| Each GPIO and `DAUGHTER_EN` | 220 Ω series resistor (R60–R71, #269) plus an ESD5Z3.3 clamp to GND (D60–D71, about 105 pF)                       |
+| SDA, SCL                    | TPD1E10B06 clamps (D11/D13, 12 pF typ); 4.7 kΩ pull-ups (R20/R25), the only ones on the bus; no series resistor beyond the existing ones (#285) |
 | `+3V3`, `+5V`               | Each through its own resettable fuse or current limit sized to §4, so a daughter short cannot drop the ESP32 rail |
 
 A daughter must not pull any connector pin above 3.3 V. A 5 V or 12 V signal is level-shifted or opto-isolated on the daughter.
