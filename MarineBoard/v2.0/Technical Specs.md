@@ -108,7 +108,7 @@ Use **GPIO numbers** in firmware, not module pin numbers, unless debugging hardw
 
 | GPIO   | Module pin | Net name       | Direction / role      | Notes                                                                                                                                      |
 | ------ | ---------- | -------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **EN** | 3          | `RESET`        | Input (module enable) | Reset button to GND; pull-up to 3.3 V                                                                                                      |
+| **EN** | 3          | `RESET`        | Input (module enable) | Reset button to GND; R27 10 kΩ to 3.3 V and C34 1 µF to GND (τ 10 ms, the WROOM-2 datasheet RC). C35 on IO0 is only 1 nF, so the strap settles long before EN rises (#295) |
 | **0**  | 27         | `BOOT`         | Input                 | Boot button to GND; hold + reset → download mode                                                                                           |
 | **1**  | 39         | `LED`          | Output                | RGB status LED **D5** WS2812B-2020 data in (via R34 100 Ω; D5 VDD = +5V_VCC). Not a plain GPIO LED — drive with `esp32_rmt_led_strip`, GRB |
 | **2**  | 38         | `BUZZ`         | Output                | Magnetic buzzer through Q3 MMBT5551. Use firmware helpers (not a static GPIO) — see **Buzzer** below                                      |

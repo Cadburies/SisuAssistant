@@ -42,6 +42,7 @@ These boards are alternator-controller test units. The field-fail-on risk (#238)
 | **CAN / NMEA 2000** | Shield bonded at one end only; JP1 termination only if this node is a bus end (#244). **C26/C29 are 47 nF from CANH/CANL to GND** (about 500 times the usual 100 pF; 23.5 nF across the pair rounds the recessive edge, τ ≈ 1.4 µs on a 60 Ω bus). Before the board joins the boat backbone, remove C26 and C29 (two 0402 parts), or keep it off the backbone; scope the CANH/CANL edges on the bench first. Never make it a backbone end until checked (#294). |
 | **RPM input** | Use only a **phase-lead tap** through the on-board C39/R16 front end; do not improvise a tap on a raw winding outside that design basis. Bench-verify clean pulses idle→max RPM (#26). |
 | **Recovery** | There are no UART0 test pads (#247). Keep USB-C recovery and a known-good image. |
+| **Cold start (EN / IO0)** | C34 is 0.1 µF on EN (τ 1 ms; Espressif asks for 1 µF with R27 10 kΩ) and C35 0.1 µF on IO0 rises on a similar RC, so a slow 3.3 V ramp can land in download mode or boot-loop. Symptom: no Wi-Fi after a cold power-up, USB shows the ROM bootloader. Rework: stack 1 µF on C34 and lift C35. Mitigation: check the board is running after every cold start; a second reset recovers it (#295). |
 
 ## Exposures vs v2.0 corrections
 
