@@ -591,6 +591,25 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.127,
+        "diff_pair_gap": 0.254,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1524,
+        "line_style": 0,
+        "microvia_diameter": 0.6858,
+        "microvia_drill": 0.3302,
+        "name": "LOOP_15V_1A",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.35,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -614,6 +633,26 @@
       {
         "netclass": "OUT_3V3_1A",
         "pattern": "+3V3"
+      },
+      {
+        "netclass": "VIN_15V_1A",
+        "pattern": "VIN_F"
+      },
+      {
+        "netclass": "LOOP_15V_1A",
+        "pattern": "LVL?"
+      },
+      {
+        "netclass": "LOOP_15V_1A",
+        "pattern": "LVL?_PROT"
+      },
+      {
+        "netclass": "LOOP_15V_1A",
+        "pattern": "LVL?_FILT"
+      },
+      {
+        "netclass": "LOOP_15V_1A",
+        "pattern": "LVL?_SENSE"
       }
     ]
   },

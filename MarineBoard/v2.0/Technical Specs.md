@@ -361,8 +361,8 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | Alternator | `+12V BAT`, `PWM`, `PWM_DRIVE` | `FIELD_15V_10A` | **unmeasured** (rotor field) | F3 10 A; CN2 17.5 A | unknown until measured | #272 §4 |
 | Alternator | `GND` | `GND_10A` | field return | F3 10 A; **return is through J1 today** (#278) | — | #278 |
 | Alternator | `PWM_GATE`, `+12V` | `GATE_15V_1A5` | < 50 mA | no fused +12 V yet (#272) | — | #272 |
-| Levels | `VIN_12`, `+12V` | `VIN_15V_1A` | 40 mA | F7 1 A | ~25× | #273 §4 |
-| Levels | `LVL1` / `LVL2` | Default | 4–20 mA per loop | F5/F6 100 mA PPTC | ~5× | #273 §2 |
+| Levels | `VIN_12`, `VIN_F`, `+12V` | `VIN_15V_1A` | 40 mA | F7 1 A, then D27 reverse block | ~25× | #273 §4, #293 |
+| Levels | `LVL1` / `LVL2`, `_PROT`, `_FILT`, `_SENSE` | `LOOP_15V_1A` | 4–20 mA per loop | F5/F6 100 mA PPTC; F7 1 A until they trip | ~5× | #273 §2, #293 |
 | Fridge | `/DANFOSS_*`, `/LOOP_*` | `LOOP_30V_0A1` | 2–5 mA | relay contacts; 1.5 mm isolation | signal only | #271 §1, §6.9 |
 | Fridge | `/+3.3V`, `/WDOG_OK` | `RAIL_3V3_1A` | < 30 mA | motherboard F6 0.35 A (not fridge F1) | — | #271 §4 |
 | Watermaker | `/VIN_12`, `/VIN_F`, `/VIN_PROT` | `VIN_15V_15A` | **unmeasured** | F1 15 A | unknown until measured | #270 §7 |

@@ -27,9 +27,11 @@ The chain below is the netlist, not an intention: `LVL1` → `LVL1_PROT` → `LV
 LVL1 terminal (U5.2)
   │
   ├─ F5   100 mA PPTC, 1206                        #237 short protection   → LVL1_PROT
-  ├─ D23  SS14 Schottky                            #237 reverse protection
-  ├─ D25  SMBJ18A TVS to GND                       #237 transient clamp
-  ├─ R35  10 Ω 0805                                inrush limit            → LVL1_FILT
+  ├─ D25  SMBJ18A TVS, cathode on LVL1_PROT,       #237 transient clamp
+  │       anode on GND
+  ├─ D23  SS14 Schottky, anode on LVL1_PROT,       #237 reverse protection → LVL1_FILT
+  │       cathode on LVL1_FILT (pin 1 = K)
+  ├─ R35  10 Ω 0805                                inrush limit
   │
   └─ R38  3.9 Ω 0805 shunt                         → LVL1_SENSE
           ├─ U18 Vin+ (10)                          the INA226 measures across it
@@ -39,7 +41,10 @@ LVL1 terminal (U5.2)
           └─ C38  0.1 µF to GND                     loop filter
 
 +3V3 ── L9 BLM21PG331 ── C31 0.1 µF ── U18 VS (6)   sense-amplifier supply filter
++3V3 ── L10 BLM21PG331 ── C32 0.1 µF ── U19 VS (6)  same for LVL2
 ```
+
+Loop current flows from `LVLx_PROT` to `LVLx_FILT`, so the SS14 conducts in normal use and blocks a reversed loop. The TVS is reverse-biased in normal use (18 V standoff) and only conducts near its 20 V breakdown (#293). The loop nets `LVLx`, `LVLx_PROT`, `LVLx_FILT` and `LVLx_SENSE` are in net class `LOOP_15V_1A`, sized for the fault current that flows until `F5`/`F6` trip behind `F7`.
 
 `D18`/`D19` keep their v1.9 position on the shunt node, as the v1.9 netlist has them.
 
@@ -53,7 +58,7 @@ At 20 mA the loop current is 200 mA²·10 Ω = **40 mW** in R35 and 780 µW in t
 | --- | --- | --- |
 | Loop shorted to GND | 0.86 A, 7.4 W in R35, F1 never clears | F5 trips at ~100 mA; R35 sees ≤ 0.1 W |
 | Loop wired in reverse | D18 conducts, 0.86 A | D23 blocks; F5 never trips |
-| Transient on the field wiring | D18 clamps at 3.3 V only | D25 clamps at 18 V before D18 or U18 see it |
+| Transient on the field wiring | D18 clamps at 3.3 V only | D25 (18 V standoff) breaks down near 20 V before D18 or U18 see it |
 
 **The PPTC is the fitted part.** `Device:Polyfuse` with a 1206 land, 100 mA hold. A 250 mA MINI blade was considered and rejected: the `XF-506P` holder already on the board is a blade fuse holder, not a resettable device, and a one-time fuse that must be physically replaced is the wrong choice inside an enclosure for a sensor loop.
 
@@ -63,8 +68,8 @@ The part's full scale is ±81.92 mV across the shunt.
 
 - 4 mA → 15.6 mV, 20 mA → 78 mV. Both inside range, with 20 mA at 95 % of full scale.
 - Resolution at the default 1.25 mV LSB: about 0.32 mA, roughly 0.02 mA of loop current per count after the 3.9 Ω.
-- Sensor compliance: a transmitter needing 12 V plus 3.9 Ω × 20 mA = 78 mV of drop still has headroom. **Confirm per transmitter before layout.**
-- **The 12 V feed is the daughter's own inlet, not the connector.** [`daughter-interface.md`](../daughter-interface.md) §4 puts 12 V *off* the ribbon, so a board that runs a load brings its own fused terminal: `CN5` (2-way 3.5 mm) → `F7` (1 A) → `+12V`, which feeds `U5.1`, `U6.2`, `U18.8` and `U19.8`. Without it `+12V` had four pins and no source. `CN5.2` returns on `GND`, which meets the motherboard only at the connector's GND pins.
+- Sensor compliance: the loop loses 3.9 Ω × 20 mA = 78 mV in the shunt, 0.2 V in `R35`, and about 0.7 V across `D27` and `D23` together. A transmitter that needs 12 V at its terminals has no headroom on a resting 12.4 V battery. **Confirm per transmitter before layout.**
+- **The 12 V feed is the daughter's own inlet, not the connector.** [`daughter-interface.md`](../daughter-interface.md) §4 puts 12 V *off* the ribbon, so a board that runs a load brings its own fused terminal: `CN5` (2-way 3.5 mm) → `F7` (1 A) → `VIN_F` → `D27` SS14 reverse block → `+12V`, clamped by `D28` SMBJ18A to `GND`; `+12V` feeds `U5.1`, `U6.2`, `U18.8` and `U19.8`. A reversed `CN5` leaves `D27` blocking, so the INA226 `VBUS` pins never see a negative voltage (#293). Without it `+12V` had four pins and no source. `CN5.2` returns on `GND`, which meets the motherboard only at the connector's GND pins.
 
 ## 5. Safe state
 
@@ -122,5 +127,5 @@ Both are library hygiene, not connectivity. `scripts/verify.sh` baselines exactl
 
 - The loop chain matches the v1.9 netlist part for part; `R35`/`R36` now sit behind the protection, so `U5.2`/`U6.1` reach the shunt through `F5`/`D23` rather than directly.
 - J1 shares `SDA`/`SCL` with both INA226s and carries `+3V3` and `GND` in the exported netlist.
-- `+12V` reaches the loops only through the board's own inlet (`CN5.1` -> `F7` -> `+12V`), so the net has a source and no connector pin.
+- `+12V` reaches the loops only through the board's own inlet (`CN5.1` -> `F7` -> `VIN_F` -> `D27` -> `+12V`, clamped by `D28`), so the net has a source and no connector pin.
 - Both INA226 addresses checked against `homeassistant/esphome/waterlevels.yaml` lines 85 and 120.
