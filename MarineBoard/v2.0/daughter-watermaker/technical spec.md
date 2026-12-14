@@ -18,6 +18,7 @@ The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and d
 | Speed relays | `K1`-`K3` dry contacts, `CN9` | 2,000 / 2,500 / 3,000 rpm selection |
 | I/O expansion | `U2` TCA9535 (0x20) | Every output bit, plus the opto and Tank Full inputs |
 | Analog | `U3` ADS1115 (0x48) | A0-A2 sensor, A3 boost current sense |
+| Input clamps | `D7`-`D9` BAV99 on AIN0-AIN2, `D10`/`D11` BAV99 on SDA/SCL | Pin 3 (common) on the signal, pin 1 (anode) on `GND`, pin 2 (cathode) on `+3V3`. The symbol's hidden pin names (`K`, `A`, `K`) are wrong; the Nexperia pin table is the reference (#286) |
 | Opto inputs | `U12`-`U14` PC817, `R12`-`R14`, `CN12` | 12 V wetted dry contacts |
 | Flow pulses | `U10`, `U11` 74LVC1G17, `R8`/`R9` | Schmitt buffers to GPIO9 and GPIO11 |
 | Watchdog | `U15` TPS3431, `C6`, `R21`/`R22`, `J2` | Fed by GPIO18, gates every output |
