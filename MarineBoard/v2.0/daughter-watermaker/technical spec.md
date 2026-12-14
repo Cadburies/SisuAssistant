@@ -17,10 +17,10 @@ The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and d
 | Flush / divert / contactor / spares | `U5`-`U9` BTS7004-1EPP, `CN4`-`CN8` | 2-3 A each, `DEN` tied to the watchdog |
 | Contactor-coil break | `K4` Omron G6K-2F DC12 (both poles in parallel) between `U7` `OUT3` and `CN6.1` (`CONT_COIL`); `Q5` MMBT5551, `R31` 1 kΩ, `D12` 1N4148W flyback; `R32` 100 kΩ holds GPIO7 low; `D13` SS14 freewheels the contactor coil | GPIO7 high closes `K4`. Firmware (GPIO7) and the watchdog (`U7` through `WDOG_OUT_EN`) each drop the contactor on their own (plan §3.3). Contactor coil current must stay at or below 1 A, the G6K contact rating. A low-side FET in the `CN6` return was rejected: the 60 V SOT-23 parts in the KiCad library (for example DMN6140L, Vgs(th) up to 3 V) are not specified at a 3.3 V gate (#289) |
 | Speed relays | `K1`-`K3` Omron **G6K-2F DC12** (9.1 mA coil), both poles in parallel as one dry contact; `CN9`, `CN14`, `CN15` one 2-pin terminal (COM, NO) per relay | 2,000 / 2,500 / 3,000 rpm selection. Coil + (pin 1) on `VIN_PROT`, coil - (pin 8) on the `Q2`-`Q4` collector, `D4`-`D6` 1N4148W flyback with the cathode on `VIN_PROT`. Nothing on the contacts touches a board rail. Which pair goes to which Spectra terminal waits for the truth table (#204) (#287) |
-| I/O expansion | `U2` TCA9535 (0x20) | Every output bit, plus the opto and Tank Full inputs |
+| I/O expansion | `U2` TCA9535 (0x20) | Every output bit, plus the OPT2, OPT3 and Tank Low opto inputs |
 | Analog | `U3` ADS1115 (0x48) | A0-A2 sensor, A3 boost current sense |
 | Input clamps | `D7`-`D9` BAV99 on AIN0-AIN2, `D10`/`D11` BAV99 on SDA/SCL | Pin 3 (common) on the signal, pin 1 (anode) on `GND`, pin 2 (cathode) on `+3V3`. The symbol's hidden pin names (`K`, `A`, `K`) are wrong; the Nexperia pin table is the reference (#286) |
-| Opto inputs | `U12`-`U14` PC817, `R12`-`R14`, `CN12` | 12 V wetted dry contacts |
+| Opto inputs | `U12`-`U14`, `U27` PC817, `R12`-`R14`, `R36` 2.2 kΩ, `CN12` (OPT1-3 + wetting), `CN16` (Tank Low + wetting); `F8` 100 mA PTC (`1206L010/60WR`) from `VIN_PROT` feeds the wetting common `OPT_WET` | 12 V wetted dry contacts, open collector, **active low** (contact closed = LED lit = input reads 0): emitter to GND, collector to the input with a 10 kΩ pull-up. Tank Full: `U12` to GPIO8 (`R34`). OPT2: `U13` to `P11` (`IN_MANSEL`, `R16`). OPT3: `U14` to `P12` (`IN_SPARE`, `R17`). Tank Low: `U27` to `P10` (`IN_TANKLOW`, `R15`). `R35` 10 kΩ pulls up the open-drain `EXP_INT` (#291) |
 | Flow pulses | `U10`, `U11` 74LVC1G17, `R8`/`R9` | Schmitt buffers to GPIO9 and GPIO11 |
 | Watchdog | `U15` TPS3431 (`SET1` high), `C6` 22 nF C0G, `R22` pull-up, `U26` 74LVC1G175 latch, `J2` test point | Fed by GPIO18 (falling edge). Timeout 1.76 s typ, 1.51-2.02 s with the TI 0.905/1.095 limits and the 5 % C0G (SNVSB66A Equations 1, 3, 4): firmware beats faster than 1.5 s. `WDO` only pulses low for 200 ms, so `U26` (CLR = `WDOG_OK`, CLK = GPIO18 rising edge, D = 3V3) holds `WDOG_LATCH` low until a new heartbeat edge. `R30` 100 kΩ holds GPIO18 low while the ESP is in reset, as the motherboard's `R50` does, so a floating line cannot re-arm the latch (#288) |
 | `DAUGHTER_EN` | `R29` 10 kΩ to `GND`, `JP1` solder jumper to `+3V3` (default open) | The contract §3 pull-down. `JP1` is closed only for the v1.9 build, which has no `DAUGHTER_EN` source; there the board relies on `U15`/`U26` alone (#288) |
@@ -62,7 +62,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 | 5 | `SDA` | Expander, ADC, EZO-EC |
 | 6 | `SCL` | Same bus |
 | 8 | `DAUGHTER_EN` | Watchdog enable from the motherboard |
-| 11 | `GPIO8` | Tank Full opto input |
+| 11 | `GPIO8` | Tank Full opto input, active low (#291) |
 | 12 | `GPIO7` | Contactor-coil break: drives `K4` through `Q5`. No field terminal carries it (#289) |
 | 13 | `GPIO9` | Flow pulse 1, through `U10` |
 | 14 | `GPIO10` | Expander interrupt |
@@ -118,7 +118,7 @@ These are #270's open items. No value below is a design decision yet.
 | Boost pump running current | Sizes `U4`'s heat sinking and `F1`; the BTS50015 is 1.5 mΩ, so dissipation is I² × 1.5 mΩ |
 | Valve and flush solenoid currents | Sizes the BTS7004 choice (2-3 A) and the PTC ratings |
 | Flow-pulse pull-up | `R8`/`R9` are 4.7 kΩ per the plan; a slow Hall sender may need less |
-| Optical input wetting current | `R12`-`R14` are 2.2 kΩ on 12 V; confirm against the dry contact's rating |
+| Optical input wetting current | `R12`-`R14` and `R36` are 2.2 kΩ on 12 V (about 5 mA per closed contact); confirm against the dry contact's rating |
 | `F1` rating | 15 A is the plan's figure, not a measurement |
 | Watchdog timeout capacitor | `C6` 22 nF C0G sets 1.51-2.02 s; measure the actual window on the built board |
 | EZO-EC isolation | The carrier's isolated supply is a module choice, not drawn here |

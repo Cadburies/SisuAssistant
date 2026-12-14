@@ -199,7 +199,7 @@ The 4–20 mA loops are powered from +12 V through 3.9 Ω sense resistors. A 2-w
 | Solenoid high-side outputs, 2–3 A, protected, with diagnostics | 5 | Flush valve, **diversion valve**, **main contactor coil**, spare valve / automatic PRV, Z-Ion or external alarm |
 | Dry-contact signal relays | 3 | Speed control 1–2, 3–2, PUMP3 equivalent |
 | Buffered pulse inputs (5 V sensor supply) | 2 | Product flow, brine flow |
-| Opto digital inputs (12 V wetted) | 3 | Tank Low, manual-switch position sense, spare |
+| Opto digital inputs (12 V wetted) | 4 | Tank Full (GPIO8), Tank Low, manual-switch position sense, spare; all active low (daughter spec §1) |
 | Analog inputs, 0.5–4.5 V or 4–20 mA selectable | 4 | Pre-filter pressure, spares (tank sensor, second voltage sensor) |
 | Conductivity | 1–2 | EZO-EC on an isolated carrier (product; feed optional) |
 | Hardware watchdog | 1 | Outputs off if the ESP32 stops toggling a heartbeat |
@@ -249,7 +249,7 @@ The 4–20 mA loops are powered from +12 V through 3.9 Ω sense resistors. A 2-w
  PULSE IN (×2):
    5V_SENS / SIG / GND ─► 4.7 k pull-up to 5 V ─► 10 k series ─► 74LVC1G17 Schmitt (5 V-tolerant in,
    3.3 V supply) ─► CN4 GPIO (ESPHome pulse_counter / pulse_meter)
- OPTO IN (×3): 12 V wetted dry contact ─► 2.2 k + LED ─► PC817 ─► TCA9535 input or CN4 GPIO
+ OPTO IN (×4): 12 V wetted dry contact ─► 2.2 k + LED ─► PC817 ─► TCA9535 input or CN4 GPIO
  EZO-EC: Atlas electrically isolated carrier (I²C, own isolated supply) ─► SMA/BNC ─► conductivity flow cell
  Every external connector: TVS/ESD, and screw terminals or sealed connectors sized for the wire.
 ```
@@ -281,7 +281,7 @@ Notes:
 | Dry-contact relays | Panasonic TQ2-3V / Omron G6K-2F (non-latching signal relays, 2 A) | 3 |
 | Watchdog | TI TPS3431 + 74LVC1G08 per output enable | 1 |
 | Pulse buffer | 74LVC1G17 | 2 |
-| Opto inputs | PC817 / LTV-217 | 3 |
+| Opto inputs | PC817 / LTV-217 | 4 |
 | Sensor 5 V | TPS62933 / TPS5430 buck + PTC 100 mA per port | 1 + 6 |
 | Input protection | MINI blade fuse holder, P-FET reverse-polarity, SMCJ18A TVS | 1 |
 | ESD on I/O | TPD4E05U06, BAV99 | per port |
