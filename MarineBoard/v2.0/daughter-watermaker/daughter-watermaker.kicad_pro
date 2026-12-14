@@ -750,6 +750,10 @@
       {
         "netclass": "OUT_3V3_1A",
         "pattern": "/+3V3"
+      },
+      {
+        "netclass": "LOAD_15V_15A",
+        "pattern": "/CONT_COIL"
       }
     ]
   },

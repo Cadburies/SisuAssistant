@@ -15,6 +15,7 @@ The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and d
 | Sensor ports | `F3`-`F7` PTC 100 mA, `R8`-`R11`, `CN10`-`CN13` | Six ports, per-port PTC (plan §3.3) |
 | Boost pump | `U4` BTS50015-1TAD, `R3`/`R4`, `CN3` | IS sense into ADS1115 A3 |
 | Flush / divert / contactor / spares | `U5`-`U9` BTS7004-1EPP, `CN4`-`CN8` | 2-3 A each, `DEN` tied to the watchdog |
+| Contactor-coil break | `K4` Omron G6K-2F DC12 (both poles in parallel) between `U7` `OUT3` and `CN6.1` (`CONT_COIL`); `Q5` MMBT5551, `R31` 1 kΩ, `D12` 1N4148W flyback; `R32` 100 kΩ holds GPIO7 low; `D13` SS14 freewheels the contactor coil | GPIO7 high closes `K4`. Firmware (GPIO7) and the watchdog (`U7` through `WDOG_OUT_EN`) each drop the contactor on their own (plan §3.3). Contactor coil current must stay at or below 1 A, the G6K contact rating. A low-side FET in the `CN6` return was rejected: the 60 V SOT-23 parts in the KiCad library (for example DMN6140L, Vgs(th) up to 3 V) are not specified at a 3.3 V gate (#289) |
 | Speed relays | `K1`-`K3` Omron **G6K-2F DC12** (9.1 mA coil), both poles in parallel as one dry contact; `CN9`, `CN14`, `CN15` one 2-pin terminal (COM, NO) per relay | 2,000 / 2,500 / 3,000 rpm selection. Coil + (pin 1) on `VIN_PROT`, coil - (pin 8) on the `Q2`-`Q4` collector, `D4`-`D6` 1N4148W flyback with the cathode on `VIN_PROT`. Nothing on the contacts touches a board rail. Which pair goes to which Spectra terminal waits for the truth table (#204) (#287) |
 | I/O expansion | `U2` TCA9535 (0x20) | Every output bit, plus the opto and Tank Full inputs |
 | Analog | `U3` ADS1115 (0x48) | A0-A2 sensor, A3 boost current sense |
@@ -62,7 +63,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 | 6 | `SCL` | Same bus |
 | 8 | `DAUGHTER_EN` | Watchdog enable from the motherboard |
 | 11 | `GPIO8` | Tank Full opto input |
-| 12 | `GPIO7` | Contactor-coil break sense |
+| 12 | `GPIO7` | Contactor-coil break: drives `K4` through `Q5`. No field terminal carries it (#289) |
 | 13 | `GPIO9` | Flow pulse 1, through `U10` |
 | 14 | `GPIO10` | Expander interrupt |
 | 15 | `GPIO11` | Flow pulse 2, through `U11` |
@@ -95,6 +96,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 | I²C bus stuck | Expander holds its last state; the watchdog still gates it | **OFF** on timeout |
 | One AND gate fails open | That one output follows its expander bit only | That output, not the rest |
 | `U4` IN shorted high | Boost pump runs while `WDOG_OUT_EN` is high | Gated, not fail-safe alone |
+| GPIO7 stuck high or `K4` contact welded | The contactor is still fed only through `U7`, gated by `WDOG_OUT_EN` | **OFF** on watchdog timeout or `DAUGHTER_EN` low |
 
 ## 7. Inlet particulars (#279)
 
@@ -120,7 +122,7 @@ These are #270's open items. No value below is a design decision yet.
 | `F1` rating | 15 A is the plan's figure, not a measurement |
 | Watchdog timeout capacitor | `C6` 22 nF C0G sets 1.51-2.02 s; measure the actual window on the built board |
 | EZO-EC isolation | The carrier's isolated supply is a module choice, not drawn here |
-| Contactor coil | `CN6` drives it through the BTS7004; coil current not yet measured |
+| Contactor coil | `CN6` drives it through the BTS7004 and `K4`; coil current not yet measured, and must be 1 A or less for `K4` |
 | Sensor-port PTC hold current | 100 mA per port is the plan's figure |
 
 ## 9. ERC

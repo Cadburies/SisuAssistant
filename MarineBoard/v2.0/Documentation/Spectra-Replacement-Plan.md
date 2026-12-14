@@ -181,7 +181,7 @@ A dedicated Marine Board (one of the five ordered) runs the watermaker. Mapping 
 | SH± + U2 INA226 0x40 | Feed pump current + supply voltage (50 A / 75 mV shunt) |
 | TMP1 1-Wire (GPIO15) | Water + enclosure temperature |
 | ENBL opto (GPIO8) | **Tank Full** float (12 V wetted). Local hard stop |
-| Relay RLY1 (10 A SPDT, F4) | In series with the daughter board's gated contactor-coil output (§3.3): a second, firmware-controlled break in the **main feed-pump contactor** coil |
+| Relay RLY1 (10 A SPDT, F4) | In series with the daughter board's gated contactor-coil output (§3.3): a second, firmware-controlled break in the **main feed-pump contactor** coil. v1.9 build only; the v2.0 watermaker daughter carries the same break on board as `K4`, driven from GPIO7 (#289) |
 | PWM1 low-side MOSFET (Q4, F3 10 A) | Spare. **Not** used for the diversion valve: it is low-side and outside the hardware watchdog (§3.3) |
 | Buzzer, RGB LED | Alarm and state |
 | Qwiic CN3 (I²C) | Daughter board |
@@ -226,7 +226,7 @@ The 4–20 mA loops are powered from +12 V through 3.9 Ω sense resistors. A 2-w
              │ P0 ─► BTS50015-1TAD (or VN7004) high-side ─► BOOST PUMP  (IS current sense ─► ADS1115 A3)
              │ P1 ─► BTS7004-1EPP high-side 2–3 A ─► FLUSH SOLENOID     (diag)
              │ P2 ─► BTS7004 ─► DIVERSION VALVE (energised = to tank)   (diag)
-             │ P3 ─► BTS7004 ─► MAIN CONTACTOR COIL (via Marine Board RLY1 NO contact in series)
+             │ P3 ─► BTS7004 ─► MAIN CONTACTOR COIL (via Marine Board RLY1 NO contact (v1.9) / daughter K4 (v2.0) in series)
              │ P4 ─► BTS7004 ─► OUT_SPARE1 (auto PRV / valve)
              │ P5 ─► BTS7004 ─► OUT_SPARE2 (Z-Ion / external alarm)
              │ P6 ─► MOSFET ─► relay K1 (dry contact) ─► SPEED 1–2 (RUN)
@@ -259,7 +259,7 @@ Notes:
 - **Why smart high-side switches (Infineon PROFET / ST VIPower):** short-circuit and over-temperature protection, an open-load diagnostic (a broken valve coil is detected, which is the failure behind this plan) and current sense, all in one part. Low-side switching would leave valve and pump leads live at +12 V in a wet bilge.
 - **Flyback:** PROFETs clamp inductive turn-off internally. Add a freewheel diode at the valve anyway if the cable is long.
 - **Valve PWM hold:** the Spectra PWM-holds its solenoids (VALVE PWM). Valves rated for 100 % duty don't need it, and the outputs here are plain on/off. If a coil runs hot (plan §6 item 4), feed that PROFET's IN from a CN4 LEDC pin ANDed with the expander bit and WDOG_OK, never from the ungated PWM1.
-- **Main contactor (new):** a 40 A automotive/marine relay in the feed-pump supply. Its coil is fed by the gated contactor output **through** the Marine Board's RLY1 NO contact, so firmware (RLY1) and the watchdog (WDOG_OK) can each open it on their own. The Spectra troubleshooting table lists "feed pump runs constantly, speed control damaged" (p.48). The contactor gives a shutdown path that does not depend on the speed controller. Wire it so the manual toggle switch still works (switch power taken before the contactor, or the contactor coil also fed from RUN MAN/SERVICE).
+- **Main contactor (new):** a 40 A automotive/marine relay in the feed-pump supply. Its coil is fed by the gated contactor output **through** the Marine Board's RLY1 NO contact (v1.9 build) or the daughter's `K4` contact (v2.0, GPIO7), so firmware and the watchdog (WDOG_OK) can each open it on their own. The Spectra troubleshooting table lists "feed pump runs constantly, speed control damaged" (p.48). The contactor gives a shutdown path that does not depend on the speed controller. Wire it so the manual toggle switch still works (switch power taken before the contactor, or the contactor coil also fed from RUN MAN/SERVICE).
 - **Cable to the Marine Board:** keep the daughter board in the **same enclosure** or within 0.5 m. I²C is a board-level bus. For longer runs, put a differential extender (PCA9615) at both ends.
 - **Enclosure:** the current Marine Board box has 20 mm gutters, not room for a second board. The watermaker unit wants a larger box (or DIN rail) beside the feed pump module, kept below 45 °C and away from spray.
 
