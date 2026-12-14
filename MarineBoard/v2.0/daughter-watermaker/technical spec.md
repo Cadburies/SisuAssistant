@@ -15,14 +15,14 @@ The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and d
 | Sensor ports | `F3`-`F7` PTC 100 mA, `R8`-`R11`, `CN10`-`CN13` | Six ports, per-port PTC (plan §3.3) |
 | Boost pump | `U4` BTS50015-1TAD, `R3`/`R4`, `CN3` | IS sense into ADS1115 A3 |
 | Flush / divert / contactor / spares | `U5`-`U9` BTS7004-1EPP, `CN4`-`CN8` | 2-3 A each, `DEN` tied to the watchdog |
-| Speed relays | `K1`-`K3` dry contacts, `CN9` | 2,000 / 2,500 / 3,000 rpm selection |
+| Speed relays | `K1`-`K3` Omron **G6K-2F DC12** (9.1 mA coil), both poles in parallel as one dry contact; `CN9`, `CN14`, `CN15` one 2-pin terminal (COM, NO) per relay | 2,000 / 2,500 / 3,000 rpm selection. Coil + (pin 1) on `VIN_PROT`, coil - (pin 8) on the `Q2`-`Q4` collector, `D4`-`D6` 1N4148W flyback with the cathode on `VIN_PROT`. Nothing on the contacts touches a board rail. Which pair goes to which Spectra terminal waits for the truth table (#204) (#287) |
 | I/O expansion | `U2` TCA9535 (0x20) | Every output bit, plus the opto and Tank Full inputs |
 | Analog | `U3` ADS1115 (0x48) | A0-A2 sensor, A3 boost current sense |
 | Input clamps | `D7`-`D9` BAV99 on AIN0-AIN2, `D10`/`D11` BAV99 on SDA/SCL | Pin 3 (common) on the signal, pin 1 (anode) on `GND`, pin 2 (cathode) on `+3V3`. The symbol's hidden pin names (`K`, `A`, `K`) are wrong; the Nexperia pin table is the reference (#286) |
 | Opto inputs | `U12`-`U14` PC817, `R12`-`R14`, `CN12` | 12 V wetted dry contacts |
 | Flow pulses | `U10`, `U11` 74LVC1G17, `R8`/`R9` | Schmitt buffers to GPIO9 and GPIO11 |
 | Watchdog | `U15` TPS3431, `C6`, `R21`/`R22`, `J2` | Fed by GPIO18, gates every output |
-| Output gating | `U16`-`U22` 74LVC1G08 | Each driver's `IN` ANDed with the watchdog |
+| Output gating | `U16`-`U25` 74LVC1G08 | Each driver's `IN` and each relay base drive ANDed with the watchdog. `R26`-`R28` 100 kΩ hold `K1_IN`-`K3_IN` low while the expander powers up with its ports as inputs; `R5`-`R7` 1 kΩ base resistors |
 | I²C | `CN2` Qwiic, `CN3` EZO-EC carrier | 10 kΩ pull-ups on the motherboard |
 
 ## 2. The gating chain
@@ -35,7 +35,7 @@ DAUGHTER_EN (J1.8) --+
 WDOG_OK (U15.7) -----+
 
 WDOG_OUT_EN --+
-              +--> U17..U22 --> each BTS7004 IN / U4 IN / relay drives
+              +--> U17..U25 --> each BTS7004 IN / U4 IN / K1-K3 base drive
 expander bit -+
 ```
 

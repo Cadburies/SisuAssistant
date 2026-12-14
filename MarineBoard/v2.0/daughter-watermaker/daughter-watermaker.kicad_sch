@@ -5903,354 +5903,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "Relay:SANYOU_SRD_Form_C"
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "K"
-			(at 11.43 3.81 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SANYOU_SRD_Form_C"
-			(at 11.43 1.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C"
-			(at 11.43 -1.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "http://www.sanyourelay.ca/public/products/pdf/SRD.pdf"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Sanyo SRD relay, Single Pole Miniature Power Relay,"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "Single Pole Relay SPDT"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "Relay*SPDT*SANYOU*SRD*Series*Form*C*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "SANYOU_SRD_Form_C_0_0"
-			(polyline
-				(pts
-					(xy 7.62 5.08) (xy 7.62 2.54) (xy 6.985 3.175) (xy 7.62 3.81)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "SANYOU_SRD_Form_C_0_1"
-			(rectangle
-				(start -10.16 5.08)
-				(end 10.16 -5.08)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-			(rectangle
-				(start -8.255 1.905)
-				(end -1.905 -1.905)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -7.62 -1.905) (xy -2.54 1.905)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -5.08 5.08) (xy -5.08 1.905)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -5.08 -5.08) (xy -5.08 -1.905)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -1.905 0) (xy -1.27 0)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -0.635 0) (xy 0 0)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 0.635 0) (xy 1.27 0)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 1.905 0) (xy 2.54 0)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 3.175 0) (xy 3.81 0)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 5.08 -2.54) (xy 3.175 3.81)
-				)
-				(stroke
-					(width 0.508)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 5.08 -2.54) (xy 5.08 -5.08)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "SANYOU_SRD_Form_C_1_1"
-			(polyline
-				(pts
-					(xy 2.54 3.81) (xy 3.175 3.175) (xy 2.54 2.54) (xy 2.54 5.08)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type outline)
-				)
-			)
-			(pin passive line
-				(at 5.08 -7.62 90)
-				(length 2.54)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -7.62 90)
-				(length 2.54)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 7.62 270)
-				(length 2.54)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 2.54 7.62 270)
-				(length 2.54)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 7.62 270)
-				(length 2.54)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 	(symbol "Sisu:BTS50015-1TAD"
 		(pin_names
 			(offset 0.254)
@@ -7408,6 +7060,561 @@
 		)
 		(embedded_fonts no)
 	)
+
+	(symbol "Relay:G6K-2"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "K"
+			(at 16.51 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "G6K-2"
+			(at 16.51 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "http://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Miniature 2-pole relay, Single-side Stable"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Miniature Relay Dual Pole DPDT Omron"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Relay*DPDT*Omron*G6K?2*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "G6K-2_0_0"
+			(text "+"
+				(at -9.271 2.921 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
+		(symbol "G6K-2_0_1"
+			(rectangle
+				(start -15.24 5.08)
+				(end 15.24 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -13.335 1.905)
+				(end -6.985 -1.905)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -12.7 -1.905) (xy -7.62 1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -10.16 5.08) (xy -10.16 1.905)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -10.16 -5.08) (xy -10.16 -1.905)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -6.985 0) (xy -6.35 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.715 0) (xy -5.08 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.445 0) (xy -3.81 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.175 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 5.08) (xy -2.54 2.54) (xy -1.905 3.175) (xy -2.54 3.81)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.905 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.635 0) (xy 0 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -2.54) (xy -1.905 3.81)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -2.54) (xy 0 -5.08)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.905 0) (xy 2.54 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 5.08) (xy 2.54 2.54) (xy 1.905 3.175) (xy 2.54 3.81)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.175 0) (xy 3.81 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.445 0) (xy 5.08 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 5.715 0) (xy 6.35 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 6.985 0) (xy 7.62 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 7.62 5.08) (xy 7.62 2.54) (xy 8.255 3.175) (xy 7.62 3.81)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 8.255 0) (xy 8.89 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 10.16 -2.54) (xy 8.255 3.81)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 10.16 -2.54) (xy 10.16 -5.08)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 12.7 5.08) (xy 12.7 2.54) (xy 12.065 3.175) (xy 12.7 3.81)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "G6K-2_1_1"
+			(pin passive line
+				(at -10.16 7.62 270)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -2.54 7.62 270)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 7.62 270)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 7.62 270)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 10.16 -7.62 90)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 7.62 270)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -10.16 -7.62 90)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 )
 (symbol (lib_id "Connector_Generic:Conn_02x10_Odd_Even") (at 43.18 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0589c1cc-ce40-5e40-9307-12da9c5cfe12") (property "Reference" "J1" (at 43.18 33.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "Ribbon 2x10 mate" (at 43.18 53.34 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal" (at 43.18 43.18 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 43.18 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "f424bdc1-432c-5d5b-8d63-de1b148bfe87")) (pin "2" (uuid "376d3fa5-acd6-5dbf-8d62-98a860e143c9")) (pin "3" (uuid "14aea70c-43b9-5ed8-a456-b49022332404")) (pin "4" (uuid "f9818f76-8251-5adf-8b85-59879e0c6cf6")) (pin "5" (uuid "84f297d6-fae3-500a-9946-158e16e92f7b")) (pin "6" (uuid "24d4a5ae-5d03-569e-bba0-e12f4b766f88")) (pin "7" (uuid "90fdf283-e8d2-5f6c-aabd-021cb044e192")) (pin "8" (uuid "6a2a1341-8d92-5f6e-bf41-4dbfd553cf42")) (pin "9" (uuid "78ea0625-9a61-570d-af0e-c363998b043a")) (pin "10" (uuid "cb195c63-f237-5ac6-ab76-e3fd069d7f49")) (pin "11" (uuid "334a3208-980c-55c1-b95b-5374d26b8179")) (pin "12" (uuid "d748a431-149c-558d-bb8a-20e75dbee414")) (pin "13" (uuid "e7798837-96ea-5763-b879-f4a68762e0db")) (pin "14" (uuid "288458d7-ce68-5a04-ba99-644ce18ae895")) (pin "15" (uuid "414bda01-5deb-5c33-b7c4-0570de00f4bb")) (pin "16" (uuid "5a441127-46cf-5466-a7bb-152a521ddf4b")) (pin "17" (uuid "46592b1e-29e5-5f8a-b88a-431263e0685b")) (pin "18" (uuid "ca0898d5-f1a3-5230-be7c-5e0b68e64f6b")) (pin "19" (uuid "a84469c5-5290-5d01-9535-6c50aafd37e1")) (pin "20" (uuid "ad12c8be-9622-5bcf-ae0c-86e2b47d0dba")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "J1") (unit 1)))))
 (wire (pts (xy 38.10 33.02) (xy 35.56 33.02)) (stroke (width 0) (type default)) (uuid "6a8ba90f-dbbd-5e2a-acae-ef3a4383d020"))
@@ -8002,45 +8209,36 @@
 (label "OUT5" (at 139.70 269.24 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ad9617e2-5c9b-5db5-aa9e-3655c0106c6c"))
 (wire (pts (xy 142.24 271.78) (xy 139.70 271.78)) (stroke (width 0) (type default)) (uuid "2c40f81f-79b1-5a63-9e28-446bba6fcdd9"))
 (label "GND" (at 139.70 271.78 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "63b05ac9-6ddd-5a5c-9c65-d3b21d6bd908"))
-(symbol (lib_id "Relay:SANYOU_SRD_Form_C") (at 162.56 292.10 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bef59213-4a42-508b-abdb-4ea27a7cb67d") (property "Reference" "K1" (at 162.56 281.94 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPEED 1-2" (at 162.56 302.26 0) (effects (font (size 1.27 1.27))))
-		(property "Description" "12 V SPDT power relay, 10 A, Form C" (at 162.56 302.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "SANYOU" (at 162.56 302.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "MPN" "SRD-12VDC-SL-C" (at 162.56 302.26 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C" (at 162.56 292.10 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 162.56 292.10 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "40b08417-1900-5d31-bc26-20eb0e252574")) (pin "2" (uuid "41ddb3cf-876b-5996-8a19-1d05b4395ba9")) (pin "3" (uuid "0e9fe0cf-1887-5735-a51a-422c890e2655")) (pin "4" (uuid "d15501ff-e781-51fb-8b76-5f9df1a3fbcf")) (pin "5" (uuid "8dc2d0f0-be45-5b65-8f79-5d2876dba1a6")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "K1") (unit 1)))))
-(wire (pts (xy 167.64 299.72) (xy 167.64 302.26)) (stroke (width 0) (type default)) (uuid "c6cbcd3f-b74f-591b-ad1e-2299d59d3136"))
-(label "K1_COIL" (at 167.64 302.26 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "601cec18-b55b-5f18-8fab-bbdeaba40851"))
-(wire (pts (xy 157.48 299.72) (xy 157.48 302.26)) (stroke (width 0) (type default)) (uuid "a51f378c-85e5-5c89-94b0-6d2bd4c27a9a"))
-(label "GND" (at 157.48 302.26 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "842e1c1d-dcd4-5691-bdd0-2cb7489fd153"))
-(wire (pts (xy 170.18 284.48) (xy 170.18 281.94)) (stroke (width 0) (type default)) (uuid "ed6e02ef-d829-5b63-83f8-858ddc6864e3"))
-(label "K1_SPEED" (at 170.18 281.94 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bc0b660b-d0ea-501f-831e-52f4f23c10c7"))
-(wire (pts (xy 165.10 284.48) (xy 165.10 281.94)) (stroke (width 0) (type default)) (uuid "6b36f19e-4017-57e5-9bf4-009c9b7af970"))
-(label "VIN_PROT" (at 165.10 281.94 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "538f55ee-169f-532c-94a7-0c4ffa0b80fe"))
-(no_connect (at 157.48 284.48) (uuid "99600d31-03ce-5e1f-987c-c55a537405e5"))
-(symbol (lib_id "Relay:SANYOU_SRD_Form_C") (at 182.88 292.10 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8fc3bde2-8963-5a36-8421-58c668989669") (property "Reference" "K2" (at 182.88 281.94 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPEED 3-2" (at 182.88 302.26 0) (effects (font (size 1.27 1.27))))
-		(property "Description" "12 V SPDT power relay, 10 A, Form C" (at 182.88 302.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "SANYOU" (at 182.88 302.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "MPN" "SRD-12VDC-SL-C" (at 182.88 302.26 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C" (at 182.88 292.10 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 182.88 292.10 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "050cdc0e-db06-5401-9133-a3c9a800d829")) (pin "2" (uuid "72e4751c-27ff-572f-be31-322cc9906c1e")) (pin "3" (uuid "c7aae1f5-179d-5666-bbe7-246f2cdcaf18")) (pin "4" (uuid "c8da4433-09ed-52ff-a68b-d521dff997de")) (pin "5" (uuid "d76cf7aa-fb58-538c-93d3-498a6e435bcd")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "K2") (unit 1)))))
-(wire (pts (xy 187.96 299.72) (xy 187.96 302.26)) (stroke (width 0) (type default)) (uuid "80941718-cb9b-50ae-90e5-d05b6d441a17"))
-(label "K2_COIL" (at 187.96 302.26 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "551b3eaa-8b42-5e1d-9c56-fdaeeb0d496c"))
-(wire (pts (xy 177.80 299.72) (xy 177.80 302.26)) (stroke (width 0) (type default)) (uuid "4b3053f7-0873-5c19-80d2-442163dd675e"))
-(label "GND" (at 177.80 302.26 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ad17d19a-f106-5ca4-ae11-8ee9089ddcc2"))
-(wire (pts (xy 190.50 284.48) (xy 190.50 281.94)) (stroke (width 0) (type default)) (uuid "16faff4d-03f2-5c13-a90e-7fe3ae6c435b"))
-(label "K2_SPEED" (at 190.50 281.94 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "69f64836-8788-56ee-9c09-c81ab84f3ef5"))
-(wire (pts (xy 185.42 284.48) (xy 185.42 281.94)) (stroke (width 0) (type default)) (uuid "7b643526-a80b-573b-8668-1e56dbeef17b"))
-(label "VIN_PROT" (at 185.42 281.94 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "265c3603-1af3-5573-83e1-9209c5264921"))
-(no_connect (at 177.80 284.48) (uuid "01c02a89-17a6-56c8-8961-e1ee67f1800d"))
-(symbol (lib_id "Relay:SANYOU_SRD_Form_C") (at 200.66 292.10 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cd1a6421-bf7a-5976-8267-548253a6a9c1") (property "Reference" "K3" (at 200.66 281.94 0) (effects (font (size 1.27 1.27)))) (property "Value" "PUMP3" (at 200.66 302.26 0) (effects (font (size 1.27 1.27))))
-		(property "Description" "12 V SPDT power relay, 10 A, Form C" (at 200.66 302.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "SANYOU" (at 200.66 302.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "MPN" "SRD-12VDC-SL-C" (at 200.66 302.26 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C" (at 200.66 292.10 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 200.66 292.10 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "89d95b0b-4892-5b54-aa26-fe218ea95160")) (pin "2" (uuid "3a0b324a-1ab3-5270-b019-d1f305a2dc41")) (pin "3" (uuid "8cefe223-0298-5238-aa28-752c88bc0578")) (pin "4" (uuid "be8d785e-ca64-59f1-98fa-8e25db502cd6")) (pin "5" (uuid "a28b4b2a-12d0-54d9-9fd4-216e2904e77a")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "K3") (unit 1)))))
-(wire (pts (xy 205.74 299.72) (xy 205.74 302.26)) (stroke (width 0) (type default)) (uuid "3c87204d-0889-5903-81ad-c368cb48b0f4"))
-(label "K3_COIL" (at 205.74 302.26 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "65d75901-3cb4-54a7-a82c-96be3a621c1d"))
-(wire (pts (xy 195.58 299.72) (xy 195.58 302.26)) (stroke (width 0) (type default)) (uuid "31747c34-abc5-5a06-98fe-3bf366392d2d"))
-(label "GND" (at 195.58 302.26 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d33595a3-f6e0-5c8a-98e4-4114edf5efd5"))
-(wire (pts (xy 208.28 284.48) (xy 208.28 281.94)) (stroke (width 0) (type default)) (uuid "ad02ad4d-437d-5d69-9ef1-185b80e8fd42"))
-(label "K3_SPEED" (at 208.28 281.94 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a7bb6f81-8d74-53f0-894b-8998ba214228"))
-(wire (pts (xy 203.20 284.48) (xy 203.20 281.94)) (stroke (width 0) (type default)) (uuid "ebc0590d-af94-5260-b478-0b5ff7299716"))
-(label "VIN_PROT" (at 203.20 281.94 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "708ba4e3-51d0-541d-a41d-b43d6b41c765"))
-(no_connect (at 195.58 284.48) (uuid "589a593a-a1fd-5ce4-b958-bb7c1e927500"))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (symbol (lib_id "Transistor_BJT:Q_NPN_BEC") (at 231.14 289.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d73db113-b03c-576b-a84b-dc0c43b6ada3") (property "Reference" "Q2" (at 231.14 279.40 0) (effects (font (size 1.27 1.27)))) (property "Value" "MMBT5551" (at 231.14 299.72 0) (effects (font (size 1.27 1.27))))
 		(property "Description" "160 V NPN, SOT-23" (at 231.14 299.72 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer" "onsemi" (at 231.14 299.72 0) (hide yes) (effects (font (size 1.27 1.27))))
@@ -8071,58 +8269,55 @@
 (label "GND" (at 287.02 297.18 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8e1fd058-9d8b-5730-b9dc-d15f7b031118"))
 (wire (pts (xy 287.02 284.48) (xy 287.02 281.94)) (stroke (width 0) (type default)) (uuid "88f3ecf3-2915-529c-8feb-f0eebe390297"))
 (label "K3_COIL" (at 287.02 281.94 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "64616c82-d257-57d4-beb4-e3d452e578e4"))
-(symbol (lib_id "Device:R") (at 297.18 284.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dab3bee7-4d5c-5edb-9ffa-cb5e6d64cc4a") (property "Reference" "R5" (at 299.72 283.21 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "4K7" (at 299.72 285.75 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Description" "4.7 kohm 1% 0402" (at 299.72 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(symbol (lib_id "Device:R") (at 297.18 284.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dab3bee7-4d5c-5edb-9ffa-cb5e6d64cc4a") (property "Reference" "R5" (at 299.72 283.21 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "1K" (at 299.72 285.75 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Description" "1 kohm 1% 0402" (at 299.72 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Manufacturer" "UNI-ROYAL" (at 299.72 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "MPN" "0402WGF4701TCE" (at 299.72 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 297.18 284.48 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 297.18 284.48 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "1130f9e7-3ff0-526d-ba07-30d95e2e74a7")) (pin "2" (uuid "7770b3af-0f63-59d8-8276-6d183009d845")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "R5") (unit 1)))))
+		(property "MPN" "0402WGF1001TCE" (at 299.72 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 297.18 284.48 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 297.18 284.48 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "1130f9e7-3ff0-526d-ba07-30d95e2e74a7")) (pin "2" (uuid "7770b3af-0f63-59d8-8276-6d183009d845")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "R5") (unit 1)))))
 (wire (pts (xy 297.18 280.67) (xy 297.18 278.13)) (stroke (width 0) (type default)) (uuid "90b25397-7d4a-55b6-8712-d1bf96e9303a"))
-(label "K1_IN" (at 297.18 278.13 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "161927cb-83f6-5b57-9a51-ac2c8289029d"))
+(label "K1_G" (at 297.18 278.13 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "161927cb-83f6-5b57-9a51-ac2c8289029d"))
 (wire (pts (xy 297.18 288.29) (xy 297.18 290.83)) (stroke (width 0) (type default)) (uuid "e2517f92-5bf1-5e56-b21c-d6abfc6a2d77"))
 (label "R5_C" (at 297.18 290.83 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "532c9a91-d4a0-5ae0-ae97-9f9f1fea167d"))
-(symbol (lib_id "Device:R") (at 309.88 284.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "50a8fba2-a6ed-59dc-a530-9033176ace53") (property "Reference" "R6" (at 312.42 283.21 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "4K7" (at 312.42 285.75 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Description" "4.7 kohm 1% 0402" (at 312.42 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(symbol (lib_id "Device:R") (at 309.88 284.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "50a8fba2-a6ed-59dc-a530-9033176ace53") (property "Reference" "R6" (at 312.42 283.21 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "1K" (at 312.42 285.75 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Description" "1 kohm 1% 0402" (at 312.42 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Manufacturer" "UNI-ROYAL" (at 312.42 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "MPN" "0402WGF4701TCE" (at 312.42 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 309.88 284.48 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 309.88 284.48 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "d5086202-2638-50f8-b1de-7693ff590068")) (pin "2" (uuid "e493e24a-9a40-5f97-af19-47a359a13c50")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "R6") (unit 1)))))
+		(property "MPN" "0402WGF1001TCE" (at 312.42 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 309.88 284.48 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 309.88 284.48 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "d5086202-2638-50f8-b1de-7693ff590068")) (pin "2" (uuid "e493e24a-9a40-5f97-af19-47a359a13c50")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "R6") (unit 1)))))
 (wire (pts (xy 309.88 280.67) (xy 309.88 278.13)) (stroke (width 0) (type default)) (uuid "53f5ba66-2ca1-56a7-9631-c9a4cf4be0e3"))
-(label "K2_IN" (at 309.88 278.13 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b800c80a-d4bc-5f57-9997-f19b00c93021"))
+(label "K2_G" (at 309.88 278.13 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b800c80a-d4bc-5f57-9997-f19b00c93021"))
 (wire (pts (xy 309.88 288.29) (xy 309.88 290.83)) (stroke (width 0) (type default)) (uuid "c45b0f47-84ae-5ced-bd68-b456a4374685"))
 (label "R6_C" (at 309.88 290.83 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "702d1282-8bc6-5f4f-8d4d-a47e0e869c26"))
-(symbol (lib_id "Device:R") (at 325.12 284.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d73cebed-8309-503d-9cbc-dd1bd0af4e30") (property "Reference" "R7" (at 327.66 283.21 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "4K7" (at 327.66 285.75 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Description" "4.7 kohm 1% 0402" (at 327.66 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(symbol (lib_id "Device:R") (at 325.12 284.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d73cebed-8309-503d-9cbc-dd1bd0af4e30") (property "Reference" "R7" (at 327.66 283.21 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "1K" (at 327.66 285.75 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Description" "1 kohm 1% 0402" (at 327.66 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Manufacturer" "UNI-ROYAL" (at 327.66 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "MPN" "0402WGF4701TCE" (at 327.66 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 325.12 284.48 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 325.12 284.48 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "e6b92471-97e1-5173-b77e-63ac5da0c0d5")) (pin "2" (uuid "75798aec-70fc-5673-9925-0b6fd4f14310")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "R7") (unit 1)))))
+		(property "MPN" "0402WGF1001TCE" (at 327.66 285.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 325.12 284.48 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 325.12 284.48 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "e6b92471-97e1-5173-b77e-63ac5da0c0d5")) (pin "2" (uuid "75798aec-70fc-5673-9925-0b6fd4f14310")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "R7") (unit 1)))))
 (wire (pts (xy 325.12 280.67) (xy 325.12 278.13)) (stroke (width 0) (type default)) (uuid "d254fded-8858-52e2-80a0-46a123645369"))
-(label "K3_IN" (at 325.12 278.13 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "539830ad-b042-50c9-8a8f-642c11706853"))
+(label "K3_G" (at 325.12 278.13 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "539830ad-b042-50c9-8a8f-642c11706853"))
 (wire (pts (xy 325.12 288.29) (xy 325.12 290.83)) (stroke (width 0) (type default)) (uuid "1ef119cc-97c9-5c69-adf2-ce9f79167e35"))
 (label "R7_C" (at 325.12 290.83 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "160e02eb-45f5-5693-ae99-6d5fa1e9ebb1"))
-(symbol (lib_id "Device:D") (at 355.60 269.24 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8818097a-c3ba-5703-a891-aeb7ab3b7e49") (property "Reference" "D4" (at 355.60 259.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "1N4148" (at 355.60 279.40 0) (effects (font (size 1.27 1.27))))
-						(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 355.60 269.24 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 355.60 269.24 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "39b7bba8-687d-5993-afe8-37d626419cd5")) (pin "2" (uuid "82ceb363-a5c4-500e-ac32-0beda4ba7cbe")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "D4") (unit 1)))))
+(symbol (lib_id "Device:D") (at 355.60 269.24 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8818097a-c3ba-5703-a891-aeb7ab3b7e49") (property "Reference" "D4" (at 355.60 259.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "1N4148W" (at 355.60 279.40 0) (effects (font (size 1.27 1.27))))
+						(property "MPN" "1N4148W-7-F" (at 355.60 269.24 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Diodes Incorporated" (at 355.60 269.24 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "75 V 150 mA switching diode, SOD-123; relay coil flyback" (at 355.60 269.24 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SOD-123" (at 355.60 269.24 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 355.60 269.24 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "39b7bba8-687d-5993-afe8-37d626419cd5")) (pin "2" (uuid "82ceb363-a5c4-500e-ac32-0beda4ba7cbe")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "D4") (unit 1)))))
 (wire (pts (xy 351.79 269.24) (xy 349.25 269.24)) (stroke (width 0) (type default)) (uuid "901ea72c-71e6-5c8d-90af-5bdc9accc711"))
-(label "K1_COIL" (at 349.25 269.24 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8a853ec5-fd29-56df-9748-042207aaf348"))
+(label "VIN_PROT" (at 349.25 269.24 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8a853ec5-fd29-56df-9748-042207aaf348"))
 (wire (pts (xy 359.41 269.24) (xy 361.95 269.24)) (stroke (width 0) (type default)) (uuid "cf5c5438-0e1c-5a5a-9a39-9f47c2132edd"))
-(label "VIN_PROT" (at 361.95 269.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d4860470-0d65-5619-a347-2b79461cbf4a"))
-(symbol (lib_id "Device:D") (at 45.72 325.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4b1d99bc-ac14-5687-ace6-d9d60e1ef844") (property "Reference" "D5" (at 45.72 314.96 0) (effects (font (size 1.27 1.27)))) (property "Value" "1N4148" (at 45.72 335.28 0) (effects (font (size 1.27 1.27))))
-						(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 45.72 325.12 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 45.72 325.12 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "c2727680-43be-5111-843f-550dd3be5907")) (pin "2" (uuid "02ac6223-12cd-5152-94f0-290947e4cc61")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "D5") (unit 1)))))
+(label "K1_COIL" (at 361.95 269.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d4860470-0d65-5619-a347-2b79461cbf4a"))
+(symbol (lib_id "Device:D") (at 45.72 325.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4b1d99bc-ac14-5687-ace6-d9d60e1ef844") (property "Reference" "D5" (at 45.72 314.96 0) (effects (font (size 1.27 1.27)))) (property "Value" "1N4148W" (at 45.72 335.28 0) (effects (font (size 1.27 1.27))))
+						(property "MPN" "1N4148W-7-F" (at 45.72 325.12 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Diodes Incorporated" (at 45.72 325.12 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "75 V 150 mA switching diode, SOD-123; relay coil flyback" (at 45.72 325.12 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SOD-123" (at 45.72 325.12 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 45.72 325.12 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "c2727680-43be-5111-843f-550dd3be5907")) (pin "2" (uuid "02ac6223-12cd-5152-94f0-290947e4cc61")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "D5") (unit 1)))))
 (wire (pts (xy 41.91 325.12) (xy 39.37 325.12)) (stroke (width 0) (type default)) (uuid "ab6de4de-6101-5e36-aedd-118417f4564b"))
-(label "K2_COIL" (at 39.37 325.12 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0a6b4486-8459-56f5-8b92-f5ba08024b2e"))
+(label "VIN_PROT" (at 39.37 325.12 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0a6b4486-8459-56f5-8b92-f5ba08024b2e"))
 (wire (pts (xy 49.53 325.12) (xy 52.07 325.12)) (stroke (width 0) (type default)) (uuid "9c4487b7-7414-502c-9f3d-da239e636d6a"))
-(label "VIN_PROT" (at 52.07 325.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "98f8b25a-9b86-57b7-9141-153c13917a44"))
-(symbol (lib_id "Device:D") (at 88.90 325.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "01329c6c-2840-5ec3-9b9e-c856774f045d") (property "Reference" "D6" (at 88.90 314.96 0) (effects (font (size 1.27 1.27)))) (property "Value" "1N4148" (at 88.90 335.28 0) (effects (font (size 1.27 1.27))))
-						(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 88.90 325.12 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 88.90 325.12 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "91c74132-c0a6-5d4c-80d0-25fe3e885588")) (pin "2" (uuid "068679bb-d1c0-5f23-8d1f-1cc62d3ad3f9")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "D6") (unit 1)))))
+(label "K2_COIL" (at 52.07 325.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "98f8b25a-9b86-57b7-9141-153c13917a44"))
+(symbol (lib_id "Device:D") (at 88.90 325.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "01329c6c-2840-5ec3-9b9e-c856774f045d") (property "Reference" "D6" (at 88.90 314.96 0) (effects (font (size 1.27 1.27)))) (property "Value" "1N4148W" (at 88.90 335.28 0) (effects (font (size 1.27 1.27))))
+						(property "MPN" "1N4148W-7-F" (at 88.90 325.12 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Diodes Incorporated" (at 88.90 325.12 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "75 V 150 mA switching diode, SOD-123; relay coil flyback" (at 88.90 325.12 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SOD-123" (at 88.90 325.12 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 88.90 325.12 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "91c74132-c0a6-5d4c-80d0-25fe3e885588")) (pin "2" (uuid "068679bb-d1c0-5f23-8d1f-1cc62d3ad3f9")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "D6") (unit 1)))))
 (wire (pts (xy 85.09 325.12) (xy 82.55 325.12)) (stroke (width 0) (type default)) (uuid "4790ad23-b870-5227-9936-89d2cc122e45"))
-(label "K3_COIL" (at 82.55 325.12 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e8b4a346-355b-521a-9e42-d96315a643a1"))
+(label "VIN_PROT" (at 82.55 325.12 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e8b4a346-355b-521a-9e42-d96315a643a1"))
 (wire (pts (xy 92.71 325.12) (xy 95.25 325.12)) (stroke (width 0) (type default)) (uuid "05c05481-32cb-5b50-98d1-0fa46812c9fc"))
-(label "VIN_PROT" (at 95.25 325.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f5321ae7-cf68-5dbd-8d15-1f79e65373ab"))
-(symbol (lib_id "Connector:Screw_Terminal_01x03") (at 137.16 327.66 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "94114bfe-9257-508b-8d30-52a94ce6356e") (property "Reference" "CN9" (at 137.16 317.50 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPEED CTRL" (at 137.16 337.82 0) (effects (font (size 1.27 1.27))))
-		(property "Description" "3-pin 3.5 mm terminal, 10 A" (at 137.16 337.82 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "DORABO" (at 137.16 337.82 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "MPN" "DB125-3.5-3P-GN-S" (at 137.16 337.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "LCSC:CONN-TH_3P-P3.50_L7.4-W10.5" (at 137.16 327.66 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 137.16 327.66 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "cac4857c-a54d-5756-98b8-2e8f15b53612")) (pin "2" (uuid "1c4b7375-95f2-573a-971f-74d6d6baaad9")) (pin "3" (uuid "8e99b376-160a-5134-a635-227fc721a78e")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "CN9") (unit 1)))))
-(wire (pts (xy 132.08 325.12) (xy 129.54 325.12)) (stroke (width 0) (type default)) (uuid "970de002-ef96-57d2-8373-fcc48f419bcf"))
-(label "K1_SPEED" (at 129.54 325.12 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "24e85b04-42a1-56dd-92b1-7c6ffeb90859"))
-(wire (pts (xy 132.08 327.66) (xy 129.54 327.66)) (stroke (width 0) (type default)) (uuid "06b42a9b-aa4e-561c-b6a4-797081681b5d"))
-(label "K2_SPEED" (at 129.54 327.66 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "17b748c2-2338-5406-bbc9-ae4ac6fd27f2"))
-(wire (pts (xy 132.08 330.20) (xy 129.54 330.20)) (stroke (width 0) (type default)) (uuid "7b655e22-ee76-5712-914d-6cd8b75d47ee"))
-(label "K3_SPEED" (at 129.54 330.20 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9f283830-592a-5d9d-a33a-e7b338bb700f"))
+(label "K3_COIL" (at 95.25 325.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f5321ae7-cf68-5dbd-8d15-1f79e65373ab"))
+
+
+
+
+
+
+
 (symbol (lib_id "Connector:Screw_Terminal_01x03") (at 172.72 327.66 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "656969d4-05ad-5efe-947a-706e548d67ef") (property "Reference" "CN10" (at 172.72 317.50 0) (effects (font (size 1.27 1.27)))) (property "Value" "FLOW PRODUCT" (at 172.72 337.82 0) (effects (font (size 1.27 1.27))))
 		(property "Description" "3-pin 3.5 mm terminal, 10 A" (at 172.72 337.82 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer" "DORABO" (at 172.72 337.82 0) (hide yes) (effects (font (size 1.27 1.27))))
@@ -8531,9 +8726,132 @@
 (wire (pts (xy 30.48 533.40) (xy 30.48 535.94)) (stroke (width 0) (type default)) (uuid "cac0cf68-06d4-5852-943a-0910d2c1fbaf"))
 (label "+5V" (at 30.48 535.94 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "61976b60-b8fa-51d1-bb3f-03fb1047c866"))
 (text "J1 LINK\n2x10 ribbon to the motherboard,\npin-for-pin per daughter-interface.md 2.\n<= 150 mm, inside the box." (exclude_from_sim no) (at 25.40 17.78 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "26d3139d-e3c7-5d46-8ab8-e8eb7c49411e"))
-(text "WATCHDOG\nU15 TPS3431: WDI falling edge on WDOG_HEARTBEAT\nholds WDOG_OK high ~200 ms (CWD = NC preset).\nU16 ANDs it with DAUGHTER_EN -> WDOG_OUT_EN.\nThat enables all six 74LVC1G08 output gates." (exclude_from_sim no) (at 76.20 17.78 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "b8e1dff8-605b-5fb5-a540-6b64cea768d3"))
+(text "WATCHDOG\nU15 TPS3431: WDI falling edge on WDOG_HEARTBEAT\nholds WDOG_OK high ~200 ms (CWD = NC preset).\nU16 ANDs it with DAUGHTER_EN -> WDOG_OUT_EN.\nThat enables all nine 74LVC1G08 output gates." (exclude_from_sim no) (at 76.20 17.78 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "b8e1dff8-605b-5fb5-a540-6b64cea768d3"))
 (text "OUTPUT GATING - read this first\nEvery driver IN is one expander bit AND WDOG_OUT_EN.\nBTS7004/BTS50015 DEN is DIAGNOSE, not enable.\nDAUGHTER_EN low, no heartbeat, or no expander bit\nall leave the output OFF in hardware." (exclude_from_sim no) (at 175.26 17.78 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "8a204875-fbd2-5df6-94cd-cf1eaa34a2d8"))
 (text "SAFE STATE\nBoth pumps off, flush and diversion de-energised,\nmain contactor open, speed relays open.\nDiversion de-energised = product to reject." (exclude_from_sim no) (at 25.40 200.66 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "5b031845-6c1c-5c11-aed2-c4a2fd505dc9"))
 (text "DRAFT - DO NOT FABRICATE\nBoost-pump and valve currents, shunt values,\nPTC ratings and the watchdog timeout all need\nmeasuring first. See issue #270." (exclude_from_sim no) (at 25.40 240.66 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "836f08f1-5253-5258-9b84-a3110ebf56a1"))
+(symbol (lib_id "Relay:G6K-2") (at 246.38 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "15826b3e-7240-4f96-b270-f97bc7d14998") (property "Reference" "K1" (at 246.38 33.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPEED 1" (at 246.38 53.34 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Relay_SMD:Relay_DPDT_Omron_G6K-2F" (at 246.38 43.18 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 246.38 43.18 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "Omron G6K-2F signal relay, DPDT, 12 V coil, gold-clad contacts; both poles in parallel as one dry contact" (at 246.38 43.18 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Omron" (at 246.38 43.18 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "G6K-2F DC12" (at 246.38 43.18 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "19d20047-c3b0-4336-9247-0b1962f3ada0")) (pin "2" (uuid "d5c3e8a9-91cc-402b-a330-1b88b7f71b80")) (pin "3" (uuid "8a1b2ffb-3449-4702-ab0c-80bd2ffe5488")) (pin "4" (uuid "69f81be4-92c7-4c3a-885d-ca13e51cda46")) (pin "5" (uuid "2a5a2950-badc-4b17-8ce1-d4af6238aabd")) (pin "6" (uuid "50c31766-16e7-49bd-87ae-ca7eb6e16ced")) (pin "7" (uuid "4b56e395-74b4-4cc6-a270-b8559770f79d")) (pin "8" (uuid "0a112b1c-7212-4f87-889d-e09f37630f41")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "K1") (unit 1)))))
+(wire (pts (xy 236.22 35.56) (xy 236.22 33.02)) (stroke (width 0) (type default)) (uuid "1235e9f2-ef46-44cb-a93f-22a22837906a"))
+(label "VIN_PROT" (at 236.22 33.02 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6f915f2c-175c-42a2-a674-44a142c26fac"))
+(no_connect (at 243.84 35.56) (uuid "97fb6179-15a5-4449-b7ce-b1bf5a5413b1"))
+(wire (pts (xy 246.38 50.80) (xy 246.38 53.34)) (stroke (width 0) (type default)) (uuid "c1d78764-30f9-4746-b927-f5978d504252"))
+(label "K1_COM" (at 246.38 53.34 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2f55f015-3e8e-4a42-865b-0dd4c5820f9a"))
+(wire (pts (xy 248.92 35.56) (xy 248.92 33.02)) (stroke (width 0) (type default)) (uuid "02fb5d39-e23d-4a7a-a90d-ce51c4496911"))
+(label "K1_NO" (at 248.92 33.02 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0d502404-f99c-486c-ae93-6dd88ed6e522"))
+(wire (pts (xy 259.08 35.56) (xy 259.08 33.02)) (stroke (width 0) (type default)) (uuid "8c12b3a3-12a3-469f-a5be-b18e6c5cf0cc"))
+(label "K1_NO" (at 259.08 33.02 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "77dd7401-d402-4b61-9ec9-91e1b750abd0"))
+(wire (pts (xy 256.54 50.80) (xy 256.54 53.34)) (stroke (width 0) (type default)) (uuid "4af2ba2b-b8ed-4a3e-93c8-4c9a36f7f629"))
+(label "K1_COM" (at 256.54 53.34 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e54b9bc6-dd9c-4bc4-87ff-613c167f6c64"))
+(no_connect (at 254.00 35.56) (uuid "96063f9b-1fed-4645-a460-1b554071439c"))
+(wire (pts (xy 236.22 50.80) (xy 236.22 53.34)) (stroke (width 0) (type default)) (uuid "cd15edd8-c30d-4a6e-b1ef-3a3593c86def"))
+(label "K1_COIL" (at 236.22 53.34 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "22835870-3780-43d7-80f2-6b2550499ecb"))
+(symbol (lib_id "Relay:G6K-2") (at 66.04 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "84ed9ab6-b9e6-49db-b2c7-435352b997b6") (property "Reference" "K2" (at 66.04 35.56 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPEED 2" (at 66.04 55.88 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Relay_SMD:Relay_DPDT_Omron_G6K-2F" (at 66.04 45.72 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 66.04 45.72 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "Omron G6K-2F signal relay, DPDT, 12 V coil, gold-clad contacts; both poles in parallel as one dry contact" (at 66.04 45.72 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Omron" (at 66.04 45.72 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "G6K-2F DC12" (at 66.04 45.72 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "ee06c532-a351-4dc9-9927-46f6e36586bc")) (pin "2" (uuid "159db234-06e2-4cd5-8671-554fda768e77")) (pin "3" (uuid "2f1ef42a-67fa-425f-aa1e-a352033f0362")) (pin "4" (uuid "081496a5-99cf-422b-b464-bcfe982fb948")) (pin "5" (uuid "55d094f5-e36e-4189-b7d7-84721b5e5618")) (pin "6" (uuid "a3713bc1-97fd-4bd8-8b25-8e79139f6ce7")) (pin "7" (uuid "6beeb668-18a6-42c0-bfa6-136a27647200")) (pin "8" (uuid "ad16b5c0-0be6-446a-a5e5-fdedfe37145d")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "K2") (unit 1)))))
+(wire (pts (xy 55.88 38.10) (xy 55.88 35.56)) (stroke (width 0) (type default)) (uuid "32e18973-3e65-47b5-8980-f13be83ce1e5"))
+(label "VIN_PROT" (at 55.88 35.56 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "08e64a33-1446-4101-9681-7f20112ef535"))
+(no_connect (at 63.50 38.10) (uuid "1e9caf78-909c-4f16-bb60-1823d1c7f5d5"))
+(wire (pts (xy 66.04 53.34) (xy 66.04 55.88)) (stroke (width 0) (type default)) (uuid "18878e1e-553a-429b-8c35-45e6b632cbdd"))
+(label "K2_COM" (at 66.04 55.88 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5017d39a-b47e-4b6c-99ee-22a1d4b45666"))
+(wire (pts (xy 68.58 38.10) (xy 68.58 35.56)) (stroke (width 0) (type default)) (uuid "710bfc67-75a3-45f5-9c41-3397c96e41b4"))
+(label "K2_NO" (at 68.58 35.56 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "865c7e8a-b3e5-407f-8dc9-9771807738d1"))
+(wire (pts (xy 78.74 38.10) (xy 78.74 35.56)) (stroke (width 0) (type default)) (uuid "e01d0bb6-a9eb-407b-8e6e-e70cedd3030a"))
+(label "K2_NO" (at 78.74 35.56 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f05f9003-3471-4ab7-b05e-949fd17090c1"))
+(wire (pts (xy 76.20 53.34) (xy 76.20 55.88)) (stroke (width 0) (type default)) (uuid "4c4a4513-a4f1-4258-971b-33a093b74078"))
+(label "K2_COM" (at 76.20 55.88 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "95e99b61-bb76-4ad8-ba89-750731d699ac"))
+(no_connect (at 73.66 38.10) (uuid "8d5a7fd9-e4dd-4eab-bbed-19c83234bf7c"))
+(wire (pts (xy 55.88 53.34) (xy 55.88 55.88)) (stroke (width 0) (type default)) (uuid "eacf50c4-dc0b-480c-a41a-6735bcb00059"))
+(label "K2_COIL" (at 55.88 55.88 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a3e6941c-be96-4633-b106-7f5b43b4bbb2"))
+(symbol (lib_id "Relay:G6K-2") (at 193.04 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5295de8b-8520-448d-bacd-4f2eeb60cf2a") (property "Reference" "K3" (at 193.04 50.80 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPEED 3" (at 193.04 71.12 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Relay_SMD:Relay_DPDT_Omron_G6K-2F" (at 193.04 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 193.04 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "Omron G6K-2F signal relay, DPDT, 12 V coil, gold-clad contacts; both poles in parallel as one dry contact" (at 193.04 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Omron" (at 193.04 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "G6K-2F DC12" (at 193.04 60.96 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "b0a5518c-e4e4-4a04-91e7-4d0fe05d6022")) (pin "2" (uuid "1131d1c3-c8dd-4dad-9b9b-74a06e9ecedb")) (pin "3" (uuid "1583b5f7-1be4-4a6c-a257-71a6616685df")) (pin "4" (uuid "e5c95b2e-a5d3-4584-889d-a1bedc42b7c6")) (pin "5" (uuid "a9a04474-4310-43c0-b1ed-b63b63be3248")) (pin "6" (uuid "7af83e7f-6ec3-4f07-9907-7fa7314e2860")) (pin "7" (uuid "3b40e7b4-d85e-4a27-968e-96fd7ada351e")) (pin "8" (uuid "3217167c-2f04-421c-a559-d665a6f7fcf2")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "K3") (unit 1)))))
+(wire (pts (xy 182.88 53.34) (xy 182.88 50.80)) (stroke (width 0) (type default)) (uuid "0ef08c18-2e5a-4e0d-ad98-3e6ca724bd4e"))
+(label "VIN_PROT" (at 182.88 50.80 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "31361941-9f4b-4a2c-855b-beeac66eb8a1"))
+(no_connect (at 190.50 53.34) (uuid "2b71185c-bb5d-435b-845e-46afde123aa2"))
+(wire (pts (xy 193.04 68.58) (xy 193.04 71.12)) (stroke (width 0) (type default)) (uuid "f10eee5a-a026-479b-a2ed-4e1ef6f7f7ba"))
+(label "K3_COM" (at 193.04 71.12 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ca527f15-7aa6-4dd2-8f3a-2a24c4355c3c"))
+(wire (pts (xy 195.58 53.34) (xy 195.58 50.80)) (stroke (width 0) (type default)) (uuid "3c5e79e8-93c1-4e78-b896-600161559dde"))
+(label "K3_NO" (at 195.58 50.80 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "40d53b0d-4902-4b0a-abda-8be1324abaed"))
+(wire (pts (xy 205.74 53.34) (xy 205.74 50.80)) (stroke (width 0) (type default)) (uuid "9f2273e6-5096-4425-9d32-3f6bfa2a0b1c"))
+(label "K3_NO" (at 205.74 50.80 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "981b71fa-e1ef-447b-8b1a-944a976230e6"))
+(wire (pts (xy 203.20 68.58) (xy 203.20 71.12)) (stroke (width 0) (type default)) (uuid "72f30cbc-1ee8-4664-bfaa-f2076c4bb0e3"))
+(label "K3_COM" (at 203.20 71.12 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "462f1939-1791-4b04-8839-9bb62c2da0e4"))
+(no_connect (at 200.66 53.34) (uuid "ad9888c2-0d48-4513-8917-3d82219063a4"))
+(wire (pts (xy 182.88 68.58) (xy 182.88 71.12)) (stroke (width 0) (type default)) (uuid "60c61555-ad0b-4d1e-b5f6-05bda4c723b1"))
+(label "K3_COIL" (at 182.88 71.12 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6d4fe616-ea57-4b2d-b6cc-5d81e3be7208"))
+(symbol (lib_id "Connector:Screw_Terminal_01x02") (at 35.56 22.86 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f5780970-5474-4f2d-b28e-1d06a3feaf98") (property "Reference" "CN9" (at 35.56 12.70 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPEED 1 DRY" (at 35.56 33.02 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "LCSC:CONN-TH_2P-P3.50_L7.4-W7.0" (at 35.56 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 35.56 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "2-pin 3.5 mm terminal, 10 A" (at 35.56 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "DORABO" (at 35.56 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "DB125-3.5-2P-GN-S" (at 35.56 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "99283130-85c4-4395-9ebe-5682e45c03ac")) (pin "2" (uuid "2cad9541-0786-458a-bffa-e6abc1f312e1")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "CN9") (unit 1)))))
+(wire (pts (xy 30.48 22.86) (xy 27.94 22.86)) (stroke (width 0) (type default)) (uuid "f97f6cfb-8f95-4f03-afca-1c6b14e8b959"))
+(label "K1_COM" (at 27.94 22.86 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "dda5938a-b9d4-4182-8f93-ab7962fff727"))
+(wire (pts (xy 30.48 25.40) (xy 27.94 25.40)) (stroke (width 0) (type default)) (uuid "40e675d1-095f-42df-b356-9f45d5a930e3"))
+(label "K1_NO" (at 27.94 25.40 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f0145ebf-7872-43a8-8cbe-0ddd7a06f930"))
+(symbol (lib_id "Connector:Screw_Terminal_01x02") (at 154.94 22.86 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8fbfd427-48f3-4047-ba03-cf9838e5a7fe") (property "Reference" "CN14" (at 154.94 12.70 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPEED 2 DRY" (at 154.94 33.02 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "LCSC:CONN-TH_2P-P3.50_L7.4-W7.0" (at 154.94 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 154.94 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "2-pin 3.5 mm terminal, 10 A" (at 154.94 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "DORABO" (at 154.94 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "DB125-3.5-2P-GN-S" (at 154.94 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "b01e4f7e-7328-4423-a63d-d99e137ad654")) (pin "2" (uuid "9fb15c5c-baed-40bf-ba21-f61acf92973a")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "CN14") (unit 1)))))
+(wire (pts (xy 149.86 22.86) (xy 147.32 22.86)) (stroke (width 0) (type default)) (uuid "cfc4b7e9-beed-4f5d-a147-263fd8bdc6d7"))
+(label "K2_COM" (at 147.32 22.86 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "38f6becf-8023-4cb3-a8ec-d7e2d34b4a23"))
+(wire (pts (xy 149.86 25.40) (xy 147.32 25.40)) (stroke (width 0) (type default)) (uuid "4905b3aa-09a2-4b0f-8bd8-d21c08f9b6f9"))
+(label "K2_NO" (at 147.32 25.40 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "909a0be3-f9b6-4d6a-b9ba-f106b7d7a85a"))
+(symbol (lib_id "Connector:Screw_Terminal_01x02") (at 193.04 22.86 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2efcd45e-f457-4526-a2ea-5d819eec7626") (property "Reference" "CN15" (at 193.04 12.70 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPEED 3 DRY" (at 193.04 33.02 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "LCSC:CONN-TH_2P-P3.50_L7.4-W7.0" (at 193.04 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 193.04 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "2-pin 3.5 mm terminal, 10 A" (at 193.04 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "DORABO" (at 193.04 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "DB125-3.5-2P-GN-S" (at 193.04 22.86 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "7396e755-7ad7-4cfc-b815-c8b2819232f4")) (pin "2" (uuid "90144ccc-dfa3-4233-9dce-ec799934f012")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "CN15") (unit 1)))))
+(wire (pts (xy 187.96 22.86) (xy 185.42 22.86)) (stroke (width 0) (type default)) (uuid "834d0a9b-1ff3-4d78-ad3f-46aa0fac9e4a"))
+(label "K3_COM" (at 185.42 22.86 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "89fa5675-4bbc-4c8e-ba73-99fd85921024"))
+(wire (pts (xy 187.96 25.40) (xy 185.42 25.40)) (stroke (width 0) (type default)) (uuid "cf389385-9299-49a7-a9f4-3f43b3fb5e41"))
+(label "K3_NO" (at 185.42 25.40 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "59af2f1c-4b9e-41d9-b343-b8c8cfd9ec70"))
+(symbol (lib_id "74xGxx:74LVC1G08") (at 78.74 127.00 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "339c15fc-12db-40bc-ae72-762adc3acb68") (property "Reference" "U23" (at 78.74 116.84 0) (effects (font (size 1.27 1.27)))) (property "Value" "74LVC1G08" (at 78.74 137.16 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 78.74 127.00 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 78.74 127.00 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "single 2-input AND, SOT-23-5" (at 78.74 127.00 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Texas Instruments" (at 78.74 127.00 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "SN74LVC1G08DBVR" (at 78.74 127.00 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "7b6c2611-71c6-442f-9075-8e5f18231667")) (pin "2" (uuid "196fe8aa-b837-4336-9109-a8cf2b9501e1")) (pin "3" (uuid "9a30a3bf-0586-4ed0-86f7-69695d9a1ff7")) (pin "4" (uuid "16a425b1-4e76-42e2-8ffb-138534b12b88")) (pin "5" (uuid "d6263395-c263-457d-9752-ee81728d023d")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "U23") (unit 1)))))
+(wire (pts (xy 63.50 124.46) (xy 60.96 124.46)) (stroke (width 0) (type default)) (uuid "a377e170-097b-44ba-9f88-d4c81afa8397"))
+(label "K1_IN" (at 60.96 124.46 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f7858e8b-28bf-462d-83b5-dc132ee8a692"))
+(wire (pts (xy 63.50 129.54) (xy 60.96 129.54)) (stroke (width 0) (type default)) (uuid "2de0c5d6-6453-4294-921b-2b4ec4ac4455"))
+(label "WDOG_OUT_EN" (at 60.96 129.54 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d9ae197f-bc53-4458-9565-53b8a50b61c8"))
+(wire (pts (xy 78.74 137.16) (xy 78.74 139.70)) (stroke (width 0) (type default)) (uuid "6175dd91-5b1e-478c-bf11-0bf524afc875"))
+(label "GND" (at 78.74 139.70 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "10c57902-eaa1-4b50-a64d-8c133a1b87f0"))
+(wire (pts (xy 91.44 127.00) (xy 93.98 127.00)) (stroke (width 0) (type default)) (uuid "6bd1898d-aaa4-4cd7-becd-151a63cb17fb"))
+(label "K1_G" (at 93.98 127.00 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4868502b-5ccf-47c3-ad04-a25c71bc65e7"))
+(wire (pts (xy 78.74 116.84) (xy 78.74 114.30)) (stroke (width 0) (type default)) (uuid "6a075ecb-ae8e-4113-8648-7262a6997b18"))
+(label "+3V3" (at 78.74 114.30 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c25b0909-9af5-4d15-a214-a0708a86741f"))
+(symbol (lib_id "Device:R") (at 22.86 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "965bfbbf-5a07-4998-9b56-1b3d53c66acf") (property "Reference" "R26" (at 25.40 44.45 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100K" (at 25.40 46.99 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 22.86 45.72 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 22.86 45.72 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "100 kohm 1% 0402" (at 22.86 45.72 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "UNI-ROYAL" (at 22.86 45.72 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "0402WGF1003TCE" (at 22.86 45.72 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "64845156-d606-4d7e-b8a5-7beb061775f0")) (pin "2" (uuid "a5b28966-4978-4786-821b-cce7bf1cc58a")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "R26") (unit 1)))))
+(wire (pts (xy 22.86 41.91) (xy 22.86 39.37)) (stroke (width 0) (type default)) (uuid "730f152a-548b-4a1d-8765-b20e96e9815f"))
+(label "K1_IN" (at 22.86 39.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "89d37388-5e87-4e51-a8fb-6246ba7b6185"))
+(wire (pts (xy 22.86 49.53) (xy 22.86 52.07)) (stroke (width 0) (type default)) (uuid "cbb21a34-3dba-4331-9586-04a10e8b4fbc"))
+(label "GND" (at 22.86 52.07 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "445706c6-1d7f-4ae3-821a-afddf39187db"))
+(symbol (lib_id "Device:C") (at 119.38 55.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "590a8ec0-6c10-443b-8684-99b1a0f2397a") (property "Reference" "C11" (at 121.92 54.61 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 121.92 57.15 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 119.38 55.88 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 119.38 55.88 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "100 nF 50 V X7R 0402" (at 119.38 55.88 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Samsung Electro-Mechanics" (at 119.38 55.88 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "CL05B104KB5NNNC" (at 119.38 55.88 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "2b4a00aa-655a-413c-a73e-a0896dd846c4")) (pin "2" (uuid "e7e504da-0e65-4819-8f42-521023e75625")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "C11") (unit 1)))))
+(wire (pts (xy 119.38 52.07) (xy 119.38 49.53)) (stroke (width 0) (type default)) (uuid "510ae662-4147-4d4b-9385-fd26cb201a33"))
+(label "+3V3" (at 119.38 49.53 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a17499d7-5afa-4b4f-b747-cf3ffa3ef5fa"))
+(wire (pts (xy 119.38 59.69) (xy 119.38 62.23)) (stroke (width 0) (type default)) (uuid "ec3e379e-0de4-4cc3-8d81-4d02a9f61804"))
+(label "GND" (at 119.38 62.23 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "98061ddd-b5d1-4fe2-b526-627621aef2e6"))
+(symbol (lib_id "74xGxx:74LVC1G08") (at 373.38 127.00 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f8ca53a9-4ec0-4668-9904-8642773263c4") (property "Reference" "U24" (at 373.38 116.84 0) (effects (font (size 1.27 1.27)))) (property "Value" "74LVC1G08" (at 373.38 137.16 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 373.38 127.00 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 373.38 127.00 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "single 2-input AND, SOT-23-5" (at 373.38 127.00 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Texas Instruments" (at 373.38 127.00 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "SN74LVC1G08DBVR" (at 373.38 127.00 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "520b3351-f6d1-4630-9cb2-a7b153ea939e")) (pin "2" (uuid "034ed4bc-52e5-47dc-995e-35a042d3a159")) (pin "3" (uuid "3a30b90f-f68e-4fcb-b1ff-bcc7f0b954bf")) (pin "4" (uuid "b965d862-52c2-4231-a8f8-2b28c95bafe7")) (pin "5" (uuid "f11e7827-fc54-4167-a41f-c87049b9e4bc")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "U24") (unit 1)))))
+(wire (pts (xy 358.14 124.46) (xy 355.60 124.46)) (stroke (width 0) (type default)) (uuid "0dcbf42d-4f1c-4617-b11a-f2bb0b19d1dc"))
+(label "K2_IN" (at 355.60 124.46 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5a7cf570-9b66-4eb4-8bb6-e579471bb702"))
+(wire (pts (xy 358.14 129.54) (xy 355.60 129.54)) (stroke (width 0) (type default)) (uuid "ab90bb6f-e897-4106-8e45-b1dd083f3dd1"))
+(label "WDOG_OUT_EN" (at 355.60 129.54 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "59896948-36a3-4bf7-88d1-b035b2a17e5e"))
+(wire (pts (xy 373.38 137.16) (xy 373.38 139.70)) (stroke (width 0) (type default)) (uuid "9abfe5f7-6f70-48c5-8b1d-ed12c6924227"))
+(label "GND" (at 373.38 139.70 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "52ffdadc-33a6-4aab-9e1d-4c79998d86cb"))
+(wire (pts (xy 386.08 127.00) (xy 388.62 127.00)) (stroke (width 0) (type default)) (uuid "ed13f188-6360-4ddd-bc3c-2282b1f4562b"))
+(label "K2_G" (at 388.62 127.00 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3964fe2a-bcb5-4c88-8afb-30b434d7fb1d"))
+(wire (pts (xy 373.38 116.84) (xy 373.38 114.30)) (stroke (width 0) (type default)) (uuid "975f84ac-0e0d-4c70-8361-ee3f7d19e5d7"))
+(label "+3V3" (at 373.38 114.30 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cf563a0d-0e6c-4e19-a3ea-777af7b332bc"))
+(symbol (lib_id "Device:R") (at 154.94 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3826773c-60fa-43b1-a1e7-632ac4eefc3c") (property "Reference" "R27" (at 157.48 52.07 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100K" (at 157.48 54.61 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 154.94 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 154.94 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "100 kohm 1% 0402" (at 154.94 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "UNI-ROYAL" (at 154.94 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "0402WGF1003TCE" (at 154.94 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "89aff98f-8c70-4695-bbfd-5633f4fa5edc")) (pin "2" (uuid "bba86d86-518a-4045-824a-8b651228a7de")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "R27") (unit 1)))))
+(wire (pts (xy 154.94 49.53) (xy 154.94 46.99)) (stroke (width 0) (type default)) (uuid "bfab0f52-a510-4f2e-9055-6a1e4dfe566c"))
+(label "K2_IN" (at 154.94 46.99 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "45a73cc9-e64c-40b9-a0fe-02bd14995931"))
+(wire (pts (xy 154.94 57.15) (xy 154.94 59.69)) (stroke (width 0) (type default)) (uuid "d00d48a4-7604-4283-aaed-707e05a58b8b"))
+(label "GND" (at 154.94 59.69 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d7d63322-a620-4037-b6a2-60f1b9660f1f"))
+(symbol (lib_id "Device:C") (at 88.90 63.50 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1bd08a78-062a-4f49-b3ce-070646c99a4a") (property "Reference" "C12" (at 91.44 62.23 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 91.44 64.77 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 88.90 63.50 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 88.90 63.50 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "100 nF 50 V X7R 0402" (at 88.90 63.50 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Samsung Electro-Mechanics" (at 88.90 63.50 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "CL05B104KB5NNNC" (at 88.90 63.50 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "38a69daf-3b62-4fa8-a6cd-d7169f1f8951")) (pin "2" (uuid "773d4257-374f-4585-a50b-19997b2ef7dd")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "C12") (unit 1)))))
+(wire (pts (xy 88.90 59.69) (xy 88.90 57.15)) (stroke (width 0) (type default)) (uuid "97078619-6132-4c11-a074-1c9f1d4ddb33"))
+(label "+3V3" (at 88.90 57.15 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f507fbfd-90b4-4fe1-8da5-9e2398f967fe"))
+(wire (pts (xy 88.90 67.31) (xy 88.90 69.85)) (stroke (width 0) (type default)) (uuid "7200673f-190e-4c27-b3a8-f4e125e93f33"))
+(label "GND" (at 88.90 69.85 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "69b9a373-a6a1-4be0-b330-2e964dbc5805"))
+(symbol (lib_id "74xGxx:74LVC1G08") (at 297.18 129.54 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9ee03c5a-90d3-46c7-9594-e8c0649302b1") (property "Reference" "U25" (at 297.18 119.38 0) (effects (font (size 1.27 1.27)))) (property "Value" "74LVC1G08" (at 297.18 139.70 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 297.18 129.54 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 297.18 129.54 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "single 2-input AND, SOT-23-5" (at 297.18 129.54 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Texas Instruments" (at 297.18 129.54 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "SN74LVC1G08DBVR" (at 297.18 129.54 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "fb3a1289-a65b-42ad-9f15-200dc3b33b27")) (pin "2" (uuid "ffbae36e-6418-47a0-a1ad-16a13c640f22")) (pin "3" (uuid "960f99ce-c526-4e5d-92e6-6c0758a33e24")) (pin "4" (uuid "f43fb159-2cde-4efa-8444-7e3935c3952d")) (pin "5" (uuid "cb2def6c-31c0-432c-bd54-b847e1cbfc1a")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "U25") (unit 1)))))
+(wire (pts (xy 281.94 127.00) (xy 279.40 127.00)) (stroke (width 0) (type default)) (uuid "2de8d0f6-a8e2-4a6a-b27e-41f23ebf9909"))
+(label "K3_IN" (at 279.40 127.00 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "991df80f-a6ae-4c05-8873-b8afa7f0cb6c"))
+(wire (pts (xy 281.94 132.08) (xy 279.40 132.08)) (stroke (width 0) (type default)) (uuid "8c0bb6ff-84a2-4b84-bc75-53138e95bb3f"))
+(label "WDOG_OUT_EN" (at 279.40 132.08 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "aab3327c-5953-4efd-b15d-4b2a0b8af7f7"))
+(wire (pts (xy 297.18 139.70) (xy 297.18 142.24)) (stroke (width 0) (type default)) (uuid "15d016e5-c11c-4d87-b2d7-9e4048aa6f3c"))
+(label "GND" (at 297.18 142.24 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "481c830f-3221-4375-aa66-b29c5330debb"))
+(wire (pts (xy 309.88 129.54) (xy 312.42 129.54)) (stroke (width 0) (type default)) (uuid "26fdda82-4e7b-44d5-b936-18648200f21b"))
+(label "K3_G" (at 312.42 129.54 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "01e407e7-6590-4942-88f7-52c8c71665eb"))
+(wire (pts (xy 297.18 119.38) (xy 297.18 116.84)) (stroke (width 0) (type default)) (uuid "9fa2a7a9-65df-44b3-97fd-5d7e40c5afcc"))
+(label "+3V3" (at 297.18 116.84 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a93ced6f-68bb-465d-8001-968d23d2c33a"))
+(symbol (lib_id "Device:R") (at 218.44 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a17221ab-3c54-4797-a61a-e200315689d8") (property "Reference" "R28" (at 220.98 52.07 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100K" (at 220.98 54.61 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 218.44 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 218.44 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "100 kohm 1% 0402" (at 218.44 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "UNI-ROYAL" (at 218.44 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "0402WGF1003TCE" (at 218.44 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "802e4438-8405-4c0d-905b-c17c7b602256")) (pin "2" (uuid "9d005313-a25a-4915-a7e3-583fd4b491fe")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "R28") (unit 1)))))
+(wire (pts (xy 218.44 49.53) (xy 218.44 46.99)) (stroke (width 0) (type default)) (uuid "6cb48f1d-245d-440f-b17d-0c77eb92576a"))
+(label "K3_IN" (at 218.44 46.99 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "657fdec2-c672-4820-8fd1-b34f70fd8805"))
+(wire (pts (xy 218.44 57.15) (xy 218.44 59.69)) (stroke (width 0) (type default)) (uuid "fd0f210f-2d03-45a4-a19e-d53120ef997b"))
+(label "GND" (at 218.44 59.69 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f6f4a23f-9f9b-449f-b1d5-42435f675028"))
+(symbol (lib_id "Device:C") (at 320.04 63.50 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0b625e41-3d43-4e66-ab60-39d580bf9c5a") (property "Reference" "C13" (at 322.58 62.23 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 322.58 64.77 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 320.04 63.50 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 320.04 63.50 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "100 nF 50 V X7R 0402" (at 320.04 63.50 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Samsung Electro-Mechanics" (at 320.04 63.50 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "CL05B104KB5NNNC" (at 320.04 63.50 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "b8ba0c68-5cfd-4790-8f0e-ca58e7cd4d67")) (pin "2" (uuid "18ce72a4-8fcb-4900-93e0-e3105ef808f5")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "C13") (unit 1)))))
+(wire (pts (xy 320.04 59.69) (xy 320.04 57.15)) (stroke (width 0) (type default)) (uuid "a62b2175-dcbe-4d08-bc75-050fa54f4704"))
+(label "+3V3" (at 320.04 57.15 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c2744784-0aa4-45f3-8f7e-a0b7c09a7ea2"))
+(wire (pts (xy 320.04 67.31) (xy 320.04 69.85)) (stroke (width 0) (type default)) (uuid "016b7ac0-e328-491b-b9f8-53bcbe4cceaa"))
+(label "GND" (at 320.04 69.85 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "eb7605f8-b9b3-4411-8135-b6144bd907ab"))
 (sheet_instances (path "/" (page "1")))
 (embedded_fonts no))
