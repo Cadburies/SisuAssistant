@@ -941,12 +941,6 @@
 		(uuid "1588031e-106b-4e0c-b7a5-4063385c1b71")
 	)
 	(junction
-		(at 158.75 67.31)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "168f1735-21ac-4716-bf1b-3cb0a2fa846b")
-	)
-	(junction
 		(at 142.24 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1020,16 +1014,6 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 67.31) (xy 160.02 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1eea0625-cdf9-4c83-8414-463a819fc59f")
-	)
-	(wire
-		(pts
 			(xy 170.18 87.63) (xy 170.18 90.17)
 		)
 		(stroke
@@ -1037,16 +1021,6 @@
 			(type default)
 		)
 		(uuid "258f9a92-8505-52ad-a77b-ffeecdba1183")
-	)
-	(wire
-		(pts
-			(xy 142.24 52.07) (xy 142.24 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "32bd1505-df55-495d-82a3-bfe63c3709bb")
 	)
 	(wire
 		(pts
@@ -1240,16 +1214,6 @@
 	)
 	(wire
 		(pts
-			(xy 140.97 52.07) (xy 142.24 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c971d640-40b1-5c37-afc3-fcdb402ee90e")
-	)
-	(wire
-		(pts
 			(xy 142.24 90.17) (xy 142.24 92.71)
 		)
 		(stroke
@@ -1298,8 +1262,8 @@
 		)
 		(uuid "ff86bca4-38b2-5e8c-8389-99c7cde57044")
 	)
-	(label "INA_VBUS"
-		(at 158.75 67.31 180)
+	(label "INA_VINP"
+		(at 156.21 67.31 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2456,5 +2420,25 @@
 				)
 			)
 		)
+	)
+	(label "SH+"
+		(at 160.02 67.31 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "16b284ff-a9aa-4fea-9745-77d85c74471b")
+	)
+	(label "SH+"
+		(at 140.97 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "185b8e3d-6683-40bb-bb01-60c1472a85cc")
 	)
 )
