@@ -21,7 +21,8 @@ The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and d
 | Input clamps | `D7`-`D9` BAV99 on AIN0-AIN2, `D10`/`D11` BAV99 on SDA/SCL | Pin 3 (common) on the signal, pin 1 (anode) on `GND`, pin 2 (cathode) on `+3V3`. The symbol's hidden pin names (`K`, `A`, `K`) are wrong; the Nexperia pin table is the reference (#286) |
 | Opto inputs | `U12`-`U14` PC817, `R12`-`R14`, `CN12` | 12 V wetted dry contacts |
 | Flow pulses | `U10`, `U11` 74LVC1G17, `R8`/`R9` | Schmitt buffers to GPIO9 and GPIO11 |
-| Watchdog | `U15` TPS3431, `C6`, `R21`/`R22`, `J2` | Fed by GPIO18, gates every output |
+| Watchdog | `U15` TPS3431 (`SET1` high), `C6` 22 nF C0G, `R22` pull-up, `U26` 74LVC1G175 latch, `J2` test point | Fed by GPIO18 (falling edge). Timeout 1.76 s typ, 1.51-2.02 s with the TI 0.905/1.095 limits and the 5 % C0G (SNVSB66A Equations 1, 3, 4): firmware beats faster than 1.5 s. `WDO` only pulses low for 200 ms, so `U26` (CLR = `WDOG_OK`, CLK = GPIO18 rising edge, D = 3V3) holds `WDOG_LATCH` low until a new heartbeat edge. `R30` 100 kΩ holds GPIO18 low while the ESP is in reset, as the motherboard's `R50` does, so a floating line cannot re-arm the latch (#288) |
+| `DAUGHTER_EN` | `R29` 10 kΩ to `GND`, `JP1` solder jumper to `+3V3` (default open) | The contract §3 pull-down. `JP1` is closed only for the v1.9 build, which has no `DAUGHTER_EN` source; there the board relies on `U15`/`U26` alone (#288) |
 | Output gating | `U16`-`U25` 74LVC1G08 | Each driver's `IN` and each relay base drive ANDed with the watchdog. `R26`-`R28` 100 kΩ hold `K1_IN`-`K3_IN` low while the expander powers up with its ports as inputs; `R5`-`R7` 1 kΩ base resistors |
 | I²C | `CN2` Qwiic, `CN3` EZO-EC carrier | 10 kΩ pull-ups on the motherboard |
 
@@ -30,21 +31,23 @@ The board that runs the Spectra Newport 400c: boost pump, feed pump, flush and d
 Every output that moves water is gated in hardware, never only in firmware. This is the plan's §4.1 safe state.
 
 ```text
-DAUGHTER_EN (J1.8) --+
-                     +--> U16 74LVC1G08 --> WDOG_OUT_EN
-WDOG_OK (U15.7) -----+
+DAUGHTER_EN (J1.8) ----------------------+
+                                         +--> U16 74LVC1G08 --> WDOG_OUT_EN
+WDOG_OK (U15.7) --> U26 CLR, GPIO18 CLK -+
+                    (WDOG_LATCH)
 
 WDOG_OUT_EN --+
               +--> U17..U25 --> each BTS7004 IN / U4 IN / K1-K3 base drive
 expander bit -+
 ```
 
-| Condition | `DAUGHTER_EN` | `WDOG_OK` | `WDOG_OUT_EN` | Outputs |
+| Condition | `DAUGHTER_EN` | `WDOG_LATCH` | `WDOG_OUT_EN` | Outputs |
 | --- | --- | --- | --- | --- |
 | Normal | high | high | high | follow the expander |
-| ESP32 hung, watchdog trips | high | low | low | all off |
+| ESP32 hung, watchdog trips | high | low, and stays low after `WDO` releases | low | all off until the ESP beats again |
 | ESP32 dead or rebooting | low | low | low | all off |
-| Daughter unplugged | low (pull-down) | low | low | all off |
+| Daughter unplugged | low (`R29` pull-down) | low | low | all off |
+| v1.9 build (`JP1` closed) | high | follows the heartbeat | follows the heartbeat | gated by the on-board watchdog only |
 
 ## 3. Connector (J1)
 
@@ -65,6 +68,8 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 | 15 | `GPIO11` | Flow pulse 2, through `U11` |
 | 19 | `GPIO18` | Watchdog heartbeat |
 
+**v1.9 build:** `J1` reaches the v1.9 board's CN4 and Qwiic port through a reverse of the contract §10 adapter, and `JP1` is closed because CN4 has no `DAUGHTER_EN` (#288).
+
 `GPIO4`, `GPIO12`, `GPIO13`, `GPIO14` and `GPIO38` (J1 pins 10, 16, 17, 18 and 9) are deliberately no-connects on this board: §9 of the contract lists them as free for the watermaker. **`+5V` (pin 2) is a no-connect too (#279):** this board makes its own 5 V, and tying the two supplies together also broke the 400 mA connector budget.
 
 ## 4. Addresses
@@ -78,13 +83,13 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 
 ## 5. Safe state
 
-`DAUGHTER_EN` low, or `WDOG_OK` low, turns **everything** off: boost pump, feed pump through the contactor, flush valve closed, diversion de-energised (product to reject), speed relays open, spares off. The plan's §4.1 list is met by construction because every driver's `IN` passes through an AND gate fed by `WDOG_OUT_EN`.
+`DAUGHTER_EN` low, or `WDOG_LATCH` low, turns **everything** off: boost pump, feed pump through the contactor, flush valve closed, diversion de-energised (product to reject), speed relays open, spares off. The plan's §4.1 list is met by construction because every driver's `IN` passes through an AND gate fed by `WDOG_OUT_EN`.
 
 ## 6. Failure table
 
 | Fault | Effect | Field |
 | --- | --- | --- |
-| ESP32 hung, PWM held | Watchdog misses its window, `WDOG_OK` low | **OFF** |
+| ESP32 hung, heartbeat held | `U15` times out, `U26` latches `WDOG_LATCH` low | **OFF** until a new heartbeat edge |
 | ESP32 dead | `DAUGHTER_EN` low | **OFF** |
 | Daughter unplugged | `DAUGHTER_EN` pull-down reads low | **OFF** |
 | I²C bus stuck | Expander holds its last state; the watchdog still gates it | **OFF** on timeout |
@@ -113,7 +118,7 @@ These are #270's open items. No value below is a design decision yet.
 | Flow-pulse pull-up | `R8`/`R9` are 4.7 kΩ per the plan; a slow Hall sender may need less |
 | Optical input wetting current | `R12`-`R14` are 2.2 kΩ on 12 V; confirm against the dry contact's rating |
 | `F1` rating | 15 A is the plan's figure, not a measurement |
-| Watchdog timeout capacitor | `C6` sets ~2 s; measure the actual window on the built board |
+| Watchdog timeout capacitor | `C6` 22 nF C0G sets 1.51-2.02 s; measure the actual window on the built board |
 | EZO-EC isolation | The carrier's isolated supply is a module choice, not drawn here |
 | Contactor coil | `CN6` drives it through the BTS7004; coil current not yet measured |
 | Sensor-port PTC hold current | 100 mA per port is the plan's figure |

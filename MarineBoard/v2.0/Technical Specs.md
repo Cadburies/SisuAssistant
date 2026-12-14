@@ -488,7 +488,7 @@ BOOT         = GPIO0   # button; usually leave as boot strap
 # J2 daughter GPIOs 4, 7, 8, 9-14, 18, 38: role set by the daughter (daughter-interface.md §9)
 ```
 
-**Watchdog heartbeat.** A daughter with outputs runs only while `DAUGHTER_EN` is high, and that needs GPIO21 edges inside the U50 window: faster than the timeout's **2.0 s minimum** (WDT = VDD: 2.0 / 2.5 / 3.0 s min/typ/max, TPS3813-Q1 SPRS288H §6.7) and slower than the lower window edge's **≈ 94 ms maximum** (WDR = GND, ratio 1:31.8, so 3.0 s / 31.8), with margin to both — e.g. a 0.5–1 s period. Start beating only once the role's control loop is healthy, and stop on any hard fault. The firmware is not written yet: `marine_board_base.yaml` has no GPIO21 heartbeat.
+**Watchdog heartbeat.** A daughter with outputs runs only while `DAUGHTER_EN` is high, and that needs GPIO21 edges inside the U50 window: faster than the timeout's **2.0 s minimum** (WDT = VDD: 2.0 / 2.5 / 3.0 s min/typ/max, TPS3813-Q1 SPRS288H §6.7) and slower than the lower window edge's **≈ 94 ms maximum** (WDR = GND, ratio 1:31.8, so 3.0 s / 31.8), with margin to both — e.g. a 0.5–1 s period. Start beating only once the role's control loop is healthy, and stop on any hard fault. The firmware is not written yet: `marine_board_base.yaml` has no GPIO21 heartbeat. The watermaker role also needs a **GPIO18** heartbeat for its on-board TPS3431, faster than its 1.51 s minimum timeout (`daughter-watermaker/technical spec.md` §1, #288).
 
 ### Buzzer
 
@@ -638,7 +638,7 @@ The two failures were part of this decision: replace Q2/Q3 with a 40 V+ NPN and 
 | U16 collector behind a fuse | Alternator daughter | **Open, #238:** `U16.4` is still on unfused `+12V BAT` |
 | Q4 drain-source short | Alternator daughter | **Residual:** field on regardless of the gate; needs a series field disconnect or a field-current monitor. F3 protects the wiring, not the alternator |
 
-The watermaker daughter gates its outputs on `DAUGHTER_EN`; the fridge daughter keeps its own GPIO18 watchdog (`daughter-interface.md` §9). Hard ceilings (`ALT_I_CEIL`, `HOUSE_V_CEIL`, `ALT_T_CEIL`) are unchanged. Heartbeat firmware: § *Firmware notes*.
+The watermaker daughter gates its outputs on `DAUGHTER_EN` **and** its own GPIO18 watchdog (`U15` + `U26` latch, #288); the fridge daughter keeps its own GPIO18 watchdog (`daughter-interface.md` §9). Hard ceilings (`ALT_I_CEIL`, `HOUSE_V_CEIL`, `ALT_T_CEIL`) are unchanged. Heartbeat firmware: § *Firmware notes*.
 
 ### 4–20 mA loop protection (#237)
 
