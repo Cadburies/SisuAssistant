@@ -312,8 +312,8 @@ Ratings marked "confirm" are from memory of the datasheet. Check them when the p
 | TVS | Bidirectional, D2 SMAJ33CA (400 W, SMA) | Yes | M1 = 6.88 V open circuit, so 33 V is ample. A 12–15 V part would clamp lower; optional |
 | Fuse | Resettable, about 100 mA hold | No | Probe supply |
 | J8 | BM10B-GHS-TBT or SM10B-GHS-TB | Footprints yes | Vertical or right angle, set by the mounting. The v1.9 CN4 link |
-| J1 | IDC header 2×10, 2.54 mm, `Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal` | Footprints yes | The v2.0 ribbon mate, per `daughter-interface.md` §1 |
-| LP1 | Ø5.2 mm NPTH light pipe (`LCSC:NPTH_5.2mm`) | Footprints yes | Light pipe hole, beside H1–H4 |
+| J1 | IDC box header 2×10, 2.54 mm, `Connector_IDC:IDC-Header_2x10_P2.54mm_Horizontal` | Footprints yes | The v2.0 ribbon mate, per `daughter-interface.md` §1 |
+| LP1 | Ø5.2 mm NPTH light pipe (`LCSC:NPTH_5.2mm`) | Footprints yes | Light pipe hole over motherboard D5 (`daughter-interface.md` §6) |
 | Terminals | DB125-3.5-2P, DB125-3.5-3P | Yes | |
 | Test pads | GND, +3.3V, WDOG_OK, both ends of the loop | Yes | For the bench test in phase 4 |
 

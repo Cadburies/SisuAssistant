@@ -9,18 +9,21 @@ Every daughter designs to this file. If a daughter needs something this file doe
 
 ## 1. Connector (ribbon cable)
 
-The board-to-board connection is a **2×10 polarized IDC ribbon cable** with locking connectors. It replaces the stacked header because the fuse holders (F1/F2) sit inside the stack rectangle and would collide with a daughter board.
+The board-to-board connection is a **2×10 polarized IDC ribbon cable** between keyed box headers. It replaces the stacked header because the fuse holders (F1/F2) sit inside the stack rectangle and would collide with a daughter board.
 
 | Item       | Motherboard                                                                                          | Daughter                                                                                                                             |
 | ---------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Part class | **2×10, 2.54 mm IDC box header with latch, right-angle** (ribbon exits in-plane, no tight bend), `Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal` | The same right-angle header, so both ends of the ribbon share one pad grid and one orientation |
-| Keying     | The box header polarising key sits at the pin-1 end; silk marks pin 1                                                | Same pin-1 corner. The ribbon IDC socket keys to match, so it cannot be reversed without force |
+| Part class | **2×10, 2.54 mm IDC box header, right-angle, no latch** (DIN 41651; ribbon exits in-plane, no tight bend), `Connector_IDC:IDC-Header_2x10_P2.54mm_Horizontal` | The same right-angle header, so both ends of the ribbon share one pad grid and one orientation |
+| Keying     | The shroud's centre key slot (DIN 41651) takes the IDC socket's key; silk marks pin 1                                 | Same. The ribbon IDC socket keys to match, so it cannot be reversed without force |
+| Retention  | Friction of the IDC socket in the shroud, plus the zip-tie strain relief (row *Fixing*)                              | Same                                                                                                                                  |
 | Footprint  | Pad 1 at the origin, **pad 2 at +2.54 mm** on the same row, odd pins down one column. Do not use KiCad `PinSocket_2x10`, which mirrors pad 2 to −2.54 mm | Same footprint and pad grid. The schematic symbol alone assigns the pins |
 | Rating     | 2–3 A per contact                                                                                    | Same                                                                                                                                  |
 | Fixing     | Four M3 standoffs carry the daughter (§6); the connector carries no load; zip-tie strain relief       | Same                                                                                                                                  |
 | Refdes     | `J1` (USB-C is `J2`)                                                                                 | `J1`                                                                                                                                  |
 
 The cable stays inside the enclosure and 150 mm or shorter. Current budget is in §4.
+
+**No latch (owner decision 2026-12-15, #303).** The plain keyed box header replaced the latched one (`IDC-Header_2x10_P2.54mm_Latch_Horizontal`, rejected) on the motherboard and every daughter. The header stays polarized, so a reversed socket cannot be mated. Nothing locks the socket in, so the zip-tie strain relief must hold the ribbon against vibration. `Documentation/Design-Rules/MarineBoard-Rules.md` §6.5 asks for locking only on connectors mated in service; this is an internal board-to-board link.
 
 ## 2. Pins
 
@@ -107,8 +110,8 @@ A daughter must not pull any connector pin above 3.3 V. A 5 V or 12 V signal is 
 | Keep-outs           | Whatever the motherboard keeps on this outline (CN1, USB, antenna). A daughter may not place a part that fouls a motherboard connector or the ESP32 antenna                                                                    |
 | Daughter holes      | Same four M3 as the motherboard: H1 (146.4, 38.75), H2 (191.6, 38.72), H3 (191.6, 99.12), H4 (146.45, 99.15)                                                                                                                    |
 | Stack height        | About 11 mm board to board. Standoffs carry the load                                                                                                                                                                           |
-| Connector position  | `J1` on both boards, footprint `Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal` (right-angle, latched). Pad 1 at the footprint origin, pad 2 at +2.54 mm on the same row. The right-angle housing projects ~16 mm off the pin row (courtyard ≈ 17.8 × 45.8 mm), so the final rotation + XY is set in layout: it must clear the daughter `LP1` / motherboard D5 and let the ribbon exit the chosen edge. The legacy vertical-socket pose (188.55, 69.54) rot 180 is **not** final — its housing lands over `LP1`/D5 |
-| Light pipe          | Daughter `LP1`: NPTH Ø5.2 mm at **(183.415, 43.6)**, over motherboard WS2812 D5. Lid rod is Ø5.0 mm (Technical Specs enclosure). Motherboard has the LED, not a hole                                            |
+| Connector position  | `J1` on both boards, footprint `Connector_IDC:IDC-Header_2x10_P2.54mm_Horizontal`. Pad 1 at **(181.81, 47.95)**, rotation 0, on the motherboard (owner placement) and on every daughter, so the headers line up. The shroud sits at x 186.1–195.1 mm, y 42.8–76.0 mm, flush with the east edge. The footprint courtyard is one rectangle from x 180.4 mm, so on a daughter it overlaps the `LP1` courtyard corner although no plastic is there: the LP1 hole edge is 2.0 mm from pad 1 |
+| Light pipe          | Daughter `LP1`: NPTH Ø5.2 mm at **(178.25, 43.85)**, the centre of motherboard WS2812 D5. Lid rod is Ø5.0 mm (Technical Specs enclosure). Motherboard has the LED, not a hole. When D5 moves, move every daughter `LP1` to its centre |
 
 Side-mounted daughters (the fridge spec's east bay option) use the same pins through a short 2×10 ribbon instead of stacking. That choice is per daughter.
 

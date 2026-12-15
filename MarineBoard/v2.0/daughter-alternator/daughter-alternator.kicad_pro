@@ -563,14 +563,14 @@
         "line_style": 0,
         "microvia_diameter": 0.6858,
         "microvia_drill": 0.3302,
-        "name": "GND_10A",
+        "name": "GATE_15V_1A5",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
+        "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 7.2,
+        "track_width": 0.55,
         "tuning_profile": "",
-        "via_diameter": 0.8,
-        "via_drill": 0.4,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
@@ -582,14 +582,14 @@
         "line_style": 0,
         "microvia_diameter": 0.6858,
         "microvia_drill": 0.3302,
-        "name": "GATE_15V_1A5",
+        "name": "GND_10A",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
+        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.55,
+        "track_width": 7.2,
         "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
         "wire_width": 6
       },
       {
@@ -1192,7 +1192,7 @@
         "uuid": "2f377ee3-a72c-4369-8478-5c68ea1790b9"
       }
     ],
-    "used_designators": "",
+    "used_designators": "D21,R40",
     "variants": []
   },
   "sheets": [

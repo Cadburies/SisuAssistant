@@ -146,10 +146,7 @@ for sch in $erc_roots; do
   # here. Every other project must still be 0 errors / 0 warnings.
   case "$sch" in
     (*/daughter-alternator.kicad_sch)
-      # endpoint_off_grid=18: pins and wires of the v1.9-lifted symbols (U13, D12, the
-      # vendor passives) sit off the 1.27 mm grid. Geometry only, 0 errors, netlist
-      # resolves; the owner's layout pass re-places them (#272 / #274).
-      ERC_EXPECT='lib_symbol_issues=21 pin_to_pin=4 endpoint_off_grid=18' ;;
+      ERC_EXPECT='lib_symbol_issues=21 pin_to_pin=4' ;;
     # The levels daughter is lifted from the v1.9 cache for the same reason: the
     # vendor symbols have no "Library:" prefix, and the two INA226 differ from
     # the copy in the Sensor_Energy library. Both are library-hygiene tags, not

@@ -143,7 +143,7 @@ The five `footprint_link_issues` this sheet used to carry are gone. Each part po
 
 | Ref | Was | Now |
 | --- | --- | --- |
-| `J1` | `Connector_Generic:Conn_02x10_Odd_Even` — a symbol name, not a footprint | `Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal`, the contract part |
+| `J1` | `Connector_Generic:Conn_02x10_Odd_Even` — a symbol name, not a footprint | `Connector_IDC:IDC-Header_2x10_P2.54mm_Horizontal`, the contract part |
 | `CN2` | `Connector_Wire:SolderWire-0.5sqmm_1x04_P4.0mm_D1.8mm_OD3.0mm_Relief` — solder pads, wrong for a Qwiic port | `LCSC:CONN-SMD_4P-P1.00_SM04B-SRSS-TB-LF-SN`, the JST-SH Qwiic receptacle the motherboard uses for CN3 |
 | `L1` | `Inductor_SMD:L_Bourns-SRN6045` — name mismatch, and the part was unnamed (`Value 15uH`) | `Inductor_SMD:L_Bourns_SRN6045TA`, the land pattern Bourns prints for this series. Part now named: **SRN6045TA-150M**, 15 µH, 71 mΩ DCR, 2.8 A Irms, 6.0 × 6.0 mm |
 | `CN12` | `LCSC:CONN-TH_4P-P3.50_L7.4-W14.0` — not in `Lib/` | `TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal` |

@@ -1249,6 +1249,12 @@
 		)
 	)
 	(junction
+		(at 153.67 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1056a9c5-253b-4753-8aac-b15326e72249")
+	)
+	(junction
 		(at 153.67 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1277,12 +1283,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c11c00b8-389e-4910-aa97-3a1f1060d76f")
-	)
-	(junction
-		(at 153.67 58.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "dd8dc52a-09d0-4ddd-a989-4fa4986cf7dc")
 	)
 	(junction
 		(at 168.91 25.4)
@@ -1358,16 +1358,6 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 87.63) (xy 147.32 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0fc15508-8da6-468e-8ffb-5ed4709fff22")
-	)
-	(wire
-		(pts
 			(xy 147.32 43.18) (xy 158.75 43.18)
 		)
 		(stroke
@@ -1385,16 +1375,6 @@
 			(type default)
 		)
 		(uuid "17f3556d-16d4-4977-bb3a-93ce109dc133")
-	)
-	(wire
-		(pts
-			(xy 157.48 87.63) (xy 153.67 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d11d6e8-34de-416a-a271-5047076a7cef")
 	)
 	(wire
 		(pts
@@ -1448,6 +1428,16 @@
 	)
 	(wire
 		(pts
+			(xy 151.13 87.63) (xy 153.67 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5777b9de-561d-48fc-b133-29b8900fbc9f")
+	)
+	(wire
+		(pts
 			(xy 96.52 45.72) (xy 110.49 45.72)
 		)
 		(stroke
@@ -1498,16 +1488,6 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 90.17) (xy 157.48 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "89b5219f-683c-4edd-8e8f-75bc47aa7786")
-	)
-	(wire
-		(pts
 			(xy 144.78 33.02) (xy 147.32 33.02)
 		)
 		(stroke
@@ -1525,6 +1505,16 @@
 			(type default)
 		)
 		(uuid "926e4a9d-78fe-54ef-bbf2-ef2ef4241929")
+	)
+	(wire
+		(pts
+			(xy 153.67 58.42) (xy 153.67 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "99a939d9-d8bb-4ce4-8557-2c90dbf1514f")
 	)
 	(wire
 		(pts
@@ -1578,16 +1568,6 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 87.63) (xy 147.32 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c3d509d4-9a5e-4bb0-a500-3dd49ab0c5b8")
-	)
-	(wire
-		(pts
 			(xy 96.52 48.26) (xy 113.03 48.26)
 		)
 		(stroke
@@ -1625,16 +1605,6 @@
 			(type default)
 		)
 		(uuid "d547ba56-a7c0-5ab0-aa6a-617c45e70b3b")
-	)
-	(wire
-		(pts
-			(xy 153.67 58.42) (xy 153.67 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e2b6e500-ef1b-4967-aecf-7cb4c3b58353")
 	)
 	(wire
 		(pts
@@ -1777,7 +1747,7 @@
 		(uuid "fb674ebf-57c5-5bc3-a33d-6f1b5444ef4e")
 	)
 	(label "CANL_X"
-		(at 153.67 83.82 90)
+		(at 153.67 66.04 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2052,7 +2022,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 152.4 90.17 0)
+		(at 153.67 82.55 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2062,7 +2032,7 @@
 		(dnp no)
 		(uuid "1d56e405-d57f-4c98-8ebf-d4869879e214")
 		(property "Reference" "JP4"
-			(at 155.448 91.694 0)
+			(at 155.194 79.502 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2072,7 +2042,7 @@
 			)
 		)
 		(property "Value" "CAN_TERMINAL"
-			(at 152.146 93.98 0)
+			(at 157.48 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2082,7 +2052,7 @@
 			)
 		)
 		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
-			(at 152.4 90.17 0)
+			(at 153.67 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2093,7 +2063,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 90.17 0)
+			(at 153.67 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2104,7 +2074,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 152.4 90.17 0)
+			(at 153.67 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2162,30 +2132,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 162.56 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "CL05B104KO5NNNC"
-			(at 162.56 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 160.02 29.21 0)
 			(hide yes)
@@ -2217,6 +2163,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 162.56 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 162.56 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -2267,30 +2237,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 138.938 39.624 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "CL05B104KO5NNNC"
-			(at 138.938 39.624 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 147.32 39.37 0)
 			(hide yes)
@@ -2322,6 +2268,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 138.938 39.624 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 138.938 39.624 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -2370,28 +2340,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "muRata"
-			(at 132.588 55.372 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "DLW21SN900SQ2L"
-			(at 132.588 55.372 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "LCSC:FILTER-SMD_4P-L2.0-W1.2-BL_DLW21H"
 			(at 127 45.72 0)
 			(hide yes)
@@ -2416,6 +2364,28 @@
 		)
 		(property "Description" "90 ohm common-mode choke, 0805"
 			(at 127 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "muRata"
+			(at 132.588 55.372 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DLW21SN900SQ2L"
+			(at 132.588 55.372 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2479,30 +2449,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "muRata"
-			(at 160.02 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "GCM1555C1H101JA16D"
-			(at 160.02 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 157.48 62.23 0)
 			(hide yes)
@@ -2534,6 +2480,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "muRata"
+			(at 160.02 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GCM1555C1H101JA16D"
+			(at 160.02 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -2583,28 +2553,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "DORABO"
-			(at 95.758 55.372 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "DB125-3.5-3P-GN-S"
-			(at 95.758 55.372 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "LCSC:CONN-TH_3P-P3.50_L7.4-W10.5"
 			(at 91.44 48.26 0)
 			(hide yes)
@@ -2629,6 +2577,28 @@
 		)
 		(property "Description" "3-pin 3.5 mm terminal, 10 A"
 			(at 91.44 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DORABO"
+			(at 95.758 55.372 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DB125-3.5-3P-GN-S"
+			(at 95.758 55.372 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2711,6 +2681,16 @@
 				)
 			)
 		)
+		(property "Description" ""
+			(at 175.26 29.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "37039fce-cd0e-4b8c-ae51-4e4c9038c6f4")
 		)
@@ -2759,30 +2739,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 148.59 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "0805W8F1200T5E"
-			(at 148.59 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 151.13 72.39 0)
 			(hide yes)
@@ -2814,6 +2770,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 148.59 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0805W8F1200T5E"
+			(at 148.59 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -2862,28 +2842,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UMW"
-			(at 119.38 77.216 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PESD1CAN"
-			(at 119.38 77.216 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 113.03 66.04 0)
 			(hide yes)
@@ -2908,6 +2866,28 @@
 		)
 		(property "Description" "CAN bus ESD protection, SOT-23"
 			(at 113.03 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UMW"
+			(at 119.38 77.216 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PESD1CAN"
+			(at 119.38 77.216 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2967,28 +2947,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TI"
-			(at 178.816 54.864 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN65HVD230DR"
-			(at 178.816 54.864 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 168.91 45.72 0)
 			(hide yes)
@@ -3013,6 +2971,28 @@
 		)
 		(property "Description" "SN65HVD230DR CAN transceiver, SOIC-8"
 			(at 168.91 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TI"
+			(at 178.816 54.864 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN65HVD230DR"
+			(at 178.816 54.864 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3088,30 +3068,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "muRata"
-			(at 139.954 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "GCM1555C1H101JA16D"
-			(at 139.954 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 147.32 62.23 0)
 			(hide yes)
@@ -3143,6 +3099,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "muRata"
+			(at 139.954 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GCM1555C1H101JA16D"
+			(at 139.954 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"

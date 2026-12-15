@@ -155,13 +155,12 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a n
 
 ## 10. ERC
 
-`kicad-cli sch erc --severity-all` reports **0 errors, 43 warnings**, all three classes baselined in `scripts/verify.sh` for this project only (#285):
+`kicad-cli sch erc --severity-all` reports **0 errors, 25 warnings**, both classes baselined in `scripts/verify.sh` for this project only (#285). The off-grid ends went in the owner's 2026-12-15 clean-up (#303):
 
 | Tag | Count | Why |
 | --- | --- | --- |
 | `lib_symbol_issues` | 21 | The v1.9 cache symbols carry no `Library:` prefix. Prefixing them makes KiCad 10 refuse the file |
 | `pin_to_pin` | 4 | Unspecified vs Passive on the lifted v1.9 pins (`U13`, `D12`) |
-| `endpoint_off_grid` | 18 | Pins and wires of the lifted v1.9 symbols sit off the 1.27 mm grid; geometry only, the owner's layout pass re-places them (#272 / #274) |
 
 ## 11. Verification
 
@@ -170,9 +169,9 @@ From `kicad-cli sch export netlist` on this schematic:
 - 38 components (35 plus the #285 bypass caps `C40`-`C42`), no duplicate references, **no single-pin nets**. `Q5`/`Q6`/`Q7`/`R42`/`R43` are gone, and the v1.9 SCL pullup `R20` is dropped (its SCL side is a no-connect on this sheet).
 - Rails: `+12V` = `C33.2`, `C41.1`, `C42.1`, `U23.1`, `U23.8`. `U23` is powered whenever the board is.
 - `PWM_DRV_IN` = `R50.1`, `U23.2`. `PWM_GATE` = `D21.2`, `Q4.1`, `R40.1`, `U23.6`, `U23.7`.
-- Connector: `J1.1` `+3.3V`, `J1.3`/`4`/`7`/`20` `GND`. `J1.8` is a no-connect. Footprint `Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal`, the contract §1 part (#285).
+- Connector: `J1.1` `+3.3V`, `J1.3`/`4`/`7`/`20` `GND`. `J1.8` is a no-connect. Footprint `Connector_IDC:IDC-Header_2x10_P2.54mm_Horizontal`, the contract §1 part (#285, #303).
 - `U23.3` is a no-connect, as on v1.9.
-- ERC: 0 errors, 43 warnings, at the verify.sh baseline (§10).
+- ERC: 0 errors, 25 warnings, at the verify.sh baseline (§10).
 
 ## 12. Open items
 

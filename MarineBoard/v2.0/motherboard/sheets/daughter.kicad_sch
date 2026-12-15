@@ -2087,6 +2087,12 @@
 		(uuid "608dff5f-2d9f-4313-a8ac-fc0b95acd814")
 	)
 	(junction
+		(at 246.38 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "64dff9e3-edf3-46de-a431-8e6bd3450d60")
+	)
+	(junction
 		(at 231.14 185.42)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2103,12 +2109,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6c89a40b-a3f1-42c0-9738-68e059f9c0a8")
-	)
-	(junction
-		(at 246.38 252.73)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9b105735-8307-4140-84a9-57976b21d75d")
 	)
 	(junction
 		(at 245.11 185.42)
@@ -2194,7 +2194,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 193.04) (xy 246.38 193.04)
+			(xy 243.84 193.04) (xy 254 193.04)
 		)
 		(stroke
 			(width 0)
@@ -2454,7 +2454,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 252.73) (xy 243.84 252.73)
+			(xy 243.84 252.73) (xy 246.38 252.73)
 		)
 		(stroke
 			(width 0)
@@ -3184,6 +3184,16 @@
 	)
 	(wire
 		(pts
+			(xy 246.38 247.65) (xy 246.38 252.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dfc15685-a5e3-429d-a909-c3342c6c6b92")
+	)
+	(wire
+		(pts
 			(xy 228.6 185.42) (xy 231.14 185.42)
 		)
 		(stroke
@@ -3281,16 +3291,6 @@
 			(type default)
 		)
 		(uuid "ed3fb4f8-5535-45ae-8367-b51a1dd373a1")
-	)
-	(wire
-		(pts
-			(xy 246.38 252.73) (xy 248.92 252.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f19bd7a5-bbb3-46cd-8939-935765e017e4")
 	)
 	(wire
 		(pts
@@ -3392,6 +3392,16 @@
 		)
 		(uuid "fbeb8881-eed9-5149-8985-b0014393f852")
 	)
+	(wire
+		(pts
+			(xy 246.38 252.73) (xy 248.92 252.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ffecea3c-9f2f-4665-9b15-4532fb1ea1d9")
+	)
 	(label "J_GPIO11"
 		(at 228.6 203.2 180)
 		(effects
@@ -3413,7 +3423,7 @@
 		(uuid "09bb50f1-8bbd-5079-9dbe-d460ea321340")
 	)
 	(label "J_GPIO4"
-		(at 254 195.58 0)
+		(at 246.38 195.58 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3533,17 +3543,7 @@
 		(uuid "a782a5b0-e9fe-4635-8193-2df0a37c3c98")
 	)
 	(label "J_DAUGHTER_EN"
-		(at 246.38 252.73 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b8a45587-36c6-4459-b968-743aab058ee4")
-	)
-	(label "J_DAUGHTER_EN"
-		(at 246.38 193.04 0)
+		(at 254 193.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3561,6 +3561,16 @@
 			(justify left bottom)
 		)
 		(uuid "b04937b4-8a39-4436-a6eb-27374f77619f")
+	)
+	(label "J_DAUGHTER_EN"
+		(at 246.38 247.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b8a45587-36c6-4459-b968-743aab058ee4")
 	)
 	(label "DAUGHTER_EN"
 		(at 222.25 252.73 0)
@@ -8495,7 +8505,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal"
+		(property "Footprint" "Connector_IDC:IDC-Header_2x10_P2.54mm_Horizontal"
 			(at 236.22 195.58 0)
 			(hide yes)
 			(show_name no)

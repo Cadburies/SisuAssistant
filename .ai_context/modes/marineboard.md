@@ -15,7 +15,7 @@ Marine Board hardware: KiCad schematic and PCB, BOM, fab package, enclosure, dau
 - Fridge daughter **#229** (`MarineBoard/v2.0/daughter-fridge/`): decisions 5–8 settled 2026-12-13 (battery floor Low · ≈2 s watchdog · 20 A/75 mV shunt on U4 · PCBWay assembles). The ENBL opto cannot read Danfoss D (cathode on GND).
 - Mother/daughter phases **#267–#274** (`MarineBoard/v2.0/mother-daughter-plan.md`): schematics + spec landed; owner KiCad layout in progress. Still `needs-human`: **#274** (phase 5), **#239** (inlet clamp energy check), **#230** (R22 board confirm).
 - Net classes **#280** fitted: hierarchical patterns (`/power/VIN_*`) and IPC-2221 widths on all five boards. **#281** closed (F2 2 A, D1/D4 SS34, unloaded `+12V` rail deleted). **#301:** aux port U9/F8 removed; motherboard daughter header is `J1`, USB-C `J2`; 12 V stays off the ribbon. **#284** closed. Open: **#278** (field return through J1, P1 `needs-human`), **#279** watermaker inlet (rows 1, 3–6 fixed; `Q1` FET choice is the owner's), **#282** file issues, **#283** BOM MPNs at 365/394 across all five boards (`v2.0/mpn_coverage.py`).
-- ERC baseline in `scripts/verify.sh` for `daughter-alternator.kicad_sch` is `lib_symbol_issues=21 pin_to_pin=4 endpoint_off_grid=18`: v1.9-lifted symbols off the grid, owner-approved 2026-12-13, cleared by the layout pass.
+- ERC baseline in `scripts/verify.sh` for `daughter-alternator.kicad_sch` is `lib_symbol_issues=21 pin_to_pin=4` (v1.9-lifted symbols); the owner's 2026-12-15 clean-up cleared the off-grid ends (#303).
 
 ## Open (task → start here)
 

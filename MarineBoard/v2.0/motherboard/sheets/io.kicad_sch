@@ -718,18 +718,6 @@
 		)
 	)
 	(junction
-		(at 104.14 54.61)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "12d01430-8788-43ee-aa2e-e11e174d09b0")
-	)
-	(junction
-		(at 118.11 34.29)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "130c814b-b6ad-4bdf-9cfa-f5c1345022b5")
-	)
-	(junction
 		(at 134.62 90.17)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -748,16 +736,22 @@
 		(uuid "5bd2773b-2280-4530-a915-3c014f851a47")
 	)
 	(junction
-		(at 118.11 27.94)
+		(at 119.38 54.61)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8bca5ed9-a5a9-45fd-aefe-5379a0171d2a")
+		(uuid "5ea9eeb6-3bd2-4d1a-bfcd-8d54ae0a1ce5")
 	)
 	(junction
-		(at 104.14 49.53)
+		(at 118.11 30.48)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "fde9cbae-d5a8-40bf-b0f0-a2f0ec286ced")
+		(uuid "5f0e3fd9-1e5a-461f-90a4-289870e8abd8")
+	)
+	(junction
+		(at 119.38 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ffa638a0-ad60-4903-9cb5-bf7693f5e2dd")
 	)
 	(wire
 		(pts
@@ -771,23 +765,13 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 49.53) (xy 104.14 54.61)
+			(xy 119.38 49.53) (xy 119.38 54.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "151bf777-7114-420f-89a2-a20611500a97")
-	)
-	(wire
-		(pts
-			(xy 104.14 49.53) (xy 160.02 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "16d942a6-3052-4eba-bdee-2ff8206209d3")
 	)
 	(wire
 		(pts
@@ -801,7 +785,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 27.94) (xy 123.19 27.94)
+			(xy 118.11 30.48) (xy 123.19 30.48)
 		)
 		(stroke
 			(width 0)
@@ -821,17 +805,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 34.29) (xy 81.28 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e4cbe17-fe98-5bde-bb76-460344592a96")
-	)
-	(wire
-		(pts
-			(xy 113.03 54.61) (xy 115.57 54.61)
+			(xy 132.08 54.61) (xy 134.62 54.61)
 		)
 		(stroke
 			(width 0)
@@ -861,13 +835,23 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 27.94) (xy 118.11 27.94)
+			(xy 110.49 30.48) (xy 118.11 30.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "3a7c8313-e670-5c15-9cec-b64b834edf0f")
+	)
+	(wire
+		(pts
+			(xy 118.11 30.48) (xy 118.11 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3fb4ff4d-ec75-4d9c-af0f-c257acde252f")
 	)
 	(wire
 		(pts
@@ -881,6 +865,16 @@
 	)
 	(wire
 		(pts
+			(xy 119.38 54.61) (xy 124.46 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4272f873-5a4f-442e-b04b-c7ad92492323")
+	)
+	(wire
+		(pts
 			(xy 162.56 33.02) (xy 160.02 33.02)
 		)
 		(stroke
@@ -891,7 +885,7 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 48.26) (xy 104.14 49.53)
+			(xy 119.38 48.26) (xy 119.38 49.53)
 		)
 		(stroke
 			(width 0)
@@ -911,7 +905,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 27.94) (xy 91.44 27.94)
+			(xy 102.87 30.48) (xy 100.33 30.48)
 		)
 		(stroke
 			(width 0)
@@ -921,13 +915,23 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 54.61) (xy 81.28 54.61)
+			(xy 111.76 49.53) (xy 119.38 49.53)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "63419043-47a5-53eb-bb44-c874a86921b4")
+		(uuid "61ee3e28-0a70-4027-87b3-0c46173697e7")
+	)
+	(wire
+		(pts
+			(xy 104.14 49.53) (xy 91.44 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6dd4d1f4-6584-4ddc-99f6-57b1255058f9")
 	)
 	(wire
 		(pts
@@ -941,7 +945,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 34.29) (xy 118.11 34.29)
+			(xy 110.49 38.1) (xy 118.11 38.1)
 		)
 		(stroke
 			(width 0)
@@ -951,37 +955,17 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 27.94) (xy 118.11 34.29)
+			(xy 104.14 54.61) (xy 101.6 54.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8075d98e-1697-4cbd-906a-5db9fa5f1aeb")
+		(uuid "980a6ed2-6261-48b1-9601-58b5d2e0920e")
 	)
 	(wire
 		(pts
-			(xy 118.11 38.1) (xy 118.11 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "893555c8-fe6a-4476-86b9-851020bdef1a")
-	)
-	(wire
-		(pts
-			(xy 101.6 49.53) (xy 104.14 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "95cdacd5-2274-56c1-b96b-c4b28e2e0a54")
-	)
-	(wire
-		(pts
-			(xy 130.81 27.94) (xy 133.35 27.94)
+			(xy 130.81 30.48) (xy 133.35 30.48)
 		)
 		(stroke
 			(width 0)
@@ -991,7 +975,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 54.61) (xy 104.14 54.61)
+			(xy 111.76 54.61) (xy 119.38 54.61)
 		)
 		(stroke
 			(width 0)
@@ -1051,23 +1035,23 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 54.61) (xy 105.41 54.61)
+			(xy 119.38 49.53) (xy 160.02 49.53)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d0ed3228-4352-46be-ba1b-e5ca5f1ee5f6")
+		(uuid "dbe55681-aa8c-4e2f-b58d-501bfec00895")
 	)
 	(wire
 		(pts
-			(xy 93.98 49.53) (xy 91.44 49.53)
+			(xy 91.44 38.1) (xy 102.87 38.1)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e21e35e9-cabd-5122-99ba-1cccca43f9b7")
+		(uuid "e2095a34-c7f9-474b-911a-51e5205dffa3")
 	)
 	(wire
 		(pts
@@ -1099,33 +1083,9 @@
 		)
 		(uuid "3af46b5b-321d-5383-80e9-3e29b684407e")
 	)
-	(global_label "SCL_MCU"
-		(shape bidirectional)
-		(at 81.28 54.61 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "042715bc-fe42-57e1-95fa-8b57a77ef174")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 68.6564 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "SCL"
 		(shape bidirectional)
-		(at 104.14 48.26 90)
+		(at 119.38 48.26 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1135,7 +1095,7 @@
 		)
 		(uuid "2e32e706-a11a-4cb0-8009-b4132804c948")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 104.14 40.6559 90)
+			(at 126.9841 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1287,17 +1247,17 @@
 	)
 	(global_label "SDA"
 		(shape bidirectional)
-		(at 118.11 39.37 270)
+		(at 118.11 39.37 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "aa7ca87e-3d23-4da4-b694-441270cdee2d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 118.11 47.0346 90)
+			(at 125.7746 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1305,7 +1265,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 	)
@@ -1335,7 +1295,7 @@
 	)
 	(global_label "GND"
 		(shape bidirectional)
-		(at 133.35 27.94 0)
+		(at 133.35 30.48 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1345,7 +1305,7 @@
 		)
 		(uuid "be895876-aec4-575a-99ad-4d073f27e7dc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 133.35 27.94 0)
+			(at 133.35 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1358,7 +1318,7 @@
 	)
 	(global_label "SDA_MCU"
 		(shape bidirectional)
-		(at 81.28 34.29 180)
+		(at 91.44 38.1 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1368,7 +1328,7 @@
 		)
 		(uuid "d3010645-60fb-5ede-8092-90de760fd9bd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 68.5959 34.29 0)
+			(at 78.7559 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1382,7 +1342,7 @@
 	)
 	(global_label "GND"
 		(shape bidirectional)
-		(at 115.57 54.61 0)
+		(at 134.62 54.61 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1392,7 +1352,7 @@
 		)
 		(uuid "d7093a1a-460a-58ab-a4e1-56b631950bf7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 115.57 54.61 0)
+			(at 134.62 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1400,6 +1360,54 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+	)
+	(global_label "+3.3V"
+		(shape bidirectional)
+		(at 101.6 54.61 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e274796f-34e5-4ed3-959e-7f6cf2318629")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 91.8187 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SCL_MCU"
+		(shape bidirectional)
+		(at 91.44 49.53 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e8ed75c7-feb8-4df2-b0ee-c5227496010f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 78.8164 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -1423,30 +1431,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-			)
-		)
-	)
-	(global_label "+3.3V"
-		(shape bidirectional)
-		(at 91.44 49.53 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f3629b62-2f9b-5049-ba0c-ca41074b7f87")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.6587 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -1476,7 +1460,7 @@
 	)
 	(global_label "+3.3V"
 		(shape bidirectional)
-		(at 91.44 27.94 180)
+		(at 100.33 30.48 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1486,7 +1470,7 @@
 		)
 		(uuid "fe71f2b5-3b27-50fa-9aba-9475769d8eac")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.6587 27.94 0)
+			(at 90.5487 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1605,7 +1589,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 97.79 54.61 270)
+		(at 107.95 49.53 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1613,9 +1597,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "55739cb6-d46a-5afd-b763-19fb41f59a55")
+		(uuid "4b0c2c29-2507-48eb-8603-45ac5a0d78eb")
 		(property "Reference" "R19"
-			(at 95.25 57.404 90)
+			(at 105.156 44.45 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1626,7 +1610,7 @@
 			)
 		)
 		(property "Value" "120R"
-			(at 95.25 59.944 90)
+			(at 105.156 46.99 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1637,7 +1621,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 97.79 54.61 0)
+			(at 107.95 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1648,7 +1632,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 97.79 54.61 0)
+			(at 107.95 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1659,7 +1643,7 @@
 			)
 		)
 		(property "Description" "120 ohm +/-1% 0805"
-			(at 97.79 54.61 0)
+			(at 107.95 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1670,7 +1654,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 95.25 59.944 90)
+			(at 105.41 54.864 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1682,7 +1666,7 @@
 			)
 		)
 		(property "MPN" "0805W8F1200T5E"
-			(at 95.25 59.944 90)
+			(at 105.41 54.864 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1694,15 +1678,121 @@
 			)
 		)
 		(pin "1"
-			(uuid "2e6625ce-cd47-56f8-aa12-a76362744e10")
+			(uuid "6aa3e7df-42c0-42ad-b667-46d4a5dfa492")
 		)
 		(pin "2"
-			(uuid "28254e85-c917-5dab-bd51-4bca4a9f7216")
+			(uuid "a0eb8ee7-e2ea-4492-add1-afb980a08459")
 		)
 		(instances
 			(project "motherboard"
 				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/486e5b4a-aea4-5673-80b8-cb80e6ccae9f"
 					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 107.95 54.61 270)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5d69d195-13a1-48d9-991d-3491077c1b72")
+		(property "Reference" "R20"
+			(at 109.728 57.658 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "4k7"
+			(at 109.728 60.198 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 107.95 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 107.95 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "4.7 kohm +/-1% 0402; bus pull-up (#285)"
+			(at 107.95 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 109.728 52.07 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "0402WGF4701TCE"
+			(at 109.728 52.07 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "1"
+			(uuid "bf8482fc-e6ec-4b6b-89d6-22d76b7ccaea")
+		)
+		(pin "2"
+			(uuid "cb657000-9f4b-400a-be82-54d2e5e4dd1f")
+		)
+		(instances
+			(project "motherboard"
+				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/486e5b4a-aea4-5673-80b8-cb80e6ccae9f"
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -1919,113 +2009,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 97.79 49.53 270)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8afb652f-d14d-5b27-a488-5707cf379b3d")
-		(property "Reference" "R20"
-			(at 99.568 44.45 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 99.568 46.99 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 97.79 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 97.79 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "4.7 kohm +/-1% 0402; bus pull-up (#285)"
-			(at 97.79 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 99.568 46.99 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "MPN" "0402WGF4701TCE"
-			(at 99.568 46.99 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "1"
-			(uuid "c9933ad4-8b15-5fb6-9892-7376673f0ebf")
-		)
-		(pin "2"
-			(uuid "6ceaa560-5e28-5d65-9004-e77754445d49")
-		)
-		(instances
-			(project "motherboard"
-				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/486e5b4a-aea4-5673-80b8-cb80e6ccae9f"
-					(reference "R20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 97.79 27.94 270)
+		(at 106.68 30.48 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2035,7 +2019,7 @@
 		(dnp no)
 		(uuid "94c04cf6-cd97-520f-bff6-0c6d2f865d9b")
 		(property "Reference" "R25"
-			(at 96.266 22.86 90)
+			(at 105.156 25.4 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2046,7 +2030,7 @@
 			)
 		)
 		(property "Value" "4k7"
-			(at 96.266 25.4 90)
+			(at 105.156 27.94 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2057,7 +2041,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 97.79 27.94 0)
+			(at 106.68 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2068,7 +2052,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 97.79 27.94 0)
+			(at 106.68 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2079,7 +2063,7 @@
 			)
 		)
 		(property "Description" "4.7 kohm +/-1% 0402; bus pull-up (#285)"
-			(at 97.79 27.94 0)
+			(at 106.68 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2090,7 +2074,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 96.266 25.4 90)
+			(at 105.156 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2102,7 +2086,7 @@
 			)
 		)
 		(property "MPN" "0402WGF4701TCE"
-			(at 96.266 25.4 90)
+			(at 105.156 27.94 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2130,7 +2114,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Zener")
-		(at 109.22 54.61 0)
+		(at 128.27 54.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2140,7 +2124,7 @@
 		(dnp no)
 		(uuid "d2304998-9646-52cf-86a4-016cd63b3fb1")
 		(property "Reference" "D11"
-			(at 108.712 57.912 0)
+			(at 127.762 57.912 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2150,7 +2134,7 @@
 			)
 		)
 		(property "Value" "TPD1E10B06"
-			(at 110.49 60.452 0)
+			(at 129.54 60.452 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2160,7 +2144,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
-			(at 109.22 54.61 0)
+			(at 128.27 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2171,7 +2155,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 109.22 54.61 0)
+			(at 128.27 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2182,7 +2166,7 @@
 			)
 		)
 		(property "Description" "Bidirectional ESD clamp, 12 pF typ, 6 V breakdown, 5.5 V working, X1SON 0402; low capacitance for the I2C and 1-Wire bus (#285)"
-			(at 109.22 54.61 0)
+			(at 128.27 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2193,7 +2177,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 110.49 60.452 0)
+			(at 129.54 60.452 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2204,7 +2188,7 @@
 			)
 		)
 		(property "MPN" "TPD1E10B06DPYR"
-			(at 110.49 60.452 0)
+			(at 129.54 60.452 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2231,7 +2215,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Zener")
-		(at 127 27.94 0)
+		(at 127 30.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2241,7 +2225,7 @@
 		(dnp no)
 		(uuid "dc6aa9d8-d18a-5c66-adbd-54484c44ade2")
 		(property "Reference" "D13"
-			(at 125.984 21.336 0)
+			(at 125.984 23.876 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2251,7 +2235,7 @@
 			)
 		)
 		(property "Value" "TPD1E10B06"
-			(at 127.254 24.13 0)
+			(at 127.254 26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2261,7 +2245,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
-			(at 127 27.94 0)
+			(at 127 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2272,7 +2256,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 27.94 0)
+			(at 127 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2283,7 +2267,7 @@
 			)
 		)
 		(property "Description" "Bidirectional ESD clamp, 12 pF typ, 6 V breakdown, 5.5 V working, X1SON 0402; low capacitance for the I2C and 1-Wire bus (#285)"
-			(at 127 27.94 0)
+			(at 127 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2294,7 +2278,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 127.254 24.13 0)
+			(at 127.254 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2305,7 +2289,7 @@
 			)
 		)
 		(property "MPN" "TPD1E10B06DPYR"
-			(at 127.254 24.13 0)
+			(at 127.254 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2546,7 +2530,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 97.79 34.29 270)
+		(at 106.68 38.1 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2556,7 +2540,7 @@
 		(dnp no)
 		(uuid "f250b652-4f88-5015-ba57-3ca5f16a6e34")
 		(property "Reference" "R24"
-			(at 95.758 36.83 90)
+			(at 104.14 33.528 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2567,7 +2551,7 @@
 			)
 		)
 		(property "Value" "120R"
-			(at 95.758 39.37 90)
+			(at 104.14 36.068 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2578,7 +2562,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 97.79 34.29 0)
+			(at 106.68 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2589,7 +2573,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 97.79 34.29 0)
+			(at 106.68 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2600,7 +2584,7 @@
 			)
 		)
 		(property "Description" "120 ohm +/-1% 0805"
-			(at 97.79 34.29 0)
+			(at 106.68 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2611,7 +2595,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 95.758 39.37 90)
+			(at 104.648 43.18 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2623,7 +2607,7 @@
 			)
 		)
 		(property "MPN" "0805W8F1200T5E"
-			(at 95.758 39.37 90)
+			(at 104.648 43.18 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
