@@ -974,7 +974,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 52.07) (xy 130.81 52.07)
+			(xy 96.52 67.31) (xy 93.98 67.31)
 		)
 		(stroke
 			(width 0)
@@ -1262,6 +1262,16 @@
 		)
 		(uuid "ff86bca4-38b2-5e8c-8389-99c7cde57044")
 	)
+	(label "SH+"
+		(at 160.02 67.31 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "16b284ff-a9aa-4fea-9745-77d85c74471b")
+	)
 	(label "INA_VINP"
 		(at 156.21 67.31 180)
 		(effects
@@ -1396,7 +1406,7 @@
 	)
 	(global_label "GND"
 		(shape bidirectional)
-		(at 130.81 52.07 180)
+		(at 93.98 67.31 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1406,7 +1416,7 @@
 		)
 		(uuid "a2b292d4-6a17-5b25-8fba-98bda38c9ac5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 122.843 52.07 0)
+			(at 86.013 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1622,28 +1632,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TI"
-			(at 169.926 73.406 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "INA226AQDGSRQ1"
-			(at 169.926 73.406 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "LCSC:VSSOP-10_3x3mm_P0.5mm"
 			(at 170.18 74.93 0)
 			(hide yes)
@@ -1668,6 +1656,28 @@
 		)
 		(property "Description" "High-Side or Low-Side Measurement, Bi-Directional Current and Power Monitor (0-36V) with I2C Compatible Interface, VSSOP-10"
 			(at 170.18 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TI"
+			(at 169.926 73.406 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "INA226AQDGSRQ1"
+			(at 169.926 73.406 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1749,30 +1759,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 139.7 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "CL05B104KB5NNNC"
-			(at 139.7 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 142.24 86.36 0)
 			(hide yes)
@@ -1804,6 +1790,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 139.7 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KB5NNNC"
+			(at 139.7 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -1933,30 +1943,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "FOJAN"
-			(at 126.238 77.47 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "FRC0805J100 TS"
-			(at 126.238 77.47 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 128.27 80.01 0)
 			(hide yes)
@@ -1988,6 +1974,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "FOJAN"
+			(at 126.238 77.47 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "FRC0805J100 TS"
+			(at 126.238 77.47 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -2038,30 +2048,6 @@
 				(justify right)
 			)
 		)
-		(property "Manufacturer" "FOJAN"
-			(at 125.984 64.77 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "MPN" "FRC0805J100 TS"
-			(at 125.984 64.77 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 128.27 67.31 0)
 			(hide yes)
@@ -2093,6 +2079,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "FOJAN"
+			(at 125.984 64.77 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "FRC0805J100 TS"
+			(at 125.984 64.77 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(pin "1"
@@ -2141,28 +2151,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "DORABO"
-			(at 93.218 80.772 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "DB125-3.5-2P-GN-S"
-			(at 93.218 80.772 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "LCSC:CONN-TH_2P-P3.50_L7.4-W7.0"
 			(at 96.52 76.2 0)
 			(hide yes)
@@ -2187,6 +2175,28 @@
 		)
 		(property "Description" "2-pin 3.5 mm terminal, 10 A"
 			(at 96.52 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DORABO"
+			(at 93.218 80.772 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DB125-3.5-2P-GN-S"
+			(at 93.218 80.772 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2244,30 +2254,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 139.7 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "CL05B104KO5NNNC"
-			(at 139.7 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 142.24 73.66 0)
 			(hide yes)
@@ -2301,6 +2287,30 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 139.7 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 139.7 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "0d94a872-e373-5743-afc1-51aa72060250")
 		)
@@ -2318,7 +2328,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 137.16 52.07 270)
+		(at 100.33 67.31 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2328,7 +2338,7 @@
 		(dnp no)
 		(uuid "e7f0039e-b38c-5630-b0ed-fde2c61faea1")
 		(property "Reference" "C12"
-			(at 135.636 45.466 90)
+			(at 98.806 60.706 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2339,7 +2349,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 135.636 48.006 90)
+			(at 98.806 63.246 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2349,8 +2359,41 @@
 				(justify left)
 			)
 		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 100.33 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100 nF 50 V X7R 0402 (battery-side decoupling)"
+			(at 100.33 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 135.636 48.006 90)
+			(at 98.806 63.246 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2362,7 +2405,7 @@
 			)
 		)
 		(property "MPN" "CL05B104KB5NNNC"
-			(at 135.636 48.006 90)
+			(at 98.806 63.246 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2371,39 +2414,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 137.16 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 137.16 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "100 nF 50 V X7R 0402 (battery-side decoupling)"
-			(at 137.16 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 		(pin "1"
@@ -2420,25 +2430,5 @@
 				)
 			)
 		)
-	)
-	(label "SH+"
-		(at 160.02 67.31 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "16b284ff-a9aa-4fea-9745-77d85c74471b")
-	)
-	(label "SH+"
-		(at 140.97 52.07 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "185b8e3d-6683-40bb-bb01-60c1472a85cc")
 	)
 )

@@ -24,7 +24,7 @@ A v1.9 question is answered from the v1.9 archive plus `temp-fix-v1.9.md`, not f
 
 ## Main board and daughter boards
 
-The motherboard carries power and protection, the ESP32-S3, CAN, the battery monitor, 1-Wire, Qwiic, the watchdog and the daughter connector `J2`. Each role's I/O is on its own daughter board, with its own folder and spec. The connector, power budget and `DAUGHTER_EN` contract are [`daughter-interface.md`](daughter-interface.md). If a daughter function moves onto the motherboard, record it here and in that daughter's spec in the same change; do not fork or copy a spec.
+The motherboard carries power and protection, the ESP32-S3, CAN, the battery monitor, 1-Wire, Qwiic, the watchdog and the daughter connector `J1`. Each role's I/O is on its own daughter board, with its own folder and spec. The connector, power budget and `DAUGHTER_EN` contract are [`daughter-interface.md`](daughter-interface.md). If a daughter function moves onto the motherboard, record it here and in that daughter's spec in the same change; do not fork or copy a spec.
 
 | Daughter   | Role                                                         | Spec                                                                          |
 | ---------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------- |
@@ -33,17 +33,17 @@ The motherboard carries power and protection, the ESP32-S3, CAN, the battery mon
 | Fridge     | Compressor speed and relays (#271)                           | [`daughter-fridge/technical spec.md`](daughter-fridge/technical%20spec.md)         |
 | Watermaker | Spectra pump/valve outputs, pressure and flow inputs (#270)  | [`daughter-watermaker/technical spec.md`](daughter-watermaker/technical%20spec.md) |
 
-**Decided 2026-12-09 (#269):** the plan, owner decisions and phase issues (#267–#274) are in [`mother-daughter-plan.md`](mother-daughter-plan.md). The schematic is [`motherboard/motherboard.kicad_sch`](motherboard/motherboard.kicad_sch) with one sub-sheet per block in `motherboard/sheets/`; the PDF is `motherboard/docs/motherboard-schematic.pdf`. The sheets were first generated from `motherboard/draft_nets.py` and have since been edited in KiCad, so that file is stale: do not regenerate. Layout is with the owner: parts are placed on the 52.25 × 67.5 mm outline, tracks are not routed, and the right-angle `J2` header still has to be posed clear of `D5`/`LP1` (`daughter-interface.md` §6).
+**Decided 2026-12-09 (#269):** the plan, owner decisions and phase issues (#267–#274) are in [`mother-daughter-plan.md`](mother-daughter-plan.md). The schematic is [`motherboard/motherboard.kicad_sch`](motherboard/motherboard.kicad_sch) with one sub-sheet per block in `motherboard/sheets/`; the PDF is `motherboard/docs/motherboard-schematic.pdf`. The sheets were first generated from `motherboard/draft_nets.py` and have since been edited in KiCad, so that file is stale: do not regenerate. Layout is with the owner: parts are placed on the 52.25 × 67.5 mm outline, tracks are not routed, and the right-angle `J1` header still has to be posed clear of `D5`/`LP1` (`daughter-interface.md` §6).
 
 | Sheet             | Contents                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `power`           | U5 battery inlet (CN1 on v1.9), inlet TVS D50 (#239), D14, F1, D6, 12 V filter, TPS5430 5 V buck with ENA floating and TP7 on it (#299), F2 2 A. The unused `+12V` rail (L4, C13, C14, TP2) is deleted (#281)                                                                                                                                                                                                                                                                                                                                                           |
 | `rail_3v3`        | SY8089 3.3 V buck with L1 XGL4020-102MEC, C4/C8 0805, R8 22.1 k, C6 22 pF (#243); outlet PPTCs F5 (`+3V3_OUT`), F6 (`+3V3_DTR`), F7 (`+5V_DTR`) (#246)                                                                                                                                                                                                                                                                                                                                             |
-| `esp32`           | ESP32-S3, USB-C with VBUS TVS D22 (#242), Reset/Flash, WS2812 D5, buzzer with Q3 MMBT5551 (#239), UART0 pads TP8/TP9 (#247). **No separate power LED:** `D16`/`R33` were deleted in Dec 2026 and the WS2812 `D5` carries both the status and the power indication                                                                                                                                                                                                                                                                                                                                                                   |
+| `esp32`           | ESP32-S3, USB-C `J2` with VBUS TVS D22 (#242), Reset/Flash, WS2812 D5, buzzer with Q3 MMBT5551 (#239), UART0 pads TP8/TP9 (#247). **No separate power LED:** `D16`/`R33` were deleted in Dec 2026 and the WS2812 `D5` carries both the status and the power indication                                                                                                                                                                                                                                                                                                                                                                   |
 | `can`             | SN65HVD230, choke, PESD1CAN, JP4 termination, U7                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `battery_monitor` | INA226 U2, shunt terminal U4, solder jumpers JP2 (`+12V BAT` to `SH+`) and JP3 (`SH+` to `SH-`): close both to read the U5 battery-inlet voltage with no shunt wired (D6); open both when U4 is wired                                                                                                                                                                                                                                                                                        |
-| `io`              | I²C series resistors, pull-ups and ESD, Qwiic CN3, 1-Wire U13 (now +3V3_OUT / TMP1 / GND), aux power U9 with the 0.5 A PPTC F8 on its 5 V pin (`+5V_OUT`, #281)                                                                                                                                                                                                                                                                                                                                                                         |
-| `daughter`        | J2 2×10 daughter connector per [`daughter-interface.md`](daughter-interface.md), 220 Ω series resistors and ESD on every signal, TPS3813K33-Q1 window watchdog U50 on GPIO21 (D4; WDT to VDD gives the 2.5 s typical timeout, WDR to GND). U51 (74LVC1G175) latches `DAUGHTER_EN`: TPS3813 `RESET` is only a 25 ms pulse, so it clears the latch; the next heartbeat rising edge sets it. Power-up and a missed window therefore hold `DAUGHTER_EN` low until firmware is beating again. U51 drives `DAUGHTER_EN` through a rise delay: R72 33 kΩ / C54 10 µF into U52 (74LVC1G17 Schmitt), with D72 and R73 100 Ω discharging C54 when U51 clears, so a latch set shorter than 120 ms (counting the charge C54 keeps between resets) never reaches a daughter (#285) |
+| `io`              | I²C series resistors, pull-ups and ESD, Qwiic CN3, 1-Wire U13 (now +3V3_OUT / TMP1 / GND). The aux power port U9 and its F8 PPTC are removed (#301)                                                                                                                                                                                                                                                                                                                                                                         |
+| `daughter`        | J1 2×10 daughter connector per [`daughter-interface.md`](daughter-interface.md), 220 Ω series resistors and ESD on every signal, TPS3813K33-Q1 window watchdog U50 on GPIO21 (D4; WDT to VDD gives the 2.5 s typical timeout, WDR to GND). U51 (74LVC1G175) latches `DAUGHTER_EN`: TPS3813 `RESET` is only a 25 ms pulse, so it clears the latch; the next heartbeat rising edge sets it. Power-up and a missed window therefore hold `DAUGHTER_EN` low until firmware is beating again. U51 drives `DAUGHTER_EN` through a rise delay: R72 33 kΩ / C54 10 µF into U52 (74LVC1G17 Schmitt), with D72 and R73 100 Ω discharging C54 when U51 clears, so a latch set shorter than 120 ms (counting the charge C54 keeps between resets) never reaches a daughter (#285) |
 
 Settled since the first draft: the D50 footprint is assigned (`LCSC:DO-218AB`) and every part on every sheet has a resolving footprint. #244 CAN isolation is decided below: non-isolated, with a documented single-point ground. Still open: the #242 plug-in inrush and ESD bench checks (the VBUS TVS D22 is fitted, *USB VBUS protection*), and the C4/C8 bias-curve part numbers plus the load-step bench check of #243 (L1 is fitted, *3.3 V buck passives*). ESD diodes (D9/D11/D13 and the daughter clamps) have the anode on GND and the cathode on the signal.
 
@@ -61,7 +61,7 @@ Settled since the first draft: the D50 footprint is assigned (`LCSC:DO-218AB`) a
 Built around **ESP32-S3-WROOM-2-N32R16V**, optimised for:
 
 - Marine monitoring (NMEA 2000 / SeaTalkNG-compatible CAN, battery shunt, 1-Wire temperature)
-- One role per board, set by the daughter fitted to `J2`
+- One role per board, set by the daughter fitted to `J1`
 - A watchdog-gated enable (`DAUGHTER_EN`) that daughters with outputs use to fail off
 
 ESD and series protection on every off-board signal, dual-source logic power (12 V battery + USB-C).
@@ -78,10 +78,10 @@ ESD and series protection on every off-board signal, dual-source logic power (12
   - INA226 battery monitor (U2) on an external shunt
   - 1-Wire `TMP1` (DS18B20) on U13
   - Qwiic I²C (CN3)
-  - Daughter connector **J2** (2×10 IDC): eleven ESP32 GPIOs, I²C, 3.3 V and 5 V, `DAUGHTER_EN` — [`daughter-interface.md`](daughter-interface.md)
+  - Daughter connector **J1** (2×10 IDC): eleven ESP32 GPIOs, I²C, 3.3 V and 5 V, `DAUGHTER_EN` — [`daughter-interface.md`](daughter-interface.md)
 - **Watchdog:** TPS3813K33-Q1 window watchdog (U50) + 74LVC1G175 latch (U51), through the R72/C54 delay and U52, drive `DAUGHTER_EN` from a GPIO21 heartbeat
 - **User:** Reset & Boot (Flash) buttons, **RGB status LED** (WS2812B-2020, D5), magnetic buzzer (KLJ-4020). **One indicator only:** the RGB `D5` carries both status and power; `D16` and its 470 Ω `R33` were removed, so there is no always-on red LED and no extra standby current
-- **Programming:** USB-C (native USB)
+- **Programming:** USB-C `J2` (native USB)
 
 ---
 
@@ -118,14 +118,14 @@ Use **GPIO numbers** in firmware, not module pin numbers, unless debugging hardw
 | **19** | 13         | `USB_D−`       | USB                   | Native USB; programming / CDC                                                                                                              |
 | **20** | 14         | `USB_D+`       | USB                   | Native USB                                                                                                                                 |
 | **21** | 23         | `WD_HEARTBEAT` | Output                | Watchdog heartbeat: U50 WDI and U51 CLK; R50 100 kΩ pull-down, so a dead ESP reads as no heartbeat (§ *Main board and daughter boards*)   |
-| **40** | 33         | `SDA_MCU`      | I²C SDA               | U2 on this side; R24 120 Ω to the off-board `SDA` (CN3 Qwiic, `J2`) with ESD D13                                                          |
-| **41** | 34         | `SCL_MCU`      | I²C SCL               | U2 on this side; R19 120 Ω to the off-board `SCL` (CN3 Qwiic, `J2`) with ESD D11                                                          |
+| **40** | 33         | `SDA_MCU`      | I²C SDA               | U2 on this side; R24 120 Ω to the off-board `SDA` (CN3 Qwiic, `J1`) with ESD D13                                                          |
+| **41** | 34         | `SCL_MCU`      | I²C SCL               | U2 on this side; R19 120 Ω to the off-board `SCL` (CN3 Qwiic, `J1`) with ESD D11                                                          |
 | **43** | 37         | `U0TXD`        | UART0 TX              | Pad TP8 only (#247). ROM boot log at every reset                                                                                           |
 | **44** | 36         | `U0RXD`        | UART0 RX              | Pad TP9 only (#247)                                                                                                                        |
 
-### Daughter GPIOs (`J2`)
+### Daughter GPIOs (`J1`)
 
-GPIO 4, 7, 8, 9, 10, 11, 12, 13, 14, 18 and 38 leave the motherboard on `J2` pins 9–19, each through a 220 Ω series resistor (R60–R70) with an ESD5Z3.3 clamp to GND (D60–D70) on the connector side; `DAUGHTER_EN` takes R71 and D71. The motherboard drives none of them. What each pin does depends on the daughter fitted: the pin table is [`daughter-interface.md`](daughter-interface.md) §2, and each daughter's use is §9 there. The v1.9 role names (`PWM1_GPIO` 38, `RPM_GPIO` 4, `ENBL_GPIO` 8, `RLY1_GPIO` 7) are kept as the alternator/watermaker assignments, so their firmware keeps its pins; the v1.9 **CN4** header is gone and its seven GPIOs (9–14, 18) are these `J2` pins.
+GPIO 4, 7, 8, 9, 10, 11, 12, 13, 14, 18 and 38 leave the motherboard on `J1` pins 9–19, each through a 220 Ω series resistor (R60–R70) with an ESD5Z3.3 clamp to GND (D60–D70) on the connector side; `DAUGHTER_EN` takes R71 and D71. The motherboard drives none of them. What each pin does depends on the daughter fitted: the pin table is [`daughter-interface.md`](daughter-interface.md) §2, and each daughter's use is §9 there. The v1.9 role names (`PWM1_GPIO` 38, `RPM_GPIO` 4, `ENBL_GPIO` 8, `RLY1_GPIO` 7) are kept as the alternator/watermaker assignments, so their firmware keeps its pins; the v1.9 **CN4** header is gone and its seven GPIOs (9–14, 18) are these `J1` pins.
 
 ### I²C device addresses (same bus as GPIO40/41)
 
@@ -174,8 +174,8 @@ USB-C VBUS  ──────────────────────�
 | Rail      | Source             | Max (IC)       | Used by                                               |
 | --------- | ------------------ | -------------- | ----------------------------------------------------- |
 | +12 V BAT | Battery (filtered) | Fuse-limited (F1 2 A) | TPS5430 buck input + sensor/signal (heavy loads on daughters) |
-| VCC5V     | TPS5430 or VBUS    | F2 2 A (TPS5430 can give 3 A) | SY8089 input, F7 daughter 5 V, F8 aux 5 V   |
-| +3.3 V    | SY8089             | ~2 A           | ESP32, CAN, INA226, logic; outlets F5 `+3V3_OUT` (U9, U13, CN3) and F6 `+3V3_DTR` (`J2`) |
+| VCC5V     | TPS5430 or VBUS    | F2 2 A (TPS5430 can give 3 A) | SY8089 input, F7 daughter 5 V, status LED   |
+| +3.3 V    | SY8089             | ~2 A           | ESP32, CAN, INA226, logic; outlets F5 `+3V3_OUT` (U13, CN3) and F6 `+3V3_DTR` (`J1`) |
 
 ### Protection (12 V input)
 
@@ -188,23 +188,21 @@ USB-C VBUS  ──────────────────────�
 
 ### Protection (outputs)
 
-Every connector output pin is behind its own PPTC (#281). F8 is new: `U9.2` used to sit straight on `+5V_VCC`.
+Every connector output pin is behind its own PPTC (#281).
 
 | Outlet | Net | PPTC | Hold / trip |
 | --- | --- | --- | --- |
-| `U9.1` | `+3V3_OUT` | F5 | 0.35 A / 0.75 A |
-| `U13.1`, `CN3.2` | `+3V3_OUT` | F5 | same net as U9.1 |
-| `J2.1` | `+3V3_DTR` | F6 | 0.35 A / 0.75 A |
-| `J2.2` | `+5V_DTR` | F7 | 0.5 A / 1.0 A |
-| `U9.2` | `+5V_OUT` | **F8 1206L050/15** | 0.5 A / 1.0 A, 15 V |
+| `U13.1`, `CN3.2` | `+3V3_OUT` | F5 | 0.35 A / 0.75 A |
+| `J1.1` | `+3V3_DTR` | F6 | 0.35 A / 0.75 A |
+| `J1.2` | `+5V_DTR` | F7 | 0.5 A / 1.0 A |
 
 ### 12 V line current
 
-Heavy switched loads (alternator field PWM, relay contacts, watermaker outputs, level pump) have their own fused 12 V terminal on the daughter; 12 V does not cross `J2`. The motherboard's 12 V rail supplies the TPS5430 buck input (for the 5 V and 3.3 V logic rails) and the motherboard's own sensor/signal current.
+Heavy switched loads (alternator field PWM, relay contacts, watermaker outputs, level pump) have their own fused 12 V terminal on the daughter; 12 V does not cross `J1`. The motherboard's 12 V rail supplies the TPS5430 buck input (for the 5 V and 3.3 V logic rails) and the motherboard's own sensor/signal current.
 
 **Motherboard 12 V line current (logic only — heavy loads on daughters):**
 
-The 5 V rail is fused by **F2 = 2 A**, which caps the buck's 5 V output at 2 A (10 W). At 12 V in and ~85 % efficiency the TPS5430 input is therefore ≈ **1 A**, not its 3 A output capability. F2 must hold every downstream fuse at once (#281): F7 0.5 A + F8 0.5 A + the SY8089 feed behind F5/F6 (0.7 A of 3.3 V loads is ≈ 0.54 A at 5 V) + the status LED 0.04 A ≈ **1.6 A**, so 1 A was too small and 2 A is the coordinated value. Both OR-ing diodes into `+5V_VCC` are **SS34** (3 A, 40 V, SMA): D4 from the buck and D1 from VBUS, since either path can now carry the 2 A budget. The 12 V line draws:
+The 5 V rail is fused by **F2 = 2 A**, which caps the buck's 5 V output at 2 A (10 W). At 12 V in and ~85 % efficiency the TPS5430 input is therefore ≈ **1 A**, not its 3 A output capability. F2 must hold every downstream fuse at once (#281): F7 0.5 A + the SY8089 feed behind F5/F6 (0.7 A of 3.3 V loads is ≈ 0.54 A at 5 V) + the status LED 0.04 A ≈ **1.1 A**. That was ≈ 1.6 A while the aux port's F8 0.5 A was fitted (removed, #301); 2 A stays, with margin. Both OR-ing diodes into `+5V_VCC` are **SS34** (3 A, 40 V, SMA): D4 from the buck and D1 from VBUS, since either path can now carry the 2 A budget. The 12 V line draws:
 
 - TPS5430 input ≈ 1 A (F2-capped)
 - Sensor/signal on the motherboard (1-Wire pull-up, no loops — they moved to the levels daughter) < 0.1 A
@@ -269,7 +267,7 @@ Revisit if a second CAN node is added, or if engine-room-to-helm offsets are mea
 
 On v1.9, U13 also carried ENBL and RPM; those inputs are on the alternator daughter.
 
-### Daughter connector (`J2`)
+### Daughter connector (`J1`)
 
 | Item       | Spec                                                                                                                       |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -278,6 +276,7 @@ On v1.9, U13 also carried ENBL and RPM; those inputs are on the alternator daugh
 | Power      | F6 0.35 A hold on `+3V3_DTR`, F7 0.5 A hold on `+5V_DTR`; budget 300 mA / 400 mA (interface §4). No 12 V                  |
 | Protection | 220 Ω series + ESD5Z3.3 on each GPIO and `DAUGHTER_EN`; SDA/SCL share the 120 Ω + ESD of the Qwiic side (interface §5)    |
 | Enable     | `DAUGHTER_EN` (pin 8) from the U50/U51 watchdog; failure table in § *Main board and daughter boards*                      |
+| Refdes     | `J1` on the motherboard and on every daughter, so both ends of the ribbon carry one name (#301). USB-C is `J2`             |
 
 ### 4–20 mA levels (on the levels daughter)
 
@@ -307,12 +306,11 @@ The two tank loops are on [`daughter-levels/`](daughter-levels/technical%20spec.
 | **U4**  | Shunt sense     | 1 `SH−`, 2 `SH+`                                            |
 | **U7**  | CAN             | 1 CANH, 2 CANL, 3 GND                                       |
 | **U13** | 1-Wire          | 1 `+3V3_OUT`, 2 `TMP1`, 3 GND                               |
-| **U9**  | Logic power out | 1 `+3V3_OUT` (F5), 2 `+5V_OUT` (F8), 3 GND                   |
 | **CN3** | Qwiic           | 1 GND, 2 `+3V3_OUT`, 3 SDA, 4 SCL                           |
-| **J1**  | USB-C           | Program / serial / optional 5 V in                          |
-| **J2**  | Daughter        | 2×10 IDC — see *Daughter connector* above                   |
+| **J1**  | Daughter        | 2×10 IDC — see *Daughter connector* above                   |
+| **J2**  | USB-C           | Program / serial / optional 5 V in                          |
 
-The v1.9 field, relay, level-loop and display connectors (v1.9 refs CN2, U12, U5/U6, CN4) are on the daughters or gone; U5 is now the battery inlet.
+The v1.9 field, relay, level-loop and display connectors (v1.9 refs CN2, U12, U5/U6, CN4) are on the daughters or gone; U5 is now the battery inlet. The v1.9 aux power port U9 is removed (#301).
 
 ---
 
@@ -332,7 +330,7 @@ Motherboard classes, IPC-2221 1 oz external 10 °C for `track_width`, 30 °C out
 | `RAIL_5V_2A` | `+5V_VCC`, `/esp32/VBUS`, `/power/5V_FUSED` | F2 2 A OR USB | 0.8 mm |
 | `SW_5V_2A` | `/rail_3v3/SW_3V3` | SY8089 2 A, no pour | 0.8 mm |
 | `RAIL_3V3_2A` | `+3.3V`, `/esp32/ESP_3V3` | SY8089 2 A | 0.8 mm |
-| `OUT_5V_1A` | `+3V3_OUT`, `+3V3_DTR`, `+5V_DTR`, `+5V_OUT` | F5/F6/F7/F8 PPTC | 0.35 mm |
+| `OUT_5V_1A` | `+3V3_OUT`, `+3V3_DTR`, `+5V_DTR` | F5/F6/F7 PPTC | 0.35 mm |
 
 Dead v1.9 `FIELD_15V_10A`, `RELAY_15V_10A` and `GATE_15V_1A5` are gone from the motherboard. Field/gate classes live on [`daughter-alternator/`](daughter-alternator/technical%20spec.md); 15 A inlet/load classes on [`daughter-watermaker/`](daughter-watermaker/technical%20spec.md); 1 A inlet on [`daughter-levels/`](daughter-levels/technical%20spec.md); fridge `LOOP_30V_0A1` patterns are `/DANFOSS_*` and `/LOOP_*`.
 
@@ -353,13 +351,13 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | Motherboard | `+12V BAT` (U5) | `BAT_15V_5A` | ≈ 1.1 A | vessel feeder 5 A (#285); F1 2 A downstream; U5 10 A | class is the unfused inlet | power sheet |
 | Motherboard | `VIN_*` | `VIN_15V_2A` | ≈ 1 A | F1 2 A | ~2× | power sheet |
 | Motherboard | `SW_5V` | `SW_15V_3A` | inductor peak | U3 3 A | — | power sheet |
-| Motherboard | `5V_BUCK`, `5V_FILT` | `RAIL_5V_3A` | ≈ 1.6 A worst case | U3 3 A before F2 | ~1.9× | power sheet |
-| Motherboard | `5V_FUSED` | `RAIL_5V_2A` | ≈ 1.6 A worst case (all downstream holds) | F2 2 A | ~1.25× (#281) | power sheet |
-| Motherboard | `+5V_VCC` | `RAIL_5V_2A` | ≈ 1.6 A worst case | F2 2 A via D4; USB via D1 | ~1.25× (#281) | power sheet, interface §4 |
+| Motherboard | `5V_BUCK`, `5V_FILT` | `RAIL_5V_3A` | ≈ 1.1 A worst case | U3 3 A before F2 | ~2.7× | power sheet |
+| Motherboard | `5V_FUSED` | `RAIL_5V_2A` | ≈ 1.1 A worst case (all downstream holds) | F2 2 A | ~1.8× (#281, #301) | power sheet |
+| Motherboard | `+5V_VCC` | `RAIL_5V_2A` | ≈ 1.1 A worst case | F2 2 A via D4; USB via D1 | ~1.8× (#281, #301) | power sheet, interface §4 |
 | Motherboard | `VBUS` | `RAIL_5V_2A` | USB host, not a board load | D22 TVS; USB-C does not power daughters | — | esp32 sheet |
 | Motherboard | `SW_3V3` | `SW_5V_2A` | inductor peak | U1 2 A | — | rail_3v3 |
 | Motherboard | `+3.3V`, `ESP_3V3` | `RAIL_3V3_2A` | ≈ 0.6 A | SY8089 2 A | ~3× | rail_3v3, interface §4 |
-| Motherboard | `+3V3_OUT` / `_DTR` / `+5V_DTR` / `+5V_OUT` | `OUT_5V_1A` | 300 / 400 / 500 mA budget | F5 0.35 / F6 0.35 / F7 0.5 / F8 0.5 A hold | PPTC | interface §4 |
+| Motherboard | `+3V3_OUT` / `_DTR` / `+5V_DTR` | `OUT_5V_1A` | 300 / 400 mA budget | F5 0.35 / F6 0.35 / F7 0.5 A hold | PPTC | interface §4 |
 | Alternator | `+12V BAT`, `PWM`, `PWM_DRIVE` | `FIELD_15V_10A` | **unmeasured** (rotor field) | F3 10 A; CN2 17.5 A | unknown until measured | #272 §4 |
 | Alternator | `GND` | `GND_10A` | field return | F3 10 A; **return is through J1 today** (#278) | — | #278 |
 | Alternator | `PWM_GATE`, `+12V` | `GATE_15V_1A5` | < 50 mA | no fused +12 V yet (#272) | — | #272 |
@@ -409,7 +407,7 @@ The v1.9 `CN1` was an `MKDSN 1,5/2-5,08` (17.5 A) carrying the field through `CN
 | Silkscreen    | Sisu sails + wordmark logo, "MARINE BOARD" + board version (footprint **LOGO1**, `LCSC:Sisu_Logo`; version = its Value field — bump per spin) left of U8; **RESET** / **FLASH** labels above the buttons. All connectors and fuse holders are on the top side                                                                                                          |
 | Order sheet   | `PCB Manufacturing Process Specification.xlsx`                                                                                                                                                                                                                                                                                                                         |
 
-F1 and F2 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade fuse (10.9 mm), inserted into the soldered holder: Eaton Bussmann **ATM-2 (2 A) in both F1 and F2** (#281). Littelfuse MINI series 297 starts at 2 A, so both blades are one Eaton series; 0297001.WXNV is not a real 1 A part. F5–F8 are 1206 PPTCs, soldered. `JP2`, `JP3` and `JP4` are 1.3 mm open solder jumpers on the PCB, not bought parts; there is no `JP1` and no shunt header on v2.0. **Open:** `fab_package.py` `PLUG_IN` still appends the v1.9 F3/F4 ATM-10 blades and a JP1 shunt to the BOM; drop those rows before the v2.0 order (#269).
+F1 and F2 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade fuse (10.9 mm), inserted into the soldered holder: Eaton Bussmann **ATM-2 (2 A) in both F1 and F2** (#281). Littelfuse MINI series 297 starts at 2 A, so both blades are one Eaton series; 0297001.WXNV is not a real 1 A part. F5–F7 are 1206 PPTCs, soldered. `JP2`, `JP3` and `JP4` are 1.3 mm open solder jumpers on the PCB, not bought parts; there is no `JP1` and no shunt header on v2.0. **Open:** `fab_package.py` `PLUG_IN` still appends the v1.9 F3/F4 ATM-10 blades and a JP1 shunt to the BOM; drop those rows before the v2.0 order (#269).
 
 ### BOM part numbers
 
@@ -432,7 +430,7 @@ A printed, sealed two-part box (bottom + lid) with IP67 panel connectors. Source
 | Material       | Nylon **PA12**, SLS or MJF, then a waterproof seal (impregnation or vapor smoothing; unsealed SLS is porous)                                                                                                                                                  |
 | Walls          | 3.2 mm walls, 2.8 mm floor, 6.5 mm outside corner radius                                                                                                                                                                                                      |
 | Board mount    | 4 × 12 mm bosses on the floor at H1–H4 (12 mm clears L2, which hangs 8.6 mm below the board); **4 × M3×6** stainless self-tapping pan head into Ø2.7 mm blind pilots, so nothing pierces the floor                                                            |
-| Board position | Centered east–west with 20 mm gutters; 20 mm south gutter (relay / CN1 / CN2 / power); 14 mm north (U9 / antenna side). FreeCAD +Y = north = top of the KiCad 3D view                                                                                         |
+| Board position | Centered east–west with 20 mm gutters; 20 mm south gutter (relay / CN1 / CN2 / power); 14 mm north (antenna side; sized when v1.9's U9 sat there). FreeCAD +Y = north = top of the KiCad 3D view                                                                                         |
 | Lid            | Drops on with a 1.5 mm locating lip; 2 × 2 grid of 2 mm ribs, 5 mm deep, on the underside inside the lip, so the lid stays flat on the seal (#198); **4 × M3×10** stainless self-tapping pan head in the corners (Ø2.6 mm pilot, 9 mm deep), outside the seal |
 | Seal           | **Ø2.0 mm round silicone cord** pressed into a 2.0 × 1.3 mm groove on the bottom's top rim (stands ~0.7 mm proud); about 500 mm per box                                                                                                                       |
 | Status light   | Ø5.2 mm hole + boss in the lid over **D5**: Ø5.0 mm clear acrylic/PC rod as a light pipe, sealed in the glue well with neutral-cure silicone                                                                                                                  |
@@ -488,7 +486,7 @@ WD_HEARTBEAT = GPIO21  # U50 WDI + U51 CLK; DAUGHTER_EN
 LED          = GPIO1   # v1.9+: WS2812B-2020 data (esp32_rmt_led_strip, GRB); v1.8: plain LED
 BUZZER       = GPIO2
 BOOT         = GPIO0   # button; usually leave as boot strap
-# J2 daughter GPIOs 4, 7, 8, 9-14, 18, 38: role set by the daughter (daughter-interface.md §9)
+# J1 daughter GPIOs 4, 7, 8, 9-14, 18, 38: role set by the daughter (daughter-interface.md §9)
 ```
 
 **Watchdog heartbeat.** A daughter with outputs runs only while `DAUGHTER_EN` is high, and that needs GPIO21 edges inside the U50 window: faster than the timeout's **2.0 s minimum** (WDT = VDD: 2.0 / 2.5 / 3.0 s min/typ/max, TPS3813-Q1 SPRS288H §6.7) and slower than the lower window edge's **≈ 94 ms maximum** (WDR = GND, ratio 1:32, so 3.0 s / 32), with margin to both — e.g. a 0.5–1 s period. Start beating only once the role's control loop is healthy, and stop on any hard fault. Toggle GPIO21 in software from the control loop itself, never from LEDC, RMT or a hardware timer: those keep running when the CPU hangs, and a toggle faster than 500 µs may not register as a window violation (SPRS288H §7.3.2) (#285). The firmware is not written yet: `marine_board_base.yaml` has no GPIO21 heartbeat. The watermaker role also needs a **GPIO18** heartbeat for its on-board TPS3431, faster than its 1.51 s minimum timeout (`daughter-watermaker/technical spec.md` §1, #288).
@@ -520,7 +518,7 @@ Smoke test: turn **Buzzer** on from the device page; you should hear a tone.
 2. Status LED (RGB on v1.9+) / buzzer smoke test (turn **Buzzer** on from the device web UI — see **Buzzer** above)
 3. I²C scan → 0x40 (U2) plus the fitted daughter's addresses (`daughter-interface.md` §8)
 4. CAN silent monitor on NMEA backbone (termination JP4 only if end node)
-5. Heartbeat on GPIO21 → `DAUGHTER_EN` high at `J2` pin 8; stop it → low within 3.0 s (2.5 s typical)
+5. Heartbeat on GPIO21 → `DAUGHTER_EN` high at `J1` pin 8; stop it → low within 3.0 s (2.5 s typical)
 6. Daughter outputs only with 12 V on the daughter's own terminal and a safe load — that daughter's spec
 
 ### Status LED firmware (v1.9)
@@ -617,7 +615,7 @@ The two failures were part of this decision: replace Q2/Q3 with a 40 V+ NPN and 
 | U18, U19 INA226 | Levels daughter | 36 V VBUS; that board's own 12 V inlet |
 | U16, D8, Q4, U23 | Alternator daughter | **U23 is still MCP1407 (20 V abs max): open, #239.** The 35 V candidate (IXDN609) is in no project library yet |
 
-**Daughter 12 V is not behind D50.** A daughter's load terminal is wired to the battery on its own, and 12 V never crosses `J2`, so the motherboard clamp protects only the motherboard. The alternator daughter's `+12V BAT` (`CN2.1`, `D8`, `U16.4`) has no inlet TVS today; that daughter needs its own load-dump clamp sized as above (#239 / #272).
+**Daughter 12 V is not behind D50.** A daughter's load terminal is wired to the battery on its own, and 12 V never crosses `J1`, so the motherboard clamp protects only the motherboard. The alternator daughter's `+12V BAT` (`CN2.1`, `D8`, `U16.4`) has no inlet TVS today; that daughter needs its own load-dump clamp sized as above (#239 / #272).
 
 **Machine data still open.** The fitted machine's own datasheet (Us, Ri, duration) is not in this repo, and the installation only fixes the topology: external field regulator, no internal rectifier or central suppression. ISO 16750-2 Test A (79–101 V, 0.5–4 Ω, 40–400 ms) is therefore the bounding class, not a machine-specific measurement. The acceptance box *Calculation against the fitted alternator's Us, Ri and duration* stays open until the owner supplies that datasheet or a bench capture.
 
@@ -717,7 +715,7 @@ The 0.75 A ripple and 2.4 A peak at a 2 A load ([`findings-report.md`](Documenta
 - CAN termination (**JP4**) only at backbone ends
 - All ESP32 GPIOs are **3.3 V**; a daughter must level-shift or isolate anything higher (`daughter-interface.md` §5)
 - Shunt sense is mV-level — twisted Kelvin pair required
-- A daughter's 3.3 V and 5 V are limited to 300 mA / 400 mA (F6/F7, `daughter-interface.md` §4); 5 V shares F2 (2 A) with the 3.3 V buck, the aux 5 V port (F8) and the status LED
+- A daughter's 3.3 V and 5 V are limited to 300 mA / 400 mA (F6/F7, `daughter-interface.md` §4); 5 V shares F2 (2 A) with the 3.3 V buck and the status LED
 - The motherboard inlet clamp D50 does not protect a daughter's own 12 V terminal (§ *Inlet clamp*)
 - `Documentation/*.png` are v1.9 exports; the v2.0 schematic record is `motherboard/docs/motherboard-schematic.pdf`
 - v1.9 board faults, solderless temp fixes, and risks: [temp-fix-v1.9.md](../temp-fix-v1.9.md)
@@ -811,6 +809,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | 2.0  | Dec 2026 | **CAN line caps (#294).** C26/C29 47 nF X7R → **100 pF C0G** (GCM1555C1H101JA16D); 47 nF per line loaded the backbone with 23.5 nF across the pair. v1.9 rework row in `temp-fix-v1.9.md`. No copper change. |
 | 2.0  | Dec 2026 | **Net classes reach the hierarchical nets (#280).** Patterns use `/power/VIN_*` and `/esp32/VBUS`; dead field/relay/gate classes left the motherboard; each daughter has classes for its source limits. IPC-2221 1 oz 10 °C widths and 30 °C DRU floors. No copper routed yet. |
 | 2.0  | Dec 2026 | **TPS5430 ENA floats (#299).** R56/R57 divider removed; `/BUCK_ENA` is U3.5 + TP7 only. SLVS632K wants ENA floating or open-drain; TI E2E 1605872 reports post-PCN date codes failing to start with a load on ENA. No copper routed yet. |
+| 2.0  | Dec 2026 | **Aux power port removed; daughter header is `J1` (#301).** U9, its F8 PPTC and the `+5V_OUT` net are gone, so F2's worst case drops to ≈ 1.1 A. The daughter header is renamed `J2` → `J1` to match the daughters, and the USB-C moves `J1` → `J2`. Filtered 12 V on the ribbon was considered and rejected (`daughter-interface.md` §4); the pinout is unchanged. No copper routed yet. |
 
 ---
 

@@ -1455,6 +1455,171 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:Polyfuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at -2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Polyfuse"
+				(at 2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.27 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*polyfuse* *PTC*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Polyfuse_0_1"
+				(polyline
+					(pts
+						(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.762 2.54)
+					(end 0.762 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Polyfuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -2095,12 +2260,6 @@
 		(uuid "267eb22c-b356-4767-82c5-0ad72b79148d")
 	)
 	(junction
-		(at 181.61 138.43)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "27888bfb-df98-41be-947d-5c79e9664e15")
-	)
-	(junction
 		(at 68.58 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2143,12 +2302,6 @@
 		(uuid "6103acca-9a6b-4a43-b995-9faa87ceeb19")
 	)
 	(junction
-		(at 102.87 107.95)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "683ddcb7-5403-45dc-97ff-f0345a3e7146")
-	)
-	(junction
 		(at 245.11 118.11)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2185,10 +2338,10 @@
 		(uuid "ad7e4a83-efaa-4802-a852-67c94c93e6a8")
 	)
 	(junction
-		(at 269.24 118.11)
+		(at 102.87 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b3cc47ed-8a91-45a8-9f29-2527c7c06bd2")
+		(uuid "cd130694-80ec-4324-9c4a-43fe48600318")
 	)
 	(junction
 		(at 208.28 138.43)
@@ -2350,6 +2503,16 @@
 	)
 	(wire
 		(pts
+			(xy 102.87 107.95) (xy 102.87 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0dba57ab-1c2d-4e3b-83d0-ebda66f7da59")
+	)
+	(wire
+		(pts
 			(xy 138.43 134.62) (xy 91.44 134.62)
 		)
 		(stroke
@@ -2360,17 +2523,7 @@
 	)
 	(wire
 		(pts
-			(xy 269.24 118.11) (xy 270.51 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14502171-d2dd-4d5a-b946-42c2f906c776")
-	)
-	(wire
-		(pts
-			(xy 74.93 107.95) (xy 82.55 107.95)
+			(xy 74.93 107.95) (xy 90.17 107.95)
 		)
 		(stroke
 			(width 0)
@@ -2387,16 +2540,6 @@
 			(type default)
 		)
 		(uuid "1b331780-7265-58a6-81c0-fea92cdce5f5")
-	)
-	(wire
-		(pts
-			(xy 82.55 107.95) (xy 90.17 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1c75f034-557f-4cb1-b9ba-ccf0e167348f")
 	)
 	(wire
 		(pts
@@ -2430,23 +2573,13 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 130.81) (xy 82.55 130.81)
+			(xy 74.93 130.81) (xy 102.87 130.81)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "2551253c-8572-4711-bbbd-9c173f1ca9df")
-	)
-	(wire
-		(pts
-			(xy 102.87 109.22) (xy 102.87 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2639bdd6-ec26-509f-98de-d66ef7007532")
 	)
 	(wire
 		(pts
@@ -2467,6 +2600,16 @@
 			(type default)
 		)
 		(uuid "273f2055-e33a-4ba5-aa48-d94243e4c38f")
+	)
+	(wire
+		(pts
+			(xy 102.87 107.95) (xy 105.41 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2bdab888-4b58-4d3c-8842-b72111677584")
 	)
 	(wire
 		(pts
@@ -2550,7 +2693,7 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 138.43) (xy 181.61 138.43)
+			(xy 153.67 138.43) (xy 186.69 138.43)
 		)
 		(stroke
 			(width 0)
@@ -2600,7 +2743,17 @@
 	)
 	(wire
 		(pts
-			(xy 267.97 118.11) (xy 269.24 118.11)
+			(xy 102.87 107.95) (xy 102.87 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4475f64e-6f28-4432-8ade-3ec53910ea24")
+	)
+	(wire
+		(pts
+			(xy 267.97 118.11) (xy 270.51 118.11)
 		)
 		(stroke
 			(width 0)
@@ -2617,16 +2770,6 @@
 			(type default)
 		)
 		(uuid "4909947e-c0e8-4832-a767-e8223c024795")
-	)
-	(wire
-		(pts
-			(xy 102.87 107.95) (xy 102.87 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "492bda8e-4341-4f66-8af8-5dcd15009975")
 	)
 	(wire
 		(pts
@@ -2820,16 +2963,6 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 107.95) (xy 105.41 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8fcd9ad5-733c-493a-80b2-ac9cc748c64c")
-	)
-	(wire
-		(pts
 			(xy 186.69 138.43) (xy 208.28 138.43)
 		)
 		(stroke
@@ -2847,16 +2980,6 @@
 			(type default)
 		)
 		(uuid "9063f1b1-6370-40a9-bdf6-c30daddef883")
-	)
-	(wire
-		(pts
-			(xy 102.87 130.81) (xy 82.55 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9c45fa2d-4c45-4d6c-869f-4f176177a9bb")
 	)
 	(wire
 		(pts
@@ -2887,16 +3010,6 @@
 			(type default)
 		)
 		(uuid "a75825f0-1bee-4708-b0ab-a054e9676ae8")
-	)
-	(wire
-		(pts
-			(xy 181.61 138.43) (xy 186.69 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac6960dd-16ea-40f9-bb2f-32e26713447d")
 	)
 	(wire
 		(pts
@@ -3228,6 +3341,16 @@
 		)
 		(uuid "9171a94c-94de-50c6-b712-f5f89a5863e0")
 	)
+	(label "VIN_FILT"
+		(at 102.87 102.87 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9896949c-956e-4bf4-82d9-c138908b25d0")
+	)
 	(label "VSENSE"
 		(at 168.91 124.46 0)
 		(effects
@@ -3247,16 +3370,6 @@
 			(justify right bottom)
 		)
 		(uuid "b41d9dbc-c2b2-5737-ac5a-a1e4e3f43bd1")
-	)
-	(label "VIN_FILT"
-		(at 102.87 106.68 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c24d5b6e-1306-5ae9-a684-ce0d96fbb5b5")
 	)
 	(label "5V_FUSED"
 		(at 257.81 115.57 90)
@@ -3430,30 +3543,6 @@
 				(justify right)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 214.63 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "MPN" "0402WGF1002TCE"
-			(at 214.63 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 220.98 121.92 0)
 			(hide yes)
@@ -3485,6 +3574,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 214.63 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 214.63 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(pin "1"
@@ -3535,30 +3648,6 @@
 				(justify right)
 			)
 		)
-		(property "Manufacturer" "muRata"
-			(at 224.028 116.332 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "MPN" "BLM21PG121SN1D"
-			(at 224.028 116.332 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(property "Footprint" "Inductor_SMD:L_0805_2012Metric"
 			(at 236.22 118.11 0)
 			(hide yes)
@@ -3590,6 +3679,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "muRata"
+			(at 224.028 116.332 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "BLM21PG121SN1D"
+			(at 224.028 116.332 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(pin "1"
@@ -3713,30 +3826,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 130.048 119.888 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "CL31B475KBHNNNE"
-			(at 130.048 119.888 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 125.73 113.03 0)
 			(hide yes)
@@ -3768,6 +3857,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 130.048 119.888 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL31B475KBHNNNE"
+			(at 130.048 119.888 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -3818,30 +3931,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "XFCN"
-			(at 253.492 120.396 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "XF-506P"
-			(at 253.492 120.396 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "LCSC:FUSE-TH_XF-506P"
 			(at 250.19 118.11 0)
 			(hide yes)
@@ -3873,6 +3962,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "XFCN"
+			(at 253.492 120.396 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "XF-506P"
+			(at 253.492 120.396 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -4004,30 +4117,6 @@
 				(justify right)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 214.122 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "MPN" "0402WGF2941TCE"
-			(at 214.122 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 220.98 133.35 0)
 			(hide yes)
@@ -4059,6 +4148,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 214.122 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "0402WGF2941TCE"
+			(at 214.122 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(pin "1"
@@ -4107,28 +4220,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "R+O"
-			(at 51.054 113.284 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SS56"
-			(at 51.054 113.284 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Diode_SMD:D_SMA"
 			(at 50.8 107.95 0)
 			(hide yes)
@@ -4153,6 +4244,28 @@
 		)
 		(property "Description" "60V 5A Schottky diode, SMA"
 			(at 50.8 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "R+O"
+			(at 51.054 113.284 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SS56"
+			(at 51.054 113.284 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4308,6 +4421,16 @@
 				)
 			)
 		)
+		(property "Description" ""
+			(at 93.98 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fe597567-121f-5ae3-97d5-6a6dac9aef50")
 		)
@@ -4356,30 +4479,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 45.466 121.92 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "CL05B104KB5NNNC"
-			(at 45.466 121.92 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 46.99 123.19 0)
 			(hide yes)
@@ -4411,6 +4510,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 45.466 121.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KB5NNNC"
+			(at 45.466 121.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -4461,30 +4584,6 @@
 				(justify right)
 			)
 		)
-		(property "Manufacturer" "Sumida"
-			(at 192.024 116.078 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "MPN" "CDRH104RNP-150NC"
-			(at 192.024 116.078 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(property "Footprint" "LCSC:IND-SMD_L10.2-W10.0"
 			(at 198.12 118.11 0)
 			(hide yes)
@@ -4516,6 +4615,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Sumida"
+			(at 192.024 116.078 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "CDRH104RNP-150NC"
+			(at 192.024 116.078 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(pin "1"
@@ -4566,30 +4689,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 73.406 124.206 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "CL05B104KB5NNNC"
-			(at 73.406 124.206 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 74.93 125.73 0)
 			(hide yes)
@@ -4621,6 +4720,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 73.406 124.206 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B104KB5NNNC"
+			(at 73.406 124.206 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -4671,30 +4794,6 @@
 				(justify right)
 			)
 		)
-		(property "Manufacturer" "muRata"
-			(at 105.41 105.918 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "MPN" "BLM21PG121SN1D"
-			(at 105.41 105.918 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(property "Footprint" "Inductor_SMD:L_0805_2012Metric"
 			(at 109.22 107.95 0)
 			(hide yes)
@@ -4726,6 +4825,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "muRata"
+			(at 105.41 105.918 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "BLM21PG121SN1D"
+			(at 105.41 105.918 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(pin "1"
@@ -4774,28 +4897,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "LRC"
-			(at 193.802 124.968 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "LMBR340FT1G"
-			(at 193.802 124.968 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Diode_SMD:D_SOD-123F"
 			(at 186.69 121.92 0)
 			(hide yes)
@@ -4820,6 +4921,28 @@
 		)
 		(property "Description" "Schottky diode, SOD-123F"
 			(at 186.69 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "LRC"
+			(at 193.802 124.968 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LMBR340FT1G"
+			(at 193.802 124.968 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4876,28 +4999,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "DORABO"
-			(at 21.082 115.062 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "DB125-3.5-2P-GN-S"
-			(at 21.082 115.062 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "LCSC:CONN-TH_2P-P3.50_L7.4-W7.0"
 			(at 24.13 107.95 0)
 			(hide yes)
@@ -4922,6 +5023,28 @@
 		)
 		(property "Description" "2-pin 3.5 mm terminal, 10 A"
 			(at 24.13 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DORABO"
+			(at 21.082 115.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DB125-3.5-2P-GN-S"
+			(at 21.082 115.062 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5127,28 +5250,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TI"
-			(at 151.638 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TPS5430DDA"
-			(at 151.638 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Package_SO:TI_SO-PowerPAD-8_ThermalVias"
 			(at 153.67 118.11 0)
 			(hide yes)
@@ -5173,6 +5274,28 @@
 		)
 		(property "Description" "TPS5430DDA 3A buck regulator, PowerSO-8"
 			(at 153.67 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TI"
+			(at 151.638 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS5430DDA"
+			(at 151.638 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5251,30 +5374,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 184.15 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "CL05B103KB5NNNC"
-			(at 184.15 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 186.69 114.3 0)
 			(hide yes)
@@ -5306,6 +5405,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 184.15 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05B103KB5NNNC"
+			(at 184.15 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -5354,28 +5477,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Littelfuse"
-			(at 65.786 118.872 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SMBJ18A"
-			(at 65.786 118.872 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Diode_SMD:D_SMB"
 			(at 68.58 116.84 0)
 			(hide yes)
@@ -5400,6 +5501,28 @@
 		)
 		(property "Description" "18V TVS diode, SMB (DO-214AA)"
 			(at 68.58 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Littelfuse"
+			(at 65.786 118.872 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SMBJ18A"
+			(at 65.786 118.872 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5455,28 +5578,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "MCC"
-			(at 264.668 123.952 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SS34"
-			(at 264.668 123.952 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Diode_SMD:D_SMA"
 			(at 264.16 118.11 0)
 			(hide yes)
@@ -5501,6 +5602,28 @@
 		)
 		(property "Description" "3 A 40 V Schottky, SMA (OR-ing diode, 2 A F2 budget)"
 			(at 264.16 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "MCC"
+			(at 264.668 123.952 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SS34"
+			(at 264.668 123.952 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5785,30 +5908,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Yageo"
-			(at 108.458 125.984 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "PE0201FRF7W0R2L"
-			(at 108.458 125.984 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 102.87 123.19 0)
 			(hide yes)
@@ -5840,6 +5939,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 108.458 125.984 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "PE0201FRF7W0R2L"
+			(at 108.458 125.984 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -5890,30 +6013,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 119.634 123.952 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "CL31A106KBHNNNE"
-			(at 119.634 123.952 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 115.57 125.73 0)
 			(hide yes)
@@ -5945,6 +6044,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 119.634 123.952 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 119.634 123.952 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -6071,30 +6194,6 @@
 				(justify right)
 			)
 		)
-		(property "Manufacturer" "XFCN"
-			(at 64.262 109.982 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "MPN" "XF-506P"
-			(at 64.262 109.982 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(property "Footprint" "LCSC:FUSE-TH_XF-506P"
 			(at 63.5 107.95 0)
 			(hide yes)
@@ -6126,6 +6225,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "XFCN"
+			(at 64.262 109.982 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "XF-506P"
+			(at 64.262 109.982 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(pin "1"
@@ -6176,30 +6299,6 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Panasonic"
-			(at 194.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "10SVPE220M"
-			(at 194.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "LCSC:CAP-SMD_BD6.3-L6.6-W6.6-FD"
 			(at 208.28 133.35 0)
 			(hide yes)
@@ -6231,6 +6330,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 194.31 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "10SVPE220M"
+			(at 194.31 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
