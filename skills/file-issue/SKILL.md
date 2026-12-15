@@ -12,7 +12,15 @@ Open backlog = GitHub Issues only. Never log work in markdown.
    - `.ai_context/feature_map/who-uses.sh <path>` → add the feature-map `<feature>.md` + `.sh` pair if a card, plugin, route or control moves.
    - Add the cascade layers the change will need (HA package / dashboard → `automations.yaml` → `signalk-mqtt-sensors.json`) and the docs the self-heal rules will touch (README / `Technical Specifications.md` / `INSTALLATION.md`, `sisu-nav/{USER_GUIDE,DEVELOPER,INSTALLATION}.md`).
    - Over-listing beats under-listing. A missing path breaks parallel safety. An extra path only costs a little concurrency.
-3. **Labels:** one type (`bug` · `enhancement` · `chore` · `documentation`), one priority (`P1`–`P3`), and the domain label(s) — one per subproject the change touches. Add `safety-critical` for alternator-control / hard-ceiling work, and `needs-human` when any Acceptance box needs vessel access, hardware, or a human decision or approval (`next-issue.sh` then skips it).
+3. **Labels:** one type (`bug` · `enhancement` · `chore` · `documentation`), one priority (`P1`–`P3`), and the domain label(s) — one per subproject the change touches. Add `safety-critical` for alternator-control / hard-ceiling work. `needs-human` (`next-issue.sh` then skips it) is the last resort, see 3a.
+
+   **3a. `needs-human` only when no agent can do the step.** The owner hands design questions back to an agent, so a choice between technical options is not a human step. Make it yourself: research the datasheets, standards and the repo, pick the option, record the reason in the spec and on the issue, then do the work. The owner can overrule it later. Valid reasons, named on the issue:
+   - hands on the boat or a board: wiring, measuring, flashing a board that is offline, calibrating, testing on the water;
+   - an account, order or message only the owner can send (PCBWay, GitHub Support, a supplier);
+   - a credential, signing key or production release that is human-gated (system prompt; `AGENTS.md` rule 2 ceilings);
+   - a sign-off the owner wrote into Acceptance, such as an EE review of a `safety-critical` change.
+
+   A step blocked by another issue gets `Depends on #N`, not `needs-human`. Before labelling, do every box an agent can do. Then reduce the issue to the human-only boxes, or split them into their own issue.
 
    | Mode | Label | Covers |
    | --- | --- | --- |
