@@ -2077,12 +2077,6 @@
 		)
 	)
 	(junction
-		(at 82.55 120.65)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1277dd1c-c041-4c41-9f70-5b2f26c045a4")
-	)
-	(junction
 		(at 46.99 130.81)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2105,12 +2099,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "27888bfb-df98-41be-947d-5c79e9664e15")
-	)
-	(junction
-		(at 82.55 130.81)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2e1a2cb8-377e-4905-911e-f853b6e216e0")
 	)
 	(junction
 		(at 68.58 107.95)
@@ -2219,12 +2207,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dafba83f-b6f9-4f71-b39c-e44e320aab3e")
-	)
-	(junction
-		(at 82.55 107.95)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "dc087f30-6ab5-47ce-b608-1aa668bfa8b1")
 	)
 	(junction
 		(at 257.81 118.11)
@@ -2758,16 +2740,6 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 110.49) (xy 82.55 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "797cc596-8760-5e98-a242-aafd28fd8353")
-	)
-	(wire
-		(pts
 			(xy 160.02 173.99) (xy 160.02 176.53)
 		)
 		(stroke
@@ -2825,16 +2797,6 @@
 			(type default)
 		)
 		(uuid "880c47ec-b47e-456c-98ce-1bec81b0be8a")
-	)
-	(wire
-		(pts
-			(xy 82.55 128.27) (xy 82.55 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "88cf39e6-4162-4a53-afe9-577936e7f1b5")
 	)
 	(wire
 		(pts
@@ -3048,16 +3010,6 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 134.62) (xy 91.44 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc18ebd4-ae05-4e2c-ac4b-45a56a372222")
-	)
-	(wire
-		(pts
 			(xy 113.03 107.95) (xy 115.57 107.95)
 		)
 		(stroke
@@ -3085,16 +3037,6 @@
 			(type default)
 		)
 		(uuid "cf89ff38-e0dc-4580-9942-96c7d6269a33")
-	)
-	(wire
-		(pts
-			(xy 82.55 120.65) (xy 91.44 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d5e7b740-d680-4a8a-bf22-4123b2e83580")
 	)
 	(wire
 		(pts
@@ -3195,16 +3137,6 @@
 			(type default)
 		)
 		(uuid "fd434aff-f816-4b0e-883e-9de1e824fd66")
-	)
-	(wire
-		(pts
-			(xy 82.55 118.11) (xy 82.55 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fdbd50cb-f474-5fd6-9372-1ea4a648d082")
 	)
 	(label "BUCK_ENA"
 		(at 91.44 134.62 180)
@@ -4316,111 +4248,6 @@
 			(project "motherboard"
 				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
 					(reference "TP6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 82.55 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "435d1e02-48af-5484-a57a-1a2bfe6a2b26")
-		(property "Reference" "R57"
-			(at 84.836 127.254 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k 1%"
-			(at 86.868 128.778 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 86.868 128.778 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "0402WGF1002TCE"
-			(at 86.868 128.778 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 82.55 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 82.55 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "10 kohm 1% 0402"
-			(at 82.55 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "75455e17-d3b1-5572-a676-f8252c5bd3aa")
-		)
-		(pin "2"
-			(uuid "d4b195e3-3f96-5262-9f46-efc472ab0ca5")
-		)
-		(instances
-			(project "motherboard"
-				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
-					(reference "R57")
 					(unit 1)
 				)
 			)
@@ -5693,111 +5520,6 @@
 			(project "motherboard"
 				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
 					(reference "D4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 82.55 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "968cf374-82cb-5c90-a1fa-cd0720c12309")
-		(property "Reference" "R56"
-			(at 84.836 117.602 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "61.9k 1%"
-			(at 86.868 117.602 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 86.868 117.602 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "0402WGF6192TCE"
-			(at 86.868 117.602 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 82.55 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 82.55 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "61.9 kohm 1% 0402"
-			(at 82.55 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "373308f7-ee1b-51fd-82aa-cd5cfe030dc3")
-		)
-		(pin "2"
-			(uuid "035ddd3e-b087-5097-bca8-448beaaf8d11")
-		)
-		(instances
-			(project "motherboard"
-				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/d7601768-1562-58e8-9ba0-8b41cbcb0e28"
-					(reference "R56")
 					(unit 1)
 				)
 			)

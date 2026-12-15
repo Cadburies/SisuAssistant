@@ -55,7 +55,7 @@ A v2.0 correction is not present on v1.9. Use this matrix to separate what the p
 | **#239 load dump reaches CN1/CN2/U16** | External TVS at CN1; no battery disconnect under field; no deliberate load dump | #239 inlet clamp **not fitted on v1.9** |
 | **#230 ENBL R22 dissipation** | External 1.5–2.2 kΩ series resistor; never raw 12 V through R22 | **R22 → 2.2 kΩ 0805** decided (#230); the edit lands on the alternator daughter when its ERC returns to baseline |
 | **#237 4–20 mA loops** | Leave disconnected for alternator-only tests; if wired, external PPTC + Schottky + SMBJ15A per loop | #237 loop protection **not fitted on v1.9** |
-| **#240 no battery UVLO** | BMS/battery cutoff; keep the bank above 9 V; bench-validate the start threshold | #240 ENA divider **not fitted on v1.9** |
+| **#240 no battery UVLO** | BMS/battery cutoff; keep the bank above 9 V | Same on v2.0: ENA floats there too (#299); no change needed on v1.9 |
 | **#245 CN1/CN2 thermal margin** | Total CN1 + CN2 load below 10 A; external load-side fuse; thermal-check after a loaded run | Connectors rated (DB125 10 A, MKDSN 17.5 A) per `Technical Specs.md`; field-current measurement on #272 §4 |
 
 The detailed rows below are the operative v1.9 instructions. v2.0 changes and their rationale are in the current spec's [§ Design decisions since v1.9](v2.0/Technical%20Specs.md#design-decisions-since-v19).
@@ -66,7 +66,7 @@ The detailed rows below are the operative v1.9 instructions. v2.0 changes and th
 | --- | --- |
 | **#238 field drive can fail on** (shorted U16/U23/Q4 or hung firmware) | Accepted by the operator: hard controller-power breaker plus hard field switch. The board itself has no watchdog, gate monitor or hardware fail-off. Do not rely on firmware to clear it. |
 | **#239 U23 MCP1407 (20 V abs max) and Q2/Q3 (25 V VCEO)** | External TVS limits exposure; it does not change the ratings. No 24 V systems, no battery disconnect under field, no deliberate load-dump test. |
-| **#240 no TPS5430 battery UVLO** | BMS/battery cutoff; keep the bank above 9 V; bench-validate the start threshold. |
+| **#240 no TPS5430 battery UVLO** | BMS/battery cutoff; keep the bank above 9 V. The buck runs down to its own 5.3-5.5 V UVLO, which keeps the board alive through cranking (#299). |
 | **#243 3.3 V buck passives** | Correct v1.9 network is fitted; validate the rail under load and temperature before each board enters service. |
 | **#247 no UART0 pads** | USB-C recovery; do not change the bootloader in the field. |
 

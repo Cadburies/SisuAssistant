@@ -37,7 +37,7 @@ The motherboard carries power and protection, the ESP32-S3, CAN, the battery mon
 
 | Sheet             | Contents                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `power`           | U5 battery inlet (CN1 on v1.9), inlet TVS D50 (#239), D14, F1, D6, 12 V filter, TPS5430 5 V buck with the ENA divider R56/R57 and TP7 (#240), F2 2 A. The unused `+12V` rail (L4, C13, C14, TP2) is deleted (#281)                                                                                                                                                                                                                                                                                                                                                           |
+| `power`           | U5 battery inlet (CN1 on v1.9), inlet TVS D50 (#239), D14, F1, D6, 12 V filter, TPS5430 5 V buck with ENA floating and TP7 on it (#299), F2 2 A. The unused `+12V` rail (L4, C13, C14, TP2) is deleted (#281)                                                                                                                                                                                                                                                                                                                                                           |
 | `rail_3v3`        | SY8089 3.3 V buck with L1 XGL4020-102MEC, C4/C8 0805, R8 22.1 k, C6 22 pF (#243); outlet PPTCs F5 (`+3V3_OUT`), F6 (`+3V3_DTR`), F7 (`+5V_DTR`) (#246)                                                                                                                                                                                                                                                                                                                                             |
 | `esp32`           | ESP32-S3, USB-C with VBUS TVS D22 (#242), Reset/Flash, WS2812 D5, buzzer with Q3 MMBT5551 (#239), UART0 pads TP8/TP9 (#247). **No separate power LED:** `D16`/`R33` were deleted in Dec 2026 and the WS2812 `D5` carries both the status and the power indication                                                                                                                                                                                                                                                                                                                                                                   |
 | `can`             | SN65HVD230, choke, PESD1CAN, JP4 termination, U7                                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -220,7 +220,7 @@ The 5 V rail is fused by **F2 = 2 A**, which caps the buck's 5 V output at 2 A (
 - **Vessel feeder fuse: 5 A at the battery end** (#285). It must sit above F1 2 A with room for the two to coordinate (2.5×, so a downstream short blows F1 first), above the ≈ 1.1 A worst-case draw, and at or below the inlet copper (`BAT_15V_5A`, 5 A floor) and U5 (10 A). 5 A meets all of these; 3 A sits too close to F1 to coordinate. It also clears a shorted D50, which nothing on the board can. Wire the feeder for at least 5 A.
 - Net classes: `BAT_15V_5A` / `VIN_15V_2A` (see *Net classes* below).
 
-**TPS5430 buck (U3):** ENA (pin 5) is driven by the **R56 61.9 kΩ / R57 10 kΩ** divider from `VIN_FUSED` with **TP7** on ENA — the #240 battery-UVLO (≈ 9.0 V start, ENA abs max 7 V respected: 4.10 V at the 29.2 V clamp). Not floating. Output filter L5 15 µH + C20 220 µF **OS-CON polymer (ESR ≤ 40 mΩ)**, which is TI's internal-compensation reference design (datasheet SLVS632 §7.2.1). The ceramic-cap add-on network (TI Fig 7-11, a 3.3 V / 100 µF ceramic design) has been **removed** (was C21/C22/R13/C23). Only add one back if C20 becomes ceramic, recalculated for 5 V per datasheet eq 17–23. Feedback node net is `VSENSE` (TP6). The divider R10 10 kΩ / R12 2.94 kΩ sets `5V_BUCK` to 5.37 V, so `+5V_VCC` after D4 (SS34, about 0.45 V at 1.6 A) is about 4.9 V; the SY8089 on that rail is rated 6 V absolute maximum (#285).
+**TPS5430 buck (U3):** ENA (pin 5) floats on its internal pull-up, with **TP7** on it for a bench pull-down. The #240 divider is removed: SLVS632K wants ENA floating or open-drain, and current date codes fail to start with a load on ENA (*TPS5430 ENA and test point*, #299). Output filter L5 15 µH + C20 220 µF **OS-CON polymer (ESR ≤ 40 mΩ)**, which is TI's internal-compensation reference design (datasheet SLVS632 §7.2.1). The ceramic-cap add-on network (TI Fig 7-11, a 3.3 V / 100 µF ceramic design) has been **removed** (was C21/C22/R13/C23). Only add one back if C20 becomes ceramic, recalculated for 5 V per datasheet eq 17–23. Feedback node net is `VSENSE` (TP6). The divider R10 10 kΩ / R12 2.94 kΩ sets `5V_BUCK` to 5.37 V, so `+5V_VCC` after D4 (SS34, about 0.45 V at 1.6 A) is about 4.9 V; the SY8089 on that rail is rated 6 V absolute maximum (#285).
 
 USB-C: CC 5.1 kΩ sink, ESD on D±, VBUS TVS D22 ESDA7P120-1U1M (#242), Schottky on VBUS (no back-feed).  
 **Note:** USB-C powers logic/programming only. Every daughter load (field, relay, loops, pumps) runs from that daughter's own 12 V terminal.
@@ -662,30 +662,22 @@ The watermaker daughter gates its outputs on `DAUGHTER_EN` **and** its own GPIO1
 
 **Fitted.** The loops moved to the levels daughter ([`daughter-levels/technical spec.md`](daughter-levels/technical%20spec.md), #273), which carries this protection per loop: a 100 mA PPTC (F5/F6), the SS14 reverse block (D23/D24) and the connector TVS (D25/D26, SMBJ18A — the daughter settled on 18 V standoff, not the 15 V in the table above). The v1.9 unprotected-loop fault cannot recur on the daughter. The short/reverse 1-minute bench test and the production rebuild/DRC remain phase-5 (#274) work, and stay open until a board is in hand.
 
-### TPS5430 battery UVLO and ENA test point (#240)
+### TPS5430 ENA and test point (#240, #299)
 
-**On v1.9.** U3 ENA (pin 5) floats. The buck starts at the chip's own UVLO — 5.3 V typical, 5.5 V maximum — with no defined battery threshold, and there is no ENA test point.
+**On v1.9.** U3 ENA (pin 5) floats. The buck starts at the chip's own UVLO, 5.3 V typical and 5.5 V maximum, and there is no ENA test point.
 
-**Decision.** Add a divider from `VIN_FUSED` to ENA and a test point. **Fitted on the motherboard** (`power` sheet, net `/BUCK_ENA`):
+**Decision (#299): ENA floats on v2.0 too, with TP7 on it.** The #240 divider (R56 61.9 kΩ / R57 10 kΩ from `VIN_FUSED`) is removed. The net `/BUCK_ENA` holds only `U3.5` and **TP7**. On the bench, pull TP7 to GND to hold the buck off.
 
-| Item        | Choice                                                                                                                                          |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Divider     | **R56 61.9 kΩ 1%** from `VIN_FUSED`, **R57 10 kΩ 1%** to GND, ENA at the junction                                                               |
-| Test point  | **TP7** on ENA                                                                                                                                  |
-| ENA pull-up | Internal 5 µA current source (SLVS632K functional diagram); the divider Thevenin is 8.6 kΩ, so the pull-up shifts the threshold by only 0.043 V |
+Why the divider went:
 
-**Thresholds.** The ENA rising threshold is 1.3 V maximum and the falling threshold is 0.5 V minimum (SLVS632K §6.5).
+- **The datasheet wants ENA floating or open-drain.** SLVS632K Table 4-1 pin 5: "Float the pin to enable." §6.3.3: the pin has an internal pull-up; "If an application requires controlling the ENA pin, use open drain or open collector output logic to interface with the pin." A resistor divider to ground is neither.
+- **It fails on current silicon.** TI E2E thread 1605872 (2025): after a PCN, TPS5430 date codes 2530, 2533 and 2535 failed to start with a resistor on ENA, at a 100 % rate on one production line. TI's answer was to leave ENA floating. This board cannot choose its date code.
+- **It never set a defined threshold.** The datasheet gives ENA a rising threshold of 1.3 V maximum with no minimum, and a falling threshold of 0.5 V minimum with no maximum. The divider therefore gave "start at or below 9.0 V" and no defined stop.
+- **This board should not stop on a low battery.** Cranking pulls the bank down to 9-10 V, and lower on a weak battery. An alternator controller that resets on every engine start is worse than one that runs down to the chip UVLO. Deep-discharge protection is the BMS's and the battery switch's job.
 
-```text
-VIN start (1.3 V max)             = (1.3 - 0.043) / 0.1391 = 9.0 V
-VIN stop  (325 mV typ hysteresis) = (1.3 - 0.325 - 0.043) / 0.1391 = 6.7 V
-```
+A datasheet-legal battery UVLO would be an open-drain supervisor on ENA, for example TPS3760A012DYYR: 65 V, 0.8 V ±1 % adjustable sense, open-drain active-low output, 300 nA leakage against the 5 µA ENA pull-up. It is not fitted, for the cranking reason above. If a stop threshold is ever wanted, that part is the route, not a divider.
 
-The ENA divider starts the buck at **at most 9.0 V** (the datasheet gives only the 1.3 V maximum rising threshold; the typical start is lower, so record it on the bench) and stops it at about **6.7 V** typical. The guaranteed floor is lower: the ENA falling threshold is specified only as ≥0.5 V, and the TPS5430 internal UVLO stops at 5.3 V typical / 5.5 V maximum. A true 9 V stop needs a voltage supervisor/comparator with hysteresis; that is not part of this change and should be a separate decision if the owner wants it.
-
-**Clamp tolerance.** At the 29.2 V inlet clamp, ENA = 29.2 × 10 / 71.9 + 0.043 = **4.10 V**, below the 7 V absolute maximum. Divider current is 0.41 mA and R56 dissipates 10 mW at that point; at 12 V it is 0.17 mA and 1.7 mW.
-
-**Bench.** The start threshold is dominated by the ENA threshold, for which the datasheet gives only a maximum. Sweep `VIN` and record the actual start and the 5 V rail; that measurement is the acceptance gate. The hard ceilings are unchanged — this is a 5 V-buck UVLO, not an alternator limit.
+**Clamp tolerance.** Nothing on ENA sees `VIN_FUSED`, so the 29.2 V inlet clamp cannot reach the 7 V ENA absolute maximum.
 
 ### 3.3 V buck passives (#243)
 
@@ -818,6 +810,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | 2.0  | Dec 2026 | **5 V fuse coordination (#281).** F2 1 A → **2 A** (ATM-2), because F7 0.5 A + F8 0.5 A + the SY8089 feed ≈ 1.6 A exceeded it. The OR-ing diodes **D4 and D1 went SS14 → SS34** (3 A) because both now carry that budget. New **F8** PPTC on `U9.2` (`+5V_OUT`, 0.5 A hold 1206L050/15). Deleted the unloaded **`+12V`** rail (L4, C13, C14, TP2) and its net class pattern, and dropped `+12V` from the In2 split. `RAIL_5V_1A` folded into `RAIL_5V_2A`. No copper routed yet. |
 | 2.0  | Dec 2026 | **CAN line caps (#294).** C26/C29 47 nF X7R → **100 pF C0G** (GCM1555C1H101JA16D); 47 nF per line loaded the backbone with 23.5 nF across the pair. v1.9 rework row in `temp-fix-v1.9.md`. No copper change. |
 | 2.0  | Dec 2026 | **Net classes reach the hierarchical nets (#280).** Patterns use `/power/VIN_*` and `/esp32/VBUS`; dead field/relay/gate classes left the motherboard; each daughter has classes for its source limits. IPC-2221 1 oz 10 °C widths and 30 °C DRU floors. No copper routed yet. |
+| 2.0  | Dec 2026 | **TPS5430 ENA floats (#299).** R56/R57 divider removed; `/BUCK_ENA` is U3.5 + TP7 only. SLVS632K wants ENA floating or open-drain; TI E2E 1605872 reports post-PCN date codes failing to start with a load on ENA. No copper routed yet. |
 
 ---
 
