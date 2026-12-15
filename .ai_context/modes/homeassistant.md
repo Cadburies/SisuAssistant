@@ -10,7 +10,7 @@ Home Assistant on HA Green (`192.168.0.20`): config entry, packages, dashboards,
 
 ## Now
 
-- Human/vessel-gated: **#163** (dashboard ids match area+device+name; confirm when #11/#2/#172 devices register), **#165** Spectra test aboard, **#166** Saloon button intent, **#172** devices offline, **#9** Spectra soak.
+- Vessel-gated: **#172** devices offline. Waiting on other issues: **#163** (ids confirm when #11/#2/#172 devices register), **#9** Spectra soak (after #300), **#300** autorun from the Autostore screen (agent work; live box read from history).
 - **#265** 100% SoC email: the GX `.32` has been off-network since 15 Nov. **#68/#69** Sources split waits on #11. **#196** consumption rate / time to 20 % and 10 %.
 
 ## Open (task → start here)

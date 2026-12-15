@@ -418,7 +418,7 @@ views:
             icon_height: 36px
             tap_action:
               action: navigate
-              navigation_path: /lovelace-water
+              navigation_path: /lovelace-saloon
 
       # Shortcuts (#184): one tap to each F8 web UI. The F8 IP/ports live
       # only here (Lovelace has no URL variables); service list = OPS.md §7.

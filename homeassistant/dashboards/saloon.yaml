@@ -1,0 +1,77 @@
+# Saloon guest view (/lovelace-saloon, #166). Read-only: what a guest asks
+# about (sea, sky, water, power, where we are). Controls stay on Water/Power.
+title: Saloon
+views:
+  - title: Saloon
+    path: main
+    icon: mdi:sofa
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: |
+              ## Welcome aboard Sisu
+              {{ states('sensor.sisu_route_status') }} · wind {{ states('sensor.nmea_aws') }} kn apparent · air {{ states('sensor.sisu_air_temp') }} °C · water {{ states('sensor.sisu_water_temp') }} °C
+              Guest Wi-Fi: scan the code on the saloon display.
+            grid_options:
+              columns: full
+
+      - type: grid
+        title: Sea & sky
+        cards:
+          - type: tile
+            entity: sensor.nmea_depth
+            name: Depth
+            icon: mdi:waves-arrow-up
+          - type: tile
+            entity: sensor.sisu_tide_next_high
+            name: Next high tide
+            icon: mdi:arrow-collapse-up
+          - type: tile
+            entity: sensor.sisu_tide_next_low
+            name: Next low tide
+            icon: mdi:arrow-collapse-down
+          - type: tile
+            entity: sensor.apparent_wind_speed_max_6h
+            name: Wind max (6h)
+            icon: mdi:windsock
+          - type: tile
+            entity: sensor.sisu_sunrise
+            name: Sunrise
+            icon: mdi:weather-sunset-up
+          - type: tile
+            entity: sensor.sisu_sunset
+            name: Sunset
+            icon: mdi:weather-sunset-down
+          - type: tile
+            entity: sensor.sisu_moonrise
+            name: Moon rise
+            icon: mdi:moon-waxing-crescent
+          - type: tile
+            entity: sensor.sisu_moonset
+            name: Moon set
+            icon: mdi:moon-waning-crescent
+
+      - type: grid
+        title: On board
+        cards:
+          - type: tile
+            entity: sensor.sisu_freshwater_level
+            name: Fresh water
+            icon: mdi:water
+            color: cyan
+          - type: tile
+            entity: binary_sensor.sisu_watermaker_running
+            name: Watermaker
+            color: green
+          - type: tile
+            entity: sensor.victron_battery_soc
+            name: Battery
+            icon: mdi:battery
+          - type: tile
+            entity: sensor.aft_cockpit_sisu_freezer_freezer_temperature
+            name: Freezer
+            icon: mdi:snowflake

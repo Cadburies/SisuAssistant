@@ -6,6 +6,7 @@
 |---------|------|---------------------|-----------------|
 | **Phone / laptop** | General | `/lovelace/default_view` (**Sisu** board) | Status + zone launchers |
 | **Saloon tablet** | Water & living | `/lovelace-water` | Tanks, Spectra live + web UI, autorun |
+| **Saloon guest view** | Guests, read-only | `/lovelace-saloon` | Sea & sky, fresh water, watermaker, battery, freezer, route status; no controls (#166) |
 | **Engine room tablet** (optional) | Machinery | `/lovelace-engine` | Alts snapshot, genset |
 | **Alternators deep** | Charge control | `/lovelace-alternators` | Production Port/Stbd ESPHome + 3-layer limits |
 | **Power** | Electrical overview | `/lovelace-power` | Victron-style stubs + solar |
