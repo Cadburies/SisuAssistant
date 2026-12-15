@@ -417,7 +417,7 @@ F1 and F2 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade 
 
 Holes, bare test pads, solder jumpers and the light-pipe holes carry `in_bom no`: they are not bought parts, and they were polluting the fab BOM.
 
-Still open, each waiting on a decision recorded elsewhere: the 2×10 IDC daughter header (connector family, five boards), `C4`/`C8` 22 µF 0805 (bias curve, #243), `C15` 47 µF **35 V** 1206 (the on-file part is 25 V), `C20` 4.7 µF 16 V and `C30` 4.7 µF 0805, `L2` 22 µH (the v1.9 part does not fit this land), `R16` fridge 1 kΩ 1206 (its value is M4), the watermaker inlet `F1`/`Q1` (wrong symbols, #279), and the watermaker `1N4148` on SOT-23, `PC817` on the 3.8 mm SOP-4, `R3` 0603 and `R12`–`R14` 1206 (the parts on file are other packages).
+Still open, each waiting on a decision recorded elsewhere: the 2×10 IDC daughter header (connector family, five boards), `C4`/`C8` 22 µF 0805 (bias curve, #243), `C15` 47 µF **35 V** 1206 (the on-file part is 25 V), `C20` 4.7 µF 16 V and `C30` 4.7 µF 0805, `L2` 22 µH (the v1.9 part does not fit this land), `R16` fridge 1 kΩ 1206 (its value is M4), and the watermaker `1N4148` on SOT-23, `PC817` on the 3.8 mm SOP-4, `R3` 0603 and `R12`–`R14` 1206 (the parts on file are other packages).
 
 ## Enclosure
 

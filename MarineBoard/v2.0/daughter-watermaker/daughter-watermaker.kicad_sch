@@ -8786,6 +8786,384 @@
 		)
 		(embedded_fonts no)
 	)
+
+	(symbol "Sisu:IPB180P04P4L-02"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "IPB180P04P4L-02"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:TO-263-7_TabPin4"
+			(at 5.08 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.infineon.com/part/IPB180P04P4L-02"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "-40 V P-channel OptiMOS-P2, 2.4 mOhm at -10 V, VGS +5/-16 V, AEC-Q101, D2PAK-7 (TO-263-7, tab = drain)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "PMOS P-MOS P-MOSFET OptiMOS reverse polarity"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "IPB180P04P4L-02_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 1.778) (xy 3.302 1.778) (xy 3.302 -1.778) (xy 0.762 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.286 0) (xy 1.27 0.381) (xy 1.27 -0.381) (xy 2.286 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 -0.381) (xy 3.683 -0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 -0.381) (xy 2.921 0.254) (xy 3.683 0.254) (xy 3.302 -0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "IPB180P04P4L-02_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(hide yes)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(hide yes)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(hide yes)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(hide yes)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 )
 (symbol (lib_id "Connector_Generic:Conn_02x10_Odd_Even") (at 43.18 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0589c1cc-ce40-5e40-9307-12da9c5cfe12") (property "Reference" "J1" (at 43.18 33.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "Ribbon 2x10 mate" (at 43.18 53.34 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_IDC:IDC-Header_2x10_P2.54mm_Latch_Horizontal" (at 43.18 43.18 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 43.18 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "f424bdc1-432c-5d5b-8d63-de1b148bfe87")) (pin "2" (uuid "376d3fa5-acd6-5dbf-8d62-98a860e143c9")) (pin "3" (uuid "14aea70c-43b9-5ed8-a456-b49022332404")) (pin "4" (uuid "f9818f76-8251-5adf-8b85-59879e0c6cf6")) (pin "5" (uuid "84f297d6-fae3-500a-9946-158e16e92f7b")) (pin "6" (uuid "24d4a5ae-5d03-569e-bba0-e12f4b766f88")) (pin "7" (uuid "90fdf283-e8d2-5f6c-aabd-021cb044e192")) (pin "8" (uuid "6a2a1341-8d92-5f6e-bf41-4dbfd553cf42")) (pin "9" (uuid "78ea0625-9a61-570d-af0e-c363998b043a")) (pin "10" (uuid "cb195c63-f237-5ac6-ab76-e3fd069d7f49")) (pin "11" (uuid "334a3208-980c-55c1-b95b-5374d26b8179")) (pin "12" (uuid "d748a431-149c-558d-bb8a-20e75dbee414")) (pin "13" (uuid "e7798837-96ea-5763-b879-f4a68762e0db")) (pin "14" (uuid "288458d7-ce68-5a04-ba99-644ce18ae895")) (pin "15" (uuid "414bda01-5deb-5c33-b7c4-0570de00f4bb")) (pin "16" (uuid "5a441127-46cf-5466-a7bb-152a521ddf4b")) (pin "17" (uuid "46592b1e-29e5-5f8a-b88a-431263e0685b")) (pin "18" (uuid "ca0898d5-f1a3-5230-be7c-5e0b68e64f6b")) (pin "19" (uuid "a84469c5-5290-5d01-9535-6c50aafd37e1")) (pin "20" (uuid "ad12c8be-9622-5bcf-ae0c-86e2b47d0dba")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "J1") (unit 1)))))
 (wire (pts (xy 38.10 33.02) (xy 35.56 33.02)) (stroke (width 0) (type default)) (uuid "6a8ba90f-dbbd-5e2a-acae-ef3a4383d020"))
@@ -8842,7 +9220,7 @@
 (label "VIN_12" (at 144.78 44.45 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7d9942a7-0836-5366-b94d-e0794ababefd"))
 (wire (pts (xy 144.78 54.61) (xy 144.78 57.15)) (stroke (width 0) (type default)) (uuid "297a36df-42a5-539f-bc9f-7a724352814d"))
 (label "VIN_F" (at 144.78 57.15 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "55b5123f-5275-5a5a-bde6-a1cc95857e92"))
-(symbol (lib_id "Transistor_FET:Q_PMOS_GDS") (at 177.80 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "619af70d-d901-5418-bb41-965632213b97") (property "Reference" "Q1" (at 177.80 43.18 0) (effects (font (size 1.27 1.27)))) (property "Value" "P-FET reverse" (at 186.69 63.50 0) (effects (font (size 1.27 1.27)))) (property "Description" "Reverse-battery P-FET, placeholder: D on VIN_F, S on VIN_PROT, gate to GND via R47, clamped by D15. Part and pinout open (#279)" (at 177.80 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 177.80 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 177.80 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "54fdf4d9-af6d-51a1-9442-e06623a3dcf6")) (pin "2" (uuid "916f7144-41e2-5343-bac2-2f5dbf1dd5d1")) (pin "3" (uuid "e653de9b-096f-5b59-8580-ec6d3f7763d0")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "Q1") (unit 1)))))
+(symbol (lib_id "Sisu:IPB180P04P4L-02") (at 177.80 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "619af70d-d901-5418-bb41-965632213b97") (property "Reference" "Q1" (at 177.80 43.18 0) (effects (font (size 1.27 1.27)))) (property "Value" "IPB180P04P4L-02" (at 186.69 63.50 0) (effects (font (size 1.27 1.27)))) (property "Description" "Reverse-battery P-FET, -40 V, 2.4 mOhm at -10 V, VGS +5/-16 V, AEC-Q101, D2PAK-7 (LCSC C536578). D (tab) on VIN_F, S on VIN_PROT, gate R47 to GND, D15 clamp (#279)" (at 177.80 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "IPB180P04P4L-02" (at 177.80 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Infineon" (at 177.80 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:TO-263-7_TabPin4" (at 177.80 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 177.80 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))  (pin "1" (uuid "54fdf4d9-af6d-51a1-9442-e06623a3dcf6")) (pin "2" (uuid "916f7144-41e2-5343-bac2-2f5dbf1dd5d1")) (pin "3" (uuid "e653de9b-096f-5b59-8580-ec6d3f7763d0")) (instances (project "daughter-watermaker" (path "/154af683-4e55-4e36-8927-8799abee52ad" (reference "Q1") (unit 1)))))
 (wire (pts (xy 172.72 53.34) (xy 170.18 53.34)) (stroke (width 0) (type default)) (uuid "bdef3ae0-1a45-5af7-9e57-86cfd5f38410"))
 (label "Q1_G" (at 170.18 53.34 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8f5be1a8-76fc-553e-a9c5-66b9f6b54156"))
 (wire (pts (xy 180.34 48.26) (xy 180.34 45.72)) (stroke (width 0) (type default)) (uuid "17ace5fb-0ae9-5d3c-85b7-194882507a6d"))
