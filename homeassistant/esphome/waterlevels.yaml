@@ -72,6 +72,12 @@ sensor:
       device_class: current
       state_class: measurement
       entity_category: diagnostic
+      filters:
+        # #296: v1.9 VBUS current through R7 10 Ω (INA226 Zin 830 kΩ).
+        - lambda: |-
+            if (!isnan(id(house_v).state))
+              return x + id(house_v).state * (10.0f / 830000.0f / 0.0001875f);
+            return x;
     power:
       name: "House Power · ${loc_label}"
       id: house_p

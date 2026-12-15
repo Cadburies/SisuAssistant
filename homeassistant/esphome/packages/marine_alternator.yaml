@@ -157,6 +157,14 @@ sensor:
       device_class: current
       state_class: measurement
       filters:
+        # #296: v1.9 VBUS pin current through R7 10 Ω. INA226 Zin 830 kΩ.
+        # Adds I = Vbus × 10 / 830e3 / 187.5e-6 ≈ 0.0643 A/V (0.82 A at 12.8 V).
+        # Applied before the median so alt_i_fast and the PI path both see it.
+        # v2.0 ties VBUS to SH+; set this term to 0 when those boards flash.
+        - lambda: |-
+            if (!isnan(id(house_v).state))
+              return x + id(house_v).state * (10.0f / 830000.0f / 0.0001875f);
+            return x;
         - median:
             window_size: 5
             send_every: 1

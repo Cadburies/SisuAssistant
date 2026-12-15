@@ -290,7 +290,7 @@ The two tank loops are on [`daughter-levels/`](daughter-levels/technical%20spec.
 | Connector | **U4**: SH−, SH+ (sense only)                |
 | Monitor   | U2 INA226 @ 0x40                             |
 | External  | 400 A / 75 mV shunt, **Kelvin** twisted pair |
-| VBUS      | U2.8 on `SH+` ahead of R7, with C12 0.1 µF; IN+ (`INA_VINP`) behind R7. VBUS draws about 15 µA, and through R7 that would read as about 0.82 A of shunt current (#296) |
+| VBUS      | U2.8 on `SH+` ahead of R7, with C12 0.1 µF; IN+ (`INA_VINP`) behind R7. VBUS draws about 15 µA, and through R7 that would read as about 0.82 A of shunt current; v2.0 avoids it in copper. v1.9 firmware adds `Vbus × 10 / 830e3 / 187.5e-6` on the current sensors (#296). |
 
 ### I²C user connector
 

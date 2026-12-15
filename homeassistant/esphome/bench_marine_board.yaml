@@ -524,6 +524,12 @@ sensor:
       id: u2_i
       unit_of_measurement: "A"
       accuracy_decimals: 2
+      filters:
+        # #296: v1.9 VBUS current through R7 10 Ω (INA226 Zin 830 kΩ).
+        - lambda: |-
+            if (!isnan(id(u2_v).state))
+              return x + id(u2_v).state * (10.0f / 830000.0f / 0.0001875f);
+            return x;
       web_server:
         sorting_group_id: grp_i2c
         sorting_weight: 12
