@@ -82,7 +82,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2.
 | TCA9535 | 0x20 | `A0`-`A2` to GND |
 | ADS1115 | 0x48 | `ADDR` to GND |
 | EZO-EC | 0x64 | Carrier default |
-| ID EEPROM | — | Not fitted on this board (#282) |
+| ID EEPROM | 0x50 | `U28` 24AA02T-I/OT, `JP6` WP bridged to `+3V3`, `C26` 100 nF. No local pull-ups (#282) |
 
 ## 5. Safe state
 

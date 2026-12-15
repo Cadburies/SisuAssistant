@@ -2692,6 +2692,384 @@
 		)
 		(embedded_fonts no)
 	)
+
+	(symbol "Memory_EEPROM:24AA02-OT"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -7.62 6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "24AA02-OT"
+			(at 2.54 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21709J.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "I2C Serial EEPROM, 2Kb, SOT-23"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "I2C Serial EEPROM"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "24AA02-OT_1_1"
+			(rectangle
+				(start -7.62 5.08)
+				(end 7.62 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin input line
+				(at 10.16 0 180)
+				(length 2.54)
+				(name "SCL"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "V_{SS}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "SDA"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 7.62 270)
+				(length 2.54)
+				(name "V_{CC}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 0 0)
+				(length 2.54)
+				(name "WP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+
+	(symbol "Jumper:SolderJumper_2_Bridged"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "JP"
+			(at 0 2.032 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SolderJumper_2_Bridged"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "solder jumper SPST"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SolderJumper*Bridged*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SolderJumper_2_Bridged_0_1"
+			(rectangle
+				(start -0.508 0.508)
+				(end 0.508 -0.508)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.254 1.016) (xy -0.254 -1.016)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -0.254 -1.016)
+				(mid -1.2656 0)
+				(end -0.254 1.016)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(arc
+				(start 0.254 1.016)
+				(mid 1.2656 0)
+				(end 0.254 -1.016)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 1.016) (xy 0.254 -1.016)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SolderJumper_2_Bridged_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 3.81)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 )
 
 	(symbol
@@ -12041,6 +12419,28 @@
 (global_label "+12V" (shape bidirectional) (at 69.85 22.86 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "9db6f00f-e61e-47b7-8a05-87de1736c91c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 69.85 22.86 0) (effects (font (size 1.27 1.27)) (hide yes))))
 (wire (pts (xy 80.01 22.86) (xy 82.55 22.86)) (stroke (width 0) (type default)) (uuid "2c66700e-1828-4e70-b73c-c3bf66701215"))
 (global_label "GND" (shape bidirectional) (at 82.55 22.86 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a2324fbb-3eb6-421f-9097-0e1654e3bc69") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 82.55 22.86 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "Memory_EEPROM:24AA02-OT") (at 109.22 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7f2145d0-6340-4b41-85a4-fd43dd9f2e2c") (property "Reference" "U20" (at 109.22 43.18 0) (effects (font (size 1.27 1.27)))) (property "Value" "24AA02-OT" (at 109.22 63.50 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 109.22 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 109.22 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "24AA02T-I/OT" (at 109.22 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Microchip" (at 109.22 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "I2C EEPROM 2Kb SOT-23-5, address 0x50" (at 109.22 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "111d7f22-3688-4854-966a-dab43c6eea14")) (pin "2" (uuid "1734628a-5c73-480d-8a8d-75186a86bf4a")) (pin "3" (uuid "642d9e2b-69af-4a4f-b25f-68b11925ff1a")) (pin "4" (uuid "ec137b83-c7da-478d-a767-0164ce9e9e0d")) (pin "5" (uuid "5b19fe96-057c-431c-8f23-49abb8e25d7e")) (instances (project "daughter-levels" (path "/" (reference "U20") (unit 1)))))
+(wire (pts (xy 119.38 53.34) (xy 121.92 53.34)) (stroke (width 0) (type default)) (uuid "194a0b47-4d49-40f0-abf6-b072f91bf522"))
+(global_label "SCL" (shape bidirectional) (at 121.92 53.34 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "676ac625-28fb-4c55-842e-704ffac2d32a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 121.92 53.34 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(wire (pts (xy 109.22 60.96) (xy 109.22 63.50)) (stroke (width 0) (type default)) (uuid "b5e610a8-8cd5-47d4-a52b-7ddc6ec33524"))
+(global_label "GND" (shape bidirectional) (at 109.22 63.50 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bf9b320e-ab82-4550-ab4b-afc31ca30329") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 63.50 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(wire (pts (xy 119.38 50.80) (xy 121.92 50.80)) (stroke (width 0) (type default)) (uuid "58a0d29d-7ddd-45f4-96ec-4b047e7c4eca"))
+(global_label "SDA" (shape bidirectional) (at 121.92 50.80 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f92300b0-c3ac-427c-aafb-440b1dd9ff9b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 121.92 50.80 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(wire (pts (xy 109.22 45.72) (xy 109.22 43.18)) (stroke (width 0) (type default)) (uuid "6352135d-7f6c-4b4d-aeec-c0e08c1ae150"))
+(global_label "+3V3" (shape bidirectional) (at 109.22 43.18 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "75b25755-8c51-4c25-8ff8-f75d2f212ffd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 43.18 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(wire (pts (xy 99.06 53.34) (xy 96.52 53.34)) (stroke (width 0) (type default)) (uuid "c069f6a8-e816-4660-be2c-b02dc18016d0"))
+(global_label "ID_WP" (shape bidirectional) (at 96.52 53.34 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bab9290e-307d-4ab2-82ba-5582c022b941") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 53.34 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "Device:C") (at 134.62 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d40539fe-7206-45a6-a375-5cb77c7b9809") (property "Reference" "C39" (at 137.16 52.07 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 137.16 54.61 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 134.62 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 134.62 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "100 nF 50 V X7R 0402" (at 134.62 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Samsung Electro-Mechanics" (at 134.62 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "CL05B104KB5NNNC" (at 134.62 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "2298bc2e-47b6-4adb-b9fa-4766fae83586")) (pin "2" (uuid "09c508f7-96c4-43a4-a02a-77d68d6e392d")) (instances (project "daughter-levels" (path "/" (reference "C39") (unit 1)))))
+(wire (pts (xy 134.62 49.53) (xy 134.62 46.99)) (stroke (width 0) (type default)) (uuid "b304b343-f98d-494d-b375-34c99d371bd4"))
+(global_label "+3V3" (shape bidirectional) (at 134.62 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "df8880c6-b232-4020-9919-f87b28fb5a57") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 134.62 46.99 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(wire (pts (xy 134.62 57.15) (xy 134.62 59.69)) (stroke (width 0) (type default)) (uuid "a7ff803f-ea75-4812-bb84-4350c9005654"))
+(global_label "GND" (shape bidirectional) (at 134.62 59.69 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8c0d1c6b-1502-467b-a1e6-a81e118d63b9") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 134.62 59.69 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "Jumper:SolderJumper_2_Bridged") (at 83.82 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8964f896-3caa-4cb3-943e-78bbab63e3f0") (property "Reference" "JP1" (at 83.82 43.18 0) (effects (font (size 1.27 1.27)))) (property "Value" "WP" (at 83.82 63.50 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm" (at 83.82 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 83.82 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "WP to +3V3, closed = writes protected. Open to program the ID EEPROM (#282)" (at 83.82 53.34 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "5651be34-0d9a-4bae-8657-68b49e67d4bd")) (pin "2" (uuid "7400083c-6af5-4bb9-880c-f606c7550dd3")) (instances (project "daughter-levels" (path "/" (reference "JP1") (unit 1)))))
+(wire (pts (xy 78.74 53.34) (xy 76.20 53.34)) (stroke (width 0) (type default)) (uuid "be35c8e0-c8d5-40f0-960a-5a8741a14cf7"))
+(global_label "ID_WP" (shape bidirectional) (at 76.20 53.34 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "37e49467-2970-4049-8d4e-da1b9b366d70") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 76.20 53.34 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(wire (pts (xy 88.90 53.34) (xy 91.44 53.34)) (stroke (width 0) (type default)) (uuid "30355389-5443-4aad-bd06-512936c57a85"))
+(global_label "+3V3" (shape bidirectional) (at 91.44 53.34 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5e3a6a7c-cb44-4a2e-a11d-ceccea36878b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 91.44 53.34 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(text "ID EEPROM 24AA02 @ 0x50 (#282). WP jumper closed = protect. No local pull-ups." (exclude_from_sim no) (at 109.22 71.12 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5e69d31e-e242-4c28-be34-1fa1817e8d25"))
 (sheet_instances
 		(path "/"
 			(page "1")

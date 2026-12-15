@@ -145,7 +145,7 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a n
 
 `GPIO7` (J1.12) is not the #238 field gate monitor the v1.9 notes proposed; it carries `RPM_SENSE` from the Schmitt output. The field gate monitor is not fitted.
 
-**`SDA` (5) and `SCL` (6) are deliberate no-connects.** This board has no I²C device, so the pair has nothing to serve. The contract's `ID EEPROM` row does not apply to a board that needs no identification.
+**`SDA` (5) and `SCL` (6)** go to `U24` 24AA02T-I/OT (0x50). `JP1` (bridged) holds WP at `+3.3V`; `C43` 100 nF decouples VCC. No local pull-ups (#282).
 
 `+5V` (2) is also a no-connect: nothing here runs from 5 V.
 

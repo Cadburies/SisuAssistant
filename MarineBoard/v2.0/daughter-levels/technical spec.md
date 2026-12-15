@@ -105,8 +105,8 @@ J1 is the ribbon mate to the motherboard header ([`daughter-interface.md`](../da
 | --- | --- | --- |
 | 1 | `+3V3` | Logic supply for the INA226s |
 | 3, 4, 7, 20 | `GND` | Return, including between the I²C pair and the control lines |
-| 5 | `SDA` | The bus the two INA226s answer on |
-| 6 | `SCL` | Same bus |
+| 5 | `SDA` | The bus the two INA226s and `U20` 24AA02T-I/OT (0x50) answer on |
+| 6 | `SCL` | Same bus. `JP1` holds EEPROM WP at `+3V3`; `C39` 100 nF on VCC. No local pull-ups (#282) |
 
 Everything else on J1 is a deliberate no-connect: this board has no outputs, no 5 V load and no GPIO use. Pin 8 (`DAUGHTER_EN`) is left open because an inputs-only board has nothing for the watchdog to gate. It still must **not** be driven low at the daughter: the pin is unused, so the gate is dormant rather than disabled.
 

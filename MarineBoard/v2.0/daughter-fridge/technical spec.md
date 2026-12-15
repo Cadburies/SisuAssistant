@@ -128,7 +128,7 @@ Decision D3 targets both boards, so the sheet carries the v2.0 2×10 ribbon as *
 
 The ribbon follows `daughter-interface.md` §2 pin-for-pin: this board's signals sit on the pins the contract reserves for GPIO9-14 and 18, not on the v1.9 CN4 numbering.
 
-Pins 2 (`+5V`), 5 (`SDA`), 6 (`SCL`), and 9-12 (GPIO38/4/8/7) are no-connects: this board has no I²C device, draws no 5 V, and does not use the alternator GPIOs.
+Pins 2 (`+5V`) and 9-12 (GPIO38/4/8/7) are no-connects: this board draws no 5 V and does not use the alternator GPIOs. Pins 5 (`SDA`) and 6 (`SCL`) go to `U4` 24AA02T-I/OT at 0x50 (`JP3` WP bridged, `C23` 100 nF). No local pull-ups (#282).
 
 `DAUGHTER_EN` is gated in hardware, not only in firmware:
 

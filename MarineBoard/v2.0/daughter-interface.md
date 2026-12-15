@@ -111,7 +111,7 @@ Side-mounted daughters (the fridge spec's east bay option) use the same pins thr
 
 ## 7. ID EEPROM
 
-Every daughter designed to this file carries a 24C02 (256 bytes) at **0x50**, A0–A2 to GND, write-protect tied high through a solder jumper.
+Every daughter designed to this file carries a Microchip **24AA02T-I/OT** (256 bytes, SOT-23-5) at **0x50**. That package has no A0–A2 pins; the address is fixed. Write-protect (pin 5) is tied to `+3V3` through a closed solder jumper (`JP_WP` / `JPn`): closed = writes protected. Open the jumper to program. 100 nF on VCC. No pull-ups on the daughter (#282).
 
 | Bytes  | Content                                                                                 |
 | ------ | --------------------------------------------------------------------------------------- |

@@ -4958,6 +4958,194 @@
 		)
 		(embedded_fonts no)
 	)
+
+	(symbol "Memory_EEPROM:24AA02-OT"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -7.62 6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "24AA02-OT"
+			(at 2.54 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21709J.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "I2C Serial EEPROM, 2Kb, SOT-23"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "I2C Serial EEPROM"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "24AA02-OT_1_1"
+			(rectangle
+				(start -7.62 5.08)
+				(end 7.62 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin input line
+				(at 10.16 0 180)
+				(length 2.54)
+				(name "SCL"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "V_{SS}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "SDA"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 7.62 270)
+				(length 2.54)
+				(name "V_{CC}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 0 0)
+				(length 2.54)
+				(name "WP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 )
 (symbol (lib_id "Connector_Generic:Conn_01x10") (at 45.72 76.20 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "00074da8-a383-596d-9825-bb47baeda54e") (property "Reference" "J8" (at 45.72 66.04 0) (effects (font (size 1.27 1.27)))) (property "Value" "BM10B-GHS-TBT" (at 45.72 86.36 0) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer" "JST" (at 45.72 86.36 0) (hide yes) (effects (font (size 1.27 1.27))))
@@ -4989,8 +5177,6 @@
 (label "GND" (at 38.10 144.78 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9d92cc93-e731-5159-a376-8b59b3dfcac9"))
 (wire (pts (xy 53.34 144.78) (xy 55.88 144.78)) (stroke (width 0) (type default)) (uuid "d8f53dbe-bd70-5933-8581-0bc17ef3878c"))
 (label "GND" (at 55.88 144.78 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8d5a3316-5fcb-56ea-b850-dab7c34860b7"))
-(no_connect (at 40.64 147.32) (uuid "a03a3e49-f19e-516a-b6c4-76a9c4bc0278"))
-(no_connect (at 53.34 147.32) (uuid "3fd1758d-f315-5580-9e9f-b62f94ad7f9a"))
 (wire (pts (xy 40.64 149.86) (xy 38.10 149.86)) (stroke (width 0) (type default)) (uuid "41e1104b-75e5-5e98-b787-9ba99a617e7b"))
 (label "GND" (at 38.10 149.86 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "02a167fb-b82a-51c5-a9ad-74bd347c3750"))
 (wire (pts (xy 53.34 149.86) (xy 55.88 149.86)) (stroke (width 0) (type default)) (uuid "2e0774cb-c492-5713-a695-5b8b45f35020"))
@@ -5382,5 +5568,29 @@
 (wire (pts (xy 332.74 227.33) (xy 332.74 229.87)) (stroke (width 0) (type default)) (uuid "b812e48e-7ce4-4e1b-8a70-cc18a2fc68d2"))
 (label "+3.3V" (at 332.74 229.87 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "16da64fb-ba52-4f16-895d-ab95c4f6c5e9"))
 (text "DAUGHTER_EN (#285): R40 10k pulls it low (contract section 3),\nso a broken ribbon releases the relays. Close JP2 only on the\nv1.9 (J8) build, which has no DAUGHTER_EN source. C22 bypasses U3." (exclude_from_sim no) (at 276.86 198.12 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "f5d63cdc-63a5-4e36-ae5f-50c40e168eb7"))
+(label "SDA" (at 40.64 147.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d4577201-0396-4cff-81cb-69406de3b786"))
+(label "SCL" (at 53.34 147.32 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "28a64d08-e9a0-4340-9ef7-b8cb2a845aa7"))
+(symbol (lib_id "Memory_EEPROM:24AA02-OT") (at 96.52 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7fda0b43-50aa-4b6a-a681-dd27933fe76d") (property "Reference" "U4" (at 96.52 121.92 0) (effects (font (size 1.27 1.27)))) (property "Value" "24AA02-OT" (at 96.52 142.24 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 96.52 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 96.52 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "24AA02T-I/OT" (at 96.52 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Microchip" (at 96.52 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "I2C EEPROM 2Kb SOT-23-5, address 0x50" (at 96.52 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "b01ef488-3753-424b-8bf7-8924917039fb")) (pin "2" (uuid "a373b0ff-f535-4065-b911-bd2df6332cef")) (pin "3" (uuid "6b856bfb-bfc0-46a9-9f09-f39da5246c12")) (pin "4" (uuid "83caf3c9-3ccf-4cc4-8079-7c387c36bb1a")) (pin "5" (uuid "163ebc8e-dd5a-460d-b819-b1c94d6117f5")) (instances (project "daughter-fridge" (path "/30d0130d-0206-42f9-8904-88df0ae31357" (reference "U4") (unit 1)))))
+(wire (pts (xy 106.68 132.08) (xy 109.22 132.08)) (stroke (width 0) (type default)) (uuid "5ff88ab3-a881-4ef9-9be3-42c99261278c"))
+(label "SCL" (at 109.22 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bd4005ad-3137-4fc9-b1e6-de4e5afa57c2"))
+(wire (pts (xy 96.52 139.70) (xy 96.52 142.24)) (stroke (width 0) (type default)) (uuid "c5f48363-c8b8-4ff9-a730-9e1db319661c"))
+(label "GND" (at 96.52 142.24 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6622a84e-8705-43bb-9c92-bf30263de7f0"))
+(wire (pts (xy 106.68 129.54) (xy 109.22 129.54)) (stroke (width 0) (type default)) (uuid "3da881b5-99ec-42d1-96da-1b1b5b2c8a94"))
+(label "SDA" (at 109.22 129.54 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "95a99923-6532-45e9-aa28-80e4f4e0444b"))
+(wire (pts (xy 96.52 124.46) (xy 96.52 121.92)) (stroke (width 0) (type default)) (uuid "0582a9c2-2ff0-4457-86fc-39e5f74c26cf"))
+(label "+3.3V" (at 96.52 121.92 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "06e17b33-7f3e-46a4-8c5b-18973c336eb2"))
+(wire (pts (xy 86.36 132.08) (xy 83.82 132.08)) (stroke (width 0) (type default)) (uuid "35161d1a-cf3a-4779-a76f-719c57e08338"))
+(label "ID_WP" (at 83.82 132.08 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "b741adf1-2955-460c-9b15-956b64a5f5c2"))
+(symbol (lib_id "Device:C") (at 121.92 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "99f27410-1c3d-446f-a2c4-935477a76426") (property "Reference" "C23" (at 124.46 130.81 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 124.46 133.35 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 121.92 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 121.92 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "100 nF 50 V X7R 0402" (at 121.92 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Manufacturer" "Samsung Electro-Mechanics" (at 121.92 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "MPN" "CL05B104KB5NNNC" (at 121.92 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "15f5f9f0-411c-4f90-ad76-079b9e0e1abb")) (pin "2" (uuid "a671da11-5f65-4479-b3e8-a6631fba4c00")) (instances (project "daughter-fridge" (path "/30d0130d-0206-42f9-8904-88df0ae31357" (reference "C23") (unit 1)))))
+(wire (pts (xy 121.92 128.27) (xy 121.92 125.73)) (stroke (width 0) (type default)) (uuid "bf4b7176-b2e2-4984-b8b5-5cd2a0c03f2b"))
+(label "+3.3V" (at 121.92 125.73 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8bf451c7-7b2b-4678-9326-8f61bd854098"))
+(wire (pts (xy 121.92 135.89) (xy 121.92 138.43)) (stroke (width 0) (type default)) (uuid "3be9b771-453e-4dea-88a4-705a520ab0f8"))
+(label "GND" (at 121.92 138.43 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ad15f567-4b20-4d70-a29f-23b439c8a0b9"))
+(symbol (lib_id "Jumper:SolderJumper_2_Bridged") (at 71.12 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d0bdfdaf-dd84-465e-b463-270f2bdfbc81") (property "Reference" "JP3" (at 71.12 121.92 0) (effects (font (size 1.27 1.27)))) (property "Value" "WP" (at 71.12 142.24 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm" (at 71.12 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Datasheet" "" (at 71.12 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (property "Description" "WP to +3V3, closed = writes protected. Open to program the ID EEPROM (#282)" (at 71.12 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)) (pin "1" (uuid "8cf486ea-c852-47b5-b59d-f25ddfccbd8e")) (pin "2" (uuid "ddf2d5ee-2e3f-4b98-8b14-3fbfed60b779")) (instances (project "daughter-fridge" (path "/30d0130d-0206-42f9-8904-88df0ae31357" (reference "JP3") (unit 1)))))
+(wire (pts (xy 66.04 132.08) (xy 63.50 132.08)) (stroke (width 0) (type default)) (uuid "4a6df4e9-044f-43ca-81d1-71414cc20404"))
+(label "ID_WP" (at 63.50 132.08 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8958598f-c3e0-40fc-b37b-866a8e7aecc1"))
+(wire (pts (xy 76.20 132.08) (xy 78.74 132.08)) (stroke (width 0) (type default)) (uuid "f290ef46-7d40-42dc-bfa4-63d94606f85c"))
+(label "+3.3V" (at 78.74 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3191c56f-5a05-4993-b083-1d2686ad2962"))
+(text "ID EEPROM 24AA02 @ 0x50 (#282). WP jumper closed = protect. No local pull-ups." (exclude_from_sim no) (at 96.52 149.86 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6ef4462e-ff55-4f42-8ecb-e76c01d99afe"))
 (sheet_instances (path "/" (page "1")))
 (embedded_fonts no))
