@@ -53,7 +53,7 @@ A v2.0 correction is not present on v1.9. Use this matrix to separate what the p
 |---|---|---|
 | **#238 field drive can fail on** | Accepted by the operator: hard controller-power breaker + hard field switch | #238 watchdog/ENBL **not fitted on v1.9** |
 | **#239 load dump reaches CN1/CN2/U16** | External TVS at CN1; no battery disconnect under field; no deliberate load dump | #239 inlet clamp **not fitted on v1.9** |
-| **#230 ENBL R22 dissipation** | External 1.5–2.2 kΩ series resistor; never raw 12 V through R22 | **R22 → 2.2 kΩ 0805** decided (#230); the edit lands on the alternator daughter when its ERC returns to baseline |
+| **#230 ENBL R22 dissipation** | External 1.5–2.2 kΩ series resistor; never raw 12 V through R22 | v2.0 daughter has `R22` 2.2 kΩ 0805 (#230). v1.9 boards still need the external resistor |
 | **#237 4–20 mA loops** | Leave disconnected for alternator-only tests; if wired, external PPTC + Schottky + SMBJ15A per loop | #237 loop protection **not fitted on v1.9** |
 | **#240 no battery UVLO** | BMS/battery cutoff; keep the bank above 9 V | Same on v2.0: ENA floats there too (#299); no change needed on v1.9 |
 | **#245 CN1/CN2 thermal margin** | Total CN1 + CN2 load below 10 A; external load-side fuse; thermal-check after a loaded run | Connectors rated (DB125 10 A, MKDSN 17.5 A) per `Technical Specs.md`; field-current measurement on #272 §4 |

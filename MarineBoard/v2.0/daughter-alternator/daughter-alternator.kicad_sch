@@ -11506,7 +11506,7 @@
 				)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "2.2K"
 			(at 170 199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11516,7 +11516,7 @@
 				)
 			)
 		)
-		(property "Description" "1 kohm +/-1% 0402"
+		(property "Description" "2.2 kohm +/-1% 0805"
 			(at 170 199 0)
 			(hide yes)
 			(show_name no)
@@ -11538,7 +11538,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF1001TCE"
+		(property "MPN" "0805W8F2201T5E"
 			(at 170 199 0)
 			(hide yes)
 			(show_name no)
@@ -11549,7 +11549,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 170 199 0)
 			(hide yes)
 			(show_name no)
