@@ -27,6 +27,8 @@
 - `Schematics/` — exported schematic sheets.
 - `enclosure/` — enclosure sources and fit files.
 
+KiCad writes a `MarineBoard-backups/` zip folder next to this project when the project is used in KiCad. It is gitignored (`*-backups` in `MarineBoard/.gitignore`) and is not part of the record: move its zips to `MarineBoard/MarineBoard-backups/` (local only, also ignored), where the v1.9 project backups are kept, and delete the empty folder.
+
 Do not edit this folder. It is the manufacturing record for the five boards, not a second working tree. The root `production/` package remains the v1.9 order package; do not rebuild it for v1.10.
 
 ## What to read for a v1.9 board
