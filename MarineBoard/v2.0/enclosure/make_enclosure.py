@@ -106,7 +106,7 @@ POST_PILOT_DEPTH = 9.0
 # Stack above the motherboard, from the v2.0 board models. A daughter's
 # THT leads reach DAUGHTER_LEADS below it, so its terminals must sit over
 # motherboard parts lower than DAUGHTER_GAP - DAUGHTER_LEADS - 1 mm.
-MB_PARTS_H = 9.4        # U7/U13 3-way terminals; J1 header 9.2
+MB_PARTS_H = 9.2        # J1 header; terminals and F1/F2 fuse clips reach 8.5-8.6
 DAUGHTER_GAP = 11.0     # motherboard top to daughter bottom (daughter-interface.md §6)
 DAUGHTER_PARTS_H = 10.0  # alternator CN2 (Phoenix MKDSN 1,5/2-5,08)
 DAUGHTER_LEADS = 3.5

@@ -451,8 +451,6 @@ Holes on a wall are spaced so their nuts and flanges keep 1 mm apart (12G nut ab
 
 **Daughter terminal zones.** A daughter's THT leads reach about 3.5 mm below it, so its terminals must sit over motherboard parts lower than about 6.5 mm. The tall motherboard parts are the west and south terminals, the `J1` header (east), `C20` and the `F1`/`F2` fuse clips. That leaves the west edge between `U13` and `U7`, the west edge south of `U7` (y 76–95), and the south edge between `U5` and `U4`. The alternator daughter's `U13` and `CN2` are suggested in the first and third (its spec, *Terminal placement*); the levels daughter's loop terminals fit the second. `D50` (DO-218AB, no 3D model) sits under the south zone; check its height against the 6.5 mm limit when placing.
 
-**Model faults in the shared library.** The 3-way DB125 WRL (`U7`, `U13`) sits wholly below z 0 and the `XF-506P` WRL (`F1`, `F2`) is centred on z 0, so KiCad draws both through the board. `fit_board.py` leaves them out of the underside check; the parts are on the top side.
-
 **Files** (`enclosure/`):
 
 | File                                                                                 | What                                                                                        |

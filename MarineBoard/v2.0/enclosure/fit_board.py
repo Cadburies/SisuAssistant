@@ -30,14 +30,6 @@ BOARD_Y0 = WALL + FRONT
 BOARD_Z = FLOOR + STANDOFF_H
 D5 = (35.35, 8.68)  # PCB-file offset from the board's min corner
 
-# Two library WRL models are not seated on the board: the 3-way DB125
-# (U7, U13) sits wholly below z 0, so KiCad draws it 9.4 mm under the
-# board, and the XF-506P fuse clips (F1, F2) are centred on z 0, reaching
-# 6.8 mm under it. Both parts are on the top side; leave them out of the
-# underside clearance.
-# STEP labels drop the ".5" (copies read "...W10.019"), so match the stem.
-MISPLACED_MODELS = ("CONN-TH_3P-P3.50_L7.4-W10", "FUSE-TH_XF-506P")
-
 
 def main():
     import Import
@@ -71,8 +63,6 @@ def main():
 
     lowest = None
     for obj in parts:
-        if obj.Label.startswith(MISPLACED_MODELS):
-            continue
         bb = obj.Shape.BoundBox
         z = bb.ZMin + BOARD_Z
         if lowest is None or z < lowest[0]:

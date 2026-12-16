@@ -2651,7 +2651,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../Lib/Models/CONN-TH_3P-P3.50_L7.4-W10.5.wrl"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 0 8.5)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -8373,7 +8373,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../Lib/Models/FUSE-TH_XF-506P.wrl"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 0 5)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -11057,7 +11057,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../Lib/Models/CONN-TH_2P-P3.50_L7.4-W7.0.wrl"
 			(offset
-				(xyz 0 0 0)
+				(xyz -1.75 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -12855,7 +12855,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../Lib/Models/FUSE-TH_XF-506P.wrl"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 0 5)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -14704,7 +14704,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../Lib/Models/CONN-TH_2P-P3.50_L7.4-W7.0.wrl"
 			(offset
-				(xyz 0 0 0)
+				(xyz -1.75 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -16695,7 +16695,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../Lib/Models/CONN-TH_3P-P3.50_L7.4-W10.5.wrl"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 0 8.5)
 			)
 			(scale
 				(xyz 1 1 1)

@@ -291,7 +291,7 @@
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../Lib/Models/CONN-TH_3P-P3.50_L7.4-W10.5.wrl"
 		(offset
-			(xyz 0 0 0)
+			(xyz 0 0 8.5)
 		)
 		(scale
 			(xyz 1 1 1)
