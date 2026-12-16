@@ -360,7 +360,7 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | Motherboard | `+3V3_OUT` / `_DTR` / `+5V_DTR` | `OUT_5V_1A` | 300 / 400 mA budget | F5 0.35 / F6 0.35 / F7 0.5 A hold | PPTC | interface §4 |
 | Alternator | `+12V BAT`, `PWM`, `PWM_DRIVE` | `FIELD_15V_10A` | **unmeasured** (rotor field) | F3 10 A; CN2 17.5 A | unknown until measured | #272 §4 |
 | Alternator | `GND` | `GND_10A` | field return | F3 10 A; **return is through J1 today** (#278) | — | #278 |
-| Alternator | `PWM_GATE`, `+12V` | `GATE_15V_1A5` | < 50 mA | no fused +12 V yet (#272) | — | #272 |
+| Alternator | `PWM_GATE`, `+12V`, `VIN_GATE` | `GATE_15V_1A5` | < 50 mA | F4 0.1 A PTC ahead of the U25 regulator (#304) | — | #304 |
 | Levels | `VIN_12`, `VIN_F`, `+12V` | `VIN_15V_1A` | 40 mA | F7 1 A, then D27 reverse block | ~25× | #273 §4, #293 |
 | Levels | `LVL1` / `LVL2`, `_PROT`, `_FILT`, `_SENSE` | `LOOP_15V_1A` | 4–20 mA per loop | F5/F6 100 mA PPTC; F7 1 A until they trip | ~5× | #273 §2, #293 |
 | Fridge | `/DANFOSS_*`, `/LOOP_*` | `LOOP_30V_0A1` | 2–5 mA | relay contacts; 1.5 mm isolation | signal only | #271 §1, §6.9 |
@@ -613,9 +613,9 @@ The two failures were part of this decision: replace Q2/Q3 with a 40 V+ NPN and 
 | Q3 buzzer driver | Motherboard `esp32` sheet | **Fitted:** MMBT5551 (160 V VCEO) |
 | Q2 relay driver, U17 | Left with the relay for the daughters | Rated on the daughter that carries the relay |
 | U18, U19 INA226 | Levels daughter | 36 V VBUS; that board's own 12 V inlet |
-| U16, D8, Q4, U23 | Alternator daughter | **U23 is still MCP1407 (20 V abs max): open, #239.** The 35 V candidate (IXDN609) is in no project library yet |
+| U16, D8, Q4, U23 | Alternator daughter | **U23 is still MCP1407 (20 V abs max): open, #239.** The fallback is now drawn: U23 runs from the U25 LM317L rail (12.33 V max) behind F4 and the D22 SMBJ18A clamp (#304). The 35 V candidate (IXDN609) is in no project library yet; the load-dump energy check stays on #239 |
 
-**Daughter 12 V is not behind D50.** A daughter's load terminal is wired to the battery on its own, and 12 V never crosses `J1`, so the motherboard clamp protects only the motherboard. The alternator daughter's `+12V BAT` (`CN2.1`, `D8`, `U16.4`) has no inlet TVS today; that daughter needs its own load-dump clamp sized as above (#239 / #272).
+**Daughter 12 V is not behind D50.** A daughter's load terminal is wired to the battery on its own, and 12 V never crosses `J1`, so the motherboard clamp protects only the motherboard. The alternator daughter's `+12V BAT` (`CN2.1`, `D8`, `U16.4`) has no inlet TVS today; that daughter needs its own load-dump clamp sized as above (#239 / #272). Its `D22` SMBJ18A clamps only the gate-rail branch behind the `F4` PTC (#304), not the field feed.
 
 **Machine data still open.** The fitted machine's own datasheet (Us, Ri, duration) is not in this repo, and the installation only fixes the topology: external field regulator, no internal rectifier or central suppression. ISO 16750-2 Test A (79–101 V, 0.5–4 Ω, 40–400 ms) is therefore the bounding class, not a machine-specific measurement. The acceptance box *Calculation against the fitted alternator's Us, Ri and duration* stays open until the owner supplies that datasheet or a bench capture.
 
@@ -635,7 +635,7 @@ The two failures were part of this decision: replace Q2/Q3 with a 40 V+ NPN and 
 | --- | --- | --- |
 | Hardware watchdog → enable | Motherboard U50 TPS3813K33-Q1 + U51 latch → R72/C54 delay → U52 → `DAUGHTER_EN` | **Fitted.** 2.5 s typical timeout (2.0–3.0 s); failure table in § *Main board and daughter boards* |
 | Field gated on `DAUGHTER_EN` | Alternator daughter | **Not fitted, owner decision:** the field stays live so the machine can still charge if the ESP hangs; off is the operator's field and controller-power switches (`daughter-alternator/technical spec.md` §5, failure table §6) |
-| Gate-source clamp on Q4 | Alternator daughter | **Fitted, part open:** D21 is a P6SMB16CA (16 V standoff TVS). The #238 decision was a 12 V zener (BZX84C12) because a 15 V-class TVS clamps above Q4's ±20 V Vgs limit; reconcile on #238 |
+| Gate-source clamp on Q4 | Alternator daughter | **Drawn, EE sign-off open (#298):** D21 is a BZT52C15 15 V zener (13.8-15.6 V knee, about 17 V at 50 mA) on a gate rail regulated to 12.33 V max (#304). It replaces the P6SMB16CA, whose 23-26 V clamp sat above Q4's 20 V Vgs limit. See the alternator spec §5a |
 | U16 collector behind a fuse | Alternator daughter | **Open, #238:** `U16.4` is still on unfused `+12V BAT` |
 | Q4 drain-source short | Alternator daughter | **Residual:** field on regardless of the gate; needs a series field disconnect or a field-current monitor. F3 protects the wiring, not the alternator |
 

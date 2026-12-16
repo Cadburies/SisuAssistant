@@ -31,7 +31,10 @@ PWM1_GPIO (J1.9) ── R29 1K ── U16.1 (LED anode)
                                                       │
                                     R32 10K to GND ───┴── R50 120 ── U23.2 (MCP1407 input)
 
-+12V ── U23.1/8 (bypassed by C33 1uF to GND)
++12V BAT ── CN2.1 ── F4 0.1A PTC ── VIN_GATE ── U25.3 (LM317L VI)
+                                     D22 SMBJ18A ┘  C45 1uF 50V to GND
+U25.2 (VO) ── +12V;  R51 240 (VO-ADJ), R52 1.96K (ADJ-GND) on VREG_ADJ
++12V ── U23.1/8 (bypassed by C33 1uF, C41 4.7uF, C42 100nF to GND)
 U23.6/7 (output) ── PWM_GATE ── R40 10K to GND ── Q4 gate (BUK762R4-60E)
 
 +12V BAT ── CN2.1 ── D8.2 (freewheel, common cathode)
@@ -51,7 +54,7 @@ Issue 272 asks for these three to be resolved *on this board* and named in the s
 
 | Issue | What it asks for | On this board |
 | --- | --- | --- |
-| [#238](https://github.com/Cadburies/SisuAssistant/issues/238) | Fail-off enable; `U16` collector behind a fuse; gate-source TVS | **Enable not fitted, by owner decision.** The field stays live so the machine can charge if the ESP hangs; off is the operator's field and power switches (§5). `D21` is the gate-source TVS. `U16.4` is still on `+12V BAT` with no fuse |
+| [#238](https://github.com/Cadburies/SisuAssistant/issues/238) | Fail-off enable; `U16` collector behind a fuse; gate-source TVS | **Enable not fitted, by owner decision.** The field stays live so the machine can charge if the ESP hangs; off is the operator's field and power switches (§5). `D21` is the gate-source clamp, a BZT52C15 15 V zener since #304 (§5a). `U16.4` is still on `+12V BAT` with no fuse |
 | [#245](https://github.com/Cadburies/SisuAssistant/issues/245) | `CN2` connector and `F3` margin at 10 A, derated at 65 °C | **Not verified.** `CN2` is `MKDSN 1,5/2-5,08` and `F3` is 10 A. The terminal's 65 °C derating has not been checked against 10 A |
 | [#230](https://github.com/Cadburies/SisuAssistant/issues/230) | `R22` (1 kΩ 0402, ENBL LED series) runs 2–3× its rating on 12 V | **Fitted: `R22` 2.2 kΩ 0805** (`0805W8F2201T5E`). At 14.4 V the LED current is (14.4 − 1.2)/2.2 k ≈ 6 mA and `R22` dissipates ≈ 79 mW in an 0805 (125 mW), inside rating; the PC817 still switches. The five v1.9 boards keep the external-series-resistor action in [`temp-fix-v1.9.md`](../temp-fix-v1.9.md) |
 
@@ -80,20 +83,44 @@ The owner wants the alternator able to charge in an emergency if the ESP hangs. 
 
 So:
 
-- `U23` is powered from `+12V` whenever the board is powered. `C33` (1 µF), `C41` (4.7 µF 25 V X7R 0805) and `C42` (100 nF) sit on that rail at the driver: a 1 µF 0402 keeps only about 0.3 µF at 12 V, too little for the MCP1407's 6 A gate-charge peaks (#285). `C40` (100 nF) bypasses `U22`.
+- `U23` is powered from `+12V` whenever `CN2.1` has battery (§5a). `C33` (1 µF), `C41` (4.7 µF 25 V X7R 0805) and `C42` (100 nF) sit on that rail at the driver: a 1 µF 0402 keeps only about 0.3 µF at 12 V, too little for the MCP1407's 6 A gate-charge peaks (#285). `C40` (100 nF) bypasses `U22`; `C44` (100 nF 50 V 0402) bypasses `U21`'s `+3.3V` pin 4.
 - The field follows PWM. A hung ESP that leaves GPIO38 high leaves the field on until the operator opens a switch.
 - `J1.8` is a no-connect. There is no pull-down and no high-side switch on this sheet.
-- `D21` (P6SMB16CA, bidirectional, SMB) still sits across `Q4.1`/`Q4.3` on `PWM_GATE`. That is a clamp, not an enable.
+- `D21` (BZT52C15, SOD-123, cathode on `PWM_GATE`) sits across `Q4.1`/`Q4.3`. That is a clamp, not an enable.
 
 ```text
-+12V ──► U23.1/8 ──► U23 ──► PWM_GATE ──► Q4 ──► field
-                         │
-            C33 1µF, C41 4.7µF, C42 100nF ──► GND
-            D21 TVS ──► GND
-            R40 10k ──► GND
++12V BAT ──► F4 ──► U25 ──► +12V ──► U23.1/8 ──► U23 ──► PWM_GATE ──► Q4 ──► field
+                                                              │
+                         C33 1µF, C41 4.7µF, C42 100nF ──► GND
+                         D21 15 V zener ──► GND
+                         R40 10k ──► GND
 ```
 
-`+12V` has no source on this sheet yet. Owner 2026-12-13 on #272: a separate filtered +12 V inlet, not drawn.
+### 5a. Gate-drive rail (#304, #298)
+
+Owner 2026-12-16: 12 V stays off the ribbon (#301), so `+12V` is made on this board from `CN2.1` `+12V BAT`, the same feed as the field. If the operator's field switch is in that feed, opening it removes the gate drive too. This replaces the 2026-12-13 plan for a separate filtered inlet.
+
+`F4` (1206L010/60WR, 0.10 A hold, 60 V) feeds `VIN_GATE`. `D22` (SMBJ18A, 18 V standoff, 29.2 V clamp at its rated pulse) clamps `VIN_GATE` to `GND`; `F4` sits in series, so a sustained overvoltage or a reversed battery trips `F4` instead of burning `D22`. `C45` (1 µF 50 V) is `U25`'s input cap. `U25` is an LM317L (`LM317LIPK`, SOT-89) set by `R51` 240 Ω and `R52` 1.96 kΩ, both 1 %.
+
+`VOUT = VREF × (1 + R52/R51) + IADJ × R52`, with `VREF` 1.2-1.3 V and `IADJ` up to 100 µA on the legacy die (TI SLCS144G, §5.6):
+
+| Case | `+12V` |
+| --- | --- |
+| Nominal (1.25 V, 44 µA) | 11.5 V |
+| High (1.3 V, 100 µA, R51 −1 %, R52 +1 %) | 12.33 V |
+| Low (1.2 V, R51 +1 %, R52 −1 %) | 10.8 V |
+
+| `+12V BAT` | `+12V` | Why |
+| --- | --- | --- |
+| 12.0 V (resting, low) | about 9.5-10 V | In dropout: the LM317L needs about 2-2.5 V of headroom. `Q4`'s `Rds(on)` is specified at `VGS` 10 V |
+| 14.4 V (absorption) | 11.5 V (12.33 V max) | Regulating: 2.9 V headroom |
+| 15.5 V (equalise) | 11.5 V (12.33 V max) | Regulating. `U25` dissipates (15.5 − 11.5) V × about 7 mA ≈ 30 mW |
+
+So `+12V` is at or below 12.33 V in every bank state, inside the MCP1407's 4.5-18 V supply range. `R51` carries 1.25 V / 240 Ω ≈ 5.2 mA (4.95 mA worst case), at or above the LM317L's minimum load (1.72, 2.5 or 5 mA maximum by die, SLCS144G §5.6) once `U23`'s quiescent current is added, so `U25` regulates with `U23` idle. `C41`/`C42` supply the MCP1407's gate-charge peaks; `U25` supplies only the average. Input-to-output differential is the LM317L's limit (35-45 V by die), so behind `D22` it has more than 15 V of margin.
+
+**Gate clamp.** `D21` is a BZT52C15 (Diodes Inc. `BZT52C15-7-F`): `VZ` 13.8-15.6 V at 5 mA, `ZZT` 30 Ω, `IR` 0.1 µA at 10.5 V (datasheet DS18004). Its lowest knee, 13.8 V, is 1.5 V above the highest rail, so it does not conduct in normal drive. For a transient at 50 mA it clamps near 15.6 + 0.045 × 30 ≈ 17 V, below `Q4`'s 20 V `VGS` limit; it is not rated to carry that continuously (500 mW). The P6SMB16CA it replaces had a 13.6 V standoff (below a 14.4 V unregulated rail) and a 23-26 V clamp at `Ipp` (above 20 V), the two faults #298 records.
+
+Not done here: the load-dump energy check for `D22`/`F4` against the vessel's worst case stays with #239, and the EE sign-off with #298.
 
 ## 6. Failure table
 
@@ -108,6 +135,8 @@ Required by #272. This table is honest about the owner's always-on choice: sever
 | ESP32 hung, PWM parked high | Line stays high | **ON** | That is the emergency-charge case |
 | Daughter unplugged | `J1` carries the only PWM | OFF | No LED drive |
 | `U23` stuck high at its output | Driver output held at `+12V` | **ON** | `R40` cannot win against a driven output. Operator switch |
+| Gate rail lost (`F4` tripped, `U25` open) | `U23` unpowered | OFF | `R40` pulls `PWM_GATE` low |
+| `U25` shorted in to out | `+12V` follows the battery, up to 15.5 V | Follows PWM, then likely OFF | Inside the MCP1407's 18 V supply range, but above `D21`'s 13.8 V knee: with the gate high, `D21` carries about 50 mA × 15 V ≈ 0.8 W against its 500 mW rating and is likely to fail short, which holds `PWM_GATE` at `GND` |
 
 ## 7. Net completeness
 
@@ -122,6 +151,8 @@ Required by #272. This table is honest about the owner's always-on choice: sever
 | `RPM` | `C39.1`, `U13.2` | From the RPM terminal into the coupling capacitor |
 | `RPM_GPIO` | `J1.10`, `R49.2` | Reaches the ESP32 on GPIO4 |
 | `RPM_SENSE` | `J1.12`, `R49.1`, `U22.4` | Schmitt RPM to GPIO7. Gate monitor not fitted |
+| `VIN_GATE` | `C45.1`, `D22.1`, `F4.2`, `U25.3` | Fused, clamped battery into the gate-rail regulator (§5a) |
+| `VREG_ADJ` | `R51.2`, `R52.1`, `U25.1` | Sets `+12V` |
 
 `U13` (the 3-way terminal), `R22`, `D12`, `R23` and `R49` are on this sheet, so the ENBL and RPM chains carry the same pin members as `MarineBoard/v1.9/MarineBoard.kicad_sch`. `U13.3`, the third terminal position, is a deliberate no-connect: the ENBL input is opto-isolated, so the 12 V wetting common is not used here.
 
@@ -166,9 +197,9 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a n
 
 From `kicad-cli sch export netlist` on this schematic:
 
-- 38 components (35 plus the #285 bypass caps `C40`-`C42`), no duplicate references, **no single-pin nets**. `Q5`/`Q6`/`Q7`/`R42`/`R43` are gone, and the v1.9 SCL pullup `R20` is dropped (its SCL side is a no-connect on this sheet).
-- Rails: `+12V` = `C33.2`, `C41.1`, `C42.1`, `U23.1`, `U23.8`. `U23` is powered whenever the board is.
-- `PWM_DRV_IN` = `R50.1`, `U23.2`. `PWM_GATE` = `D21.2`, `Q4.1`, `R40.1`, `U23.6`, `U23.7`.
+- 48 components: 42 circuit parts (the #285 bypass caps `C40`-`C42`, `C44` at `U21`, and the #304 gate rail `F4`, `D22`, `C45`, `U25`, `R51`, `R52` among them) plus `H1`-`H4`, `LP1` and `JP1`. No duplicate references, **no single-pin nets**. `Q5`/`Q6`/`Q7`/`R42`/`R43` are gone, and the v1.9 SCL pullup `R20` is dropped (its SCL side is a no-connect on this sheet).
+- Rails: `+12V` = `C33.2`, `C41.1`, `C42.1`, `R51.1`, `U23.1`, `U23.8`, `U25.2` (source: `U25` VO). `U23` is powered whenever `CN2.1` has battery.
+- `PWM_DRV_IN` = `R50.1`, `U23.2`. `PWM_GATE` = `D21.1` (cathode), `Q4.1`, `R40.1`, `U23.6`, `U23.7`.
 - Connector: `J1.1` `+3.3V`, `J1.3`/`4`/`7`/`20` `GND`. `J1.8` is a no-connect. Footprint `Connector_IDC:IDC-Header_2x10_P2.54mm_Horizontal`, the contract §1 part (#285, #303).
 - `U23.3` is a no-connect, as on v1.9.
 - ERC: 0 errors, 25 warnings, at the verify.sh baseline (§10).
@@ -184,4 +215,5 @@ From `kicad-cli sch export netlist` on this schematic:
 | `CN2`/`F3` current margin at 65 °C (§3) | Connector rated (MKDSN 17.5 A) per `Technical Specs.md` *Per-net current ratings*; field-current measurement still on #272 §4 |
 | `U16` collector fuse (#238) | Open, #238 |
 | Q4/D8 thermal with real field current (§4) | Needs the measured rotor field current |
+| Gate-drive rail and gate clamp (§5a) | **Drawn (#304).** EE sign-off on #298; `D22`/`F4` load-dump energy on #239 |
 | EE review and owner sign-off | **required before any OTA to a production board** |

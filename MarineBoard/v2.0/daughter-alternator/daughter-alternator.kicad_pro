@@ -643,6 +643,10 @@
         "pattern": "+12V"
       },
       {
+        "netclass": "GATE_15V_1A5",
+        "pattern": "VIN_GATE"
+      },
+      {
         "netclass": "OUT_3V3_1A",
         "pattern": "+3.3V"
       }
@@ -1192,7 +1196,7 @@
         "uuid": "2f377ee3-a72c-4369-8478-5c68ea1790b9"
       }
     ],
-    "used_designators": "D21,R40",
+    "used_designators": "#FLG282B1,D12,D21,#FLG282A1,C33,C36,C40-44,R31,R40",
     "variants": []
   },
   "sheets": [
