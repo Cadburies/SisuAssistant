@@ -180,14 +180,14 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a n
 
 `+5V` (2) is also a no-connect: nothing here runs from 5 V.
 
-### Terminal placement (suggested, #305)
+### Terminal placement (#305, placed #308)
 
-The PCB has only `J1`, `LP1` and `H1`-`H4` placed. This board brings the most wires to the box wall, so its terminals set the panel layout. A daughter's THT leads reach about 3.5 mm below it, and it sits 11 mm above the motherboard, so each terminal must sit over motherboard parts lower than about 6.5 mm (`Technical Specs.md` § *Enclosure*, *Daughter terminal zones*):
+`J1`, `LP1`, `H1`-`H4` and the two terminals below are placed; the other parts sit outside the board outline until layout. This board brings the most wires to the box wall, so its terminals set the panel layout. A daughter's THT leads reach about 3.5 mm below it, and it sits 11 mm above the motherboard, so each terminal must sit over motherboard parts lower than about 6.5 mm (`Technical Specs.md` § *Enclosure*, *Daughter terminal zones*):
 
-| Part | Suggested position (PCB file) | Why |
+| Part | Position (PCB file) | Why |
 | --- | --- | --- |
-| `CN2` field (MKDSN 1,5/2-5,08) | South edge, body flush with it, centred near x 167.9; wire entry south | Between motherboard `U5` and `U4`; the motherboard models below it are under 4 mm, but `D50` (DO-218AB, no model) is there too, so check it against 6.5 mm. The south-wall LP20 (`GND`/`+12V`/`PWM`, x 160.9) ends about 10 mm short of the board edge, which is the wiring room; its `+12V` also feeds `U5.1` |
-| `U13` RPM/ENBL (DB125 3-way) | West edge at (145.05, 59.0), rotation 90 like motherboard `U13`; wire entry west | Between motherboard `U13` (y 47.7) and `U7` (y 70.3), over `J2` USB-C (3 mm). Faces the west-wall `TMP/RPM/ENBL` socket, which also serves motherboard `U13` |
+| `CN2` field (MKDSN 1,5/2-5,08) | (167.9, 98.4), rotation 0, courtyard x 162.8–173.0 ending 0.2 mm inside the south edge; wire entry south | Between motherboard `U5` (4.0 mm clear) and `U4` (7.8 mm clear); the motherboard models below it are under 4 mm, but `D50` (SM8S18CA, DO-218AB, no model) is there too, so check it against 6.5 mm. The same centre fits a 3-way MKDSN if #278 takes that option. The south-wall LP20 (`GND`/`+12V`/`PWM`, x 160.9) ends about 10 mm short of the board edge, which is the wiring room; its `+12V` also feeds `U5.1` |
+| `U13` RPM/ENBL (DB125 3-way) | (145.05, 59.0), rotation 90 like motherboard `U13`; wire entry west | Between motherboard `U13` and `U7` (courtyards 0.7 and 0.6 mm clear), over `J2` USB-C (3 mm). Faces the west-wall `TMP/RPM/ENBL` socket, which also serves motherboard `U13` |
 
 ## 9. Hard ceilings
 

@@ -2346,6 +2346,337 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:D_Zener"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_Zener"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Zener diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_Zener_0_1"
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_Zener_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:Polyfuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at -2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Polyfuse"
+				(at 2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.27 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*polyfuse* *PTC*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Polyfuse_0_1"
+				(polyline
+					(pts
+						(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.762 2.54)
+					(end 0.762 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Polyfuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -4103,6 +4434,163 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Regulator_Linear:LM317L_SOT-89"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -3.81 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LM317L_SOT-89"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm317l.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "100mA 35V Adjustable Linear Regulator, SOT-89"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Adjustable Voltage Regulator 1A Positive"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?89*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LM317L_SOT-89_0_1"
+				(rectangle
+					(start -5.08 1.905)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "LM317L_SOT-89_1_1"
+				(pin input line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "ADJ"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "VO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "VI"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "SN74LVC1G14DBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -4886,494 +5374,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Polyfuse"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "F"
-				(at -2.54 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Polyfuse"
-				(at 2.54 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 1.27 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*polyfuse* *PTC*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Polyfuse_0_1"
-				(polyline
-					(pts
-						(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -0.762 2.54)
-					(end 0.762 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Polyfuse_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Device:D_Zener"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "D_Zener"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Zener diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "D_Zener_0_1"
-				(polyline
-					(pts
-						(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0) (xy -1.27 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "D_Zener_1_1"
-				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name "K"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Regulator_Linear:LM317L_SOT-89"
-			(pin_names
-				(offset 0.254)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -3.81 3.175 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "LM317L_SOT-89"
-				(at 0 3.175 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
-				(at 0 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-				)
-			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm317l.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "100mA 35V Adjustable Linear Regulator, SOT-89"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Adjustable Voltage Regulator 1A Positive"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SOT?89*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "LM317L_SOT-89_0_1"
-				(rectangle
-					(start -5.08 1.905)
-					(end 5.08 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "LM317L_SOT-89_1_1"
-				(pin input line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "ADJ"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "VO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -7.62 0 0)
-					(length 2.54)
-					(name "VI"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 	)
 	(text "ID EEPROM 24AA02 @ 0x50 (#282). WP jumper closed = protect. No local pull-ups."
 		(exclude_from_sim no)
@@ -5386,9 +5386,20 @@
 		)
 		(uuid "1cc48ac1-901f-4346-8f67-5573fcd01e23")
 	)
+	(text "GATE-DRIVE RAIL (#304): +12V BAT (CN2.1) -> F4 0.1 A PTC -> D22 SMBJ18A -> U25 LM317L.\nR51/R52 set +12V to 11.5 V nominal, 12.33 V worst-case high; in dropout below about 14 V in.\nA field switch in the CN2.1 feed also removes the gate drive. D21 BZT52C15 clamps PWM_GATE below Q4's 20 V."
+		(exclude_from_sim no)
+		(at 28.448 173.736 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "7f156db2-5c7b-4e6f-9385-59d418f4214b")
+	)
 	(text "BYPASS (#285): C40 100 nF at U22 (+3.3V). C41 4.7 uF 25 V + C42 100 nF at U23 (+12V),\nbeside C33, for the MCP1407 gate-charge peaks. Place each at its IC's VDD pin."
 		(exclude_from_sim no)
-		(at 163.83 85.344 0)
+		(at 164.084 15.748 0)
 		(effects
 			(font
 				(size 1.6 1.6)
@@ -5404,10 +5415,28 @@
 		(uuid "03aba8a5-9757-433d-8c74-7b4cc28f1a31")
 	)
 	(junction
+		(at 260.35 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "047e3718-dac2-4558-8485-69282258e5b6")
+	)
+	(junction
+		(at 207.01 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "10c602cd-04d1-4142-b3c4-328c8d63e4c0")
+	)
+	(junction
 		(at 207.01 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "11aec2d0-1b87-4545-8e28-2f49418eb6bc")
+	)
+	(junction
+		(at 260.35 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "12e50372-2625-4c95-9a00-2a50cbf72e4f")
 	)
 	(junction
 		(at 243.84 114.3)
@@ -5422,10 +5451,10 @@
 		(uuid "2a57a97c-4bf3-46e7-91e0-d0a25fbc022a")
 	)
 	(junction
-		(at 53.34 97.79)
+		(at 53.34 99.06)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "3035857e-79e7-430f-aaf6-8c5be01e4f6b")
+		(uuid "36c703b3-5aa1-4c79-8cee-d3e984c72617")
 	)
 	(junction
 		(at 88.9 142.24)
@@ -5434,10 +5463,22 @@
 		(uuid "3772cb3f-3874-427d-bd51-f800dab1ec92")
 	)
 	(junction
+		(at 203.2 72.39)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "38b20835-15e8-4f1e-9ee4-2fd76098ad75")
+	)
+	(junction
 		(at 114.3 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3d178260-29bd-4424-abdf-1d9cedb03894")
+	)
+	(junction
+		(at 260.35 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "57adac1f-8b0d-41a3-9321-a907f4ee3455")
 	)
 	(junction
 		(at 138.43 111.76)
@@ -5464,10 +5505,16 @@
 		(uuid "6444e394-fbd5-4686-a17f-85aba16e1e74")
 	)
 	(junction
-		(at 254 114.3)
+		(at 238.76 64.77)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "682329bc-7e0b-415e-ab1d-2f2116cee83c")
+		(uuid "69c41d99-4aff-4f41-a323-4d1c95874122")
+	)
+	(junction
+		(at 257.81 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6bda83c0-ba73-4cb1-80ad-8134a50cb31d")
 	)
 	(junction
 		(at 243.84 125.73)
@@ -5498,6 +5545,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7eabd41f-0634-49ff-8085-982e63c975d1")
+	)
+	(junction
+		(at 153.67 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "81cf3ea3-5e48-4719-82d2-085a5f353897")
+	)
+	(junction
+		(at 231.14 64.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "83bb674a-3a23-4627-b2c8-52cb564b4638")
 	)
 	(junction
 		(at 97.79 104.14)
@@ -5560,6 +5619,12 @@
 		(uuid "c7f158ca-63c5-4a5d-889f-66dc4a788276")
 	)
 	(junction
+		(at 203.2 64.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c9d6ce07-4109-458f-9a8c-34c1aa804ef9")
+	)
+	(junction
 		(at 218.44 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5578,10 +5643,22 @@
 		(uuid "dd89fe24-fd70-4970-9919-f7e9a3a87768")
 	)
 	(junction
+		(at 226.06 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "de9c11c0-4300-49c4-af85-56e0a11a649f")
+	)
+	(junction
 		(at 76.2 118.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e4e2b978-dc0b-43c8-b12a-da6bfff1e2c8")
+	)
+	(junction
+		(at 231.14 54.61)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e523c300-26e3-40b7-879b-ab2650ccccfb")
 	)
 	(junction
 		(at 93.98 123.19)
@@ -5594,6 +5671,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e67a3c4e-c0ce-49e6-9c37-5e9e3f71e829")
+	)
+	(junction
+		(at 173.99 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e8a26772-44da-4a6a-95a0-56e7a76b5f40")
 	)
 	(junction
 		(at 104.14 123.19)
@@ -5642,6 +5725,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f7422897-0cb2-45c2-b41c-dbe4be6fd382")
+	)
+	(junction
+		(at 243.84 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f83eaa04-2892-41d1-a563-b52da4b427fc")
 	)
 	(junction
 		(at 210.82 121.92)
@@ -5795,6 +5884,36 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 73.66) (xy 238.76 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06f78c14-7f88-4e0f-808c-f14c66ad2fef")
+	)
+	(wire
+		(pts
+			(xy 257.81 114.3) (xy 254 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07a2d74e-5098-4d94-a377-6b7cd558e802")
+	)
+	(wire
+		(pts
+			(xy 260.35 100.33) (xy 261.62 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07b8e91b-47e4-4deb-be9c-564af641b095")
+	)
+	(wire
+		(pts
 			(xy 44.45 129.54) (xy 44.45 128.27)
 		)
 		(stroke
@@ -5845,6 +5964,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 72.39) (xy 203.2 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0fea715e-aa83-4483-88a0-ce13e2986d48")
+	)
+	(wire
+		(pts
 			(xy 243.84 114.3) (xy 243.84 115.57)
 		)
 		(stroke
@@ -5875,6 +6004,16 @@
 	)
 	(wire
 		(pts
+			(xy 257.81 114.3) (xy 262.89 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1289ba90-b83e-4b1d-a173-a82f7190e77b")
+	)
+	(wire
+		(pts
 			(xy 207.01 132.08) (xy 210.82 132.08)
 		)
 		(stroke
@@ -5882,6 +6021,16 @@
 			(type default)
 		)
 		(uuid "128d7cfa-d83f-4895-a1f5-6962acb72834")
+	)
+	(wire
+		(pts
+			(xy 153.67 142.24) (xy 173.99 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13b891c8-9d72-47d3-9af7-d5edc7be4232")
 	)
 	(wire
 		(pts
@@ -6005,6 +6154,16 @@
 	)
 	(wire
 		(pts
+			(xy 243.84 142.24) (xy 243.84 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24666dba-8bc7-43c3-8cc5-767516e39309")
+	)
+	(wire
+		(pts
 			(xy 120.65 62.23) (xy 133.35 62.23)
 		)
 		(stroke
@@ -6025,6 +6184,16 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 64.77) (xy 231.14 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26cbda24-167e-4d6c-a1a5-0d1329c22dde")
+	)
+	(wire
+		(pts
 			(xy 201.93 121.92) (xy 201.93 124.46)
 		)
 		(stroke
@@ -6042,6 +6211,16 @@
 			(type default)
 		)
 		(uuid "2bc3adbc-a095-4a84-b3b8-8f560bf69af8")
+	)
+	(wire
+		(pts
+			(xy 179.07 64.77) (xy 203.2 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c10e6e3-aab8-45f1-99ae-757a02cffc8c")
 	)
 	(wire
 		(pts
@@ -6155,16 +6334,6 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 130.81) (xy 153.67 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fb47d75-fb83-416b-af1c-96b86b3564d1")
-	)
-	(wire
-		(pts
 			(xy 88.9 142.24) (xy 111.76 142.24)
 		)
 		(stroke
@@ -6195,6 +6364,26 @@
 	)
 	(wire
 		(pts
+			(xy 207.01 132.08) (xy 207.01 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41a48ef7-058b-43a9-8dd2-9e217dc9ce2a")
+	)
+	(wire
+		(pts
+			(xy 260.35 100.33) (xy 260.35 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42a09975-4dd3-4b27-89ba-70701e294652")
+	)
+	(wire
+		(pts
 			(xy 179.07 107.95) (xy 179.07 113.03)
 		)
 		(stroke
@@ -6202,6 +6391,16 @@
 			(type default)
 		)
 		(uuid "43e0b228-8be6-4f8e-b3fa-e5ec85eb3ca8")
+	)
+	(wire
+		(pts
+			(xy 231.14 64.77) (xy 223.52 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "459a226f-9068-4a02-b400-710deecc3f9d")
 	)
 	(wire
 		(pts
@@ -6275,16 +6474,6 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 127) (xy 226.06 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4e936d4c-63dc-4a3e-8471-554cfb57db16")
-	)
-	(wire
-		(pts
 			(xy 201.93 121.92) (xy 207.01 121.92)
 		)
 		(stroke
@@ -6292,6 +6481,16 @@
 			(type default)
 		)
 		(uuid "4e9522a1-871c-4256-ad7e-476f9a1b05d4")
+	)
+	(wire
+		(pts
+			(xy 260.35 102.87) (xy 260.35 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ff9067c-9129-47ee-8ea5-07a4018af429")
 	)
 	(wire
 		(pts
@@ -6345,7 +6544,7 @@
 	)
 	(wire
 		(pts
-			(xy 138.43 116.84) (xy 138.43 119.38)
+			(xy 138.43 116.84) (xy 138.43 142.24)
 		)
 		(stroke
 			(width 0)
@@ -6515,7 +6714,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 134.62) (xy 243.84 135.89)
+			(xy 243.84 134.62) (xy 243.84 142.24)
 		)
 		(stroke
 			(width 0)
@@ -6555,23 +6754,13 @@
 	)
 	(wire
 		(pts
-			(xy 254 111.76) (xy 254 114.3)
+			(xy 226.06 127) (xy 226.06 142.24)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7479218e-8b4d-4679-9706-bd9dc93bfc33")
-	)
-	(wire
-		(pts
-			(xy 207.01 132.08) (xy 207.01 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7828c811-3190-4583-ba14-352078fa70de")
+		(uuid "72e7f689-25d1-4187-b83b-72d4fd2d9e0b")
 	)
 	(wire
 		(pts
@@ -6582,6 +6771,16 @@
 			(type default)
 		)
 		(uuid "783a33dd-5bec-465f-a851-61ab2a6dbef2")
+	)
+	(wire
+		(pts
+			(xy 257.81 114.3) (xy 257.81 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "789a5598-e863-4c08-bf65-4e5184db39fe")
 	)
 	(wire
 		(pts
@@ -6615,6 +6814,26 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 99.06) (xy 53.34 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ce066eb-195a-4dfd-bb3e-1c226ccc6bf5")
+	)
+	(wire
+		(pts
+			(xy 173.99 142.24) (xy 207.01 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7df8c4a1-5d6b-4d80-8273-dbc17b38cf15")
+	)
+	(wire
+		(pts
 			(xy 73.66 77.47) (xy 76.2 77.47)
 		)
 		(stroke
@@ -6622,6 +6841,16 @@
 			(type default)
 		)
 		(uuid "802cfd8e-4909-46f8-a1c3-4bf60766c801")
+	)
+	(wire
+		(pts
+			(xy 226.06 142.24) (xy 243.84 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "811b4894-a989-4597-b6e4-81dfaaf98fae")
 	)
 	(wire
 		(pts
@@ -6635,7 +6864,7 @@
 	)
 	(wire
 		(pts
-			(xy 52.07 97.79) (xy 53.34 97.79)
+			(xy 52.07 99.06) (xy 53.34 99.06)
 		)
 		(stroke
 			(width 0)
@@ -6672,6 +6901,16 @@
 			(type default)
 		)
 		(uuid "86efb245-9875-487e-9b99-c855a913cd8e")
+	)
+	(wire
+		(pts
+			(xy 153.67 130.81) (xy 153.67 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ce2fc6d-2a32-4759-b608-049e40f406a9")
 	)
 	(wire
 		(pts
@@ -6785,6 +7024,16 @@
 	)
 	(wire
 		(pts
+			(xy 262.89 102.87) (xy 260.35 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9aaada71-e564-44dc-ae3a-616936157513")
+	)
+	(wire
+		(pts
 			(xy 105.41 144.78) (xy 105.41 148.59)
 		)
 		(stroke
@@ -6802,6 +7051,16 @@
 			(type default)
 		)
 		(uuid "9b32987b-23fa-4fcd-bb6e-22d29905ab57")
+	)
+	(wire
+		(pts
+			(xy 208.28 64.77) (xy 203.2 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c818fd6-a9eb-4239-b004-1e5fca54fb06")
 	)
 	(wire
 		(pts
@@ -6875,16 +7134,6 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 97.79) (xy 53.34 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a5286976-60cf-4bd5-9199-2b5b2be7ee3c")
-	)
-	(wire
-		(pts
 			(xy 175.26 119.38) (xy 176.53 119.38)
 		)
 		(stroke
@@ -6912,6 +7161,16 @@
 			(type default)
 		)
 		(uuid "a7e72dd8-8374-4293-a99b-47c3e56a5452")
+	)
+	(wire
+		(pts
+			(xy 260.35 64.77) (xy 251.46 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9497e75-5cde-4656-b5f9-142f30c13092")
 	)
 	(wire
 		(pts
@@ -6955,6 +7214,16 @@
 	)
 	(wire
 		(pts
+			(xy 231.14 54.61) (xy 227.33 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6563057-2b20-4776-bd2e-17de1a7ca187")
+	)
+	(wire
+		(pts
 			(xy 29.21 67.31) (xy 29.21 96.52)
 		)
 		(stroke
@@ -6962,6 +7231,16 @@
 			(type default)
 		)
 		(uuid "b75a8ffb-78cf-4c62-84ab-88b69d8ba2ed")
+	)
+	(wire
+		(pts
+			(xy 53.34 99.06) (xy 53.34 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b84566fd-cd4d-4b74-aa71-95cf333ac740")
 	)
 	(wire
 		(pts
@@ -7185,6 +7464,36 @@
 	)
 	(wire
 		(pts
+			(xy 223.52 95.25) (xy 260.35 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0d52238-93d7-40d7-94ac-f543702edb60")
+	)
+	(wire
+		(pts
+			(xy 138.43 142.24) (xy 153.67 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2739470-9e6d-454c-8044-e88358e19802")
+	)
+	(wire
+		(pts
+			(xy 231.14 50.8) (xy 226.06 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2baf4f0-18c3-4971-bcff-e9076a72830f")
+	)
+	(wire
+		(pts
 			(xy 57.15 68.58) (xy 57.15 63.5)
 		)
 		(stroke
@@ -7235,6 +7544,16 @@
 	)
 	(wire
 		(pts
+			(xy 231.14 54.61) (xy 231.14 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e77c7438-8d60-40e5-b91e-0473d265e231")
+	)
+	(wire
+		(pts
 			(xy 93.98 118.11) (xy 92.71 118.11)
 		)
 		(stroke
@@ -7275,6 +7594,26 @@
 	)
 	(wire
 		(pts
+			(xy 231.14 73.66) (xy 231.14 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed487b1e-2a57-4f0c-803b-456fa2c41686")
+	)
+	(wire
+		(pts
+			(xy 260.35 64.77) (xy 260.35 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed92433d-a690-4493-b1fb-8cef59d695d3")
+	)
+	(wire
+		(pts
 			(xy 54.61 57.15) (xy 54.61 58.42)
 		)
 		(stroke
@@ -7285,13 +7624,23 @@
 	)
 	(wire
 		(pts
-			(xy 52.07 97.79) (xy 52.07 99.06)
+			(xy 173.99 127) (xy 173.99 142.24)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f1f07f47-c28c-4086-bd80-0b5d65e66c63")
+		(uuid "f10e29c8-81f7-4c95-8e58-02b87a94d12b")
+	)
+	(wire
+		(pts
+			(xy 207.01 142.24) (xy 226.06 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1b1e6a0-e43e-4d76-9bb7-5363786dcbee")
 	)
 	(wire
 		(pts
@@ -7315,6 +7664,16 @@
 	)
 	(wire
 		(pts
+			(xy 243.84 64.77) (xy 238.76 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f420ce9e-7caa-42e2-af7e-e4c5381df6ed")
+	)
+	(wire
+		(pts
 			(xy 120.65 43.18) (xy 120.65 62.23)
 		)
 		(stroke
@@ -7335,13 +7694,23 @@
 	)
 	(wire
 		(pts
-			(xy 254 114.3) (xy 262.89 114.3)
+			(xy 231.14 50.8) (xy 231.14 54.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f969e789-31ba-470b-bbaa-e2e29294a0dc")
+		(uuid "f650d914-b01c-4850-9fce-b3a30fcba92b")
+	)
+	(wire
+		(pts
+			(xy 179.07 64.77) (xy 179.07 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f958ce9f-b91f-4ce4-8002-4439bfc46cca")
 	)
 	(wire
 		(pts
@@ -7372,6 +7741,29 @@
 			(type default)
 		)
 		(uuid "fdb16dd3-832c-45c0-afde-5b1f42493643")
+	)
+	(global_label "VIN_GATE"
+		(shape bidirectional)
+		(at 227.33 54.61 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "01831495-8647-4cac-adb5-c95aaf097d7d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 227.33 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -7417,30 +7809,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 173.99 127 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "0fd94dfe-f278-4d26-89cc-731c6a0be6a9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 173.99 134.967 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -7635,6 +8003,29 @@
 			)
 		)
 	)
+	(global_label "+12V BAT"
+		(shape bidirectional)
+		(at 262.89 102.87 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "22e1ee2d-c2e1-488a-af4c-072e6325efc1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 262.89 102.87 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "ID_WP"
 		(shape bidirectional)
 		(at 143.51 16.51 0)
@@ -7672,53 +8063,6 @@
 		(uuid "2830e898-d877-461b-830b-5b1ed6e8f7a8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 104.14 169.257 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 138.43 119.38 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "28491bbb-5fe2-49cb-9580-95bbfae936f3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 138.43 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 207.01 133.35 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "2cef2f41-050c-4e9d-8d69-a4dad9278fe2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 207.01 141.317 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7894,6 +8238,29 @@
 			)
 		)
 	)
+	(global_label "VREG_ADJ"
+		(shape bidirectional)
+		(at 209.55 72.39 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4fee1907-22ac-4b21-9155-865c879bcb4b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 209.55 72.39 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape bidirectional)
 		(at 83.82 81.28 270)
@@ -7963,29 +8330,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 153.67 133.35 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "66fc7234-f9f9-4c22-bef1-762217301868")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.67 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 	)
@@ -8226,19 +8570,19 @@
 			)
 		)
 	)
-	(global_label "+12V BAT"
+	(global_label "GND"
 		(shape bidirectional)
-		(at 223.52 95.25 0)
+		(at 231.14 73.66 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "a576914a-838a-457e-a5ae-8712ad2b88b4")
+		(uuid "a6227611-4d02-4858-97f2-2b03eaa3a29e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 223.52 95.25 0)
+			(at 231.14 81.627 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8246,6 +8590,31 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 203.2 80.01 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a6eb1cff-c4a3-445a-8cba-fd1bef916dd3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 203.2 87.977 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -8294,30 +8663,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 226.06 132.08 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a8e7b254-f312-4ad6-a352-b3f3105adc71")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 226.06 140.047 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -8417,7 +8762,7 @@
 	)
 	(global_label "PWM"
 		(shape bidirectional)
-		(at 254 111.76 90)
+		(at 257.81 116.84 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8427,31 +8772,7 @@
 		)
 		(uuid "b1574d22-63c3-4f68-b3f4-7a7b1f79f80d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 254 103.4907 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "+12V BAT"
-		(shape bidirectional)
-		(at 260.35 111.76 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "bbe3e8d3-ab78-4627-ba82-c60fb740023d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 260.35 98.2897 90)
+			(at 266.0793 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8560,6 +8881,30 @@
 	)
 	(global_label "GND"
 		(shape bidirectional)
+		(at 238.76 73.66 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "dcaa42ab-d534-4ddd-8d42-b447de69359d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 238.76 81.627 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
 		(at 53.34 130.81 270)
 		(fields_autoplaced yes)
 		(effects
@@ -8584,7 +8929,7 @@
 	)
 	(global_label "GND"
 		(shape bidirectional)
-		(at 243.84 135.89 270)
+		(at 243.84 144.78 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8594,7 +8939,7 @@
 		)
 		(uuid "e6708a9f-c05d-4b37-9b8f-a76710044123")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 243.84 143.857 90)
+			(at 243.84 152.747 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9556,6 +9901,108 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 203.2 76.2 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1669dc4c-b02c-476f-98bd-0d6082624245")
+		(property "Reference" "R52"
+			(at 198.374 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.96k"
+			(at 198.374 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 203.2 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1.96 kohm 1% 0805; U25 ADJ-GND (#304)"
+			(at 203.2 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 203.2 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1961T5E"
+			(at 203.2 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "413de594-de8a-4503-8ddc-4d51288b9a8b")
+		)
+		(pin "2"
+			(uuid "e458890e-ef93-41dd-a02d-f8dc97ad8b22")
+		)
+		(instances
+			(project "daughter-alternator"
+				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
+					(reference "R52")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Memory_EEPROM:24AA02-OT")
 		(at 140.97 29.21 90)
 		(mirror x)
@@ -10465,6 +10912,312 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 203.2 68.58 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "30ccac1f-23ea-48e2-94a5-ec0c2cf34c87")
+		(property "Reference" "R51"
+			(at 198.882 67.056 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "240"
+			(at 198.882 69.596 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 203.2 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "240 ohm 1% 0805; U25 OUT-ADJ (#304)"
+			(at 203.2 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 203.2 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F2400T5E"
+			(at 203.2 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c3adeb7e-7482-4cee-bda2-c022c9005449")
+		)
+		(pin "2"
+			(uuid "f18ddb8f-50f5-4212-a98d-7c37415da2cc")
+		)
+		(instances
+			(project "daughter-alternator"
+				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
+					(reference "R51")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 238.76 68.58 90)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3487513a-048c-4515-bdda-d126b4658a9f")
+		(property "Reference" "D22"
+			(at 236.22 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SMBJ18A"
+			(at 234.442 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMB"
+			(at 238.76 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/TVS_Bourne-Semicon-Shenzhen-SMBJ18A_C152104.html"
+			(at 238.76 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "18 V unidirectional TVS, 600 W, SMB; gate-rail input clamp (#304)"
+			(at 238.76 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Littelfuse"
+			(at 238.76 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SMBJ18A"
+			(at 238.76 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dec01689-bd8f-4e06-94ee-2eccca1f4718")
+		)
+		(pin "2"
+			(uuid "6e4157ad-d868-4db0-a90d-88cfa8fc5775")
+		)
+		(instances
+			(project "daughter-alternator"
+				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
+					(reference "D22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 231.14 68.58 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "37f0b337-3faf-485e-8b90-6dbec79c3c02")
+		(property "Reference" "C45"
+			(at 227.076 70.104 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF 50V"
+			(at 224.536 70.104 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 231.14 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1 uF 50 V X7R 0805; U25 input (#304)"
+			(at 231.14 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 231.14 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 231.14 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9fae45db-72cf-4710-9252-6e3164513eb2")
+		)
+		(pin "2"
+			(uuid "46def9ff-044a-4223-94c1-fed0fd2888e2")
+		)
+		(instances
+			(project "daughter-alternator"
+				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
+					(reference "C45")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 97.79 107.95 0)
 		(unit 1)
@@ -10562,6 +11315,111 @@
 			(project "daughter-alternator"
 				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
 					(reference "C44")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Regulator_Linear:LM317L_SOT-89")
+		(at 215.9 64.77 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "44a443fb-3025-4d81-8477-cabe541e3dee")
+		(property "Reference" "U25"
+			(at 215.9 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM317L"
+			(at 215.9 61.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
+			(at 215.9 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm317l.pdf"
+			(at 215.9 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100 mA adjustable regulator, SOT-89; +12V gate-drive rail (#304)"
+			(at 215.9 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 215.9 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LM317LIPK"
+			(at 215.9 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "da66fe7d-963a-454c-9f19-2821969f1162")
+		)
+		(pin "2"
+			(uuid "23d000ea-2a9b-4e7d-a2cf-af6d1a55a483")
+		)
+		(pin "3"
+			(uuid "f87142d1-7725-4088-8560-273904ebd9b8")
+		)
+		(instances
+			(project "daughter-alternator"
+				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
+					(reference "U25")
 					(unit 1)
 				)
 			)
@@ -10775,6 +11633,83 @@
 			(project "daughter-alternator"
 				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
 					(reference "D21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 226.06 50.8 90)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4efa7bb1-229d-4c4f-823c-a010d685c549")
+		(property "Reference" "#FLG304A01"
+			(at 222.25 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 218.44 51.308 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 226.06 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 226.06 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3dee9698-5e92-4b26-a71f-b09e6f9c475f")
+		)
+		(instances
+			(project "daughter-alternator"
+				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
+					(reference "#FLG304A01")
 					(unit 1)
 				)
 			)
@@ -11076,7 +12011,7 @@
 		(dnp no)
 		(uuid "691a5c52-89d5-47c6-aaa6-de23f54ce210")
 		(property "Reference" "CN2"
-			(at 264.922 117.094 0)
+			(at 265.938 117.094 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11087,7 +12022,7 @@
 			)
 		)
 		(property "Value" "MKDSN 1,5/ 2-5,08"
-			(at 257.556 119.126 0)
+			(at 263.652 119.634 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13035,6 +13970,108 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 247.65 64.77 270)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "acf11aa9-0143-4cd9-b2b2-cde0f32c8ed9")
+		(property "Reference" "F4"
+			(at 244.602 60.96 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0.1A PTC"
+			(at 252.73 61.468 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
+			(at 247.65 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.littelfuse.com/products/polyswitch-resettable-ptcs/surface-mount/1206l/1206l010-60wr"
+			(at 247.65 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "0.10 A hold / 0.25 A trip PTC, 60 V, 1206; gate-rail feed (#304)"
+			(at 247.65 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Littelfuse"
+			(at 247.65 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206L010/60WR"
+			(at 247.65 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "30775f97-3097-423b-8d2c-9a1b92e40fd9")
+		)
+		(pin "2"
+			(uuid "b5c81260-ebc7-4473-8af3-eeaed77f26e8")
+		)
+		(instances
+			(project "daughter-alternator"
+				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
+					(reference "F4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "0805W8F1200T5E")
 		(at 86.36 143.51 180)
 		(unit 1)
@@ -14820,6 +15857,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 261.62 100.33 270)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d3a9a563-b8db-4763-b7f1-dab29ee8cac6")
+		(property "Reference" "#FLG304A02"
+			(at 265.43 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 269.24 99.822 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 261.62 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 261.62 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0727323b-d0c5-4ac7-94d5-a760f317893f")
+		)
+		(instances
+			(project "daughter-alternator"
+				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
+					(reference "#FLG304A02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Mechanical:MountingHole")
 		(at 48.26 190.5 0)
 		(unit 1)
@@ -15730,977 +16844,6 @@
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 179.07 40.64 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "acf11aa9-0143-4cd9-b2b2-cde0f32c8ed9")
-		(property "Reference" "F4"
-			(at 179.07 38.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0.1A PTC"
-			(at 179.07 43.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
-			(at 179.07 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.littelfuse.com/products/polyswitch-resettable-ptcs/surface-mount/1206l/1206l010-60wr"
-			(at 179.07 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "0.10 A hold / 0.25 A trip PTC, 60 V, 1206; gate-rail feed (#304)"
-			(at 179.07 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Littelfuse"
-			(at 179.07 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "1206L010/60WR"
-			(at 179.07 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "30775f97-3097-423b-8d2c-9a1b92e40fd9")
-		)
-		(pin "2"
-			(uuid "b5c81260-ebc7-4473-8af3-eeaed77f26e8")
-		)
-		(instances
-			(project "daughter-alternator"
-				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
-					(reference "F4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_Zener")
-		(at 187.96 44.45 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3487513a-048c-4515-bdda-d126b4658a9f")
-		(property "Reference" "D22"
-			(at 190.5 43.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SMBJ18A"
-			(at 190.5 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMB"
-			(at 187.96 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://lcsc.com/product-detail/TVS_Bourne-Semicon-Shenzhen-SMBJ18A_C152104.html"
-			(at 187.96 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "18 V unidirectional TVS, 600 W, SMB; gate-rail input clamp (#304)"
-			(at 187.96 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Littelfuse"
-			(at 187.96 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SMBJ18A"
-			(at 187.96 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dec01689-bd8f-4e06-94ee-2eccca1f4718")
-		)
-		(pin "2"
-			(uuid "6e4157ad-d868-4db0-a90d-88cfa8fc5775")
-		)
-		(instances
-			(project "daughter-alternator"
-				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
-					(reference "D22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 195.58 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "37f0b337-3faf-485e-8b90-6dbec79c3c02")
-		(property "Reference" "C45"
-			(at 198.12 43.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1uF 50V"
-			(at 198.12 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 195.58 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "1 uF 50 V X7R 0805; U25 input (#304)"
-			(at 195.58 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 195.58 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CL21B105KBFNNNE"
-			(at 195.58 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9fae45db-72cf-4710-9252-6e3164513eb2")
-		)
-		(pin "2"
-			(uuid "46def9ff-044a-4223-94c1-fed0fd2888e2")
-		)
-		(instances
-			(project "daughter-alternator"
-				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
-					(reference "C45")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Regulator_Linear:LM317L_SOT-89")
-		(at 210.82 40.64 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "44a443fb-3025-4d81-8477-cabe541e3dee")
-		(property "Reference" "U25"
-			(at 210.82 35.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "LM317L"
-			(at 210.82 37.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
-			(at 210.82 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm317l.pdf"
-			(at 210.82 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "100 mA adjustable regulator, SOT-89; +12V gate-drive rail (#304)"
-			(at 210.82 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 210.82 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "LM317LIPK"
-			(at 210.82 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "da66fe7d-963a-454c-9f19-2821969f1162")
-		)
-		(pin "2"
-			(uuid "23d000ea-2a9b-4e7d-a2cf-af6d1a55a483")
-		)
-		(pin "3"
-			(uuid "f87142d1-7725-4088-8560-273904ebd9b8")
-		)
-		(instances
-			(project "daughter-alternator"
-				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
-					(reference "U25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 223.52 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "30ccac1f-23ea-48e2-94a5-ec0c2cf34c87")
-		(property "Reference" "R51"
-			(at 226.06 43.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "240"
-			(at 226.06 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 223.52 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 223.52 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "240 ohm 1% 0805; U25 OUT-ADJ (#304)"
-			(at 223.52 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 223.52 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0805W8F2400T5E"
-			(at 223.52 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c3adeb7e-7482-4cee-bda2-c022c9005449")
-		)
-		(pin "2"
-			(uuid "f18ddb8f-50f5-4212-a98d-7c37415da2cc")
-		)
-		(instances
-			(project "daughter-alternator"
-				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
-					(reference "R51")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 223.52 52.07 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1669dc4c-b02c-476f-98bd-0d6082624245")
-		(property "Reference" "R52"
-			(at 226.06 50.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1.96k"
-			(at 226.06 53.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 223.52 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 223.52 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "1.96 kohm 1% 0805; U25 ADJ-GND (#304)"
-			(at 223.52 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 223.52 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0805W8F1961T5E"
-			(at 223.52 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "413de594-de8a-4503-8ddc-4d51288b9a8b")
-		)
-		(pin "2"
-			(uuid "e458890e-ef93-41dd-a02d-f8dc97ad8b22")
-		)
-		(instances
-			(project "daughter-alternator"
-				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
-					(reference "R52")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "+12V BAT"
-		(shape bidirectional)
-		(at 172.72 40.64 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "22e1ee2d-c2e1-488a-af4c-072e6325efc1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 172.72 40.64 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "VIN_GATE"
-		(shape bidirectional)
-		(at 195.58 35.56 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "01831495-8647-4cac-adb5-c95aaf097d7d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 195.58 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "+12V"
-		(shape bidirectional)
-		(at 231.14 40.64 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c907b0ef-c9c8-48c8-a0e9-9bb61c2b4ca8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 231.14 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 187.96 48.26 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "dcaa42ab-d534-4ddd-8d42-b447de69359d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.96 48.26 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 195.58 48.26 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a6227611-4d02-4858-97f2-2b03eaa3a29e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 195.58 48.26 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 223.52 55.88 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a6eb1cff-c4a3-445a-8cba-fd1bef916dd3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 223.52 55.88 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 172.72 40.64) (xy 175.26 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9aaada71-e564-44dc-ae3a-616936157513")
-	)
-	(wire
-		(pts
-			(xy 182.88 40.64) (xy 187.96 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f420ce9e-7caa-42e2-af7e-e4c5381df6ed")
-	)
-	(wire
-		(pts
-			(xy 187.96 40.64) (xy 195.58 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26cbda24-167e-4d6c-a1a5-0d1329c22dde")
-	)
-	(wire
-		(pts
-			(xy 195.58 40.64) (xy 203.2 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "459a226f-9068-4a02-b400-710deecc3f9d")
-	)
-	(wire
-		(pts
-			(xy 195.58 40.64) (xy 195.58 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "23708c97-5391-4a5a-b425-e7a32954ef5c")
-	)
-	(wire
-		(pts
-			(xy 218.44 40.64) (xy 223.52 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9c818fd6-a9eb-4239-b004-1e5fca54fb06")
-	)
-	(wire
-		(pts
-			(xy 223.52 40.64) (xy 231.14 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1033cff9-92b0-462a-a560-8fb04685629d")
-	)
-	(wire
-		(pts
-			(xy 210.82 48.26) (xy 217.17 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0fea715e-aa83-4483-88a0-ce13e2986d48")
-	)
-	(junction
-		(at 187.96 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "69c41d99-4aff-4f41-a323-4d1c95874122")
-	)
-	(junction
-		(at 195.58 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "83bb674a-3a23-4627-b2c8-52cb564b4638")
-	)
-	(junction
-		(at 223.52 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c9d6ce07-4109-458f-9a8c-34c1aa804ef9")
-	)
-	(junction
-		(at 223.52 48.26)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "38b20835-15e8-4f1e-9ee4-2fd76098ad75")
-	)
-	(text "GATE-DRIVE RAIL (#304): +12V BAT (CN2.1) -> F4 0.1 A PTC -> D22 SMBJ18A -> U25 LM317L.\nR51/R52 set +12V to 11.5 V nominal, 12.33 V worst-case high; in dropout below about 14 V in.\nA field switch in the CN2.1 feed also removes the gate drive. D21 BZT52C15 clamps PWM_GATE below Q4's 20 V."
-		(exclude_from_sim no)
-		(at 170.18 20.32 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left top)
-		)
-		(uuid "7f156db2-5c7b-4e6f-9385-59d418f4214b")
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 195.58 35.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b3cfcd36-6f9a-4ebf-ba75-61736f194a35")
-		(property "Reference" "#FLG304A01"
-			(at 195.58 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 195.58 32.004 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 195.58 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 195.58 35.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "88b22b24-10ca-4f90-ac44-48cb5890342a")
-		)
-		(instances
-			(project "daughter-alternator"
-				(path "/2f377ee3-a72c-4369-8478-5c68ea1790b9"
-					(reference "#FLG304A01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "VREG_ADJ"
-		(shape bidirectional)
-		(at 217.17 48.26 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4fee1907-22ac-4b21-9155-865c879bcb4b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 217.17 48.26 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 217.17 48.26) (xy 223.52 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c933610-e214-4b55-857a-52cbc84620b5")
 	)
 	(sheet_instances
 		(path "/"
