@@ -344,24 +344,23 @@ To run the fridge by hand with a dead Marine Board, do nothing. It is already ru
 
 Nothing here is fixed until the fit check in phase 2.
 
-What the current box allows, from the constants in [`make_enclosure.py`](../enclosure/make_enclosure.py):
+What the v2.0 box allows, from the constants in [`make_enclosure.py`](../enclosure/make_enclosure.py) (#305):
 
 | Item | Value |
 |---|---|
-| Gutters around the Marine Board | 20 mm east, west and south. 14 mm north, the antenna side |
-| Inside height | 38 mm. Board top is 13.6 mm above the floor |
+| Gutters around the motherboard | 20 mm west, 18 mm east (the `J1` ribbon), 34 mm south, 14 mm north (the antenna side) |
+| Inside height | 41 mm. Motherboard top is 9.6 mm above the floor; one stacked daughter sits 11 mm above it, with parts up to 10 mm |
 | Lid ribs | 5 mm deep, at thirds in both directions |
-| Panel connectors | Hole centres 17.2 mm above the inside floor, Ø12.4, with bodies that reach into the gutter |
-| CN4 | 53.2 mm from the west edge of the board, 36.8 mm from the north edge. 29.8 mm from the east edge |
+| Panel connectors | West and south walls only. Hole centres 17.2 mm above the inside floor, Ø12.4, with bodies that reach into the gutter |
 
-A second board does not fit above the Marine Board. The relay and the fuses leave too little height, and a board over the north end would sit on top of the antenna. The Spectra plan reached the same conclusion for its daughter board.
+The v2.0 box carries one daughter stacked over the motherboard, on the common outline. The v1.9 conclusion that a second board does not fit applied to the v1.9 board, with its relay and fuses under the stack and the antenna at the north end. Option B below predates that: the v2.0 east gutter now carries the `J1` ribbon.
 
 Two ways to mount this one:
 
 | | A. Fridge box with an east bay | B. Standard box, east gutter |
 |---|---|---|
 | Board | 52.25 × 67.5 mm, the common daughter outline (`daughter-interface.md` §6), on four M3 bosses | A strip about 18 × 75 mm, low parts only |
-| Box | New print. `RIGHT` in `make_enclosure.py` grows from 20 to roughly 55 to 65 mm, so the box grows from 129.4 to roughly 165 to 175 mm long | The existing print |
+| Box | New print. `RIGHT` in `make_enclosure.py` grows from 18 to roughly 55 to 65 mm, so the box grows from 96.7 to roughly 135 to 145 mm long | The existing print |
 | Panel connectors | Right for a fridge: one 5-pin for the Danfoss loom, 3-pin probe connectors with a supply pin, correct legends | Reuse the CAN and LVL holes. Legends are wrong |
 | Mounting | Printed bosses | Adhesive standoffs. The floor has no bosses there |
 | Layout | Easy | Tight. The connector bodies sit 11 mm above the floor |
