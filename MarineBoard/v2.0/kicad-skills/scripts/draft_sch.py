@@ -10,7 +10,7 @@ The table defines TITLE, PAPER and either
                   (see motherboard/draft_nets.py). ROOT_NOTES go on the root sheet.
 
 A part is (ref, "Lib:Symbol", value, footprint, (x, y) or None, {pin: net}[, {field: value}]).
-None places the part on a grid. Every pin gets a 2.54 mm wire stub and a label: a local
+None places the part on a grid. Every pin point gets a 2.54 mm wire stub and a label (stacked pins share one): a local
 label for a net used on one sheet, a global label for a net that crosses sheets.
 UUIDs are derived from the project, sheet and reference, so rebuilding keeps the links
 the PCB uses.
@@ -134,11 +134,16 @@ def body(parts, notes, project, path, ids, sheet, globals_):
                 f' {prop("Value", val, *val_at, justify=just)}'
                 f' {prop("Footprint", fp, ux, sy, hide=True)} {prop("Datasheet", "", ux, sy, hide=True)} {extra_props}'
                 f' {pin_uuids} (instances (project "{project}" (path "{path}" (reference "{ref}") (unit {unit})))))')
+            drawn = set()
             for n, _name, px, py, a, _type in pins:
                 if n not in nets:
                     sys.exit(f"{ref} pin {n} has no net in the table")
                 used.add(n)
                 x, y = ux + px, sy - py
+                # Stacked pins (one point, several numbers) share one stub and label.
+                if (x, y, nets[n]) in drawn:
+                    continue
+                drawn.add((x, y, nets[n]))
                 k = (sheet, ref, unit, n)
                 if nets[n] is None:
                     out.append(f'(no_connect (at {x:.2f} {y:.2f}) (uuid "{ids(*k, "nc")}"))')
