@@ -110,6 +110,16 @@ J1 is the ribbon mate to the motherboard header ([`daughter-interface.md`](../da
 
 Everything else on J1 is a deliberate no-connect: this board has no outputs, no 5 V load and no GPIO use. Pin 8 (`DAUGHTER_EN`) is left open because an inputs-only board has nothing for the watchdog to gate. It still must **not** be driven low at the daughter: the pin is unused, so the gate is dormant rather than disabled.
 
+### Terminal placement (#311)
+
+The board stacks 11 mm over the motherboard and its THT leads reach about 3.5 mm below it, so the terminals sit only over motherboard parts lower than about 6.5 mm (`Technical Specs.md` § *Enclosure*, *Daughter terminal zones*). Positions are PCB-file coordinates:
+
+| Part | Position | Why |
+| --- | --- | --- |
+| `U6` LVL2 (`LVL2`, `+12V`) | (145.05, 83.5), rotation 90; wire entry west | West edge below motherboard `U7` (4.4 mm clear), facing the west-wall `LVL2/+12V/LVL1` socket (y 90.7) |
+| `U5` LVL1 (`+12V`, `LVL1`) | (145.05, 91.5), rotation 90; wire entry west | Same zone, 1 mm south of `U6`, clear of the `H4` standoff. Same socket |
+| `CN5` 12 V inlet | (163.6, 100.5), rotation 180 like motherboard `U5`; wire entry south | South edge east of motherboard `U5` (1.3 mm clear), over `D50` (DO-218AB, typical outlines about 5.2 mm, so check it against the 6.5 mm limit). Short run to the south-wall LP20 `+12V`/`GND` |
+
 `SDA`/`SCL` are the contract names. v1.9 called the same nets `S_GPIO+`/`S_GPIO-`, and the INA226s were lifted with those names, which left the connector and the sensors on two separate buses. The board uses the contract names throughout.
 
 ## 9. ERC

@@ -113,7 +113,7 @@ A daughter must not pull any connector pin above 3.3 V. A 5 V or 12 V signal is 
 | Connector position  | `J1` on both boards, footprint `Connector_IDC:IDC-Header_2x10_P2.54mm_Horizontal`. Pad 1 at **(181.81, 47.95)**, rotation 0, on the motherboard (owner placement) and on every daughter, so the headers line up. The shroud sits at x 186.1–195.1 mm, y 42.8–76.0 mm, flush with the east edge. The footprint courtyard is one rectangle from x 180.4 mm, so on a daughter it overlaps the `LP1` courtyard corner although no plastic is there: the LP1 hole edge is 2.0 mm from pad 1 |
 | Light pipe          | Daughter `LP1`: NPTH Ø5.2 mm at **(178.25, 43.85)**, the centre of motherboard WS2812 D5. Lid rod is Ø5.0 mm (Technical Specs enclosure). Motherboard has the LED, not a hole. When D5 moves, move every daughter `LP1` to its centre |
 
-Side-mounted daughters (the fridge spec's east bay option) use the same pins through a short 2×10 ribbon instead of stacking. That choice is per daughter.
+Side-mounted daughters use the same pins through a short 2×10 ribbon instead of stacking (the fridge stacks, #311). That choice is per daughter.
 
 ## 7. ID EEPROM
 

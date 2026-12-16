@@ -276,6 +276,15 @@ Suggested use: one probe on the evaporator plate and one in the compressor compa
 
 Screw terminals are the DB125 3.5 mm parts the Marine Board uses. The two-pin and three-pin footprints are in the shared library and the blocks interlock, so 2 + 3 makes the five-pin row.
 
+**Placement (#311), stacked on the v2.0 motherboard (owner 2026-12-16).** The THT leads reach about 3.5 mm below the board, so terminals sit only in the low zones of `Technical Specs.md` § *Enclosure*, *Daughter terminal zones*. PCB-file coordinates:
+
+| Part | Position | Why |
+| --- | --- | --- |
+| `J5` PROBE A | (145.05, 59.0), rotation 90; wire entry west | West upper zone, between motherboard `U13` and `U7` (0.6 mm each) |
+| `J6` PROBE B | (145.05, 81.5), rotation 90; wire entry west | West lower zone, 0.6 mm below motherboard `U7` |
+| `J4` RLY | (145.05, 91.0), rotation 90; wire entry west | Same zone, south of `J6`, clear of the `H4` standoff |
+| `J3` + `J2` DANFOSS | `J3` (164.3, 100.5) and `J2` (173.05, 100.5), rotation 180; wire entry south | South zone between motherboard `U5` and `U4` (2.0 and 2.3 mm). The blocks butt on one 3.5 mm pitch; from the wire side the row reads `T P C D +` left to right (`+` at the east end). Over `D50`; check it against 6.5 mm |
+
 At the module end the wires need insulated spade receptacles. The existing loom may be reusable. Measure the tab width first, M7.
 
 ### 6.8 Compressor current shunt (off-board)
@@ -353,19 +362,9 @@ What the v2.0 box allows, from the constants in [`make_enclosure.py`](../enclosu
 | Lid ribs | 5 mm deep, at thirds in both directions |
 | Panel connectors | West and south walls only. Hole centres 17.2 mm above the inside floor, Ø12.4, with bodies that reach into the gutter |
 
-The v2.0 box carries one daughter stacked over the motherboard, on the common outline. The v1.9 conclusion that a second board does not fit applied to the v1.9 board, with its relay and fuses under the stack and the antenna at the north end. Option B below predates that: the v2.0 east gutter now carries the `J1` ribbon.
+**Mounting: stacked over the v2.0 motherboard (owner 2026-12-16, #311).** The board sits 11 mm above the motherboard on the common outline (`daughter-interface.md` §6), like every other daughter, so the box size stays the standard v2.0 one. Its five terminals fit the three low zones exactly (§6.7). Rejected: (A) a fridge box with an east bay, which grew the box to roughly 135–145 mm for a board that fits the stack; (B) a strip board in the east gutter, which now carries the `J1` ribbon.
 
-Two ways to mount this one:
-
-| | A. Fridge box with an east bay | B. Standard box, east gutter |
-|---|---|---|
-| Board | 52.25 × 67.5 mm, the common daughter outline (`daughter-interface.md` §6), on four M3 bosses | A strip about 18 × 75 mm, low parts only |
-| Box | New print. `RIGHT` in `make_enclosure.py` grows from 18 to roughly 55 to 65 mm, so the box grows from 96.7 to roughly 135 to 145 mm long | The existing print |
-| Panel connectors | Right for a fridge: one 5-pin for the Danfoss loom, 3-pin probe connectors with a supply pin, correct legends | Reuse the CAN and LVL holes. Legends are wrong |
-| Mounting | Printed bosses | Adhesive standoffs. The floor has no bosses there |
-| Layout | Easy | Tight. The connector bodies sit 11 mm above the floor |
-
-I recommend A. The fridge needs different panel connectors and legends anyway, and the legends are cut into the wall, so a correct fridge box is a new print either way. `daughter-fridge.kicad_pcb` carries the 52.25 × 67.5 mm outline every daughter shares (`daughter-interface.md` §6), with its connector, holes and light pipe (#268).
+Still open: the fridge panel. It needs its own connectors and legends (a 5-pin for the Danfoss loom, 3-pin probe connectors with a supply pin), and the legends are cut into the wall, so the walls are a fridge variant of the print even at the standard size.
 
 PCB: 2 layers, 1.6 mm FR4, 1 oz copper, ENIG, parts on the top side. Same fab house and the same Board Setup minimums as the Marine Board. This board has no via-in-pad, so plain vias.
 
@@ -479,7 +478,7 @@ Decided by the owner, 2026-11-15:
 
 1. **Stop switch:** K4 on this board. JP1 ships closed. The RLY terminal stays as a service break.
 2. **Speeds:** all four. K1 to K3 fitted.
-3. **Box:** option A, a fridge variant with a wider east bay. The box mounts inside the fridge, so it sits in cold, damp air: check for condensation and Wi-Fi reach through the cabinet at fit-out.
+3. **Box:** stacked over the v2.0 motherboard in the standard-size box, with fridge panel connectors and legends (owner 2026-12-16, #311; replaces the 2026-11-15 east-bay choice, §8). The box mounts inside the fridge, so it sits in cold, damp air: check for condensation and Wi-Fi reach through the cabinet at fit-out.
 4. **Probes:** standard DS18B20 1-Wire, as on the Marine Board. The factory probe is not reused.
 
 Decided by the owner, 2026-12-13 (#271):
