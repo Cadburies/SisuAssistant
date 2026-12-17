@@ -184,12 +184,25 @@ Per [`daughter-interface.md`](../daughter-interface.md) §2. Pins that reach a n
 
 ### Terminal placement (#305, placed #308)
 
-`J1`, `LP1`, `H1`-`H4` and the two terminals below are placed; the other parts sit outside the board outline until layout. This board brings the most wires to the box wall, so its terminals set the panel layout. A daughter's THT leads reach about 3.5 mm below it, and it sits 11 mm above the motherboard, so each terminal must sit over motherboard parts lower than about 6.5 mm (`Technical Specs.md` § *Enclosure*, *Daughter terminal zones*):
+`J1`, `LP1`, `H1`-`H4` and the two terminals below are fixed; the other parts are placed around them (#318, *Component placement*). This board brings the most wires to the box wall, so its terminals set the panel layout. A daughter's THT leads reach about 3.5 mm below it, and it sits 11 mm above the motherboard, so each terminal must sit over motherboard parts lower than about 6.5 mm (`Technical Specs.md` § *Enclosure*, *Daughter terminal zones*):
 
 | Part | Position (PCB file) | Why |
 | --- | --- | --- |
 | `CN2` field (MKDSN 1,5/2-5,08) | (167.9, 98.4), rotation 0, courtyard x 162.8–173.0 ending 0.2 mm inside the south edge; wire entry south | Between motherboard `U5` (4.0 mm clear) and `U4` (7.8 mm clear); the motherboard models below it are under 4 mm, but `D50` (SM8S18CA, DO-218AB, no model) is there too, so check it against 6.5 mm. The same centre fits a 3-way MKDSN if #278 takes that option. The south-wall LP20 (`GND`/`+12V`/`PWM`, x 160.9) ends about 10 mm short of the board edge, which is the wiring room; its `+12V` also feeds `U5.1` |
 | `U13` RPM/ENBL (DB125 3-way) | (145.05, 59.0), rotation 90 like motherboard `U13`; wire entry west | Between motherboard `U13` and `U7` (courtyards 0.7 and 0.6 mm clear), over `J2` USB-C (3 mm). Faces the west-wall `TMP/RPM/ENBL` socket, which also serves motherboard `U13` |
+
+### Component placement (#318)
+
+Every part is placed for routing; the owner routes. Blocks run in signal order from terminal to `J1`:
+
+- **Field stage**, centre column: `U23` driver (with `C33`/`C41`/`C42` at its `+12V` pins) → `Q4` → `D8` → `F3` → `CN2`, so the field-current loop stays short in the south-centre. Snubber `R31`/`C36` beside `Q4` drain. `F3` (XF-506P) is the only through-hole part besides the terminals: its leads (x 173.05, y 80.2–91.9) sit over motherboard `L5` (CDRH104R, 4.0 mm), inside the 6.5 mm rule, about 1 mm west of the `F2` fuse-clip courtyard.
+- **Gate rail** (§5a), south-west, fed from `CN2.1`: `F4`, `D22`, `C45`, `U25`, `R51`/`R52`. Its `+12V` output runs north to `U23`, whose `C33`/`C41`/`C42` carry the gate-charge peaks.
+- **ENBL**, west beside `U13`: `R22`, `D12`, `U14`, `R26`, `R23`.
+- **RPM**, north-west: `C39`, `R16`, `R46`/`D20`, `R47` → `U21` (`C44`) → `R48` → `U22` (`C40`), then `R49` beside `J1`.
+- **PWM input**: `U16` opto, `R29`, `R32`, `R50` between `J1` and `U23`.
+- **ID EEPROM** `U24` with `C43` at pin 4 and `JP1`, in the north-east corner above `J1`.
+
+Ratsnest of the non-plane nets (minimum spanning tree, mm): 345.2 before, 351.5 after. The runs inside each block shrank (`PWM_OPTO_OUT` 37 → 7, `PWM_GATE` 20 → 14, `RPM_SCHM_IN` 17 → 11); the GPIO runs to `J1` and the `+12V`/`+12V BAT` feeds grew, because the field stage now holds the middle of the board.
 
 ## 9. Hard ceilings
 

@@ -287,6 +287,8 @@ Screw terminals are the DB125 3.5 mm parts the Marine Board uses. The two-pin an
 
 At the module end the wires need insulated spade receptacles. The existing loom may be reusable. Measure the tab width first, M7.
 
+**Component placement (#318).** Placed for routing; the owner routes. The speed loop sits in the south half next to its terminals: SSR row `K4`…`K1` (`CPC1017N`, LED side north, `R14`…`R11` above each), the ladder `R3`/`R2`/`R1` below it with `R4`, `D2` and the test points `TP4`/`TP5`, `JP1` beside `J4`. The fault input (`U1`, `R16`, `D1`, `R15`) is east of the SSRs, under the Danfoss `D`/`+` pins. The watchdog (`U2` with `C20`/`R20` timing and `C21`, `R21`, `TP3`) and the AND gate (`U3`, `C22`, `R40`, `JP2`) sit in the centre between `J1` and the SSR row. The 1-Wire parts (`R30`, `R31`, `D3`, `F1`) sit west by `J5`/`J6`, the panel header `J8` on the north edge, and the ID EEPROM (`U4`, `C23`, `JP3`) beside `J1`. Ratsnest of the non-plane nets (minimum spanning tree, mm): 1606.5 before (parts parked off the board), 687.1 after.
+
 ### 6.8 Compressor current shunt (off-board)
 
 A 20 A / 75 mV shunt in the Danfoss + cable, wired to U4, lets U2 measure compressor current as well as voltage. It needs no hardware on the daughter board. The firmware scale changes from `shunt_resistance: 0.0001875` to `0.00375`. Full scale is then about 22 A, above the 15 A fuse. With current, the firmware can tell a compressor that is running from one that was only told to run.
@@ -502,7 +504,7 @@ Not planned: a simple backup thermostat on this board that takes over when the E
 | `daughter-fridge.kicad_sch` | Schematic. Hand-edited in KiCad, so it is the source. Owner review pending |
 | `draft_nets.py` | Net table of the last generated draft. Marked STALE; never regenerate the sheet from it |
 | `docs/daughter-fridge-schematic.pdf` | PDF of the last generated draft (`a6045ce`), not of the current sheet |
-| `daughter-fridge.kicad_pcb` | Two-layer board: outline, H1–H4, LP1 and J1. The other parts are not yet placed (layout, #271) |
+| `daughter-fridge.kicad_pcb` | Two-layer board: outline, H1–H4, LP1, J1 and the terminals (#311); every other part placed for routing (#318, §6.7). Routing is the owner's (#271) |
 | `daughter-fridge.kicad_dru` | The isolation rule and the PCBWay rules |
 | `sym-lib-table`, `fp-lib-table` | Point at `../Lib`, so both boards share one library |
 

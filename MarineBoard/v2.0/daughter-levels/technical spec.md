@@ -120,6 +120,10 @@ The board stacks 11 mm over the motherboard and its THT leads reach about 3.5 mm
 | `U5` LVL1 (`+12V`, `LVL1`) | (144.65, 91.5), rotation −90; wire entry west (#317) | Same zone, 1 mm south of `U6`, clear of the `H4` standoff. Same socket |
 | `CN5` 12 V inlet | (163.6, 100.9), rotation 0; wire entry south (#317) | South edge east of motherboard `U5` (1.3 mm clear), over `D50` (DO-218AB, typical outlines about 5.2 mm, so check it against the 6.5 mm limit). Short run to the south-wall LP20 `+12V`/`GND` |
 
+### Component placement (#318)
+
+Each loop channel runs west to east from its terminal, LVL1 in the south row and LVL2 in the north row: `F5`/`F6` PTC → `D25`/`D26` TVS → `D23`/`D24` → `R35`/`R36` → shunt `R38`/`R39` with `D18`/`D19` and `C38`/`C37` → `U18`/`U19` (INA226) `IN+`. Each INA226's `VS` is fed through its ferrite (`L9`/`L10`) with `C31`/`C32` at the pin. The 12 V inlet (`F7`, `D27`, `D28`) sits between the two rows, on the way from `CN5` to the INA226 `VBUS` pins. The ID EEPROM `U20`, `C39` and `JP1` sit by `J1`. Ratsnest of the non-plane nets (minimum spanning tree, mm): 512.2 before, 224.3 after.
+
 `SDA`/`SCL` are the contract names. v1.9 called the same nets `S_GPIO+`/`S_GPIO-`, and the INA226s were lifted with those names, which left the connector and the sensors on two separate buses. The board uses the contract names throughout.
 
 ## 9. ERC

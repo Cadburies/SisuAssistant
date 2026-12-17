@@ -187,5 +187,20 @@ The two DB125 footprints are mirror images: the 2-way `CONN-TH_2P-P3.50_L7.4-W7.
 - `F1` (XF-506P) sits beside `CN1` at (145.15, 119.65), rotation 90, fuse removable from above.
 - Power blocks are spaced 11.2 mm (1 mm between bodies) so their courtyards do not overlap. The blocks end at x 142.1, west of the motherboard edge (142.9); only the motherboard's `U13`/`U7` terminals overhang under their backs, and the pins (x 136.2, `CN17` 134.95) stay 4.9 mm clear of those bodies. Every signal terminal and `F1` sit south of y 102.67, where there is no motherboard, so the stack's 6.5 mm terminal-zone rule does not apply to any of them.
 - Terminal fronts are flush with the board edge, so DRC reports their silkscreen at the edge (`silk_edge_clearance`); the fab clips it.
-- The unplaced footprints from Update PCB were moved 10 mm west to stay off the bigger outline. `U27` overlaps `C3`/`C4` there (the larger PC817C-S land, #283); that clears when they are placed.
+- Every other footprint is placed (#318, below).
 - The shared enclosure no longer fits: this board ends 8 mm from its west wall and 24 mm past its south wall. The watermaker box and panel plan are #316.
+
+### Component placement (#318)
+
+Placed for routing; the owner routes. Each block sits beside the terminal it serves:
+
+- **Load drivers**, a column east of the power terminals: `U9`, `U8`, `U7`, `U6`, `U5` each face their `CN8`…`CN4` output with `OUT` pins west, and each has its `WDOG_OUT_EN` AND gate (`U21`…`U17`, with `C12`, `C11`, `C10`, `C8`, `C7` at pin 5) just east. `K4` with `Q5`, `R31`, `R32`, `D12` sits beside `CN6`, `U7` east of it; `D13` (coil freewheel) just north of `K4`.
+- **Inlet and boost pump**: `F1` → `Q1` (`D15`, `R47` at the gate) → `VIN_PROT`, then `U4` facing `CN3` with `U22`/`C13` on its input and `R_IS` (`R4`) east of it; the `BP_IS` voltage runs to `U3`, where its divider `R3`/`R46`, filter `C16` and clamp `D14` sit at the `AIN3` pin like the other three channels; `D1` by `Q1`, `D3` between `U4` and `CN3`.
+- **5 V buck** in the centre: `U1` with `C1` at `VIN`, `D2` and `L1` at `PH`, `C9` boot, `R1`/`R2` at `FB`, `C2`/`C15` and `F2` on the output.
+- **Speed relays** `K1`-`K3` beside `CN9`/`CN14`/`CN15`, each with its `Q2`-`Q4`, flyback `D4`-`D6`, base resistor, pull-down and AND gate (`U23`-`U25`, `C17`-`C19`) west of it.
+- **Analog** along `CN13`: per channel the `JP2`-`JP4` jumper, `R39`/`R42`/`R45` shunt, divider and `D7`-`D9` clamp in a column up to `U3` (`C20`); `F7` and `JP5` beside `CN13`.
+- **Opto inputs** `U12`-`U14`, `U27` above `CN12`/`CN16` with their 2.2 kΩ LED resistors and the pull-ups; `F8` (`OPT_WET`) beside `CN16`.
+- **Flow inputs** `U10`/`U11` (`C22`/`C23`) with `R8`-`R11`, `F3`/`F5` beside `CN10`/`CN11`.
+- **Expander** `U2` (`C14`) beside `J1` with `D10`/`D11` on `SDA`/`SCL`; the watchdog (`U15`, `C6` at `CWD`, `C24`, `R22`, `R30`, `J2`), latch `U26` (`C25`), enable gate `U16` (`C21`, `R29`, `JP1`) and the ID EEPROM `U28` (`C26`, `JP6`) along the north edge by `J1`.
+
+Ratsnest of the non-plane nets (minimum spanning tree, mm): 7611.2 before (parts parked off the board), 2553.7 after.
