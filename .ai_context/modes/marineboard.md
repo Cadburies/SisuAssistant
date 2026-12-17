@@ -16,6 +16,7 @@ Marine Board hardware: KiCad schematic and PCB, BOM, fab package, enclosure, dau
 - Mother/daughter phases **#267–#274** (`MarineBoard/v2.0/mother-daughter-plan.md`): schematics + spec landed; owner KiCad layout in progress. Still `needs-human`: **#274** (phase 5), **#239** (inlet clamp energy check), **#230** (R22 board confirm).
 - Net classes **#280** fitted: hierarchical patterns (`/power/VIN_*`) and IPC-2221 widths on all five boards. **#281** closed (F2 2 A, D1/D4 SS34, unloaded `+12V` rail deleted). **#301:** aux port U9/F8 removed; motherboard daughter header is `J1`, USB-C `J2`; 12 V stays off the ribbon. **#304:** alternator `+12V` gate rail drawn from `CN2.1` (F4, D22, U25 LM317L) and D21 now a 15 V zener; EE sign-off on #298. **#284** closed. Open: **#278** (field return through J1, P1 `needs-human`), **#279** watermaker inlet (rows 1, 3–6 fixed; `Q1` FET choice is the owner's), **#282** file issues, **#283** BOM MPNs at 372/401 across all five boards (`v2.0/mpn_coverage.py`).
 - ERC baseline in `scripts/verify.sh` for `daughter-alternator.kicad_sch` is `lib_symbol_issues=21 pin_to_pin=4` (v1.9-lifted symbols); the owner's 2026-12-15 clean-up cleared the off-grid ends (#303).
+- Daughter terminals placed in the stack's low zones (#308, #311): alternator `CN2`/`U13`, levels `U5`/`U6`/`CN5`, fridge `J2`–`J6` (fridge stacks, owner 2026-12-16). The watermaker does not fit the shared outline: **#312** (outline, then terminals). Its Update-PCB session is uncommitted.
 
 ## Open (task → start here)
 
