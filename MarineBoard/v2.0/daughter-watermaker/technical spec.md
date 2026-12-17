@@ -159,3 +159,33 @@ The two field terminals move from 3.50 mm to 5.00 mm pitch, because `Lib/EasyEDA
 | Boost pump and valve currents | #204 |
 | Layout, DRC, fab package | #274 |
 | Owner review of the circuit | #270 |
+| Enclosure variant for this outline | #316 |
+
+## 11. Outline and terminal placement (#312)
+
+The board stacks on the motherboard's hole pattern with `H1`–`H4`, `LP1` and `J1` where `daughter-interface.md` §6 puts them (owner, 2026-12-17), but it has its own outline: **`(130.9, 35.17)`–`(195.15, 160.67)`, 64.25 × 125.5 mm**, the shared rectangle grown 12 mm west and 58 mm south. North is the ESP32 antenna and east is the `J1` ribbon loop, so it does not grow there.
+
+**How the size was chosen.** The footprint courtyards total about 4,800 mm² with the MKDS 3 terminals (#313), against 3,527 mm² for the shared outline. The sixteen terminals were grouped first: the eight power blocks (`CN1`, `CN3`–`CN8`, `CN17`) in one row, 8 × 11.2 mm; the analog and opto inputs (`CN13`, `CN12`, `CN16`) together; the speed relays (`CN9`, `CN14`, `CN15`) together; the flow inputs (`CN10`, `CN11`) together. A sweep over the west and south growth in 1 mm steps kept the outlines where every group fits on an edge strip with no motherboard under it, and the courtyards fill no more than 65 % of the board. The smallest is 9 mm west × 58 mm south (7,687 mm², 62 %). West went up to 12 mm so the 11.2 mm deep MKDS 3 bodies clear the `H1` and `H4` screw heads: the body back sits 1.6 mm from a 5.5 mm head, enough for a screwdriver but not a nut driver. Final: 8,063 mm², 59 %.
+
+| Rejected | Why |
+| --- | --- |
+| Shared 52.25 × 67.5 mm outline | 4,800 mm² of courtyards on 3,527 mm², and about 185 mm of terminal edge against the stack's three low zones (#311) |
+| Side-mounted board with its own hole pattern | The issue's first plan; the owner kept `H1`–`H4`, `LP1` and `J1` fixed instead |
+| Growing north or east | North puts terminals over the ESP32 antenna; east puts them in the `J1` ribbon loop |
+| Power row on the south edge | The 89.6 mm row needs at least 38 mm of west growth to fit there, and the signals then need the west edge as well |
+| 16 mm west × 41 mm south (7,405 mm²) | Fits only with `CN9`/`CN14` on the east edge just under `J1` (y 77–92), where their wires leave beside the ribbon loop. About 8 % smaller, rejected to keep signals away from `J1` |
+| An L-shaped outline | Every corner of the rectangle carries terminals (north-west power, south-west `CN2`/`CN13`, south-east signals), so no notch saves area |
+
+| Edge | Order | Refs | Rotation | Wire entry |
+| --- | --- | --- | --- | --- |
+| West | north to south | `CN8` SPARE2, `CN7` SPARE1, `CN6` CONTACTOR, `CN5` DIVERT, `CN4` FLUSH, `CN3` BOOST PUMP, `CN17` LOAD RTN, `CN1` 12V IN, then `CN2` Qwiic | −90 | West |
+| East, south of `H3` | north to south | `CN9` SPEED 1, `CN14` SPEED 2, `CN15` SPEED 3, `CN10` FLOW PRODUCT, `CN11` FLOW BRINE | 90 (`CN10`, `CN11` −90) | East |
+| South | west to east | `CN13` ANALOG IN, `CN12` OPTO IN, `CN16` TANK LOW | 0 | South |
+
+The two DB125 footprints are mirror images: the 2-way `CONN-TH_2P-P3.50_L7.4-W7.0` has its wire entry on local +y (the pins sit 3.5 mm from that face), the 3-way `CONN-TH_3P-P3.50_L7.4-W10.5` on local −y. So the 2-way and 3-way parts on one edge take rotations 180° apart. The MKDS 3, MKDS 1,5 and `CN17` footprints all enter on local +y.
+
+- `F1` (XF-506P) sits beside `CN1` at (145.15, 119.65), rotation 90, fuse removable from above.
+- Power blocks are spaced 11.2 mm (1 mm between bodies) so their courtyards do not overlap. The blocks end at x 142.1, west of the motherboard edge (142.9); only the motherboard's `U13`/`U7` terminals overhang under their backs, and the pins (x 136.2, `CN17` 134.95) stay 4.9 mm clear of those bodies. Every signal terminal and `F1` sit south of y 102.67, where there is no motherboard, so the stack's 6.5 mm terminal-zone rule does not apply to any of them.
+- Terminal fronts are flush with the board edge, so DRC reports their silkscreen at the edge (`silk_edge_clearance`); the fab clips it.
+- The unplaced footprints from Update PCB were moved 10 mm west to stay off the bigger outline. `U27` overlaps `C3`/`C4` there (the larger PC817C-S land, #283); that clears when they are placed.
+- The shared enclosure no longer fits: this board ends 8 mm from its west wall and 24 mm past its south wall. The watermaker box and panel plan are #316.

@@ -1323,8 +1323,8 @@
 		(embedded_fonts no)
 	)
 	(gr_rect
-		(start 142.9 35.17)
-		(end 195.15 102.67)
+		(start 130.9 35.17)
+		(end 195.15 160.67)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -1334,7 +1334,7 @@
 		(layer "Edge.Cuts")
 		(uuid "807f5ff1-4b78-4a68-bc5b-f5077ce37cad")
 	)
-	(gr_text "Stack mate: same outline/holes as motherboard. J1 male 2x10 pins down into motherboard J2 female. LP1 Ø5.2 over D5."
+	(gr_text "Stack mate: motherboard hole pattern, outline grown 12 mm west + 58 mm south for terminals (#312). J1 2x10 ribbon to motherboard J1. LP1 Ø5.2 over D5."
 		(at 169 33.2 0)
 		(layer "Cmts.User")
 		(uuid "a3690db2-c4be-40c2-bb12-e7347001551f")
