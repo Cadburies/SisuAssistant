@@ -70,8 +70,10 @@ Not measured. What the parts are, and what the calculation must show before layo
 | --- | --- | --- |
 | `Q4` BUK762R4-60E | TO-263-2 (D2PAK), on-copper | `Rds(on)` ~4 mΩ at Vgs 10 V; conduction loss is I² × Rds(on) at the field current |
 | `D8` VS-43CTQ100S | D2PAK, common cathode | `Vf` ~0.5 V per leg at rated current; the freewheel diode carries the field current during PWM off-time |
+| `C36` CL05B104KB5NNNC, snubber | 0402 X7R, **50 V** | With `Q4` off the node sits at `+12V BAT` plus the `D8` drop: about 15 V at 14.4 V in, 16 V at 15.5 V. The 16 V part it replaced had no margin (#306) |
+| `R31` ERJ-P06F1000V, snubber | 0805 anti-surge, **0.5 W** at 70 °C, derated to 0 at 155 °C | Loss is C × V² × f per cycle (charge and discharge): 0.1 µF × 16² × 4 kHz (`alt_field_out` in `marine_alternator.yaml`) ≈ **0.10 W** at 15.5 V in, 0.09 W at 14.4 V. Nominal C, so the cap's DC-bias loss only lowers it. Allowed at 85 °C: about 0.41 W. The 0.125 W 0805 it replaced ran at 80 % at 25 °C and over its derated rating above about 85 °C (#306) |
 
-Both need the winding current and duty cycle from the alternator being driven, and a copper area on the layout before the junction temperature means anything. **This section is a placeholder, not a thermal sign-off.**
+`Q4` and `D8` need the winding current and duty cycle from the alternator being driven, and a copper area on the layout before the junction temperature means anything. **This section is a placeholder, not a thermal sign-off.**
 
 The field current is **not** the 250 A hard ceiling. [`ALTERNATOR_LIMITS.md`](../../../homeassistant/docs/ALTERNATOR_LIMITS.md) gives the machine's *output* current (150 A per alt nominal, 250 A hard cut); the rotor field is a different, much smaller quantity that no document in this repo records. It comes from the alternator's own spec sheet or from measuring `CN2` with the engine running, which is a vessel task. Writing a junction temperature before that exists would be invention.
 

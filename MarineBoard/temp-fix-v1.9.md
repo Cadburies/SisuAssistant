@@ -56,6 +56,7 @@ A v2.0 correction is not present on v1.9. Use this matrix to separate what the p
 | **#230 ENBL R22 dissipation** | External 1.5–2.2 kΩ series resistor; never raw 12 V through R22 | v2.0 daughter has `R22` 2.2 kΩ 0805 (#230). v1.9 boards still need the external resistor |
 | **#237 4–20 mA loops** | Leave disconnected for alternator-only tests; if wired, external PPTC + Schottky + SMBJ15A per loop | #237 loop protection **not fitted on v1.9** |
 | **#240 no battery UVLO** | BMS/battery cutoff; keep the bank above 9 V | Same on v2.0: ENA floats there too (#299); no change needed on v1.9 |
+| **#306 field snubber C36/R31** | C36 is a 16 V 0402 (`CL05B104KO5NNNC`) on a node at about 15 V; R31 is 0.125 W 0805 (`0805W8F1000T5E`) dissipating about 0.09 W at 14.4 V and 4 kHz, inside its rating up to about 85 °C. Keep the board inside its 65 °C ambient. Optional rework when a board is on the bench: C36 → `CL05B104KB5NNNC` (50 V), R31 → `ERJ-P06F1000V` (0.5 W), same pads | v2.0 alternator daughter has both (#306) |
 | **#245 CN1/CN2 thermal margin** | Total CN1 + CN2 load below 10 A; external load-side fuse; thermal-check after a loaded run | Connectors rated (DB125 10 A, MKDSN 13.5 A at 65 °C; UL/CSA 10 A) per `Technical Specs.md`; field-current measurement on #272 §4 |
 
 The detailed rows below are the operative v1.9 instructions. v2.0 changes and their rationale are in the current spec's [§ Design decisions since v1.9](v2.0/Technical%20Specs.md#design-decisions-since-v19).

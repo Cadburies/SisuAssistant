@@ -10467,7 +10467,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C1525.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C960916.html"
 			(at 243.84 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -10478,7 +10478,7 @@
 				)
 			)
 		)
-		(property "Description" "100nF +/-10% 16V Ceramic Capacitor X7R 0402"
+		(property "Description" "100nF +/-10% 50V Ceramic Capacitor X7R 0402"
 			(at 243.84 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -10684,7 +10684,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC"
+		(property "MPN" "CL05B104KB5NNNC"
 			(at 243.84 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -12054,7 +12054,7 @@
 				)
 			)
 		)
-		(property "Description" "1.5 17.5A 400V 1x2P Green 16~26 Through Hole 2 1 5.08mm Through Hole,P=5.08mm Wire to Board RoHS"
+		(property "Description" "MKDSN 1,5/2-5,08 2-pin 5.08 mm terminal, 13.5 A IEC (flat to ~70 C), 10 A UL/CSA"
 			(at 262.89 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -14620,7 +14620,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_100R-1000-1_C17408.html"
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
 			(at 233.68 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -14631,7 +14631,7 @@
 				)
 			)
 		)
-		(property "Description" "100 ohm +/-1% 0805"
+		(property "Description" "100 ohm +/-1% 0.5W 0805 anti-surge thick film"
 			(at 245.11 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -14642,7 +14642,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1000T5E"
+		(property "MPN" "ERJ-P06F1000V"
 			(at 249.428 119.126 90)
 			(hide yes)
 			(show_name no)
@@ -14653,7 +14653,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "Panasonic"
 			(at 249.428 119.126 90)
 			(hide yes)
 			(show_name no)
@@ -14664,7 +14664,7 @@
 				)
 			)
 		)
-		(property "MANUFACTURER" "UNI-ROYAL"
+		(property "MANUFACTURER" "Panasonic"
 			(at 249.428 119.126 90)
 			(hide yes)
 			(show_name no)
