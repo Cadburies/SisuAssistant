@@ -358,7 +358,7 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | Motherboard | `SW_3V3` | `SW_5V_2A` | inductor peak | U1 2 A | — | rail_3v3 |
 | Motherboard | `+3.3V`, `ESP_3V3` | `RAIL_3V3_2A` | ≈ 0.6 A | SY8089 2 A | ~3× | rail_3v3, interface §4 |
 | Motherboard | `+3V3_OUT` / `_DTR` / `+5V_DTR` | `OUT_5V_1A` | 300 / 400 mA budget | F5 0.35 / F6 0.35 / F7 0.5 A hold | PPTC | interface §4 |
-| Alternator | `+12V BAT`, `PWM`, `PWM_DRIVE` | `FIELD_15V_10A` | **unmeasured** (rotor field) | F3 10 A; CN2 17.5 A | unknown until measured | #272 §4 |
+| Alternator | `+12V BAT`, `PWM`, `PWM_DRIVE` | `FIELD_15V_10A` | **unmeasured** (rotor field) | F3 10 A; CN2 13.5 A at 65 °C | unknown until measured | #272 §4 |
 | Alternator | `GND` | `GND_10A` | field return | F3 10 A; **return is through J1 today** (#278) | — | #278 |
 | Alternator | `PWM_GATE`, `+12V`, `VIN_GATE` | `GATE_15V_1A5` | < 50 mA | F4 0.1 A PTC ahead of the U25 regulator (#304) | — | #304 |
 | Levels | `VIN_12`, `VIN_F`, `+12V` | `VIN_15V_1A` | 40 mA | F7 1 A, then D27 reverse block | ~25× | #273 §4, #293 |
@@ -366,19 +366,19 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | Fridge | `/DANFOSS_*`, `/LOOP_*` | `LOOP_30V_0A1` | 2–5 mA | relay contacts; 1.5 mm isolation | signal only | #271 §1, §6.9 |
 | Fridge | `/+3.3V`, `/WDOG_OK` | `RAIL_3V3_1A` | < 30 mA | motherboard F6 0.35 A (not fridge F1) | — | #271 §4 |
 | Watermaker | `/VIN_12`, `/VIN_F`, `/VIN_PROT` | `VIN_15V_15A` | **unmeasured** | F1 15 A | unknown until measured | #270 §7 |
-| Watermaker | `/BP_OUT`, `/OUT1`–`/OUT5` | `LOAD_15V_15A` | **unmeasured** | F1 15 A shared, no per-output fuse; CN3/CN4–CN8 17.5 A (#297) | pour | #270 §7 |
+| Watermaker | `/BP_OUT`, `/OUT1`–`/OUT5` | `LOAD_15V_15A` | **unmeasured** | F1 15 A shared, no per-output fuse; CN3/CN4–CN8 13.5 A, **below F1** (#313) | pour | #270 §7 |
 | Watermaker | sensor ports `/+5V`, `/+3V3` | `OUT_5V_1A` / `OUT_3V3_1A` | < 100 mA per port | F2 500 mA on the bus; F3/F5/F7 100 mA per port (#285) | — | #270 §1 |
-| Watermaker | `/LOAD_RTN` | `LOAD_15V_15A` | **unmeasured** | F1 15 A (sum of the loads); CN17 17.5 A (#285) | pour | #270 §7 |
+| Watermaker | `/LOAD_RTN` | `LOAD_15V_15A` | **unmeasured** | F1 15 A (sum of the loads); CN17 2 × 13.5 A, both poles (#285) | pour | #270 §7 |
 
 ### Connector current ratings and 65 °C derating
 
 | Connector | Part | Rating | 65 °C derating |
 | --- | --- | --- | --- |
 | U5 battery-in, U4/U7/U13 terminals | **DB125-3.5** (2P/3P) | 10 A / 300 V | DORABO publishes no 65 °C curve; actual load (≤ 1.1 A) is far below 10 A |
-| Alternator daughter `CN2` | **MKDSN 1,5/2-5,08** (Phoenix 1729128) | 17.5 A / 400 V, 1.5 mm² | Room-temperature rating only; the 65 °C derating curve is not published in the BOM record, so the derated figure is unverified. The field current is unmeasured (#272), which sizes `F3`'s margin, not the terminal's |
+| Alternator daughter `CN2` | **MKDSN 1,5/2-5,08** (Phoenix 1729128) | IEC 13.5 A / 400 V at 1.5 mm² (temperature rise 30 K at 13.5 A); cULus and CSA 10 A / 300 V | **13.5 A at 65 °C.** Phoenix's IEC 60512-5-2 derating curve (datasheet §12, reduction factor 1) stays flat at 13.5 A up to about 70 °C and reaches 0 at 100 °C, so `F3` 10 A sits under the derated rating. The field current itself is unmeasured (#272 §4) and sizes `F3`, not the terminal |
 | Daughter board-to-board `J1` | 2×10 IDC box header | 2–3 A per contact | Logic only (300 mA 3.3 V, 400 mA 5 V); 12 V never crosses the connector |
 
-The v1.9 `CN1` was an `MKDSN 1,5/2-5,08` (17.5 A) carrying the field through `CN2` plus F1 — the #245 premise. That overlap no longer exists: the motherboard inlet is now a 10 A DB125 carrying logic only, and the field lives on the alternator daughter's own 17.5 A terminal. The only remaining #245 item is the alternator daughter's field-current measurement (#272 §4), which sizes `F3`'s margin; the connector itself is rated for it.
+The v1.9 `CN1` was an `MKDSN 1,5/2-5,08` carrying the field through `CN2` plus F1, the #245 premise. That overlap no longer exists: the motherboard inlet is now a 10 A DB125 carrying logic only, and the field lives on the alternator daughter's own terminal, rated 13.5 A at 65 °C against `F3` 10 A. The "17.5 A" in the LCSC part description (and the v1.9 BOM) is not a Phoenix rating; the datasheet gives 13.5 A (IEC) and 10 A (UL/CSA). Where the watermaker uses this terminal behind its 15 A `F1`, it is under-rated (#313).
 
 ## Electrical ratings
 

@@ -55,7 +55,7 @@ Issue 272 asks for these three to be resolved *on this board* and named in the s
 | Issue | What it asks for | On this board |
 | --- | --- | --- |
 | [#238](https://github.com/Cadburies/SisuAssistant/issues/238) | Fail-off enable; `U16` collector behind a fuse; gate-source TVS | **Enable not fitted, by owner decision.** The field stays live so the machine can charge if the ESP hangs; off is the operator's field and power switches (§5). `D21` is the gate-source clamp, a BZT52C15 15 V zener since #304 (§5a). `U16.4` is still on `+12V BAT` with no fuse |
-| [#245](https://github.com/Cadburies/SisuAssistant/issues/245) | `CN2` connector and `F3` margin at 10 A, derated at 65 °C | **Not verified.** `CN2` is `MKDSN 1,5/2-5,08` and `F3` is 10 A. The terminal's 65 °C derating has not been checked against 10 A |
+| [#245](https://github.com/Cadburies/SisuAssistant/issues/245) | `CN2` connector and `F3` margin at 10 A, derated at 65 °C | **Verified.** `CN2` `MKDSN 1,5/2-5,08` is rated 13.5 A flat to about 70 °C (Phoenix IEC 60512-5-2 derating curve), above `F3` 10 A. UL/CSA rate it 10 A |
 | [#230](https://github.com/Cadburies/SisuAssistant/issues/230) | `R22` (1 kΩ 0402, ENBL LED series) runs 2–3× its rating on 12 V | **Fitted: `R22` 2.2 kΩ 0805** (`0805W8F2201T5E`). At 14.4 V the LED current is (14.4 − 1.2)/2.2 k ≈ 6 mA and `R22` dissipates ≈ 79 mW in an 0805 (125 mW), inside rating; the PC817 still switches. The five v1.9 boards keep the external-series-resistor action in [`temp-fix-v1.9.md`](../temp-fix-v1.9.md) |
 
 The same 1 kΩ / 0402 shape on **this** board is `R29`, and it is not the same problem: it sits on a 3.3 V GPIO, not 12 V. At `Vf` ≈ 1.2 V the LED current is (3.3 − 1.2) / 1 kΩ = **2.1 mA**, dissipating **4.4 mW** in `R29` — about 7 % of a 0402's 62.5 mW. `R22` failed because 12 V was across it; `R29` never sees 12 V, so it needs no change.
@@ -221,7 +221,7 @@ From `kicad-cli sch export netlist` on this schematic:
 | `J1.1` `+3V3` and `J1` `GND` wired | **Fitted** |
 | ENBL and RPM chains on this sheet (§7) | **Fitted** |
 | `R22` rating on the ENBL LED at 12 V (#230) | **Fitted: 2.2 kΩ 0805.** v1.9 keeps the external-resistor action |
-| `CN2`/`F3` current margin at 65 °C (§3) | Connector rated (MKDSN 17.5 A) per `Technical Specs.md` *Per-net current ratings*; field-current measurement still on #272 §4 |
+| `CN2`/`F3` current margin at 65 °C (§3) | Connector 13.5 A at 65 °C, above `F3` 10 A (`Technical Specs.md` *Connector current ratings*); field-current measurement still on #272 §4 |
 | `U16` collector fuse (#238) | Open, #238 |
 | Q4/D8 thermal with real field current (§4) | Needs the measured rotor field current |
 | Gate-drive rail and gate clamp (§5a) | **Drawn (#304).** EE sign-off on #298; `D22`/`F4` load-dump energy on #239 |
