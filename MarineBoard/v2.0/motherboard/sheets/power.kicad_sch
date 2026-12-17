@@ -4410,7 +4410,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://products.sumida.com/products/pdf/CDRH104R.pdf"
 			(at 93.98 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -4431,6 +4431,8 @@
 				)
 			)
 		)
+		(property "MPN" "CDRH104RNP-220NC" (at 93.98 107.95 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Sumida" (at 93.98 107.95 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "fe597567-121f-5ae3-97d5-6a6dac9aef50")
 		)

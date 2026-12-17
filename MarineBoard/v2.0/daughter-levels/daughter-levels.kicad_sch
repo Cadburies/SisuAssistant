@@ -10651,7 +10651,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -11196,7 +11196,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61202021721.pdf"
 			(at 60 60 0)
 			(hide yes)
 			(show_name no)
@@ -11217,6 +11217,8 @@
 				)
 			)
 		)
+		(property "MPN" "61202021721" (at 60.96 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Würth Elektronik" (at 60.96 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "6f11b36d-03c3-4471-9c3a-87c5ddb2ca3c")
 		)

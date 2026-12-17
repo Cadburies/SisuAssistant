@@ -2670,7 +2670,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C1779.html"
 			(at 175.26 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -2691,6 +2691,8 @@
 				)
 			)
 		)
+		(property "MPN" "CL21A475KAQNNNE" (at 175.26 29.21 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Samsung Electro-Mechanics" (at 175.26 29.21 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "37039fce-cd0e-4b8c-ae51-4e4c9038c6f4")
 		)

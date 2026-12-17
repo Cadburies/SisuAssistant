@@ -211,7 +211,7 @@ The 5 V rail is fused by **F2 = 2 A**, which caps the buck's 5 V output at 2 A (
 **Current components on the 12 V line:**
 
 - U5 battery-in: **DB125-3.5-2P**, 10 A / 300 V (the v1.9 CN1 was an MKDSN).
-- L2: 10.2 × 10.0 mm shielded 22 µH (5–6 A saturation).
+- L2: Sumida **CDRH104RNP-220NC**, 22 µH shielded, 10.2 × 10.0 mm (the footprint is this series' land): 73 mΩ max, Isat 2.85 A, 40 K rise at 2.8 A. It carries the TPS5430 input (≈ 1.1 A) behind F1 2 A, which holds steady-state current under Isat and the 2.8 A heating limit. An overload saturates L2 only until F1 clears, which is harmless in an input filter. The v1.9 part (12.5 mm FC-DR1207) does not fit this land.
 - F1: **2 A** blade.
 - D14: SS56, 5 A Schottky.
 - D50: SM8S18CAHE3 load-dump TVS.
@@ -376,7 +376,7 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | --- | --- | --- | --- |
 | U5 battery-in, U4/U7/U13 terminals | **DB125-3.5** (2P/3P) | 10 A / 300 V | DORABO publishes no 65 °C curve; actual load (≤ 1.1 A) is far below 10 A |
 | Alternator daughter `CN2` | **MKDSN 1,5/2-5,08** (Phoenix 1729128) | IEC 13.5 A / 400 V at 1.5 mm² (temperature rise 30 K at 13.5 A); cULus and CSA 10 A / 300 V | **13.5 A at 65 °C.** Phoenix's IEC 60512-5-2 derating curve (datasheet §12, reduction factor 1) stays flat at 13.5 A up to about 70 °C and reaches 0 at 100 °C, so `F3` 10 A sits under the derated rating. The field current itself is unmeasured (#272 §4) and sizes `F3`, not the terminal |
-| Daughter board-to-board `J1` | 2×10 IDC box header | 2–3 A per contact | Logic only (300 mA 3.3 V, 400 mA 5 V); 12 V never crosses the connector |
+| Daughter board-to-board `J1` | 2×10 IDC box header, Würth **61202021721** (WR-BHD angled, no lever, DIN 41651; mates with 61202023021) | 3 A per contact at 25 °C, −40 to +105 °C | Logic only (300 mA 3.3 V, 400 mA 5 V); 12 V never crosses the connector |
 
 The v1.9 `CN1` was an `MKDSN 1,5/2-5,08` carrying the field through `CN2` plus F1, the #245 premise. That overlap no longer exists: the motherboard inlet is now a 10 A DB125 carrying logic only, and the field lives on the alternator daughter's own terminal, rated 13.5 A at 65 °C against `F3` 10 A. The "17.5 A" in the LCSC part description (and the v1.9 BOM) is not a Phoenix rating; the datasheet gives 13.5 A (IEC) and 10 A (UL/CSA). Where the watermaker uses this terminal behind its 15 A `F1`, it is under-rated (#313).
 
@@ -411,11 +411,11 @@ F1 and F2 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade 
 
 ### BOM part numbers
 
-`python3 MarineBoard/v2.0/mpn_coverage.py` counts the parts that carry both `MPN` and `Manufacturer`, one row per reference. **294 of 318** in-BOM parts are filled (#283). An MPN is copied from the v1.9 order BOM only when the value *and* the footprint match: the v1.9 board put several parts in other packages, and a value-only match ordered an 0402 resistor onto an 0805 pad. The rest come from `Documentation/datasheets/` or from the part this spec names. A part with no datasheet, no order record, or no MPN in the footprint's package stays empty rather than guessed.
+`python3 MarineBoard/v2.0/mpn_coverage.py` counts the parts that carry both `MPN` and `Manufacturer`, one row per reference. **387 of 391** in-BOM parts are filled (#283). An MPN is copied from the v1.9 order BOM only when the value *and* the footprint match: the v1.9 board put several parts in other packages, and a value-only match ordered an 0402 resistor onto an 0805 pad. The rest come from `Documentation/datasheets/` or from the part this spec names. A part with no datasheet, no order record, or no MPN in the footprint's package stays empty rather than guessed.
 
 Holes, bare test pads, solder jumpers and the light-pipe holes carry `in_bom no`: they are not bought parts, and they were polluting the fab BOM.
 
-Still open, each waiting on a decision recorded elsewhere: the 2×10 IDC daughter header (connector family, five boards), `C4`/`C8` 22 µF 0805 (bias curve, #243), `C15` 47 µF **35 V** 1206 (the on-file part is 25 V), `C20` 4.7 µF 16 V and `C30` 4.7 µF 0805, `L2` 22 µH (the v1.9 part does not fit this land), `R16` fridge 1 kΩ 1206 (its value is M4), and the watermaker `1N4148` on SOT-23, `PC817` on the 3.8 mm SOP-4, `R3` 0603 and `R12`–`R14` 1206 (the parts on file are other packages).
+Still open, each waiting on a decision recorded elsewhere: `C4`/`C8` 22 µF 0805 (bias curve, #243), `C15` 47 µF 35 V (no MLCC of that value and voltage exists in 1206, #314), and the fridge `R16` 1 kΩ 1206 (its value is M4). The watermaker optocouplers `U12`–`U14`, `U27` moved from `SOP-4_3.8x4.1mm` (a CPC1017N land no PC817 fits) to the `SOP-4_L6.5-W4.6-P2.54-LS10.3-TL` land and `PC817C-S` the other daughters use; Update PCB from Schematic picks up the new footprint.
 
 ## Enclosure
 
@@ -809,6 +809,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | 2.0  | Dec 2026 | **Spec describes the motherboard (#269).** GPIO map, interfaces, connectors, outline (52.25 × 67.5 mm), stackup, fuses, firmware notes and bring-up rewritten from the v2.0 netlist; CN4, PWM, relay, RPM/ENBL and loop sections replaced by `J2` and daughter links. *Next spin* became *Design decisions since v1.9* with fitted/open state per item; the superseded single-board #238 design is replaced by its as-fitted split. Open items recorded: U23 rating and the alternator daughter's inlet clamp (#239), D21 clamp part and U16 fuse (#238), stale netclasses and `fab_package.py` plug-in rows, the v1.9-sized enclosure. No copper change. |
 | 2.0  | Dec 2026 | **Power LED removed; `D5` covers both roles.** The owner deleted `D16` (KT-0603R, red) and its series `R33` 470 Ω from `motherboard/sheets/esp32.kicad_sch`. The WS2812 `D5` is now the only indicator, carrying status and power together, which also removes the always-on LED current. No other sheet content changed |
 | 2.0  | Dec 2026 | **BOM part numbers (#283).** 294 of 318 in-BOM parts carry MPN + Manufacturer, copied from the v1.9 order BOM only where value **and** footprint match, else from the datasheets on file or the part this spec names. Holes, test pads, solder jumpers and light-pipe holes set `in_bom no`. `mpn_coverage.py` reports the count per reference; 24 parts stay open, each named in *BOM part numbers*. |
+| 2.0  | Dec 2026 | **BOM part numbers, second pass (#283).** 387 of 391: `J1` Würth 61202021721 on all five boards, L2 CDRH104RNP-220NC, C30, the watermaker 2.2 kΩ 1206s; every solder jumper `in_bom no`; watermaker optos `U12`–`U14`, `U27` moved to the PC817C-S land the other daughters use. Open: C4/C8 (#243), C15 (#314), fridge R16 (M4). No copper change on the routed boards; the watermaker needs Update PCB from Schematic. |
 | 2.0  | Dec 2026 | **5 V fuse coordination (#281).** F2 1 A → **2 A** (ATM-2), because F7 0.5 A + F8 0.5 A + the SY8089 feed ≈ 1.6 A exceeded it. The OR-ing diodes **D4 and D1 went SS14 → SS34** (3 A) because both now carry that budget. New **F8** PPTC on `U9.2` (`+5V_OUT`, 0.5 A hold 1206L050/15). Deleted the unloaded **`+12V`** rail (L4, C13, C14, TP2) and its net class pattern, and dropped `+12V` from the In2 split. `RAIL_5V_1A` folded into `RAIL_5V_2A`. No copper routed yet. |
 | 2.0  | Dec 2026 | **CAN line caps (#294).** C26/C29 47 nF X7R → **100 pF C0G** (GCM1555C1H101JA16D); 47 nF per line loaded the backbone with 23.5 nF across the pair. v1.9 rework row in `temp-fix-v1.9.md`. No copper change. |
 | 2.0  | Dec 2026 | **Net classes reach the hierarchical nets (#280).** Patterns use `/power/VIN_*` and `/esp32/VBUS`; dead field/relay/gate classes left the motherboard; each daughter has classes for its source limits. IPC-2221 1 oz 10 °C widths and 30 °C DRU floors. No copper routed yet. |

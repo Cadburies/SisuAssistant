@@ -8516,7 +8516,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61202021721.pdf"
 			(at 236.22 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -8538,6 +8538,8 @@
 				)
 			)
 		)
+		(property "MPN" "61202021721" (at 236.22 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Würth Elektronik" (at 236.22 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "4c49dd1c-18ed-5d15-b150-c23977afa659")
 		)
