@@ -116,9 +116,9 @@ The board stacks 11 mm over the motherboard and its THT leads reach about 3.5 mm
 
 | Part | Position | Why |
 | --- | --- | --- |
-| `U6` LVL2 (`LVL2`, `+12V`) | (145.05, 83.5), rotation 90; wire entry west | West edge below motherboard `U7` (4.4 mm clear), facing the west-wall `LVL2/+12V/LVL1` socket (y 90.7) |
-| `U5` LVL1 (`+12V`, `LVL1`) | (145.05, 91.5), rotation 90; wire entry west | Same zone, 1 mm south of `U6`, clear of the `H4` standoff. Same socket |
-| `CN5` 12 V inlet | (163.6, 100.5), rotation 180 like motherboard `U5`; wire entry south | South edge east of motherboard `U5` (1.3 mm clear), over `D50` (DO-218AB, typical outlines about 5.2 mm, so check it against the 6.5 mm limit). Short run to the south-wall LP20 `+12V`/`GND` |
+| `U6` LVL2 (`LVL2`, `+12V`) | (144.65, 83.5), rotation −90; wire entry west (#317) | West edge below motherboard `U7` (4.4 mm clear), facing the west-wall `LVL2/+12V/LVL1` socket (y 90.7) |
+| `U5` LVL1 (`+12V`, `LVL1`) | (144.65, 91.5), rotation −90; wire entry west (#317) | Same zone, 1 mm south of `U6`, clear of the `H4` standoff. Same socket |
+| `CN5` 12 V inlet | (163.6, 100.9), rotation 0; wire entry south (#317) | South edge east of motherboard `U5` (1.3 mm clear), over `D50` (DO-218AB, typical outlines about 5.2 mm, so check it against the 6.5 mm limit). Short run to the south-wall LP20 `+12V`/`GND` |
 
 `SDA`/`SCL` are the contract names. v1.9 called the same nets `S_GPIO+`/`S_GPIO-`, and the INA226s were lifted with those names, which left the connector and the sensors on two separate buses. The board uses the contract names throughout.
 

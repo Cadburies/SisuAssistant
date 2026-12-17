@@ -282,8 +282,8 @@ Screw terminals are the DB125 3.5 mm parts the Marine Board uses. The two-pin an
 | --- | --- | --- |
 | `J5` PROBE A | (145.05, 59.0), rotation 90; wire entry west | West upper zone, between motherboard `U13` and `U7` (0.6 mm each) |
 | `J6` PROBE B | (145.05, 81.5), rotation 90; wire entry west | West lower zone, 0.6 mm below motherboard `U7` |
-| `J4` RLY | (145.05, 91.0), rotation 90; wire entry west | Same zone, south of `J6`, clear of the `H4` standoff |
-| `J3` + `J2` DANFOSS | `J3` (164.3, 100.5) and `J2` (173.05, 100.5), rotation 180; wire entry south | South zone between motherboard `U5` and `U4` (2.0 and 2.3 mm). The blocks butt on one 3.5 mm pitch; from the wire side the row reads `T P C D +` left to right (`+` at the east end). Over `D50`; check it against 6.5 mm |
+| `J4` RLY | (144.65, 91.0), rotation −90; wire entry west (#317) | Same zone, south of `J6`, clear of the `H4` standoff |
+| `J3` + `J2` DANFOSS | `J3` (164.3, 100.5) rotation 0 and `J2` (173.05, 100.5) rotation 180; wire entry south (#317) | South zone between motherboard `U5` and `U4` (2.0 and 2.3 mm). The blocks butt on one 3.5 mm pitch; from the wire side the row reads `P T C D +` left to right (`+` at the east end). Over `D50`; check it against 6.5 mm |
 
 At the module end the wires need insulated spade receptacles. The existing loom may be reusable. Measure the tab width first, M7.
 
