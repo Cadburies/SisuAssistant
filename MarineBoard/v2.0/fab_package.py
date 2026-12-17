@@ -6,7 +6,7 @@
 Wipes motherboard/production/ (except the Quilter net-class CSV, a routing input), then writes:
   gerbers/ + MarineBoard-PCBWay-Gerbers.zip   4 copper, mask, paste, silk, outline,
                                                PTH/NPTH Excellon + maps, IPC-D-356 netlist
-  MarineBoard-BOM.csv / .xlsx                 grouped BOM + plug-in fuses and the JP1 shunt
+  MarineBoard-BOM.csv / .xlsx                 grouped BOM + the F1/F2 plug-in blade fuses
   MarineBoard-positions.csv / .xlsx           centroid (xlsx = PCBWay upload)
 
 Refills zones first; aborts if DRC (errors only, with schematic parity) is not clean.
@@ -24,9 +24,8 @@ GERB = os.path.join(OUT, "gerbers")
 KEEP = {"quilter_high_current_nets.csv"}
 LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
 
-# Plug-in parts. The holder or header is soldered. These go in afterwards.
-# All four blades are Eaton Bussmann ATM. Littelfuse MINI 297 starts at 2 A,
-# so it has no 1 A part for F2.
+# Plug-in parts. The holder is soldered; the blade goes in afterwards.
+# Both blades are Eaton Bussmann ATM (one series for F1 and F2).
 # refs, value, mpn, description, manufacturer, qty, instruction
 PLUG_IN = [
     ("F1-FUSE", "2A", "ATM-2",
@@ -35,14 +34,7 @@ PLUG_IN = [
     ("F2-FUSE", "2A", "ATM-2",
      "MINI blade fuse 2 A 32 V. Insert into holder F2.", "Eaton Bussmann", 1,
      "Insert into holder F2"),
-    ("F3-FUSE,F4-FUSE", "10A", "ATM-10",
-     "MINI blade fuse 10 A 32 V. Insert one into holder F3 and one into holder F4.", "Eaton Bussmann", 2,
-     "Insert into holders F3 and F4"),
-    ("JP1-SHUNT", "1.27mm 1x2", "1.27",
-     "Closed-top 1x2 jumper shunt, 1.27 mm pitch, LCSC C150949. Fit onto header JP1.", "BOOMELE", 1,
-     "Fit onto header JP1"),
 ]
-INSTRUCTIONS = {"JP1": "Fit the BOOMELE 1.27 shunt, LCSC C150949, onto these pins"}
 
 
 def cli(*args):
@@ -124,7 +116,7 @@ def main():
         if r["Footprint"] == "INSERT":
             instr = next(row[6] for row in PLUG_IN if row[0] == r["Refs"])
             ws.append([i, r["Refs"], int(r["Qty"]), r["Manufacturer"] or None, r["MPN"] or None, r["Description"],
-                       r["Value"], "MINI blade" if r["Refs"].startswith("F") else "1.27 mm shunt",
+                       r["Value"], "MINI blade",
                        "Plug-in", "Top", instr])
             continue
         missing = [x for x in refs if x not in fps]
@@ -136,8 +128,7 @@ def main():
         if pkg == "D_SOD-882":
             pkg = "DFN1006-2L"
         ws.append([i, r["Refs"], int(r["Qty"]), r["Manufacturer"] or None, r["MPN"] or None, r["Description"] or None,
-                   r["Value"], pkg, "THT" if kinds == {"THT"} else "SMD", "/".join(sides),
-                   next((INSTRUCTIONS[x] for x in refs if x in INSTRUCTIONS), None)])
+                   r["Value"], pkg, "THT" if kinds == {"THT"} else "SMD", "/".join(sides), None])
     fmt_sheet(ws, {"A": 7, "B": 26, "C": 5, "D": 16, "E": 20, "F": 60, "G": 22, "H": 34, "I": 7, "J": 11, "K": 30})
     wb.save(os.path.join(OUT, "MarineBoard-BOM.xlsx"))
 
