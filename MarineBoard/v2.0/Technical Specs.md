@@ -366,7 +366,7 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | Fridge | `/DANFOSS_*`, `/LOOP_*` | `LOOP_30V_0A1` | 2–5 mA | relay contacts; 1.5 mm isolation | signal only | #271 §1, §6.9 |
 | Fridge | `/+3.3V`, `/WDOG_OK` | `RAIL_3V3_1A` | < 30 mA | motherboard F6 0.35 A (not fridge F1) | — | #271 §4 |
 | Watermaker | `/VIN_12`, `/VIN_F`, `/VIN_PROT` | `VIN_15V_15A` | **unmeasured** | F1 15 A | unknown until measured | #270 §7 |
-| Watermaker | `/BP_OUT`, `/OUT1`–`/OUT5` | `LOAD_15V_15A` | **unmeasured** | F1 15 A shared, no per-output fuse; CN3/CN4–CN8 13.5 A, **below F1** (#313) | pour | #270 §7 |
+| Watermaker | `/BP_OUT`, `/OUT1`–`/OUT5` | `LOAD_15V_15A` | **unmeasured** | F1 15 A shared, no per-output fuse; CN3/CN4–CN8 MKDS 3, 24 A (≈ 23 A at 65 °C, #313) | pour | #270 §7 |
 | Watermaker | sensor ports `/+5V`, `/+3V3` | `OUT_5V_1A` / `OUT_3V3_1A` | < 100 mA per port | F2 500 mA on the bus; F3/F5/F7 100 mA per port (#285) | — | #270 §1 |
 | Watermaker | `/LOAD_RTN` | `LOAD_15V_15A` | **unmeasured** | F1 15 A (sum of the loads); CN17 2 × 13.5 A, both poles (#285) | pour | #270 §7 |
 
@@ -376,9 +376,10 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | --- | --- | --- | --- |
 | U5 battery-in, U4/U7/U13 terminals | **DB125-3.5** (2P/3P) | 10 A / 300 V | DORABO publishes no 65 °C curve; actual load (≤ 1.1 A) is far below 10 A |
 | Alternator daughter `CN2` | **MKDSN 1,5/2-5,08** (Phoenix 1729128) | IEC 13.5 A / 400 V at 1.5 mm² (temperature rise 30 K at 13.5 A); cULus and CSA 10 A / 300 V | **13.5 A at 65 °C.** Phoenix's IEC 60512-5-2 derating curve (datasheet §12, reduction factor 1) stays flat at 13.5 A up to about 70 °C and reaches 0 at 100 °C, so `F3` 10 A sits under the derated rating. The field current itself is unmeasured (#272 §4) and sizes `F3`, not the terminal |
+| Watermaker daughter `CN1`, `CN3`, `CN4`–`CN8` | **MKDS 3/2-5,08** (Phoenix 1711725) | IEC 24 A / 400 V at 2.5 mm²; VDE 32 A; cULus 15 A (use group B) / 10 A (D); CSA 10 A | **≈ 23 A at 65 °C.** Phoenix's IEC 60512-5-2 curve (2.5 mm², reduction factor 1) is flat at 24 A to about 62 °C, falls to 15 A near 85 °C and 0 at 100 °C, so `F1` 15 A sits under it (#313) |
 | Daughter board-to-board `J1` | 2×10 IDC box header, Würth **61202021721** (WR-BHD angled, no lever, DIN 41651; mates with 61202023021) | 3 A per contact at 25 °C, −40 to +105 °C | Logic only (300 mA 3.3 V, 400 mA 5 V); 12 V never crosses the connector |
 
-The v1.9 `CN1` was an `MKDSN 1,5/2-5,08` carrying the field through `CN2` plus F1, the #245 premise. That overlap no longer exists: the motherboard inlet is now a 10 A DB125 carrying logic only, and the field lives on the alternator daughter's own terminal, rated 13.5 A at 65 °C against `F3` 10 A. The "17.5 A" in the LCSC part description (and the v1.9 BOM) is not a Phoenix rating; the datasheet gives 13.5 A (IEC) and 10 A (UL/CSA). Where the watermaker uses this terminal behind its 15 A `F1`, it is under-rated (#313).
+The v1.9 `CN1` was an `MKDSN 1,5/2-5,08` carrying the field through `CN2` plus F1, the #245 premise. That overlap no longer exists: the motherboard inlet is now a 10 A DB125 carrying logic only, and the field lives on the alternator daughter's own terminal, rated 13.5 A at 65 °C against `F3` 10 A. The "17.5 A" in the LCSC part description (and the v1.9 BOM) is not a Phoenix rating; the datasheet gives 13.5 A (IEC) and 10 A (UL/CSA). The watermaker's 15 A terminals moved to the 24 A MKDS 3/2-5,08 for that reason (#313); its `CN17` stays an MKDSN 1,5 with both poles on `LOAD_RTN`.
 
 ## Electrical ratings
 
