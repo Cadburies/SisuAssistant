@@ -202,7 +202,7 @@ Every part is placed for routing; the owner routes. Blocks run in signal order f
 - **PWM input**: `U16` opto, `R29`, `R32`, `R50` between `J1` and `U23`.
 - **ID EEPROM** `U24` with `C43` at pin 4 and `JP1`, in the north-east corner above `J1`.
 
-Ratsnest of the non-plane nets (minimum spanning tree, mm): 345.2 before, 351.5 after. The runs inside each block shrank (`PWM_OPTO_OUT` 37 → 7, `PWM_GATE` 20 → 14, `RPM_SCHM_IN` 17 → 11); the GPIO runs to `J1` and the `+12V`/`+12V BAT` feeds grew, because the field stage now holds the middle of the board.
+Ratsnest of the non-plane nets (minimum spanning tree, mm): 345.2 before, 351.5 after. The PWM and Schmitt runs shrank (`PWM_OPTO_OUT` 37 → 7, `PWM_GATE` 20 → 14, `RPM_SCHM_IN` 17 → 11). The runs toward `J1` grew (`RPM_SENSE` 8 → 32, because `R49` sits by `J1`), and so did the `+12V`/`+12V BAT` feeds, because the field stage now holds the middle of the board.
 
 ## 9. Hard ceilings
 
