@@ -159,11 +159,12 @@ The two field terminals move from 3.50 mm to 5.00 mm pitch, because `Lib/EasyEDA
 | Boost pump and valve currents | #204 |
 | Layout, DRC, fab package | #274 |
 | Owner review of the circuit | #270 |
-| Enclosure variant for this outline | #316 |
 
 ## 11. Outline and terminal placement (#312)
 
 The board stacks on the motherboard's hole pattern with `H1`–`H4`, `LP1` and `J1` where `daughter-interface.md` §6 puts them (owner, 2026-12-17), but it has its own outline: **`(130.9, 35.17)`–`(195.15, 160.67)`, 64.25 × 125.5 mm**, the shared rectangle grown 12 mm west and 58 mm south. North is the ESP32 antenna and east is the `J1` ribbon loop, so it does not grow there.
+
+**Extra mounting holes (owner, 2026-12-18).** `H5` at **(134.55, 142.75)** and `H6` at **(191.6, 157.15)**, both `MountingHole_3.2mm_M3`, on the grown strips where there is no motherboard. Nearest courtyards stay ≥ 3.9 mm. The watermaker enclosure floor carries 20.6 mm posts to the daughter underside at those holes.
 
 **How the size was chosen.** The footprint courtyards total about 4,800 mm² with the MKDS 3 terminals (#313), against 3,527 mm² for the shared outline. The sixteen terminals were grouped first: the eight power blocks (`CN1`, `CN3`–`CN8`, `CN17`) in one row, 8 × 11.2 mm; the analog and opto inputs (`CN13`, `CN12`, `CN16`) together; the speed relays (`CN9`, `CN14`, `CN15`) together; the flow inputs (`CN10`, `CN11`) together. A sweep over the west and south growth in 1 mm steps kept the outlines where every group fits on an edge strip with no motherboard under it, and the courtyards fill no more than 65 % of the board. The smallest is 9 mm west × 58 mm south (7,687 mm², 62 %). West went up to 12 mm so the 11.2 mm deep MKDS 3 bodies clear the `H1` and `H4` screw heads: the body back sits 1.6 mm from a 5.5 mm head, enough for a screwdriver but not a nut driver. Final: 8,063 mm², 59 %.
 
@@ -188,7 +189,7 @@ The two DB125 footprints are mirror images: the 2-way `CONN-TH_2P-P3.50_L7.4-W7.
 - Power blocks are spaced 11.2 mm (1 mm between bodies) so their courtyards do not overlap. The blocks end at x 142.1, west of the motherboard edge (142.9); only the motherboard's `U13`/`U7` terminals overhang under their backs, and the pins (x 136.2, `CN17` 134.95) stay 4.9 mm clear of those bodies. Every signal terminal and `F1` sit south of y 102.67, where there is no motherboard, so the stack's 6.5 mm terminal-zone rule does not apply to any of them.
 - Terminal fronts are flush with the board edge, so DRC reports their silkscreen at the edge (`silk_edge_clearance`); the fab clips it.
 - Every other footprint is placed (#318, below).
-- The shared enclosure no longer fits: this board ends 8 mm from its west wall and 24 mm past its south wall. The watermaker box and panel plan are #316.
+- **Enclosure (#316).** Own box in [`enclosure/`](enclosure/), built by `v2.0/enclosure/make_enclosure.py`: inside 106.2 × 177.5 × 50 mm, gutters 34 mm west / 20 mm east / 96 mm south / 14 mm north, so 22 mm of wire-bend room sits in front of every terminal edge (the south gutter is deeper still, for the LP20 body). Panel plan in `Technical Specs.md` § Enclosure: two M25 power glands west, M16 Qwiic and M20 signals south, M20 signals east, plus motherboard TMP, CAN and battery LP20. `H5`/`H6` posts as above.
 
 ### Component placement (#318)
 

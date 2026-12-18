@@ -47,7 +47,7 @@ Path → mode, first match wins (Touches, diffs, the reviewer):
 
 1. **Backlog:** `gh issue list --state open`. Domain state: each mode file's `## Now`.
 2. **P1 #175:** rotate the shared password + Azure key (human). **P1 #278:** alternator field return through the ribbon (`needs-human`).
-3. **Marine Board v2.0 layout:** daughter terminals placed on all four daughters (watermaker on its own outline, #312); watermaker enclosure **#316**.
+3. **Marine Board v2.0 layout:** all four daughters placed (#318); watermaker enclosure closed (#316). Owner routing.
 4. **No Marine Board aboard**; the v1.9 boards are pending. F8 live (**#6**): Signal K, Grafana, Influx, Sisu Nav on `192.168.0.21` (`OPS.md` §7).
 
 Before ending a session, update the touched mode's `## Now` and this NEXT (≤6 lines each).
