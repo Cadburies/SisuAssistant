@@ -16,6 +16,7 @@ because Outlook.com disabled basic SMTP AUTH on the mailbox; any SMTP relay
 
 Usage:
   notify_email.py --soc 100 --voltage 13.4 --current 12.1 --power 160
+  notify_email.py --soc n/a --voltage 14.2 --reason voltage --voltage-source sensor.waterlevels_house_voltage_saloon
   notify_email.py --test
 
 Exit: 0 sent · 1 SMTP error · 2 missing/placeholder credentials.
@@ -73,6 +74,8 @@ def main() -> int:
     parser.add_argument("--voltage")
     parser.add_argument("--current")
     parser.add_argument("--power")
+    parser.add_argument("--reason", default="")
+    parser.add_argument("--voltage-source", dest="voltage_source", default="")
     parser.add_argument("--test", action="store_true")
     args = parser.parse_args()
 
@@ -99,14 +102,25 @@ def main() -> int:
         body = f"Home Assistant sent this through SMTP at {now}.\n"
     else:
         soc = _fmt(args.soc)
-        subject = f"Sisu house bank at {soc}%"
+        reason = (args.reason or "").strip().lower()
+        if reason == "voltage":
+            subject = "Sisu house bank at charge voltage (SoC unavailable)"
+            why = (
+                "The house bank is at charge voltage (>= 14.0 V). "
+                "Victron GX SoC is unavailable (Color Control off-network).\n\n"
+            )
+        else:
+            subject = f"Sisu house bank at {soc}%"
+            why = "The house bank reached full charge.\n\n"
+        src = _fmt(args.voltage_source)
         body = (
-            "The house bank reached full charge.\n\n"
-            f"SoC:     {soc} %\n"
-            f"Voltage: {_fmt(args.voltage)} V\n"
-            f"Current: {_fmt(args.current)} A\n"
-            f"Power:   {_fmt(args.power)} W\n"
-            f"Time:    {now}\n"
+            why
+            + f"SoC:     {soc} %\n"
+            + f"Voltage: {_fmt(args.voltage)} V\n"
+            + f"Current: {_fmt(args.current)} A\n"
+            + f"Power:   {_fmt(args.power)} W\n"
+            + (f"V source: {src}\n" if src != "n/a" else "")
+            + f"Time:    {now}\n"
         )
 
     message = EmailMessage()

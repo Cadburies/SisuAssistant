@@ -1,12 +1,17 @@
 # #265 — email the configured recipient once per charge cycle when the house
-# bank reaches 100%. Source: sensor.victron_battery_soc (Victron BMV-702 via
-# sensor.victron_gx_json). SMTP credentials live in secrets.yaml; see
-# python_scripts/notify_email.py.
+# bank is full. Prefer BMV SoC via the Victron GX (`sensor.victron_battery_soc`).
+# When the Color Control is off-network (MQTT sleep / WiFi drop — ping to
+# 192.168.10.32 fails, `sensor.victron_gx_json` is offline), SoC is unavailable
+# and the original numeric_state trigger never fires. Fallback: any live *house*
+# voltage at or above 14.0 V (Victron LFP charge band, ALTERNATOR_LIMITS.md).
+# House V sources (not starter/alternator/freezer feed): BMV, ESP INA226 at
+# engine port/stbd and saloon. Display sleep on the GX does not drop MQTT;
+# this path is for when the GX is actually mute.
 #
-# Latch: the time_pattern trigger retries every 15 minutes while SoC stays at
-# full, so a transient SMTP failure does not lose the notification. The latch
-# only turns on after a successful send; it clears at or below 98%, so a 99↔100
-# hover does not spam.
+# Latch: time_pattern retries every 15 minutes while still full, so a transient
+# SMTP failure does not lose the notification. The latch only turns on after a
+# successful send. SoC re-arms at <= 98%; voltage-only re-arms at <= 13.5 V
+# (float), so a 99↔100 or 13.9↔14.1 hover does not spam.
 
 input_boolean:
   # input_boolean restores across restarts, so a restart while the bank is full
@@ -15,13 +20,102 @@ input_boolean:
     name: House bank 100% email sent
     icon: mdi:email-check
 
+template:
+  - binary_sensor:
+      - default_entity_id: binary_sensor.sisu_house_bank_full
+        name: House bank full
+        unique_id: sisu_house_bank_full
+        icon: mdi:battery-charging-100
+        state: >-
+          {% set soc_s = states('sensor.victron_battery_soc') %}
+          {% if soc_s | is_number %}
+            {{ soc_s | float >= 99.9 }}
+          {% else %}
+            {% set ents = [
+              'sensor.victron_battery_voltage',
+              'sensor.alternatorport_house_voltage_engine_port',
+              'sensor.alternatorstarboard_house_voltage_engine_starboard',
+              'sensor.waterlevels_house_voltage_saloon',
+            ] %}
+            {% set ns = namespace(vmax=none) %}
+            {% for e in ents %}
+              {% if states(e) | is_number %}
+                {% set v = states(e) | float %}
+                {% if ns.vmax is none or v > ns.vmax %}
+                  {% set ns.vmax = v %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.vmax is not none and ns.vmax >= 14.0 }}
+          {% endif %}
+        attributes:
+          reason: >-
+            {% set soc_s = states('sensor.victron_battery_soc') %}
+            {% if soc_s | is_number and soc_s | float >= 99.9 %}
+              soc
+            {% elif not soc_s | is_number %}
+              {% set ents = [
+                'sensor.victron_battery_voltage',
+                'sensor.alternatorport_house_voltage_engine_port',
+                'sensor.alternatorstarboard_house_voltage_engine_starboard',
+                'sensor.waterlevels_house_voltage_saloon',
+              ] %}
+              {% set ns = namespace(vmax=none) %}
+              {% for e in ents %}
+                {% if states(e) | is_number %}
+                  {% set v = states(e) | float %}
+                  {% if ns.vmax is none or v > ns.vmax %}
+                    {% set ns.vmax = v %}
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+              {{ 'voltage' if ns.vmax is not none and ns.vmax >= 14.0 else '' }}
+            {% endif %}
+          fallback_v: >-
+            {% set ents = [
+              'sensor.victron_battery_voltage',
+              'sensor.alternatorport_house_voltage_engine_port',
+              'sensor.alternatorstarboard_house_voltage_engine_starboard',
+              'sensor.waterlevels_house_voltage_saloon',
+            ] %}
+            {% set ns = namespace(vmax=none) %}
+            {% for e in ents %}
+              {% if states(e) | is_number %}
+                {% set v = states(e) | float %}
+                {% if ns.vmax is none or v > ns.vmax %}
+                  {% set ns.vmax = v %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.vmax if ns.vmax is not none else none }}
+          fallback_source: >-
+            {% set ents = [
+              'sensor.victron_battery_voltage',
+              'sensor.alternatorport_house_voltage_engine_port',
+              'sensor.alternatorstarboard_house_voltage_engine_starboard',
+              'sensor.waterlevels_house_voltage_saloon',
+            ] %}
+            {% set ns = namespace(vmax=none, src='') %}
+            {% for e in ents %}
+              {% if states(e) | is_number %}
+                {% set v = states(e) | float %}
+                {% if ns.vmax is none or v > ns.vmax %}
+                  {% set ns.vmax = v %}
+                  {% set ns.src = e %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.src }}
+
 shell_command:
   sisu_soc_100_email: >-
     python3 /config/python_scripts/notify_email.py
     --soc "{{ states('sensor.victron_battery_soc') }}"
-    --voltage "{{ states('sensor.victron_battery_voltage') }}"
+    --voltage "{{ state_attr('binary_sensor.sisu_house_bank_full', 'fallback_v') or states('sensor.victron_battery_voltage') }}"
     --current "{{ states('sensor.victron_battery_current') }}"
     --power "{{ states('sensor.victron_battery_power') }}"
+    --reason "{{ state_attr('binary_sensor.sisu_house_bank_full', 'reason') }}"
+    --voltage-source "{{ state_attr('binary_sensor.sisu_house_bank_full', 'fallback_source') }}"
   # Manual diagnostic: Developer Tools -> Actions -> shell_command.sisu_email_test
   sisu_email_test: "python3 /config/python_scripts/notify_email.py --test"
 
@@ -30,19 +124,20 @@ automation:
     alias: "Power: email when house bank reaches 100%"
     description: >-
       #265 — one email per charge cycle to the smtp_recipient in secrets.yaml.
-      Waits 2 minutes above 99.9% so a brief spike does not fire it; the
+      SoC >= 99.9% when the BMV/GX is live; otherwise house voltage >= 14.0 V
+      (GX mute). Waits 2 minutes so a brief spike does not fire it; the
       15-minute time pattern retries after an SMTP failure until the latch is set.
     trigger:
-      - platform: numeric_state
-        entity_id: sensor.victron_battery_soc
-        above: 99.9
+      - platform: state
+        entity_id: binary_sensor.sisu_house_bank_full
+        to: "on"
         for: "00:02:00"
       - platform: time_pattern
         minutes: "/15"
     condition:
-      - condition: numeric_state
-        entity_id: sensor.victron_battery_soc
-        above: 99.9
+      - condition: state
+        entity_id: binary_sensor.sisu_house_bank_full
+        state: "on"
       - condition: state
         entity_id: input_boolean.sisu_soc_100_notified
         state: "off"
@@ -60,7 +155,7 @@ automation:
             data:
               name: Power
               message: >-
-                House bank 100% email failed (rc {{ mail.returncode | default('?') }}):
+                House bank full email failed (rc {{ mail.returncode | default('?') }}):
                 {{ mail.stderr | default('') | truncate(180) }} — retrying in 15 min
           - stop: "SMTP send failed; latch left off for the retry"
       - action: input_boolean.turn_on
@@ -70,18 +165,41 @@ automation:
         data:
           name: Power
           message: >-
-            House bank {{ states('sensor.victron_battery_soc') }}% — email sent
+            House bank full ({{ state_attr('binary_sensor.sisu_house_bank_full', 'reason') }})
+            SoC {{ states('sensor.victron_battery_soc') }}
+            V {{ state_attr('binary_sensor.sisu_house_bank_full', 'fallback_v') }}
+            — email sent
     mode: single
 
   - id: sisu_soc_100_email_rearm
     alias: "Power: re-arm house bank 100% email"
     description: >-
-      #265 — clears the latch once the bank drops to 98% or lower, so the next
-      full charge sends again. Hysteresis keeps 99↔100 from emailing twice.
+      #265 — clears the latch once the bank is no longer full, so the next
+      charge cycle sends again. SoC hysteresis 98%; voltage-only 13.5 V float.
     trigger:
-      - platform: numeric_state
-        entity_id: sensor.victron_battery_soc
-        below: 98.1
+      - platform: template
+        value_template: >-
+          {% set soc_s = states('sensor.victron_battery_soc') %}
+          {% if soc_s | is_number %}
+            {{ soc_s | float <= 98.0 }}
+          {% else %}
+            {% set ents = [
+              'sensor.victron_battery_voltage',
+              'sensor.alternatorport_house_voltage_engine_port',
+              'sensor.alternatorstarboard_house_voltage_engine_starboard',
+              'sensor.waterlevels_house_voltage_saloon',
+            ] %}
+            {% set ns = namespace(vmax=none) %}
+            {% for e in ents %}
+              {% if states(e) | is_number %}
+                {% set v = states(e) | float %}
+                {% if ns.vmax is none or v > ns.vmax %}
+                  {% set ns.vmax = v %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.vmax is not none and ns.vmax <= 13.5 }}
+          {% endif %}
     action:
       - action: input_boolean.turn_off
         target:

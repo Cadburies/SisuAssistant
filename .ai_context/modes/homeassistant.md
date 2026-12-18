@@ -11,7 +11,7 @@ Home Assistant on HA Green (`192.168.0.20`): config entry, packages, dashboards,
 ## Now
 
 - Vessel-gated: **#172** devices offline. Waiting on other issues: **#163** (ids confirm when #11/#2/#172 devices register), **#9** Spectra soak (after #300), **#300** autorun from the Autostore screen (agent work; live box read from history).
-- **#265** 100% SoC email: the GX `.32` has been off-network since 15 Nov. **#68/#69** Sources split waits on #11. **#196** consumption rate / time to 20 % and 10 %.
+- **#265** 100% email: SoC when GX is live, else house V ≥ 14.0 V. GX `.32` still mute; ESP house_v not fitted. **#68/#69** wait on #11. **#196** time to 20/10 %.
 
 ## Open (task → start here)
 
