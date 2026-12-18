@@ -48,7 +48,7 @@ Path → mode, first match wins (Touches, diffs, the reviewer):
 1. **Backlog:** `gh issue list --state open`. Domain state: each mode file's `## Now`.
 2. **P1 #175:** rotate the shared password + Azure key (human). **P1 #278:** alternator field return through the ribbon (`needs-human`).
 3. **Marine Board v2.0 layout:** all four daughters placed (#318); watermaker enclosure closed (#316). Owner routing.
-4. **No Marine Board aboard**; v1.9 pending. **#265** 100% email falls back to house V when GX `.32` is mute. F8 live (**#6**): `OPS.md` §7.
+4. **No Marine Board aboard**; v1.9 pending. **#265** 100% email re-arms at 90% / 13.2 V, not at 14 V. F8 live (**#6**): `OPS.md` §7.
 
 Before ending a session, update the touched mode's `## Now` and this NEXT (≤6 lines each).
 

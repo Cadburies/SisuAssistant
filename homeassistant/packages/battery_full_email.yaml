@@ -10,8 +10,9 @@
 #
 # Latch: time_pattern retries every 15 minutes while still full, so a transient
 # SMTP failure does not lose the notification. The latch only turns on after a
-# successful send. SoC re-arms at <= 98%; voltage-only re-arms at <= 13.5 V
-# (float), so a 99↔100 or 13.9↔14.1 hover does not spam.
+# successful send. Re-arm only after a real discharge: SoC <= 90%, or when SoC
+# is missing, house V <= 13.2 V for 15 minutes. A kettle sag under 14 V then
+# recovery must not send again.
 
 input_boolean:
   # input_boolean restores across restarts, so a restart while the bank is full
@@ -175,13 +176,14 @@ automation:
     alias: "Power: re-arm house bank 100% email"
     description: >-
       #265 — clears the latch once the bank is no longer full, so the next
-      charge cycle sends again. SoC hysteresis 98%; voltage-only 13.5 V float.
+      charge cycle sends again. SoC <= 90%, or voltage-only <= 13.2 V for
+      15 minutes (kettle sag from 14 V must not re-arm).
     trigger:
       - platform: template
         value_template: >-
           {% set soc_s = states('sensor.victron_battery_soc') %}
           {% if soc_s | is_number %}
-            {{ soc_s | float <= 98.0 }}
+            {{ soc_s | float <= 90.0 }}
           {% else %}
             {% set ents = [
               'sensor.victron_battery_voltage',
@@ -198,8 +200,9 @@ automation:
                 {% endif %}
               {% endif %}
             {% endfor %}
-            {{ ns.vmax is not none and ns.vmax <= 13.5 }}
+            {{ ns.vmax is not none and ns.vmax <= 13.2 }}
           {% endif %}
+        for: "00:15:00"
     action:
       - action: input_boolean.turn_off
         target:
