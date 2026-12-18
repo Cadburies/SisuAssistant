@@ -45,6 +45,7 @@ Template: `homeassistant/secrets.yaml.example`.
 | `GrafanaUser` / `GrafanaPwd` | Grafana login (forced change from admin/admin) | Interim Mac stack, `OPS.md` §7 |
 | `InfluxDBUser` / `InfluxDBPwd` / `InfluxDB` (token) | InfluxDB first-run setup | Grafana data source + write scripts |
 | `ColorControlIP` | Victron GX device LAN IP | MQTT-on-LAN, issue #27 |
+| `COLORCONTROLPWD` | GX SSH root password (Venus Settings → General → Set root password) | Local diagnostics only; not MQTT |
 
 ESP YAML: `!secret wifi_*` → **Sisu-IoT**; static IPs in each device YAML.  
 Access ops: **`OPS.md`**.
