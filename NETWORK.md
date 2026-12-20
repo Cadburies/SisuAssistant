@@ -1,6 +1,6 @@
 # Sisu vessel network & infrastructure
 
-**Version:** 1.6 · September 2026  
+**Version:** 1.7 · December 2026  
 **Status:** Fixed vessel addressing (HA · TNAS · ESPs · lab bench)  
 **Ops:** Agent access + human checklist → **`OPS.md`**  
 **Stack split (2026-08-15, #51):** Kernel **Mosquitto + NMEA ingest** run on **HA Green** `.20` (official `core_mosquitto` + `logins:` for ingest/SK) — permanently. Signal K / Grafana / Influx run on **TerraMaster F8** `.21` (live 2026-09-16, #6).
@@ -15,10 +15,10 @@ Related: `Technical Specifications.md`, `MarineBoard/v2.0/Technical Specs.md`, `
 
 ## 1. Goals
 
-1. **All ESP32s** on **2.4 GHz Sisu-IoT** (ESP limitation).  
-2. **Phones/laptops** stay on **Sisu** (Wi‑Fi 7) and open **HA** without joining Sisu-IoT — and still see live IoT.  
+1. **All ESP32s** on **2.4 GHz SisuIoT** (ESP limitation).  
+2. **Phones/laptops** stay on **Sisu** (Wi‑Fi 7) and open **HA** without joining SisuIoT — and still see live IoT.  
 3. **HA Green** on **192.168.0.x** Ethernet next to **TNAS 192.168.0.21**.  
-4. **ESPs** on **192.168.10.x** (Sisu-IoT).  
+4. **ESPs** on **192.168.10.x** (SisuIoT).  
 5. **MQTT kernel** on HA Green; **Signal K + Grafana** on TerraMaster F8 (Ethernet).
 6. **NMEA 2000 / SeaTalkNG** for helm (e.g. Veratron OL43), independent of Wi‑Fi.
 7. **NMEA 2000 CAN shield and ground (#244):** the drop-cable shield bonds to vessel ground at the **backbone** end only, never at the Marine Board. `U7` pin 3 is signal ground and the single CANH/CANL reference; no USB, 12 V return or sensor screen may tie to the CAN drop. The board is not isolated — see `MarineBoard/v2.0/Technical Specs.md` § CAN isolation and shield.
@@ -35,11 +35,11 @@ Related: `Technical Specifications.md`, `MarineBoard/v2.0/Technical Specs.md`, `
                     │  SSIDs:                              │
                     │   · Sisu      → 192.168.0.0/24       │
                     │   · Sisu-Guest (isolated)            │
-                    │   · Sisu-IoT  → 192.168.10.0/24      │
+                    │   · SisuIoT   → 192.168.10.0/24      │
                     │                                      │
                     │  MUST: route .0 ↔ .10 (see §3–§4)  │
                     └───┬──────────────┬───────────────┬───┘
-                        │ Ethernet     │ Ethernet      │ 2.4 GHz Sisu-IoT
+                        │ Ethernet     │ Ethernet      │ 2.4 GHz SisuIoT
                         ▼              ▼               ▼
               ┌─────────────────┐  ┌────────────────┐  ┌──────────────────┐
               │ HA Green        │  │ TerraMaster    │  │ ESP32 nodes      │
@@ -64,7 +64,7 @@ Related: `Technical Specifications.md`, `MarineBoard/v2.0/Technical Specs.md`, `
 | SSID | Subnet | Band / clients | Internet | Role |
 |------|--------|----------------|----------|------|
 | **Sisu** | **192.168.0.0/24** | Wi‑Fi 7 capable phones/laptops + Ethernet LAN | Yes | Humans, HA browser, SK/Grafana UI |
-| **Sisu-IoT** | **192.168.10.0/24** | **2.4 GHz** ESP32s | Yes | All IoT / ESPHome devices |
+| **SisuIoT** | **192.168.10.0/24** | **2.4 GHz** ESP32s | Yes | All IoT / ESPHome devices |
 | **Sisu-Guest** | (guest) | Guests | Optional | **Fully isolated** from `.0` and `.10` |
 
 ### 3.1 “Stay on Sisu and still see IoT”
@@ -78,11 +78,11 @@ Solution: **GL-BE9300 routes** `192.168.0.0/24` ↔ `192.168.10.0/24` with expli
 | HA Green (`.20`) | Each ESP on `.10` | ESPHome API (HA connects **to** devices) |
 | HA Green / SK / phones | Green `192.168.0.20:1883` | MQTT kernel |
 | Phone on **Sisu** | F8 `:3000` / Grafana | SK / trends |
-| ESP on **Sisu-IoT** | DHCP, DNS, NTP; optionally HA | Connectivity / OTA via LAN |
+| ESP on **SisuIoT** | DHCP, DNS, NTP; optionally HA | Connectivity / OTA via LAN |
 
 If this is wrong: ESP shows “connected to Wi‑Fi” but HA shows **unavailable**.
 
-### 3.2 Internet on Sisu-IoT
+### 3.2 Internet on SisuIoT
 
 Allowed. Prefer DNS+NTP; OTA via HA/ESPHome on LAN. **Do not** port-forward MQTT, HA, Grafana, or ESP web to WAN.
 
@@ -98,16 +98,16 @@ Admin UI is typically `http://192.168.8.1` on stock firmware, or your LAN IP onc
 |--------|---------|
 | Main / LAN Wi‑Fi | SSID **`Sisu`**, password per `secrets.yaml` (`sisu_wifi_*`) |
 | Bands for Sisu | Enable Wi‑Fi 7 / multi-band as desired for phones/laptops |
-| IoT Wi‑Fi | SSID **`Sisu-IoT`**, **2.4 GHz only** (or primary 2.4), password `wifi_*` |
+| IoT Wi‑Fi | SSID **`SisuIoT`**, **2.4 GHz only** (or primary 2.4), password `wifi_*` |
 | Guest | SSID **`Sisu-Guest`** — isolation **ON**, no access to LAN/IoT |
-| Sisu-IoT isolation | **OFF** (or custom rules allowing HA + F8 only) |
+| SisuIoT isolation | **OFF** (or custom rules allowing HA + F8 only) |
 
 ### 4.2 IP / DHCP (match vessel plan)
 
 | Interface | Subnet | DHCP | Notes |
 |-----------|--------|------|--------|
 | **LAN / Sisu** | `192.168.0.0/24` | On | Gateway typically `192.168.0.1` |
-| **Sisu-IoT** | `192.168.10.0/24` | On | Separate network/VLAN, **not** the same as LAN |
+| **SisuIoT** | `192.168.10.0/24` | On | Separate network/VLAN, **not** the same as LAN |
 
 **Static DHCP reservations (GL UI: Clients / Static IP / DHCP):**
 
@@ -115,13 +115,13 @@ Admin UI is typically `http://192.168.8.1` on stock firmware, or your LAN IP onc
 |------|-----|---------|
 | **HA Green** | **192.168.0.20** | Sisu LAN (fixed) |
 | **TerraMaster F8 (TNAS)** | **192.168.0.21** | Sisu LAN (fixed) |
-| Alternator Port | **192.168.10.41** | Sisu-IoT (ESPHome + DHCP reservation) |
-| Alternator Starboard | **192.168.10.42** | Sisu-IoT |
-| Water Levels | **192.168.10.43** | Sisu-IoT |
-| Freezer controller (Marine Board v1.9, pending) | **192.168.10.44** | Sisu-IoT — free until fitted (the offline LilyGo still holds the old combined build at this IP) |
-| Saloon Display (Waveshare ESP32-S3-Touch-LCD-4.3B) | **192.168.10.45** | Sisu-IoT — wall-mounted guest display (`saloon_display.yaml`, issue #63); reassigned from the retired T-Camera slot |
+| Alternator Port | **192.168.10.41** | SisuIoT (ESPHome + DHCP reservation) |
+| Alternator Starboard | **192.168.10.42** | SisuIoT |
+| Water Levels | **192.168.10.43** | SisuIoT |
+| Freezer controller (Marine Board v1.9, pending) | **192.168.10.44** | SisuIoT — free until fitted (the offline LilyGo still holds the old combined build at this IP) |
+| Saloon Display (Waveshare ESP32-S3-Touch-LCD-4.3B) | **192.168.10.45** | SisuIoT — wall-mounted guest display (`saloon_display.yaml`, issue #63); reassigned from the retired T-Camera slot |
 | Anchor Tension (spare LilyGo T8/T7) | **192.168.10.46** | Reserved, not yet flashed — load cell in transit (issue #34) |
-| Freezer Display (LilyGo S3 AMOLED) | **192.168.10.47** | Sisu-IoT — display only. Draws the controller over ESP-NOW, and uses HA when that link is quiet (`freezer_display.yaml`, #221). Not flashed yet |
+| Freezer Display (LilyGo S3 AMOLED) | **192.168.10.47** | SisuIoT — display only. Draws the controller over ESP-NOW, and uses HA when that link is quiet (`freezer_display.yaml`, #221). Not flashed yet |
 
 Plug HA Green and F8 into **GL-BE9300 LAN ports** (or a switch on LAN), **not** WAN.
 
@@ -171,8 +171,8 @@ UI labels vary slightly by firmware; use the closest match.
 
 1. **Network** / **Wireless** / **Multi-WAN** / **IoT** (wording varies):
    - Main LAN / Wi‑Fi **Sisu** → subnet **`192.168.0.0/24`**
-   - Second Wi‑Fi **Sisu-IoT** → subnet **`192.168.10.0/24`**, **2.4 GHz**
-2. If Sisu-IoT does not exist yet: create a second SSID / guest-like network, assign it **`192.168.10.0/24`**, disable “client isolation” if that checkbox exists.
+   - Second Wi‑Fi **SisuIoT** → subnet **`192.168.10.0/24`**, **2.4 GHz**
+2. If SisuIoT does not exist yet: create a second SSID / guest-like network, assign it **`192.168.10.0/24`**, disable “client isolation” if that checkbox exists.
 
 **C. DHCP reservations (Clients)**
 
@@ -187,7 +187,7 @@ Do **one** of these, depending on menu:
 
 **Option 1 — Network isolation / IoT firewall (simplest on many GL firmware builds)**
 
-1. Open settings for the **Sisu-IoT** network (or **Guest / IoT**).
+1. Open settings for the **SisuIoT** network (or **Guest / IoT**).
 2. Turn **OFF**:
    - “Isolate from LAN” / “Block LAN access” / “Access intranet” = disabled isolation  
    i.e. **allow** IoT devices to talk to LAN **or** allow LAN to talk to IoT.
@@ -226,15 +226,15 @@ If HA cannot ping/connect to `192.168.10.x`, rule **#2** (or isolation off) is s
 **F. Do not**
 
 - Use “IoT = internet only” templates  
-- Enable AP/client isolation on Sisu-IoT  
+- Enable AP/client isolation on SisuIoT  
 - Port-forward 8123/1883 to the public internet
 
 ### 4.4 What NOT to do on GL-BE9300
 
 | Avoid | Why |
 |-------|-----|
-| Put HA Green only on Sisu-IoT (`192.168.10.x`) | Phones on Sisu need extra hops; worse UX |
-| Client isolation on Sisu-IoT | Can block HA↔ESP even with “routing” |
+| Put HA Green only on SisuIoT (`192.168.10.x`) | Phones on Sisu need extra hops; worse UX |
+| Client isolation on SisuIoT | Can block HA↔ESP even with “routing” |
 | Guest-style IoT (WAN only, no LAN) | ESPHome integration fails |
 | Expose 8123 / 1883 / 3000 to WAN | Security risk; use VPN if remote access needed |
 | Rely on mDNS across `.0` and `.10` | Often fails cross-subnet — use static IPs in HA |
@@ -249,7 +249,7 @@ After config, from a phone on **Sisu** (`192.168.0.x`):
 - [ ] HA MQTT connected to `192.168.0.20` (`core_mosquitto` + `logins:`)  
 - [ ] Optional: `http://192.168.0.21:3000` Signal K from Sisu  
 
-From an ESP on Sisu-IoT:
+From an ESP on SisuIoT:
 
 - [ ] IP in `192.168.10.0/24`  
 - [ ] Can reach gateway / NTP  
@@ -257,7 +257,7 @@ From an ESP on Sisu-IoT:
 
 ### 4.6 Advanced (VLAN note)
 
-If Sisu-IoT is implemented as a **VLAN** on Flint 3 (common), firewall **zones** must still forward **LAN → IoT** for HA and **LAN → LAN** for F8. Stock “IoT network” wizards sometimes default to **internet-only**; **change that** for Sisu. Prefer GUI zones first; SSH/UCI only if GUI cannot express the allows (see GL.iNet forum guides for GL-BE9300 IoT VLAN — adapt rules to **allow HA**, do not copy “isolate everything”).
+If SisuIoT is implemented as a **VLAN** on Flint 3 (common), firewall **zones** must still forward **LAN → IoT** for HA and **LAN → LAN** for F8. Stock “IoT network” wizards sometimes default to **internet-only**; **change that** for Sisu. Prefer GUI zones first; SSH/UCI only if GUI cannot express the allows (see GL.iNet forum guides for GL-BE9300 IoT VLAN — adapt rules to **allow HA**, do not copy “isolate everything”).
 
 **Confirmed at F8 bring-up (2026-09-16, #6):** the Zones/Forwardings (`lan⇒iot: accept`) and Traffic Rules tabs both already looked correct, yet F8 specifically got `EHOSTUNREACH` to `192.168.10.x` while HA Green (same LAN/zone) reached it fine — power-cycling the YDWG/DataHub cleared it, pointing at a stale router-side ARP/forwarding entry rather than a zone/rule misconfiguration. If this recurs: check GUI zones/rules first as this note says, but don't assume a config problem before trying a device power-cycle — L2/ARP staleness on a specific host's path is a real, distinct failure mode from a firewall policy gap.
 
@@ -269,7 +269,7 @@ If Sisu-IoT is implemented as a **VLAN** on Flint 3 (common), firewall **zones**
 |------|-----|---------|
 | **HA Green** | **192.168.0.20** | Sisu LAN Ethernet |
 | **TerraMaster F8** | **192.168.0.21** | Sisu LAN Ethernet |
-| Alt Port / Stbd / Levels / Freezer / Freezer display | **192.168.10.41 / .42 / .43 / .44 / .47** | Sisu-IoT |
+| Alt Port / Stbd / Levels / Freezer / Freezer display | **192.168.10.41 / .42 / .43 / .44 / .47** | SisuIoT |
 
 **Do not** put HA on `192.168.10.x` if the goal is “phone on Sisu → HA without switching.”
 
@@ -299,15 +299,15 @@ Green runs HA + the **MQTT kernel** (Mosquitto + ingest). Heavy history (SK / In
 
 **Commissioned and live (2026-09-16, #6)** — see `OPS.md` §7 for the full stack detail, bring-up gotchas, and NMEA connectivity notes.
 
-**Signal K host network:** Ethernet on F8 — **not** “only on Sisu-IoT Wi‑Fi.”
+**Signal K host network:** Ethernet on F8 — **not** “only on SisuIoT Wi‑Fi.”
 
 ### 4.3 ESP32 nodes
 
 | Node | SSID | Also |
 |------|------|------|
-| Alternator Port / Starboard | **Sisu-IoT** | SeaTalkNG / NMEA 2000 (planned / partial) |
-| Water levels | **Sisu-IoT** | — |
-| Freezer (Marine Board controller + LilyGo display) | **Sisu-IoT** | AMOLED touch UI on the LilyGo over ESP-NOW (HA is a client on the boat); Flash button on the Marine Board |
+| Alternator Port / Starboard | **SisuIoT** | SeaTalkNG / NMEA 2000 (planned / partial) |
+| Water levels | **SisuIoT** | — |
+| Freezer (Marine Board controller + LilyGo display) | **SisuIoT** | AMOLED touch UI on the LilyGo over ESP-NOW (HA is a client on the boat); Flash button on the Marine Board |
 
 Each may run `web_server` with **`local: true`** for bench/debug only. Primary UI = **HA on Sisu**.
 
@@ -319,7 +319,7 @@ Each may run `web_server` with **`local: true`** for bench/debug only. Primary U
 |------|------|--------|
 | Control / live state | ESP ↔ **HA API** | Primary; works if §3.1 routing is correct |
 | Marine model | HA automations → **MQTT (Green)** → **Signal K (F8 / Mac)** | KIP, SK consumers |
-| Helm gauges (Veratron) | Prefer **NMEA 2000** PGNs | Not browser-on-Sisu-IoT |
+| Helm gauges (Veratron) | Prefer **NMEA 2000** PGNs | Not browser-on-SisuIoT |
 | Trending | HA / SK / MQTT → **Influx or Prometheus** → **Grafana (F8)** | §8 |
 | Field safety (alts) | Local ESP PID | Independent of Wi‑Fi |
 
@@ -333,7 +333,7 @@ Live file: **`homeassistant/secrets.yaml`** (gitignored). Template: **`secrets.y
 
 | Key | Vessel value | Consumers |
 |-----|--------------|-----------|
-| `wifi_ssid` | **Sisu-IoT** | All ESPHome (`!secret wifi_ssid`) |
+| `wifi_ssid` | **SisuIoT** | All ESPHome (`!secret wifi_ssid`) |
 | `wifi_password` | (vessel IoT password) | All ESP32s |
 | `sisu_wifi_ssid` / `ha_wifi_ssid` | **Sisu** | Wi‑Fi 7 phones/laptops (not ESP YAML) |
 | `sisu_wifi_password` / `ha_wifi_password` | (vessel main password) | Docs / rare non-ESP clients |
@@ -341,7 +341,7 @@ Live file: **`homeassistant/secrets.yaml`** (gitignored). Template: **`secrets.y
 | `ota_password` | OTA | ESPHome OTA |
 | `mqtt_broker` | HA Green `192.168.0.20` | Kernel Mosquitto |
 
-ESP YAML uses **only** Sisu-IoT via `wifi_*`. One secrets file for HA + ESPHome (symlink).  
+ESP YAML uses **only** SisuIoT via `wifi_*`. One secrets file for HA + ESPHome (symlink).  
 F8 Docker/TOS may have separate service env files for MQTT users — not Wi‑Fi passwords.
 
 ---
@@ -361,7 +361,7 @@ Replace faded **Yanmar** RPM/engine gauges and **Kus** fuel level instruments wi
 | ESPHome web UI | Not for helm; debug only |
 | HA dashboard on a tablet | Possible secondary, not a drop-in gauge replacement |
 
-So helm glass is an **N2K consumer**, not an Sisu-IoT Wi‑Fi client.
+So helm glass is an **N2K consumer**, not an SisuIoT Wi‑Fi client.
 
 ### 7.3 Data sources for gauges
 
@@ -474,11 +474,11 @@ Phones on **Sisu**: open `http://<f8-ip>:3001` for Grafana; Sisu Nav `:8088` (Fo
 | Network | Subnet | Who lives here |
 |---------|--------|----------------|
 | **Sisu** (Wi‑Fi 7 + Ethernet LAN) | **192.168.0.0/24** | Phones, laptops, **TNAS**, **HA Green** |
-| **Sisu-IoT** (2.4 GHz) | **192.168.10.0/24** | All **ESP32** nodes |
+| **SisuIoT** (2.4 GHz) | **192.168.10.0/24** | All **ESP32** nodes |
 
 ### 9.1 Where to put Home Assistant Green
 
-**Put HA Green on Sisu LAN `192.168.0.20` (Ethernet), same side as TNAS `192.168.0.21` — not on Sisu-IoT.**
+**Put HA Green on Sisu LAN `192.168.0.20` (Ethernet), same side as TNAS `192.168.0.21` — not on SisuIoT.**
 
 See §2–§4 for full rationale and **GL-BE9300** firewall rules.
 
@@ -488,7 +488,7 @@ See §2–§4 for full rationale and **GL-BE9300** firewall rules.
 mqtt_broker: "192.168.0.20"   # HA Green kernel Mosquitto
 ```
 
-ESP Wi‑Fi: `wifi_ssid: "Sisu-IoT"` only.
+ESP Wi‑Fi: `wifi_ssid: "SisuIoT"` only.
 
 ---
 
@@ -496,7 +496,7 @@ ESP Wi‑Fi: `wifi_ssid: "Sisu-IoT"` only.
 
 | Failure | Still works | Degraded |
 |---------|-------------|----------|
-| Sisu-IoT AP down | Local alt PID if already running; N2K helm | HA offline entities; OTA |
+| SisuIoT AP down | Local alt PID if already running; N2K helm | HA offline entities; OTA |
 | HA Green down | ESP local control; N2K gauges | No setpoints UI; no MQTT republish |
 | F8 down | HA + ESP live state | No SK/KIP/Grafana/MQTT history |
 | Internet down | Full local boat LAN | No cloud; OTA from LAN still OK |
@@ -507,10 +507,10 @@ ESP Wi‑Fi: `wifi_ssid: "Sisu-IoT"` only.
 
 ### GL-BE9300
 
-- [ ] SSIDs: **Sisu**, **Sisu-IoT** (2.4 GHz), **Sisu-Guest** (isolated)  
+- [ ] SSIDs: **Sisu**, **SisuIoT** (2.4 GHz), **Sisu-Guest** (isolated)  
 - [ ] LAN `192.168.0.0/24`, IoT `192.168.10.0/24`  
 - [ ] Firewall allows in §4.3 (especially **HA → 192.168.10.0/24**)  
-- [ ] No Sisu-IoT client isolation that blocks HA  
+- [ ] No SisuIoT client isolation that blocks HA  
 - [x] DHCP reservations: HA `.20`, F8 `.21`, ESPs `.41–.44`, lab `.49` — user-confirmed durable post-reboot 2026-08-10 (#5)  
 - [ ] HA Green + F8 on **LAN ports**, not WAN  
 
@@ -519,7 +519,7 @@ ESP Wi‑Fi: `wifi_ssid: "Sisu-IoT"` only.
 - [ ] Phone on **Sisu**: HA UI loads; ESP entities online  
 - [ ] HA MQTT → `192.168.0.20` (`core_mosquitto` + `logins:`)  
 - [ ] F8 Docker: Signal K + Influx + Grafana (MQTT kernel stays on Green)  
-- [ ] ESP secrets: `wifi_ssid: Sisu-IoT` only  
+- [ ] ESP secrets: `wifi_ssid: SisuIoT` only  
 - [ ] Helm: Veratron OL43 on N2K before removing Yanmar/Kus gauges  
 
 ---

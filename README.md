@@ -38,7 +38,7 @@ Open a session with the subproject you want, so the agent loads only that part o
 | SSID           | Subnet          | Clients                                      |
 | -------------- | --------------- | -------------------------------------------- |
 | **Sisu**       | 192.168.0.0/24  | Wi‑Fi 7 phones/laptops; HA Green; TNAS `.21` |
-| **Sisu-IoT**   | 192.168.10.0/24 | All ESP32s (2.4 GHz)                         |
+| **SisuIoT**    | 192.168.10.0/24 | All ESP32s (2.4 GHz)                         |
 | **Sisu-Guest** | guest           | Isolated                                     |
 
 | Host                               | IP                                  |
@@ -58,7 +58,7 @@ Full GL-BE9300 actions: **`NETWORK.md` §3–§4**. Agent ops: **`OPS.md`**.
                  │  ha-deploy-config.sh ─► HA Green      f8-deploy.sh ─► F8      esphome ─► ESPs │
                  └──────────────────────────────────────────────────────────────────────────────┘
 
- Sisu-IoT 192.168.10.x                     Sisu LAN 192.168.0.x
+ SisuIoT  192.168.10.x                     Sisu LAN 192.168.0.x
  ┌──────────────────────────┐  ESPHome   ┌───────────────────────────────┐ MQTT sisu/v1 ┌─────────────────────────┐
  │ Marine Boards .41–.44    │─── API ───►│ HA Green .20                  │─────────────►│ F8 .21 (Docker)         │
  │ Saloon display .45       │            │ HA Core · Mosquitto (kernel)  │ Influx write │ Signal K · InfluxDB     │
@@ -111,7 +111,7 @@ All services use host networking; defined in [`homeassistant/docker-compose.yml`
 | **tileserver-gl** | `8087` | Local chart tiles for Sisu Nav |
 | **mqtt-explorer** | `4000` | Browse the MQTT kernel (points at Green `:1883`) |
 
-### Marine Boards — ESP32-S3, Sisu-IoT (ESPHome)
+### Marine Boards — ESP32-S3, SisuIoT (ESPHome)
 
 Shared base: [`packages/marine_board_base.yaml`](homeassistant/esphome/packages/marine_board_base.yaml) (Wi‑Fi, API, INA226 bus, buzzer, RGB status LED).
 
@@ -128,11 +128,11 @@ Board revisions: the **v1.00 prototype** was retired after a U3 failure (KiCad f
 
 | Device | Where | Role |
 |---|---|---|
-| Saloon display (Waveshare 4.3B ESP32-S3) | Sisu-IoT `.45` | Guest touch display ([`saloon_display.yaml`](homeassistant/esphome/saloon_display.yaml)) |
-| Anchor tension (LilyGo, planned) | Sisu-IoT `.46` | Load cell ([`anchortension.yaml`](homeassistant/esphome/anchortension.yaml), #34) |
-| Yacht Devices YDWG-02 | Sisu-IoT `.30` | N2K → NMEA 0183 TCP (primary instrument source) |
-| PredictWind DataHub | Sisu-IoT `.31` | N2K → NMEA 0183 TCP (fail-over) |
-| Victron Color Control GX | Sisu-IoT `.32` | Batteries, solar, inverter over local MQTT |
+| Saloon display (Waveshare 4.3B ESP32-S3) | SisuIoT `.45` | Guest touch display ([`saloon_display.yaml`](homeassistant/esphome/saloon_display.yaml)) |
+| Anchor tension (LilyGo, planned) | SisuIoT `.46` | Load cell ([`anchortension.yaml`](homeassistant/esphome/anchortension.yaml), #34) |
+| Yacht Devices YDWG-02 | SisuIoT `.30` | N2K → NMEA 0183 TCP (primary instrument source) |
+| PredictWind DataHub | SisuIoT `.31` | N2K → NMEA 0183 TCP (fail-over) |
+| Victron Color Control GX | SisuIoT `.32` | Batteries, solar, inverter over local MQTT |
 | Spectra Newport 400c | LAN `.25` | Watermaker controller (WebSocket) |
 | N2K backbone | — | Raymarine instruments, engines; Veratron OL43 helm display planned |
 
@@ -150,7 +150,7 @@ Data flow and naming in detail: [`.ai_context/data_flow.md`](.ai_context/data_fl
 
 **One** `homeassistant/secrets.yaml` for the boat (gitignored, never committed):
 
-- `wifi_ssid` / `wifi_password` → **Sisu-IoT** only (ESPs)
+- `wifi_ssid` / `wifi_password` → **SisuIoT** only (ESPs)
 - `mqtt_broker` → **HA Green `192.168.0.20`** (kernel); F8 `.21` is SK / Grafana / Influx / Sisu Nav
 - HA Green needs no Wi‑Fi secrets
 
@@ -166,7 +166,7 @@ See `NETWORK.md` §6 / `.ai_context/secrets.md` for the full policy.
 3. Agent deploys config from the Mac (source of truth): `./scripts/ha-deploy-config.sh <files>` + `./scripts/stack-drift.sh`.
 4. Marine Board GPIO mapping (lab, not a vessel role): **`bench_marine_board.yaml`**. First vessel flash is **shadow** (`INSTALLATION.md` §6.4).
 5. F8 Docker (`homeassistant/docker-compose.yml` via `./scripts/f8-deploy.sh`): Signal K, InfluxDB, Grafana, **Sisu Nav** at `http://192.168.0.21:8088`. MQTT kernel stays on Green.
-6. Flash production ESPs on Sisu-IoT (`alternator*`, `waterlevels`, `freezer_marineboard`, `freezer_display`, `saloon_display`).
+6. Flash production ESPs on SisuIoT (`alternator*`, `waterlevels`, `freezer_marineboard`, `freezer_display`, `saloon_display`).
 7. From a client on **Sisu**, open HA and confirm entities online.
 8. Future Helm MFD: Veratron OL 43 Smart Marine Monitoring TFT MFD Display NMEA 2000 N2K Touchscreen
 

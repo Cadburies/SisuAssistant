@@ -23,7 +23,7 @@ Template: `homeassistant/secrets.yaml.example`.
 
 | Key | Role | Used by |
 |-----|------|---------|
-| `wifi_ssid` / `wifi_password` | **Sisu-IoT** | All ESP32 |
+| `wifi_ssid` / `wifi_password` | **SisuIoT** | All ESP32 |
 | `sisu_wifi_*` / `ha_wifi_*` | **Sisu** main Wi‑Fi | Docs / rare non-ESP clients |
 | `ap_password` | ESP fallback AP | ESPHome `ap:` |
 | `ota_password` | Shared OTA (rotated 2026-11-05, #223) | Marine Boards (`packages/marine_board_base.yaml`), `bench_marine_board.yaml` |
@@ -47,7 +47,7 @@ Template: `homeassistant/secrets.yaml.example`.
 | `ColorControlIP` | Victron GX device LAN IP | MQTT-on-LAN, issue #27 |
 | `COLORCONTROLPWD` | GX SSH root password (Venus Settings → General → Set root password) | Local diagnostics only; not MQTT |
 
-ESP YAML: `!secret wifi_*` → **Sisu-IoT**; static IPs in each device YAML.  
+ESP YAML: `!secret wifi_*` → **SisuIoT**; static IPs in each device YAML.  
 Access ops: **`OPS.md`**.
 
 Optional later: per-device `api_key_*`, Influx tokens on F8 only.
@@ -88,4 +88,4 @@ Instead: the committed copy of both files stays **permanently credential-free** 
 
 ## Network policy
 
-See **`NETWORK.md`**: Sisu (Wi‑Fi 7 humans) must reach HA while ESPs stay on Sisu-IoT; router routing required.
+See **`NETWORK.md`**: Sisu (Wi‑Fi 7 humans) must reach HA while ESPs stay on SisuIoT; router routing required.

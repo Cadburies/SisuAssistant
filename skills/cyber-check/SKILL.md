@@ -67,7 +67,7 @@ Check:
 - Signal K: security enabled (`security.json` present on the F8), admin password not default, no `allow_readonly` for write paths, plugins from known authors.
 - F8: SSH key-only on port 9222, no password auth, containers not privileged unless documented why (`docker-compose.yml`), images pinned, Grafana/Influx admin not default, ports bound only where needed.
 - Sisu Nav API (`sisu-nav/api/`): every route checks input. Look for SSRF (tile harvesting fetches URLs, so it must only fetch allowed providers), path traversal (static files, mbtiles paths), command injection, missing auth on write routes, CORS, and TLS key handling.
-- Router / Wi-Fi: Sisu-IoT is isolated from guest Wi-Fi, WPA3/WPA2 with strong keys, the guest QR (`gen_guest_wifi_qr.py`) only grants the guest network, router admin not reachable from guest or IoT.
+- Router / Wi-Fi: SisuIoT is isolated from guest Wi-Fi, WPA3/WPA2 with strong keys, the guest QR (`gen_guest_wifi_qr.py`) only grants the guest network, router admin not reachable from guest or IoT.
 - Third-party appliances on the LAN (anything with its own web UI): does it need a login, and can it be reached from the guest network? Record weaknesses in the private report until the device is retired or isolated.
 
 ### 3.4 Dependencies and supply chain

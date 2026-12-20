@@ -39,7 +39,7 @@ ota:
   - platform: esphome
     password: !secret saloon_display_ota_password
 
-# WiFi — Sisu-IoT · 192.168.10.45 (keep in sync with secrets esp_ip_saloon_display)
+# WiFi — SisuIoT · 192.168.10.45 (keep in sync with secrets esp_ip_saloon_display)
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password

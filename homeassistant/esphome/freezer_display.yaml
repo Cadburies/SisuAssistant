@@ -34,7 +34,7 @@ ota:
   - platform: esphome
     password: !secret freezer_display_ota_password
 
-# WiFi — Sisu-IoT · 192.168.10.47 (keep in sync with secrets esp_ip_freezer_display)
+# WiFi — SisuIoT · 192.168.10.47 (keep in sync with secrets esp_ip_freezer_display)
 wifi:
   id: wifi_freezer_display
   ssid: !secret wifi_ssid

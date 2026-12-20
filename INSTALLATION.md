@@ -1,6 +1,6 @@
 # Sisu Marine Automation — Installation Manual
 
-**Version:** 1.17 · November 2026  
+**Version:** 1.18 · December 2026  
 **Audience:** installer, owner, commissioning engineer, coding agent  
 **Status:** living document — keep in sync with firmware and vessel policy  
 
@@ -35,7 +35,7 @@
 
 1. **Safety is layered** — BMS protects the pack; Marine Board regulates alternator field; hardware field stage defaults **off**; HA is for setpoints and monitoring, not the last trip path.
 2. **Local control on the edge** — Alternator PID and hard cutoffs run on the ESP32 even if Wi‑Fi or HA drops.
-3. **Humans stay on SSID Sisu** — Phones open HA without joining the IoT SSID; ESPs live on **Sisu-IoT**.
+3. **Humans stay on SSID Sisu** — Phones open HA without joining the IoT SSID; ESPs live on **SisuIoT**.
 4. **Helm instruments stay on N2K** — Veratron / Raymarine are not dependent on HA for primary gauges.
 5. **One role per board type** — Marine Board = alts + levels + freezer control; the LilyGo AMOLED is the freezer display only (#217).
 
@@ -45,7 +45,7 @@
 |-----------|--------------|----------|
 | HA Green | `192.168.0.20` | Home Assistant, ESPHome, MQTT kernel (`core_mosquitto` + `logins:`) |
 | TerraMaster F8 | `192.168.0.21` | Signal K, Grafana, Influx, **Sisu Nav** `:8088`. Follow me: `https://192.168.0.21:8443` (#188) |
-| GL.iNet GL-BE9300 | LAN router | Sisu / Sisu-IoT routing |
+| GL.iNet GL-BE9300 | LAN router | Sisu / SisuIoT routing |
 | Alternator Port board | `192.168.10.41` | Field + shunt + temp · Port |
 | Alternator Starboard board | `192.168.10.42` | Field + shunt + temp · Stbd |
 | Water levels board | `192.168.10.43` | Tank loops + house V · Saloon |
@@ -108,7 +108,7 @@ Full detail: **`NETWORK.md`**.
 | SSID / link | Subnet | Clients |
 |-------------|--------|---------|
 | **Sisu** | `192.168.0.0/24` | Phones, HA, F8, Spectra |
-| **Sisu-IoT** (2.4 GHz) | `192.168.10.0/24` | All ESP32s |
+| **SisuIoT** (2.4 GHz) | `192.168.10.0/24` | All ESP32s |
 | Ethernet | same as Sisu LAN | HA Green, F8 |
 
 **Required:** router allows **HA `192.168.0.20` → `192.168.10.0/24`** so ESPHome API works while humans stay on Sisu.
@@ -208,7 +208,7 @@ Schematic authority for the v1.9 boards: `MarineBoard/v1.9/MarineBoard.kicad_sch
 
 1. USB-C: hold **Boot**, tap **Reset** → download mode.  
 2. Flash with ESPHome (Mac CLI or HA ESPHome add-on).  
-3. Wi‑Fi: **Sisu-IoT**, static IP per role (`.41–.43`).  
+3. Wi‑Fi: **SisuIoT**, static IP per role (`.41–.43`).  
 4. I²C scan expect **0x40** (battery), and **0x41 / 0x45** if level monitors populated.  
 5. Adopt in HA ESPHome integration.  
 6. USB GPIO bring-up (lab, not a vessel role): `homeassistant/esphome/bench_marine_board.yaml` — web UI on port 80, PWM default 0.
@@ -456,7 +456,7 @@ IP: **192.168.10.43** · firmware `waterlevels.yaml`.
 
 ### 7.3 Installation guide
 
-1. Mount board with 12 V on CN1 and Wi‑Fi to Sisu-IoT.  
+1. Mount board with 12 V on CN1 and Wi‑Fi to SisuIoT.  
 2. Wire each transmitter: loop supply from board **+12 V**, return into LVL1/LVL2 per connector.  
 3. Observe polarity and shield practice for long runs in bilge/saloon.  
 4. Flash `waterlevels.yaml`; adopt in HA.  
@@ -507,7 +507,7 @@ The Weekender on board is a Danfoss BD35F with a 101N0500 module. The failed par
 | Supply voltage | U2 INA226 bus voltage: **U4 SH+ and SH−** both to the freezer 12 V feed | shown from ESP-NOW, or from HA when that link is quiet |
 | Local UI | **Flash** button: click = COOL/OFF, double-click = freeze/fridge preset. **Protection** select in HA: Low / Med / High | AMOLED: right strip +/−, title pill COOL/OFF, left of the SET row freeze/fridge, right of the SET row cycles Low / Med / High |
 | Power | 12 V on **CN1** | USB-C 5 V |
-| Network | Sisu-IoT static `.44`. No AP: ESP-NOW on channel 6 | Sisu-IoT static `.47`. Same channel 6 |
+| Network | SisuIoT static `.44`. No AP: ESP-NOW on channel 6 | SisuIoT static `.47`. Same channel 6 |
 
 Status LED (controller, RGB on v1.9+): cyan solid = compressor running, green flash = cooling held because the cabinet is cold, white flash = thermostat off, blue flash = HA API down while Wi-Fi is associated, amber = probe missing, red slow = firmware battery cut-out, red fast = Danfoss fault code or a firmware fault. The buzzer gives a short double beep when a new fault, probe-missing, or firmware cut-out starts.
 
@@ -538,7 +538,7 @@ Status LED (controller, RGB on v1.9+): cyan solid = compressor running, green fl
 |---------|--------|
 | Display blank | Power; flash; boot mode |
 | HA unavailable | Wi‑Fi `.44`; API key. The controller still runs its stored setpoint |
-| Screen says NO LINK | ESP-NOW quiet and HA down. Both boards need the same `freezer_espnow_key` and each other's real MAC. On the boat, both join Sisu-IoT |
+| Screen says NO LINK | ESP-NOW quiet and HA down. Both boards need the same `freezer_espnow_key` and each other's real MAC. On the boat, both join SisuIoT |
 | Temp wrong | Probe placement; 1-Wire/bus wiring per YAML |
 | Compressor runs with the ESP unpowered | Expected. NC through 1,523 Ω is 3,500 rpm |
 | Will not start on High | Voltage at the module has to reach about 12.5 V first |
@@ -623,7 +623,7 @@ BMS NG is **pack charge authority**. Marine Board is **alternator field regulato
 
 Recommended sequence on the vessel:
 
-1. **Network** — Sisu / Sisu-IoT routing verified.  
+1. **Network** — Sisu / SisuIoT routing verified.  
 2. **HA Green** — online, SSH, ESPHome, `core_mosquitto` + `logins:`, Sisu dashboard default.  
 3. **BMS NG** — configured and documented.  
 4. **Levels board** — loops + house V (optional before alts).  
@@ -682,3 +682,4 @@ When changing install practice or hardware:
 | 1.15 | 2026-10-20 | §8: v1.00 prototype retired after U3 failed (#218); controller is a v1.9 board (pending), freezer manual until then; C10 rework step removed. |
 | 1.16 | 2026-11-02 | §8 points at the Weekender plan (#220). Install steps still match today's energise-to-run YAML. |
 | 1.17 | 2026-11-02 | §8 matches firmware #221: full speed on U12 NC, or stop. Eco is not in this firmware. LilyGo uses ESP-NOW. |
+| 1.18 | 2026-12-20 | IoT SSID renamed to **SisuIoT** across docs and `secrets.yaml` (`wifi_ssid`). |

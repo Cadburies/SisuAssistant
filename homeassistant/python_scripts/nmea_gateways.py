@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """NMEA 2000 gateways → NMEA 0183 over TCP (YDWG primary, DataHub failover).
 
-Sources (LAN, typically Sisu-IoT):
+Sources (LAN, typically SisuIoT):
   • Yacht Devices YDWG-02 — TCP NMEA 0183 (default port 1456)
   • PredictWind DataHub   — TCP NMEA 0183 (default port 11102)
 

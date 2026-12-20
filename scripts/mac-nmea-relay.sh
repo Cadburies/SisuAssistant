@@ -2,7 +2,7 @@
 # Mac-only bridge for the interim Docker stack (OPS.md §7, issue #24).
 #
 # Docker Desktop's Mac VM can't route container traffic into 192.168.10.x
-# (Sisu-IoT) — see .ai_context/risks.md R34. This relays the DataHub/YDWG
+# (SisuIoT) — see .ai_context/risks.md R34. This relays the DataHub/YDWG
 # NMEA0183 TCP ports through the Mac itself (which *can* reach them) onto
 # host.docker.internal, which Docker Desktop always exposes to containers.
 #

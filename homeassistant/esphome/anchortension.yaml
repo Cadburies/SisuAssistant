@@ -49,8 +49,8 @@ ota:
   - platform: esphome
     password: !secret anchor_ota_password
 
-# WiFi — Sisu-IoT · 192.168.10.46 (reserved; not yet DHCP-reserved on the router
-# until the device is actually flashed — do that before first boot on Sisu-IoT)
+# WiFi — SisuIoT · 192.168.10.46 (reserved; not yet DHCP-reserved on the router
+# until the device is actually flashed — do that before first boot on SisuIoT)
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password

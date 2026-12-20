@@ -31,7 +31,7 @@ views:
               {% set stbd = is_state('binary_sensor.sisu_alternatorstarboard_online', 'on') %}
               {% if not port and not stbd %}
               **Both Marine Boards offline** — values stay unavailable until
-              `alternatorport` (.41) and `alternatorstarboard` (.42) are on Sisu-IoT.
+              `alternatorport` (.41) and `alternatorstarboard` (.42) are on SisuIoT.
               Lab sim is on the **Lab** tab only.
               {% else %}
               Combined **{{ states('sensor.sisu_alternators_combined_current') | float(0) | round(1) }} A**

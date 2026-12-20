@@ -6,7 +6,7 @@
 # PWM1 is a mapping test, not alternator field control. All actuators boot OFF.
 #
 # Pin map: MarineBoard/v1.9/MarineBoard.kicad_sch (v1.9 nets; the v2.0 spec is the motherboard).
-# Web UI: http://<dhcp-on-Sisu-IoT>:80  or  http://bench-marine-board.local/
+# Web UI: http://<dhcp-on-SisuIoT>:80  or  http://bench-marine-board.local/
 # Fallback AP: "MarineBoard-Bench" (password !secret ap_password).
 #
 # OWON HDS2102S ident (set 50% duty, then measure):

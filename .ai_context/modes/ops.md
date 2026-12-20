@@ -19,7 +19,7 @@ Network, box access and deploy: GL-BE9300 router and SSIDs, HA Green and F8 acce
 | --- | --- |
 | `scripts/ha-deploy-config.sh <files>` | Push files to Green. **Always pass the files**: the no-arg form pushes only a small legacy `DEFAULT_FILES` list. Self-verifies byte-for-byte (`ERROR: size mismatch`); read its output |
 | `scripts/ha-cli.sh core check` | HAOS full-config validation. Needs Supervisor protection mode off (`OPS.md` §4.2) or it silently no-ops; a bare "Command completed successfully" with no config summary is suspicious |
-| `scripts/f8-ssh.sh` | SSH to the F8/TNAS (port **9222**, `f8_ssh_*` in `secrets.yaml`). Works from the Sisu LAN (`192.168.0.0/24`); TOS refuses SSH from Sisu-IoT |
+| `scripts/f8-ssh.sh` | SSH to the F8/TNAS (port **9222**, `f8_ssh_*` in `secrets.yaml`). Works from the Sisu LAN (`192.168.0.0/24`); TOS refuses SSH from SisuIoT |
 | `scripts/f8-deploy.sh` | rsync `homeassistant/` + `sisu-nav/` (with `--secrets`, also `secrets.yaml`/`.env`) to the F8. TOS blocks `apt`/`git`, so the Mac builds and pushes |
 | `scripts/stack-drift.sh` | Mac vs HA Green / F8 drift (`green`/`f8`/`all`; exit 0 in sync, 1 drift, 2 unreachable). Ignores box runtime state; excludes must match `f8-deploy.sh` |
 | `scripts/secret_values.py` | Real secret values from the gitignored stores (main checkout, so worktrees are covered); `index` / `msg` / `range` / `text` print key names only |

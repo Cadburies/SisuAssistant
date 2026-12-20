@@ -1,6 +1,6 @@
 # Mode: esphome
 
-ESPHome firmware for the ESP32 devices on Sisu-IoT: alternator control, tank levels, freezer controller and display, saloon display, anchor tension, bench board. Issue labels `firmware`, `safety-critical`. Board hardware is `marineboard` mode; the HA entities they feed are `homeassistant` mode.
+ESPHome firmware for the ESP32 devices on SisuIoT: alternator control, tank levels, freezer controller and display, saloon display, anchor tension, bench board. Issue labels `firmware`, `safety-critical`. Board hardware is `marineboard` mode; the HA entities they feed are `homeassistant` mode.
 
 ## Rules
 

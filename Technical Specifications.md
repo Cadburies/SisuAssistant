@@ -1,7 +1,7 @@
 # Sisu Marine Automation System — Technical Specifications
 
-**Version:** 2.27  
-**Date:** November 2026  
+**Version:** 2.29  
+**Date:** December 2026  
 **Status:** Marine Board + HA Green + TerraMaster F8 (live, #6) + Wi‑Fi 7 topology; Sisu Nav at `:8088`, Follow me on `:8443` (#188)  
 
 Vessel **Sisu**: electrical management (dual alternators), tank levels, freezer control, helm N2K instruments, and marine data aggregation via Home Assistant, MQTT, and Signal K.
@@ -24,7 +24,7 @@ For fast-changing implementation detail (control-loop constants, current entity 
 
 ```text
 Phones on SSID "Sisu" (Wi‑Fi 7)
-        │  browser → HA (no need to join Sisu-IoT)
+        │  browser → HA (no need to join SisuIoT)
         ▼
 ┌──────────────────┐   Ethernet    ┌─────────────────────────┐
 │ HA Green         │◄─────────────►│ TerraMaster F8 SSD Plus │
@@ -35,7 +35,7 @@ Phones on SSID "Sisu" (Wi‑Fi 7)
          │ API → 192.168.10.0/24                │ MQTT subscribe
          ▼                                      ▼
 ┌──────────────────┐                    SK / KIP / trends
-│ ESP32 Sisu-IoT   │
+│ ESP32 SisuIoT    │
 │ .41 alt port     │── N2K ──► Raymarine · Veratron OL43 (helm)
 │ .42 alt stbd     │
 │ .43 levels       │
@@ -55,7 +55,7 @@ F8 commissioned and live (2026-09-16, #6) — Signal K / Grafana / Influx run th
 | Signal K + graphs | **TerraMaster F8 SSD Plus** (Ethernet, Docker) | See `NETWORK.md` |
 | Helm engine/fuel gauges | **Veratron OL43** (or class) on **NMEA 2000** | Not ESP web UI; see `NETWORK.md` §7 |
 
-Marine Board is an **I/O + control node**. Helm glass is **N2K**. Phone UI is **HA on SSID Sisu** with router bridging to Sisu-IoT.
+Marine Board is an **I/O + control node**. Helm glass is **N2K**. Phone UI is **HA on SSID Sisu** with router bridging to SisuIoT.
 
 ---
 
@@ -98,8 +98,8 @@ Marine Board is an **I/O + control node**. Helm glass is **N2K**. Phone UI is **
 
 Full topology: **`NETWORK.md`**.
 
-- **Sisu-IoT** (2.4 GHz, internet OK): all ESP32s  
-- **Sisu** (Wi‑Fi 7 clients): phones/laptops → browser to HA **without** joining IoT SSID (router must route Sisu ↔ LAN ↔ Sisu-IoT)  
+- **SisuIoT** (2.4 GHz, internet OK): all ESP32s  
+- **Sisu** (Wi‑Fi 7 clients): phones/laptops → browser to HA **without** joining IoT SSID (router must route Sisu ↔ LAN ↔ SisuIoT)  
 - **Sisu-Guest**: isolated  
 - HA Green + F8: **Ethernet** to Wi‑Fi 7 router  
 - HA API to ESPs; MQTT kernel on HA Green (`core_mosquitto` + `logins:`) → Signal K on F8  
@@ -391,7 +391,7 @@ Infrastructure detail: **`NETWORK.md`**.
 |-----|------|--------|
 | 1.x | 2025 | Initial: LilyGo T7 + ADS1115 + MDDS60 |
 | **2.0** | **Jul 2026** | Marine Board for alts + levels; Victron charge stages; freezer LilyGo AMOLED |
-| **2.1** | **Jul 2026** | HA Green + F8 topology; Wi‑Fi 7 / Sisu-IoT routing; Veratron helm; Grafana/Influx — see **`NETWORK.md`** |
+| **2.1** | **Jul 2026** | HA Green + F8 topology; Wi‑Fi 7 / SisuIoT routing; Veratron helm; Grafana/Influx — see **`NETWORK.md`** |
 | **2.2** | **Aug 2026** | Cascaded voltage/current PI control (was single current PID); latched hard faults + RPM/engine-run gate; fast overcurrent trip path; BMS NG mirror setpoints; MQTT integration wired end-to-end; F8 stack interim-hosted on a Mac (`OPS.md` §7) pending hardware; engine N2K data + Victron GX MQTT (issues #25/#27); fixed `MarineBoard/` folder references (were pointing at a nonexistent `MarineBoardSpecs/` path) |
 | **2.11** | **Sep 2026** | F8 hardware commissioned and live (#6) — Signal K, Grafana, Influx, Sisu Nav migrated off the interim Mac stack; NMEA confirmed flowing from real YDWG/DataHub gateways |
 | **2.12** | **Sep 2026** | Buzzer usage: `buzz_on` / `sys_buzz` in `marine_board_base.yaml`; warning vs hard-fault use different pitches |
@@ -419,6 +419,7 @@ Infrastructure detail: **`NETWORK.md`**.
 | **2.26** | **Nov 2026** | Marine Board production snapshot is **v1.9**; the v1.9 KiCad design is archived in [`MarineBoard/v1.9/`](MarineBoard/v1.9/). No copper change. |
 | **2.27** | **Nov 2026** | Marine Board versioning reset: five boards are **v1.9**; the current unbuilt design is **v1.10** and has no production board. No copper change. |
 | **2.28** | **Dec 2026** | Marine Board **v2.0**: `MarineBoard/v2.0/` is the working folder — motherboard (seeded from the v1.10 design) plus one KiCad project per daughter board (fridge, alternator, watermaker, levels), shared `Lib/`, KiCad skills, enclosure and plans (#275). v1.10 label retired; no copper change. |
+| **2.29** | **Dec 2026** | IoT SSID renamed to **SisuIoT** across docs and `secrets.yaml.example` (`wifi_ssid`). |
 
 ---
 

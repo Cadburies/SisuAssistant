@@ -2,7 +2,7 @@
 
 The data pipeline: MQTT kernel `sisu/v1` (Mosquitto on HA Green), NMEA ingest (YDWG + DataHub), the HA → MQTT republish map, Signal K on the F8, and InfluxDB + Grafana trending. Aliases `signalk`, `mqtt`, `nmea`, `influx`, `grafana`.
 
-Stack: ESP (Sisu-IoT) → HA Green (ESPHome API + Mosquitto `sisu/v1`) → Signal K on the F8; HA writes Influx on the F8, Grafana reads it. Spectra is LAN-side (`.25`), not an IoT ESP.
+Stack: ESP (SisuIoT) → HA Green (ESPHome API + Mosquitto `sisu/v1`) → Signal K on the F8; HA writes Influx on the F8, Grafana reads it. Spectra is LAN-side (`.25`), not an IoT ESP.
 
 ## Rules
 

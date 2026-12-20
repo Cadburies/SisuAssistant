@@ -27,7 +27,7 @@ views:
               {{ states('sensor.sisu_alternators_charge_summary') }}
               {% else %}
               Both Marine Boards offline — Alternators gauges stay Unavailable
-              until `alternatorport`/`alternatorstarboard` are on Sisu-IoT (#11).
+              until `alternatorport`/`alternatorstarboard` are on SisuIoT (#11).
               {% endif %}
 
       - type: grid

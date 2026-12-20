@@ -15,7 +15,7 @@ local: true`) for exactly this kind of bench access. Testing against it
 directly is more reliable than testing through HA for HIL work, and doesn't
 require HA to be involved at all.
 
-Network note: ESPHome devices live on the Sisu-IoT VLAN (192.168.10.x), only
+Network note: ESPHome devices live on the SisuIoT VLAN (192.168.10.x), only
 reachable from HA Green's own host shell (see scripts/ha-ssh.sh), not from a
 laptop on the Sisu Wi-Fi. Run this script via:
     ./scripts/ha-scp.sh scripts/esphome_web_client.py /tmp/esphome_web_client.py

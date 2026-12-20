@@ -42,7 +42,7 @@ PY
 nav_get() { curl -s --max-time 5 "http://$(secret signalk_host):8088/api/$1" || echo "<error>"; }
 
 # esp_get <ip> <domain> <name> — ESPHome web_server state (JSON) via the HA Green hop
-# (Sisu-IoT is only reachable from Green). Re-stages scripts/esphome_web_client.py in Green /tmp
+# (SisuIoT is only reachable from Green). Re-stages scripts/esphome_web_client.py in Green /tmp
 # every call, so a stale copy (e.g. one without the #208 web login) never lingers.
 esp_get() {
   local r="$FM_ROOT/scripts"

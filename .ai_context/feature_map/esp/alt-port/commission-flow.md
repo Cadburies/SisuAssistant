@@ -10,6 +10,6 @@ The order to bring a new alternator board into service: flash, Shadow ON, verify
 
 - **Reach:** `INSTALLATION.md` §6.4 — follow on board with a clamp meter
 - **Action:** each step uses the Shadow, setpoints and fault-clear controls above. ⚠️ Safety-critical.
-- **Needs:** on the boat's Sisu Wi-Fi/LAN (the router forwards to Sisu-IoT); device powered; a person aboard with meters; engine running for the last steps
+- **Needs:** on the boat's Sisu Wi-Fi/LAN (the router forwards to SisuIoT); device powered; a person aboard with meters; engine running for the last steps
 - **Expect:** Readings match the meters within tolerance before Shadow goes OFF; any fault latches the field off.
 - **Source:** `INSTALLATION.md` §6.4 · `homeassistant/docs/ALTERNATOR_TUNING.md` · `.ai_context/safety.md`

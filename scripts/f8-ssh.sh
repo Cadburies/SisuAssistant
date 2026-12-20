@@ -2,7 +2,7 @@
 # Agent / operator helper: SSH to the TerraMaster F8 (TNAS) without typing
 # passwords. Same shape as ha-ssh.sh. TOS SSH is on port 9222 (f8_ssh_port).
 # Reachable from the Sisu LAN (192.168.0.0/24, e.g. HA Green); TOS does not
-# accept SSH from Sisu-IoT (192.168.10.0/24) — HTTP on .21 still works from IoT.
+# accept SSH from SisuIoT (192.168.10.0/24) — HTTP on .21 still works from IoT.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
