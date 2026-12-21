@@ -378,6 +378,13 @@ views:
               action: navigate
               navigation_path: /lovelace-alternators
           - type: button
+            name: EMAAX
+            icon: mdi:battery-charging-high
+            icon_height: 36px
+            tap_action:
+              action: navigate
+              navigation_path: /lovelace-emaax
+          - type: button
             name: Power
             icon: mdi:solar-power
             icon_height: 36px
