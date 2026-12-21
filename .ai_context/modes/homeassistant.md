@@ -31,6 +31,7 @@ Home Assistant on HA Green (`192.168.0.20`): config entry, packages, dashboards,
 | HA entry; Lovelace dashboards + `resource_mode: yaml` | `configuration.yaml` |
 | Vessel **Sisu** board (zones + live tiles) | `ui-lovelace.yaml` |
 | Engine, Alternators, Power, Water, Helm, Weather TWD | `dashboards/*.yaml` |
+| E-MAAX AT3 legacy regulator (Mac USB → MQTT) | `packages/emaax.yaml`, `dashboards/emaax.yaml` · Mac: `scripts/emaax_bridge.py` |
 | Combined I/P, board-online, charge summary | `packages/alternator_helpers.yaml` |
 | Victron GX bridge | `packages/victron_gx.yaml`, `python_scripts/victron_gx.py` |
 | Spectra bridge (entities, autorun, auto-stop) | `packages/spectra_newport.yaml`, `python_scripts/spectra_ws.py` |

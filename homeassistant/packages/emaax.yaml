@@ -1,0 +1,650 @@
+# E-MAAX AT3 (legacy alternator regulator) — USB on the Mac -> MQTT -> HA.
+#
+# Source: scripts/emaax_bridge.py (Mac) polls the AT3 with the emaax CLI
+# (/Users/frikolivier/vs/emaax, VID 04D8 / PID EB28) and publishes retained
+# JSON on HA Green's Mosquitto broker:
+#   sisu/emaax/state     live SCM / BCM / FCM #1 / FCM #2 values (flat keys)
+#   sisu/emaax/settings  SCM / BCM / FCM settings + profiles (passwords redacted)
+#
+# All possible values live as attributes on sensor.emaax_state and
+# sensor.emaax_settings; template sensors expose the useful live values and
+# the EMAAX dashboard also renders every setting + raw diagnostic field.
+#
+# AT3 source layout: /Users/frikolivier/vs/emaax (README.md, src/cli.rs,
+# src/model.rs). Board is being replaced by the Marine Board; this is the
+# temporary read-only view of the old AT3.
+
+mqtt:
+  binary_sensor:
+    - name: "EMAAX Online"
+      unique_id: emaax_online
+      state_topic: "sisu/emaax/state"
+      value_template: "{{ 'ON' if value_json.online | default(false) else 'OFF' }}"
+      payload_on: "ON"
+      payload_off: "OFF"
+      expire_after: 30
+      device_class: connectivity
+      icon: mdi:engine
+
+  sensor:
+    - name: "EMAAX State"
+      unique_id: emaax_state
+      state_topic: "sisu/emaax/state"
+      value_template: "{{ 'online' if value_json.online | default(false) else 'offline' }}"
+      json_attributes_topic: "sisu/emaax/state"
+      expire_after: 30
+      icon: mdi:engine
+
+    - name: "EMAAX Settings"
+      unique_id: emaax_settings
+      state_topic: "sisu/emaax/settings"
+      value_template: "{{ 'loaded' if value_json.online | default(false) else 'offline' }}"
+      json_attributes_topic: "sisu/emaax/settings"
+      expire_after: 180
+      icon: mdi:tune
+
+template:
+  - sensor:
+      # ---- Top-level / health ----
+      - default_entity_id: sensor.emaax_last_update
+        name: "EMAAX Last Update"
+        unique_id: emaax_last_update
+        icon: mdi:clock-outline
+        state: "{{ state_attr('sensor.emaax_state', 'updated') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      # ---- Battery Control Module (BCM) live values ----
+      - default_entity_id: sensor.emaax_battery_voltage
+        name: "EMAAX Battery Voltage"
+        unique_id: emaax_battery_voltage
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:car-battery
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_battery_voltage') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_battery_voltage') is not none }}"
+
+      - default_entity_id: sensor.emaax_loads_voltage
+        name: "EMAAX Loads Voltage"
+        unique_id: emaax_loads_voltage
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_loads_voltage') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_loads_voltage') is not none }}"
+
+      - default_entity_id: sensor.emaax_battery_current
+        name: "EMAAX Battery Current"
+        unique_id: emaax_battery_current
+        unit_of_measurement: A
+        device_class: current
+        state_class: measurement
+        icon: mdi:current-dc
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_battery_current') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_battery_current') is not none }}"
+
+      - default_entity_id: sensor.emaax_load_current
+        name: "EMAAX Load Current"
+        unique_id: emaax_load_current
+        unit_of_measurement: A
+        device_class: current
+        state_class: measurement
+        icon: mdi:current-dc
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_load_current') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_load_current') is not none }}"
+
+      - default_entity_id: sensor.emaax_alternator1_current
+        name: "EMAAX Alternator 1 Current"
+        unique_id: emaax_alternator1_current
+        unit_of_measurement: A
+        device_class: current
+        state_class: measurement
+        icon: mdi:sine-wave
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_alt1_current') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_alt1_current') is not none }}"
+
+      - default_entity_id: sensor.emaax_alternator2_current
+        name: "EMAAX Alternator 2 Current"
+        unique_id: emaax_alternator2_current
+        unit_of_measurement: A
+        device_class: current
+        state_class: measurement
+        icon: mdi:sine-wave
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_alt2_current') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_alt2_current') is not none }}"
+
+      - default_entity_id: sensor.emaax_battery_soc
+        name: "EMAAX Battery SOC"
+        unique_id: emaax_battery_soc
+        unit_of_measurement: "%"
+        device_class: battery
+        state_class: measurement
+        icon: mdi:battery
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_soc') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_soc') is not none }}"
+
+      - default_entity_id: sensor.emaax_battery_charge
+        name: "EMAAX Battery Charge"
+        unique_id: emaax_battery_charge
+        unit_of_measurement: Ah
+        icon: mdi:battery-plus
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_battery_charge_ah') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_battery_charge_ah') is not none }}"
+
+      - default_entity_id: sensor.emaax_voltage_drop
+        name: "EMAAX Wiring Voltage Drop"
+        unique_id: emaax_voltage_drop
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash-alert
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_voltage_drop') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_voltage_drop') is not none }}"
+
+      - default_entity_id: sensor.emaax_battery1_temperature
+        name: "EMAAX Battery 1 Temperature"
+        unique_id: emaax_battery1_temperature
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: mdi:thermometer
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_battery1_temp') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_battery1_temp') is not none }}"
+
+      - default_entity_id: sensor.emaax_battery2_temperature
+        name: "EMAAX Battery 2 Temperature"
+        unique_id: emaax_battery2_temperature
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: mdi:thermometer
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_battery2_temp') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_battery2_temp') is not none }}"
+
+      - default_entity_id: sensor.emaax_battery3_temperature
+        name: "EMAAX Battery 3 Temperature"
+        unique_id: emaax_battery3_temperature
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: mdi:thermometer
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_battery3_temp') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_battery3_temp') is not none }}"
+
+      - default_entity_id: sensor.emaax_system_voltage
+        name: "EMAAX Detected System Voltage"
+        unique_id: emaax_system_voltage
+        unit_of_measurement: V
+        icon: mdi:battery-unknown
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_system_voltage_indicator') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_system_voltage_indicator') is not none }}"
+
+      - default_entity_id: sensor.emaax_bcm_status
+        name: "EMAAX BCM Status"
+        unique_id: emaax_bcm_status
+        icon: mdi:alert-circle-outline
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_status_hex') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_bcm_status_lines
+        name: "EMAAX BCM Status Lines"
+        unique_id: emaax_bcm_status_lines
+        icon: mdi:message-text-outline
+        state: "{{ (state_attr('sensor.emaax_state', 'bcm_status_lines') or []) | join(' · ') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      # ---- SCM regulator live values ----
+      - default_entity_id: sensor.emaax_charge_stage
+        name: "EMAAX Charge Stage"
+        unique_id: emaax_charge_stage
+        icon: mdi:battery-charging
+        state: "{{ state_attr('sensor.emaax_state', 'scm_charging_stage') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_field_reduction_switch
+        name: "EMAAX Field Reduction Switch"
+        unique_id: emaax_field_reduction_switch
+        unit_of_measurement: "%"
+        icon: mdi:percent
+        state: "{{ state_attr('sensor.emaax_state', 'scm_field_reduction_pct') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_system_field_control_limit
+        name: "EMAAX System Field Control Limit"
+        unique_id: emaax_system_field_control_limit
+        unit_of_measurement: "%"
+        icon: mdi:gauge
+        state: "{{ state_attr('sensor.emaax_state', 'scm_field_control_limit_pct') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_alt1_setpoint
+        name: "EMAAX Alt 1 Setpoint"
+        unique_id: emaax_alt1_setpoint
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:target
+        state: "{{ state_attr('sensor.emaax_state', 'scm_alt1_setpoint') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'scm_alt1_setpoint') is not none }}"
+
+      - default_entity_id: sensor.emaax_alt1_field_duty
+        name: "EMAAX Alt 1 Field Control"
+        unique_id: emaax_alt1_field_duty
+        unit_of_measurement: "%"
+        icon: mdi:gauge
+        state: "{{ state_attr('sensor.emaax_state', 'scm_alt1_field_pct') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_alt1_voltage_drop
+        name: "EMAAX Alt 1 Voltage Drop"
+        unique_id: emaax_alt1_voltage_drop
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash-alert
+        state: "{{ state_attr('sensor.emaax_state', 'scm_alt1_voltage_drop') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'scm_alt1_voltage_drop') is not none }}"
+
+      - default_entity_id: sensor.emaax_alt1_mode
+        name: "EMAAX Alt 1 Mode"
+        unique_id: emaax_alt1_mode
+        icon: mdi:swap-horizontal
+        state: "{{ state_attr('sensor.emaax_state', 'scm_alt1_mode') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_alt2_setpoint
+        name: "EMAAX Alt 2 Setpoint"
+        unique_id: emaax_alt2_setpoint
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:target
+        state: "{{ state_attr('sensor.emaax_state', 'scm_alt2_setpoint') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'scm_alt2_setpoint') is not none }}"
+
+      - default_entity_id: sensor.emaax_alt2_field_duty
+        name: "EMAAX Alt 2 Field Control"
+        unique_id: emaax_alt2_field_duty
+        unit_of_measurement: "%"
+        icon: mdi:gauge
+        state: "{{ state_attr('sensor.emaax_state', 'scm_alt2_field_pct') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_alt2_voltage_drop
+        name: "EMAAX Alt 2 Voltage Drop"
+        unique_id: emaax_alt2_voltage_drop
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash-alert
+        state: "{{ state_attr('sensor.emaax_state', 'scm_alt2_voltage_drop') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'scm_alt2_voltage_drop') is not none }}"
+
+      - default_entity_id: sensor.emaax_alt2_mode
+        name: "EMAAX Alt 2 Mode"
+        unique_id: emaax_alt2_mode
+        icon: mdi:swap-horizontal
+        state: "{{ state_attr('sensor.emaax_state', 'scm_alt2_mode') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_scm_status
+        name: "EMAAX SCM Status"
+        unique_id: emaax_scm_status
+        icon: mdi:alert-circle-outline
+        state: "{{ state_attr('sensor.emaax_state', 'scm_status_hex') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_scm_status_lines
+        name: "EMAAX SCM Status Lines"
+        unique_id: emaax_scm_status_lines
+        icon: mdi:message-text-outline
+        state: "{{ (state_attr('sensor.emaax_state', 'scm_status_lines') or []) | join(' · ') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      # ---- Engine #1 (FCM #1) live values ----
+      - default_entity_id: sensor.emaax_engine1_rpm
+        name: "EMAAX Engine 1 RPM"
+        unique_id: emaax_engine1_rpm
+        unit_of_measurement: rpm
+        state_class: measurement
+        icon: mdi:engine
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_engine_rpm') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm1_engine_rpm') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine1_alternator_temperature
+        name: "EMAAX Engine 1 Alternator Temperature"
+        unique_id: emaax_engine1_alternator_temperature
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: mdi:thermometer
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_alternator_temp') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm1_alternator_temp') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine1_bplus_voltage
+        name: "EMAAX Engine 1 B+ Voltage"
+        unique_id: emaax_engine1_bplus_voltage
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_bplus_voltage') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm1_bplus_voltage') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine1_bminus_voltage
+        name: "EMAAX Engine 1 B- Voltage"
+        unique_id: emaax_engine1_bminus_voltage
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash-outline
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_bminus_voltage') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm1_bminus_voltage') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine1_field1_voltage
+        name: "EMAAX Engine 1 Field 1 Voltage"
+        unique_id: emaax_engine1_field1_voltage
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_field1_output_voltage') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm1_field1_output_voltage') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine1_field1_pct
+        name: "EMAAX Engine 1 Field 1 Output"
+        unique_id: emaax_engine1_field1_pct
+        unit_of_measurement: "%"
+        icon: mdi:gauge
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_field1_output_pct') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm1_field1_output_pct') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine1_field1_selector
+        name: "EMAAX Engine 1 Field 1 Selector"
+        unique_id: emaax_engine1_field1_selector
+        icon: mdi:select
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_field1_selector') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_engine1_field2_voltage
+        name: "EMAAX Engine 1 Field 2 Voltage"
+        unique_id: emaax_engine1_field2_voltage
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_field2_output_voltage') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm1_field2_output_voltage') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine1_field2_pct
+        name: "EMAAX Engine 1 Field 2 Output"
+        unique_id: emaax_engine1_field2_pct
+        unit_of_measurement: "%"
+        icon: mdi:gauge
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_field2_output_pct') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm1_field2_output_pct') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine1_field2_selector
+        name: "EMAAX Engine 1 Field 2 Selector"
+        unique_id: emaax_engine1_field2_selector
+        icon: mdi:select
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_field2_selector') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_engine1_status
+        name: "EMAAX Engine 1 FCM Status"
+        unique_id: emaax_engine1_status
+        icon: mdi:alert-circle-outline
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_status_hex') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_engine1_status_lines
+        name: "EMAAX Engine 1 FCM Status Lines"
+        unique_id: emaax_engine1_status_lines
+        icon: mdi:message-text-outline
+        state: "{{ (state_attr('sensor.emaax_state', 'fcm1_status_lines') or []) | join(' · ') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      # ---- Engine #2 (FCM #2) live values ----
+      - default_entity_id: sensor.emaax_engine2_rpm
+        name: "EMAAX Engine 2 RPM"
+        unique_id: emaax_engine2_rpm
+        unit_of_measurement: rpm
+        state_class: measurement
+        icon: mdi:engine
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_engine_rpm') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm2_engine_rpm') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine2_alternator_temperature
+        name: "EMAAX Engine 2 Alternator Temperature"
+        unique_id: emaax_engine2_alternator_temperature
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: mdi:thermometer
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_alternator_temp') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm2_alternator_temp') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine2_bplus_voltage
+        name: "EMAAX Engine 2 B+ Voltage"
+        unique_id: emaax_engine2_bplus_voltage
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_bplus_voltage') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm2_bplus_voltage') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine2_bminus_voltage
+        name: "EMAAX Engine 2 B- Voltage"
+        unique_id: emaax_engine2_bminus_voltage
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash-outline
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_bminus_voltage') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm2_bminus_voltage') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine2_field1_voltage
+        name: "EMAAX Engine 2 Field 1 Voltage"
+        unique_id: emaax_engine2_field1_voltage
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_field1_output_voltage') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm2_field1_output_voltage') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine2_field1_pct
+        name: "EMAAX Engine 2 Field 1 Output"
+        unique_id: emaax_engine2_field1_pct
+        unit_of_measurement: "%"
+        icon: mdi:gauge
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_field1_output_pct') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm2_field1_output_pct') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine2_field1_selector
+        name: "EMAAX Engine 2 Field 1 Selector"
+        unique_id: emaax_engine2_field1_selector
+        icon: mdi:select
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_field1_selector') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_engine2_field2_voltage
+        name: "EMAAX Engine 2 Field 2 Voltage"
+        unique_id: emaax_engine2_field2_voltage
+        unit_of_measurement: V
+        device_class: voltage
+        state_class: measurement
+        icon: mdi:flash
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_field2_output_voltage') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm2_field2_output_voltage') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine2_field2_pct
+        name: "EMAAX Engine 2 Field 2 Output"
+        unique_id: emaax_engine2_field2_pct
+        unit_of_measurement: "%"
+        icon: mdi:gauge
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_field2_output_pct') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'fcm2_field2_output_pct') is not none }}"
+
+      - default_entity_id: sensor.emaax_engine2_field2_selector
+        name: "EMAAX Engine 2 Field 2 Selector"
+        unique_id: emaax_engine2_field2_selector
+        icon: mdi:select
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_field2_selector') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_engine2_status
+        name: "EMAAX Engine 2 FCM Status"
+        unique_id: emaax_engine2_status
+        icon: mdi:alert-circle-outline
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_status_hex') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: sensor.emaax_engine2_status_lines
+        name: "EMAAX Engine 2 FCM Status Lines"
+        unique_id: emaax_engine2_status_lines
+        icon: mdi:message-text-outline
+        state: "{{ (state_attr('sensor.emaax_state', 'fcm2_status_lines') or []) | join(' · ') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      # ---- Key settings (full settings live on sensor.emaax_settings) ----
+      - default_entity_id: sensor.emaax_charging_profile
+        name: "EMAAX Charging Profile"
+        unique_id: emaax_charging_profile
+        icon: mdi:format-list-bulleted
+        state: "{{ state_attr('sensor.emaax_settings', 'scm_charging_profile_name') }}"
+        availability: "{{ is_state('sensor.emaax_settings', 'loaded') }}"
+
+      - default_entity_id: sensor.emaax_bank_size
+        name: "EMAAX Battery Bank Size"
+        unique_id: emaax_bank_size
+        unit_of_measurement: Ah
+        icon: mdi:battery-plus
+        state: "{{ state_attr('sensor.emaax_settings', 'bcm_bank_size') }}"
+        availability: "{{ is_state('sensor.emaax_settings', 'loaded') and state_attr('sensor.emaax_settings', 'bcm_bank_size') is not none }}"
+
+      - default_entity_id: sensor.emaax_battery_charge_current_limit
+        name: "EMAAX Battery Charge Current Limit"
+        unique_id: emaax_battery_charge_current_limit
+        unit_of_measurement: A
+        device_class: current
+        icon: mdi:current-dc
+        state: "{{ state_attr('sensor.emaax_settings', 'scm_battery_charge_current_limit') }}"
+        availability: "{{ is_state('sensor.emaax_settings', 'loaded') and state_attr('sensor.emaax_settings', 'scm_battery_charge_current_limit') is not none }}"
+
+      - default_entity_id: sensor.emaax_alt1_current_limit
+        name: "EMAAX Alt 1 Current Limit"
+        unique_id: emaax_alt1_current_limit
+        unit_of_measurement: A
+        device_class: current
+        icon: mdi:sine-wave
+        state: "{{ state_attr('sensor.emaax_settings', 'scm_alt1_current_limit') }}"
+        availability: "{{ is_state('sensor.emaax_settings', 'loaded') and state_attr('sensor.emaax_settings', 'scm_alt1_current_limit') is not none }}"
+
+      - default_entity_id: sensor.emaax_alt2_current_limit
+        name: "EMAAX Alt 2 Current Limit"
+        unique_id: emaax_alt2_current_limit
+        unit_of_measurement: A
+        device_class: current
+        icon: mdi:sine-wave
+        state: "{{ state_attr('sensor.emaax_settings', 'scm_alt2_current_limit') }}"
+        availability: "{{ is_state('sensor.emaax_settings', 'loaded') and state_attr('sensor.emaax_settings', 'scm_alt2_current_limit') is not none }}"
+
+      - default_entity_id: sensor.emaax_max_wiring_voltage_drop
+        name: "EMAAX Max Wiring Voltage Drop"
+        unique_id: emaax_max_wiring_voltage_drop
+        unit_of_measurement: V
+        device_class: voltage
+        icon: mdi:flash-alert
+        state: "{{ state_attr('sensor.emaax_settings', 'scm_max_wiring_voltage_drop') }}"
+        availability: "{{ is_state('sensor.emaax_settings', 'loaded') and state_attr('sensor.emaax_settings', 'scm_max_wiring_voltage_drop') is not none }}"
+
+      - default_entity_id: sensor.emaax_reg_refresh_rate
+        name: "EMAAX Regulation Refresh Rate"
+        unique_id: emaax_reg_refresh_rate
+        unit_of_measurement: Hz
+        icon: mdi:sine-wave
+        state: "{{ state_attr('sensor.emaax_settings', 'scm_reg_refresh_rate') }}"
+        availability: "{{ is_state('sensor.emaax_settings', 'loaded') and state_attr('sensor.emaax_settings', 'scm_reg_refresh_rate') is not none }}"
+
+    binary_sensor:
+      # ---- Raw states / flags from the AT3 ----
+      - default_entity_id: binary_sensor.emaax_ss_output1
+        name: "EMAAX Safety Switch Output 1"
+        unique_id: emaax_ss_output1
+        icon: mdi:electric-switch
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_ss_output1') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_ss_output2
+        name: "EMAAX Safety Switch Output 2"
+        unique_id: emaax_ss_output2
+        icon: mdi:electric-switch
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_ss_output2') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_ss_input
+        name: "EMAAX Safety Switch Input"
+        unique_id: emaax_ss_input
+        icon: mdi:electric-switch
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_ss_input') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_scm_warning
+        name: "EMAAX SCM Warning"
+        unique_id: emaax_scm_warning
+        device_class: problem
+        state: "{{ state_attr('sensor.emaax_state', 'scm_warning') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_scm_fault
+        name: "EMAAX SCM Fault"
+        unique_id: emaax_scm_fault
+        device_class: problem
+        state: "{{ state_attr('sensor.emaax_state', 'scm_fault') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_bcm_warning
+        name: "EMAAX BCM Warning"
+        unique_id: emaax_bcm_warning
+        device_class: problem
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_warning') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_bcm_fault
+        name: "EMAAX BCM Fault"
+        unique_id: emaax_bcm_fault
+        device_class: problem
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_fault') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_engine1_warning
+        name: "EMAAX Engine 1 FCM Warning"
+        unique_id: emaax_engine1_warning
+        device_class: problem
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_warning') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_engine1_fault
+        name: "EMAAX Engine 1 FCM Fault"
+        unique_id: emaax_engine1_fault
+        device_class: problem
+        state: "{{ state_attr('sensor.emaax_state', 'fcm1_fault') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_engine2_warning
+        name: "EMAAX Engine 2 FCM Warning"
+        unique_id: emaax_engine2_warning
+        device_class: problem
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_warning') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_engine2_fault
+        name: "EMAAX Engine 2 FCM Fault"
+        unique_id: emaax_engine2_fault
+        device_class: problem
+        state: "{{ state_attr('sensor.emaax_state', 'fcm2_fault') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"

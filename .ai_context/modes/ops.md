@@ -23,6 +23,7 @@ Network, box access and deploy: GL-BE9300 router and SSIDs, HA Green and F8 acce
 | `scripts/f8-deploy.sh` | rsync `homeassistant/` + `sisu-nav/` (with `--secrets`, also `secrets.yaml`/`.env`) to the F8. TOS blocks `apt`/`git`, so the Mac builds and pushes |
 | `scripts/stack-drift.sh` | Mac vs HA Green / F8 drift (`green`/`f8`/`all`; exit 0 in sync, 1 drift, 2 unreachable). Ignores box runtime state; excludes must match `f8-deploy.sh` |
 | `scripts/secret_values.py` | Real secret values from the gitignored stores (main checkout, so worktrees are covered); `index` / `msg` / `range` / `text` print key names only |
+| `scripts/emaax_bridge.py` | Mac-side E-MAAX AT3 USB → MQTT `sisu/emaax/state` + `sisu/emaax/settings` (5 s state / 60 s settings; `--once --print` tests without publishing) |
 | `scripts/scan_public.py` | Audit everything GitHub publishes for real secret values; `--quick` skips the clone |
 
 ## Open (task → start here)

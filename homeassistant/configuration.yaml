@@ -95,6 +95,12 @@ lovelace:
       icon: mdi:access-point-network
       show_in_sidebar: true
       filename: dashboards/sources.yaml
+    lovelace-emaax:
+      mode: yaml
+      title: EMAAX
+      icon: mdi:engine
+      show_in_sidebar: true
+      filename: dashboards/emaax.yaml
 
 automation: !include automations.yaml
 script: !include scripts.yaml

@@ -1,0 +1,499 @@
+# E-MAAX AT3 — legacy alternator regulator (read-only, USB on the Mac)
+# Deep-link: /lovelace-emaax
+# Live values first (most important on top, engines side by side), then
+# regulator/battery detail and raw diagnostics; settings live on the Settings tab.
+title: EMAAX
+views:
+  - title: Live
+    path: main
+    icon: mdi:engine
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            grid_options:
+              columns: full
+            content: |
+              ## E-MAAX AT3
+              {% if is_state('binary_sensor.emaax_online', 'on') %}
+              **Online** · updated `{{ state_attr('sensor.emaax_state', 'updated') or '—' }}` · charge stage **{{ state_attr('sensor.emaax_state', 'scm_charging_stage') or '—' }}**
+              {% else %}
+              **Offline** — USB bridge `scripts/emaax_bridge.py` is not publishing to `sisu/emaax/#`.
+              {% if state_attr('sensor.emaax_state', 'error') %}
+              Last error: `{{ state_attr('sensor.emaax_state', 'error') }}`
+              {% endif %}
+              {% endif %}
+          - type: tile
+            entity: binary_sensor.emaax_online
+            name: AT3 bridge
+            icon: mdi:usb-port
+          - type: gauge
+            entity: sensor.emaax_battery_soc
+            name: Battery SOC
+            min: 0
+            max: 100
+            needle: true
+            severity:
+              red: 0
+              yellow: 20
+              green: 50
+          - type: tile
+            entity: sensor.emaax_battery_voltage
+            name: Battery V
+            icon: mdi:car-battery
+          - type: tile
+            entity: sensor.emaax_battery_current
+            name: Battery A (+ charge)
+            icon: mdi:current-dc
+          - type: tile
+            entity: sensor.emaax_load_current
+            name: Load A
+            icon: mdi:current-dc
+          - type: tile
+            entity: sensor.emaax_charge_stage
+            name: Charge stage
+            icon: mdi:battery-charging
+          - type: tile
+            entity: sensor.emaax_system_field_control_limit
+            name: Field control limit
+            icon: mdi:gauge
+          - type: tile
+            entity: sensor.emaax_alternator1_current
+            name: Alt 1 current
+            icon: mdi:sine-wave
+          - type: tile
+            entity: sensor.emaax_alternator2_current
+            name: Alt 2 current
+            icon: mdi:sine-wave
+          - type: entities
+            title: Warnings & faults
+            show_header_toggle: false
+            entities:
+              - entity: binary_sensor.emaax_scm_warning
+                name: SCM warning
+              - entity: binary_sensor.emaax_scm_fault
+                name: SCM fault
+              - entity: binary_sensor.emaax_bcm_warning
+                name: BCM warning
+              - entity: binary_sensor.emaax_bcm_fault
+                name: BCM fault
+              - entity: binary_sensor.emaax_engine1_warning
+                name: Engine 1 warning
+              - entity: binary_sensor.emaax_engine1_fault
+                name: Engine 1 fault
+              - entity: binary_sensor.emaax_engine2_warning
+                name: Engine 2 warning
+              - entity: binary_sensor.emaax_engine2_fault
+                name: Engine 2 fault
+
+      - type: grid
+        column_span: 2
+        title: Key settings
+        cards:
+          - type: tile
+            entity: sensor.emaax_charging_profile
+            name: Charging profile
+            icon: mdi:format-list-bulleted
+          - type: tile
+            entity: sensor.emaax_bank_size
+            name: Bank size
+            icon: mdi:battery-plus
+          - type: tile
+            entity: sensor.emaax_battery_charge_current_limit
+            name: Battery charge limit
+            icon: mdi:current-dc
+          - type: tile
+            entity: sensor.emaax_alt1_current_limit
+            name: Alt 1 current limit
+            icon: mdi:sine-wave
+          - type: tile
+            entity: sensor.emaax_alt2_current_limit
+            name: Alt 2 current limit
+            icon: mdi:sine-wave
+          - type: tile
+            entity: sensor.emaax_max_wiring_voltage_drop
+            name: Max wiring drop
+            icon: mdi:flash-alert
+          - type: tile
+            entity: sensor.emaax_reg_refresh_rate
+            name: Regulation refresh
+            icon: mdi:sine-wave
+
+      # ─── Engines side by side ───────────────────────────────────────────
+      - type: grid
+        title: Engine #1 — FCM #1 / Alt 1
+        cards:
+          - type: gauge
+            entity: sensor.emaax_engine1_rpm
+            name: Engine RPM
+            min: 0
+            max: 4000
+            needle: true
+          - type: entities
+            title: Engine #1 values
+            show_header_toggle: false
+            entities:
+              - entity: sensor.emaax_alternator1_current
+                name: Alternator current
+              - entity: sensor.emaax_engine1_alternator_temperature
+                name: Alternator temperature
+              - entity: sensor.emaax_engine1_bplus_voltage
+                name: B+ voltage
+              - entity: sensor.emaax_engine1_bminus_voltage
+                name: B- voltage
+              - entity: sensor.emaax_engine1_field1_selector
+                name: Field #1 selector
+              - entity: sensor.emaax_engine1_field1_voltage
+                name: Field #1 output voltage
+              - entity: sensor.emaax_engine1_field1_pct
+                name: Field #1 output
+              - entity: sensor.emaax_engine1_field2_selector
+                name: Field #2 selector
+              - entity: sensor.emaax_engine1_field2_voltage
+                name: Field #2 output voltage
+              - entity: sensor.emaax_engine1_field2_pct
+                name: Field #2 output
+              - entity: sensor.emaax_alt1_setpoint
+                name: SCM Alt #1 setpoint
+              - entity: sensor.emaax_alt1_field_duty
+                name: SCM Alt #1 field control
+              - entity: sensor.emaax_alt1_voltage_drop
+                name: SCM Alt #1 voltage drop
+              - entity: sensor.emaax_alt1_mode
+                name: Alt #1 mode
+              - entity: sensor.emaax_engine1_status
+                name: FCM status code
+              - entity: sensor.emaax_engine1_status_lines
+                name: FCM status
+              - entity: binary_sensor.emaax_engine1_warning
+                name: FCM warning
+              - entity: binary_sensor.emaax_engine1_fault
+                name: FCM fault
+
+      - type: grid
+        title: Engine #2 — FCM #2 / Alt 2
+        cards:
+          - type: gauge
+            entity: sensor.emaax_engine2_rpm
+            name: Engine RPM
+            min: 0
+            max: 4000
+            needle: true
+          - type: entities
+            title: Engine #2 values
+            show_header_toggle: false
+            entities:
+              - entity: sensor.emaax_alternator2_current
+                name: Alternator current
+              - entity: sensor.emaax_engine2_alternator_temperature
+                name: Alternator temperature
+              - entity: sensor.emaax_engine2_bplus_voltage
+                name: B+ voltage
+              - entity: sensor.emaax_engine2_bminus_voltage
+                name: B- voltage
+              - entity: sensor.emaax_engine2_field1_selector
+                name: Field #1 selector
+              - entity: sensor.emaax_engine2_field1_voltage
+                name: Field #1 output voltage
+              - entity: sensor.emaax_engine2_field1_pct
+                name: Field #1 output
+              - entity: sensor.emaax_engine2_field2_selector
+                name: Field #2 selector
+              - entity: sensor.emaax_engine2_field2_voltage
+                name: Field #2 output voltage
+              - entity: sensor.emaax_engine2_field2_pct
+                name: Field #2 output
+              - entity: sensor.emaax_alt2_setpoint
+                name: SCM Alt #2 setpoint
+              - entity: sensor.emaax_alt2_field_duty
+                name: SCM Alt #2 field control
+              - entity: sensor.emaax_alt2_voltage_drop
+                name: SCM Alt #2 voltage drop
+              - entity: sensor.emaax_alt2_mode
+                name: Alt #2 mode
+              - entity: sensor.emaax_engine2_status
+                name: FCM status code
+              - entity: sensor.emaax_engine2_status_lines
+                name: FCM status
+              - entity: binary_sensor.emaax_engine2_warning
+                name: FCM warning
+              - entity: binary_sensor.emaax_engine2_fault
+                name: FCM fault
+
+      # ─── Regulator / SCM ────────────────────────────────────────────────
+      - type: grid
+        column_span: 2
+        title: Regulator — SCM live values
+        cards:
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: sensor.emaax_charge_stage
+                name: Charging stage
+              - entity: sensor.emaax_field_reduction_switch
+                name: Field reduction switch value
+              - entity: sensor.emaax_system_field_control_limit
+                name: System field control limit
+              - entity: sensor.emaax_alt1_setpoint
+                name: Alt #1 setpoint
+              - entity: sensor.emaax_alt1_field_duty
+                name: Alt #1 digital field control
+              - entity: sensor.emaax_alt1_voltage_drop
+                name: Alt #1 voltage drop
+              - entity: sensor.emaax_alt1_mode
+                name: Alt #1 status
+              - entity: sensor.emaax_alt2_setpoint
+                name: Alt #2 setpoint
+              - entity: sensor.emaax_alt2_field_duty
+                name: Alt #2 digital field control
+              - entity: sensor.emaax_alt2_voltage_drop
+                name: Alt #2 voltage drop
+              - entity: sensor.emaax_alt2_mode
+                name: Alt #2 status
+              - entity: sensor.emaax_scm_status
+                name: SCM status code
+              - entity: sensor.emaax_scm_status_lines
+                name: SCM status
+              - entity: binary_sensor.emaax_scm_warning
+                name: SCM warning
+              - entity: binary_sensor.emaax_scm_fault
+                name: SCM fault
+          - type: entities
+            title: Battery — BCM live values
+            show_header_toggle: false
+            entities:
+              - entity: sensor.emaax_battery_voltage
+                name: Battery voltage (true)
+              - entity: sensor.emaax_loads_voltage
+                name: Loads voltage
+              - entity: sensor.emaax_battery_current
+                name: Battery current (+ charge)
+              - entity: sensor.emaax_load_current
+                name: Load current
+              - entity: sensor.emaax_alternator1_current
+                name: Alternator #1 current
+              - entity: sensor.emaax_alternator2_current
+                name: Alternator #2 current
+              - entity: sensor.emaax_battery1_temperature
+                name: Battery #1 temperature
+              - entity: sensor.emaax_battery2_temperature
+                name: Battery #2 temperature
+              - entity: sensor.emaax_battery3_temperature
+                name: Battery #3 temperature
+              - entity: sensor.emaax_voltage_drop
+                name: Wiring voltage drop
+              - entity: sensor.emaax_battery_charge
+                name: Battery charge
+              - entity: sensor.emaax_battery_soc
+                name: Battery SOC
+              - entity: sensor.emaax_system_voltage
+                name: Detected system voltage
+              - entity: binary_sensor.emaax_ss_output1
+                name: SS output #1
+              - entity: binary_sensor.emaax_ss_output2
+                name: SS output #2
+              - entity: binary_sensor.emaax_ss_input
+                name: SS input
+              - entity: sensor.emaax_bcm_status
+                name: BCM status code
+              - entity: sensor.emaax_bcm_status_lines
+                name: BCM status
+              - entity: binary_sensor.emaax_bcm_warning
+                name: BCM warning
+              - entity: binary_sensor.emaax_bcm_fault
+                name: BCM fault
+
+      # ─── Raw diagnostics (every remaining AT3 state field) ──────────────
+      - type: grid
+        column_span: 2
+        title: Raw state diagnostics
+        cards:
+          - type: markdown
+            content: |
+              {% if is_state('sensor.emaax_state', 'online') %}
+              Source: `{{ state_attr('sensor.emaax_state', 'source') }}` · updated `{{ state_attr('sensor.emaax_state', 'updated') }}`
+
+              | SCM raw field | Value |
+              |---|---|
+              {% for k in ['battery_voltage_unused', 'field_control_raw_1', 'field_control_limit', 'field_reduction_switch', 'status', 'charge_stage', 'status_lines', 'alt1_field_raw', 'field_extra_38', 'field_extra_3a', 'alt2_field_raw', 'field_extra_58', 'field_extra_5a', 'extra_08', 'extra_10', 'extra_40', 'extra_60', 'extra_18'] %}
+              | `scm_{{ k }}` | {{ state_attr('sensor.emaax_state', 'scm_' ~ k) }} |
+              {% endfor %}
+
+              | BCM raw field | Value |
+              |---|---|
+              {% for k in ['bank_size', 'system_voltage_indicator', 'status', 'status_lines', 'extra_bool_3c', 'extra_00', 'extra_08', 'extra_10', 'extra_18', 'extra_20'] %}
+              | `bcm_{{ k }}` | {{ state_attr('sensor.emaax_state', 'bcm_' ~ k) }} |
+              {% endfor %}
+
+              | Engine #1 (FCM #1) raw | Value |
+              |---|---|
+              {% for k in ['status', 'field1_selector_raw', 'field2_selector_raw', 'freq1', 'freq3', 'd0', 'd1', 'd2'] %}
+              | `fcm1_{{ k }}` | {{ state_attr('sensor.emaax_state', 'fcm1_' ~ k) }} |
+              {% endfor %}
+
+              | Engine #2 (FCM #2) raw | Value |
+              |---|---|
+              {% for k in ['status', 'field1_selector_raw', 'field2_selector_raw', 'freq1', 'freq3', 'd0', 'd1', 'd2'] %}
+              | `fcm2_{{ k }}` | {{ state_attr('sensor.emaax_state', 'fcm2_' ~ k) }} |
+              {% endfor %}
+              {% else %}
+              **No live state** — start `scripts/emaax_bridge.py` on the Mac with the AT3 on USB.
+              {% endif %}
+          - type: history-graph
+            hours_to_show: 24
+            entities:
+              - entity: sensor.emaax_battery_voltage
+              - entity: sensor.emaax_battery_current
+              - entity: sensor.emaax_battery_soc
+              - entity: sensor.emaax_engine1_rpm
+              - entity: sensor.emaax_engine2_rpm
+
+  - title: Settings
+    path: settings
+    icon: mdi:tune
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: markdown
+            content: |
+              ## E-MAAX AT3 settings
+              {% if is_state('sensor.emaax_state', 'online') and is_state('sensor.emaax_settings', 'loaded') %}
+              Read over USB by `scripts/emaax_bridge.py` · updated `{{ state_attr('sensor.emaax_settings', 'updated') }}` · password is redacted by the emaax CLI.
+              {% else %}
+              **Settings unavailable** — AT3 bridge offline (`sensor.emaax_settings` is `{{ states('sensor.emaax_settings') }}`).
+              {% endif %}
+          - type: markdown
+            title: System Control Module (SCM) settings
+            content: |
+              {% if is_state('sensor.emaax_settings', 'loaded') %}
+              | Setting | Value |
+              |---|---|
+              | Device ID | {{ state_attr('sensor.emaax_settings', 'scm_device_id') }} |
+              | Firmware version | {{ state_attr('sensor.emaax_settings', 'scm_version') }} |
+              | Serial day / month / year / number | {{ state_attr('sensor.emaax_settings', 'scm_serial_day') }} / {{ state_attr('sensor.emaax_settings', 'scm_serial_month') }} / {{ state_attr('sensor.emaax_settings', 'scm_serial_year') }} / {{ state_attr('sensor.emaax_settings', 'scm_serial_number') }} |
+              | Access Point (Wi-Fi mode 0/1/2) | {{ state_attr('sensor.emaax_settings', 'scm_wifi_mode') }} |
+              | Wi-Fi SSID | `{{ state_attr('sensor.emaax_settings', 'scm_ssid') }}` |
+              | Wi-Fi password redacted / length | {{ state_attr('sensor.emaax_settings', 'scm_password_redacted') }} / {{ state_attr('sensor.emaax_settings', 'scm_password_length') }} |
+              | Use Bluetooth | {{ state_attr('sensor.emaax_settings', 'scm_use_bluetooth') }} |
+              | Use NMEA-2000 | {{ state_attr('sensor.emaax_settings', 'scm_use_nmea2000') }} |
+              | Charging profile | {{ state_attr('sensor.emaax_settings', 'scm_charging_profile') }} — {{ state_attr('sensor.emaax_settings', 'scm_charging_profile_name') }} |
+              | Battery charge current limit (A) | {{ state_attr('sensor.emaax_settings', 'scm_battery_charge_current_limit') }} |
+              | Warm-up duration (s) | {{ state_attr('sensor.emaax_settings', 'scm_warmup_duration') }} |
+              | Mandatory bulk duration (s) | {{ state_attr('sensor.emaax_settings', 'scm_mandatory_bulk_duration') }} |
+              | Maximum allowed wiring voltage drop (V) | {{ state_attr('sensor.emaax_settings', 'scm_max_wiring_voltage_drop') }} |
+              | Regulation refresh rate (Hz) | {{ state_attr('sensor.emaax_settings', 'scm_reg_refresh_rate') }} |
+              | Alt #1 current limit (A) | {{ state_attr('sensor.emaax_settings', 'scm_alt1_current_limit') }} |
+              | Alt #1 climb coefficient | {{ state_attr('sensor.emaax_settings', 'scm_alt1_climb') }} |
+              | Alt #1 collapse coefficient | {{ state_attr('sensor.emaax_settings', 'scm_alt1_collapse') }} |
+              | Alt #1 tolerance band | {{ state_attr('sensor.emaax_settings', 'scm_alt1_tolerance') }} |
+              | Alt #2 current limit (A) | {{ state_attr('sensor.emaax_settings', 'scm_alt2_current_limit') }} |
+              | Alt #2 climb coefficient | {{ state_attr('sensor.emaax_settings', 'scm_alt2_climb') }} |
+              | Alt #2 collapse coefficient | {{ state_attr('sensor.emaax_settings', 'scm_alt2_collapse') }} |
+              | Alt #2 tolerance band | {{ state_attr('sensor.emaax_settings', 'scm_alt2_tolerance') }} |
+              {% else %}
+              Settings sensor is not loaded.
+              {% endif %}
+
+          - type: markdown
+            title: Charging profiles
+            content: |
+              {% set profiles = state_attr('sensor.emaax_settings', 'scm_profiles') %}
+              {% if profiles %}
+              | Profile | Warm-up target (V) | Warm-up limit (V) | Bulk target (V) | Bulk limit (V) | Float target (V) | Float leave (V) |
+              |---|---|---|---|---|---|---|
+              {% for p in profiles %}
+              | {{ p.name }} | {{ p.warmup_target }} | {{ p.warmup_limit }} | {{ p.bulk_target }} | {{ p.bulk_limit }} | {{ p.float_target }} | {{ p.float_limit }} |
+              {% endfor %}
+              {% else %}
+              No profiles loaded.
+              {% endif %}
+
+          - type: markdown
+            title: Battery Control Module (BCM) settings
+            content: |
+              {% if is_state('sensor.emaax_settings', 'loaded') %}
+              | Setting | Value |
+              |---|---|
+              | Device ID | {{ state_attr('sensor.emaax_settings', 'bcm_device_id') }} |
+              | Firmware version | {{ state_attr('sensor.emaax_settings', 'bcm_version') }} |
+              | Serial day / month / year / number | {{ state_attr('sensor.emaax_settings', 'bcm_serial_day') }} / {{ state_attr('sensor.emaax_settings', 'bcm_serial_month') }} / {{ state_attr('sensor.emaax_settings', 'bcm_serial_year') }} / {{ state_attr('sensor.emaax_settings', 'bcm_serial_number') }} |
+              | Battery bank size (Ah) | {{ state_attr('sensor.emaax_settings', 'bcm_bank_size') }} |
+              | Battery temperature coefficient (V/°C) | {{ state_attr('sensor.emaax_settings', 'bcm_temp_coefficient') }} |
+              | Battery voltage @ 100% (V) | {{ state_attr('sensor.emaax_settings', 'bcm_voltage_100') }} |
+              | Battery voltage @ 80% (V) | {{ state_attr('sensor.emaax_settings', 'bcm_voltage_80') }} |
+              | Battery voltage @ 20% (V) | {{ state_attr('sensor.emaax_settings', 'bcm_voltage_20') }} |
+              | Battery voltage @ 0% (V) | {{ state_attr('sensor.emaax_settings', 'bcm_voltage_0') }} |
+              | Battery wiring resistance (Ω) | {{ state_attr('sensor.emaax_settings', 'bcm_wiring_resistance') }} |
+              | Use System Surge Protector (0/1) | {{ state_attr('sensor.emaax_settings', 'bcm_use_ssp') }} |
+              | SSP voltage threshold (V) | {{ state_attr('sensor.emaax_settings', 'bcm_ssp_threshold') }} |
+              | Use Safety Switch (0/1) | {{ state_attr('sensor.emaax_settings', 'bcm_use_ss') }} |
+              | SS NO output #1 usage (0/1) | {{ state_attr('sensor.emaax_settings', 'bcm_ss_no_output') }} |
+              | SS NC output #2 usage (0/1) | {{ state_attr('sensor.emaax_settings', 'bcm_ss_nc_output') }} |
+              | SS alarm input usage (0/1) | {{ state_attr('sensor.emaax_settings', 'bcm_ss_alarm_input') }} |
+              | Battery #1 warning temperature (°C) | {{ state_attr('sensor.emaax_settings', 'bcm_battery1_warning_temp') }} |
+              | Battery #1 fault temperature (°C) | {{ state_attr('sensor.emaax_settings', 'bcm_battery1_fault_temp') }} |
+              | Battery #2 warning temperature (°C) | {{ state_attr('sensor.emaax_settings', 'bcm_battery2_warning_temp') }} |
+              | Battery #2 fault temperature (°C) | {{ state_attr('sensor.emaax_settings', 'bcm_battery2_fault_temp') }} |
+              | Battery #3 warning temperature (°C) | {{ state_attr('sensor.emaax_settings', 'bcm_battery3_warning_temp') }} |
+              | Battery #3 fault temperature (°C) | {{ state_attr('sensor.emaax_settings', 'bcm_battery3_fault_temp') }} |
+              | Battery warning discharge current (A) | {{ state_attr('sensor.emaax_settings', 'bcm_battery_warning_discharge_current') }} |
+              | Battery fault discharge current (A) | {{ state_attr('sensor.emaax_settings', 'bcm_battery_fault_discharge_current') }} |
+              | Battery warning voltage (V) | {{ state_attr('sensor.emaax_settings', 'bcm_battery_warning_voltage') }} |
+              | Battery fault voltage (V) | {{ state_attr('sensor.emaax_settings', 'bcm_battery_fault_voltage') }} |
+              | Battery warning SOC (%) | {{ state_attr('sensor.emaax_settings', 'bcm_battery_warning_soc') }} |
+              | Battery voltage adjuster | {{ state_attr('sensor.emaax_settings', 'bcm_battery_voltage_adjuster') }} |
+              | Loads voltage adjuster | {{ state_attr('sensor.emaax_settings', 'bcm_loads_voltage_adjuster') }} |
+              {% else %}
+              Settings sensor is not loaded.
+              {% endif %}
+
+      # ─── FCM #1 / #2 settings side by side ──────────────────────────────
+      - type: grid
+        title: Engine #1 — FCM #1 settings
+        cards:
+          - type: markdown
+            content: |
+              {% if is_state('sensor.emaax_settings', 'loaded') %}
+              | Setting | Value |
+              |---|---|
+              | Device ID | {{ state_attr('sensor.emaax_settings', 'fcm1_device_id') }} |
+              | Firmware version | {{ state_attr('sensor.emaax_settings', 'fcm1_version') }} |
+              | Serial day / month / year / number | {{ state_attr('sensor.emaax_settings', 'fcm1_serial_day') }} / {{ state_attr('sensor.emaax_settings', 'fcm1_serial_month') }} / {{ state_attr('sensor.emaax_settings', 'fcm1_serial_year') }} / {{ state_attr('sensor.emaax_settings', 'fcm1_serial_number') }} |
+              | Alternator poles | {{ state_attr('sensor.emaax_settings', 'fcm1_poles') }} |
+              | Pulley ratio | {{ state_attr('sensor.emaax_settings', 'fcm1_pulley_ratio') }} |
+              | Tachometer compensator | {{ state_attr('sensor.emaax_settings', 'fcm1_tach_compensator') }} |
+              | Alternator warning temperature (°C) | {{ state_attr('sensor.emaax_settings', 'fcm1_warning_temp') }} |
+              | Alternator fault temperature (°C) | {{ state_attr('sensor.emaax_settings', 'fcm1_fault_temp') }} |
+              | Low engine RPM limit | {{ state_attr('sensor.emaax_settings', 'fcm1_low_engine_rpm_limit') }} |
+              | Use warning light (0/1) | {{ state_attr('sensor.emaax_settings', 'fcm1_use_warning_light') }} |
+              {% else %}
+              Settings sensor is not loaded.
+              {% endif %}
+
+      - type: grid
+        title: Engine #2 — FCM #2 settings
+        cards:
+          - type: markdown
+            content: |
+              {% if is_state('sensor.emaax_settings', 'loaded') %}
+              | Setting | Value |
+              |---|---|
+              | Device ID | {{ state_attr('sensor.emaax_settings', 'fcm2_device_id') }} |
+              | Firmware version | {{ state_attr('sensor.emaax_settings', 'fcm2_version') }} |
+              | Serial day / month / year / number | {{ state_attr('sensor.emaax_settings', 'fcm2_serial_day') }} / {{ state_attr('sensor.emaax_settings', 'fcm2_serial_month') }} / {{ state_attr('sensor.emaax_settings', 'fcm2_serial_year') }} / {{ state_attr('sensor.emaax_settings', 'fcm2_serial_number') }} |
+              | Alternator poles | {{ state_attr('sensor.emaax_settings', 'fcm2_poles') }} |
+              | Pulley ratio | {{ state_attr('sensor.emaax_settings', 'fcm2_pulley_ratio') }} |
+              | Tachometer compensator | {{ state_attr('sensor.emaax_settings', 'fcm2_tach_compensator') }} |
+              | Alternator warning temperature (°C) | {{ state_attr('sensor.emaax_settings', 'fcm2_warning_temp') }} |
+              | Alternator fault temperature (°C) | {{ state_attr('sensor.emaax_settings', 'fcm2_fault_temp') }} |
+              | Low engine RPM limit | {{ state_attr('sensor.emaax_settings', 'fcm2_low_engine_rpm_limit') }} |
+              | Use warning light (0/1) | {{ state_attr('sensor.emaax_settings', 'fcm2_use_warning_light') }} |
+              {% else %}
+              Settings sensor is not loaded.
+              {% endif %}

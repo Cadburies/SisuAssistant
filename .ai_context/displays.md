@@ -8,6 +8,7 @@
 | **Saloon tablet** | Water & living | `/lovelace-water` | Tanks, Spectra live + web UI, autorun |
 | **Saloon guest view** | Guests, read-only | `/lovelace-saloon` | Sea & sky, fresh water, watermaker, battery, freezer, route status; no controls (#166) |
 | **Engine room tablet** (optional) | Machinery | `/lovelace-engine` | Alts snapshot, genset |
+| **EMAAX (legacy AT3)** | Old regulator, read-only | `/lovelace-emaax` | AT3 battery, regulator, both engines + settings via Mac USB bridge |
 | **Alternators deep** | Charge control | `/lovelace-alternators` | Production Port/Stbd ESPHome + 3-layer limits |
 | **Power** | Electrical overview | `/lovelace-power` | Victron-style stubs + solar |
 | **Helm browser pane** | Alarms / quick | `/lovelace-helm` | Anchor, house V, links |
