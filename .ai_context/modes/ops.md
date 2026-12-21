@@ -8,6 +8,7 @@ Network, box access and deploy: GL-BE9300 router and SSIDs, HA Green and F8 acce
 - Secret guards: `.githooks/` (pre-commit `scan_secrets.sh`, commit-msg, pre-push over every outgoing commit; `git config core.hooksPath .githooks`, which `scan_secrets.sh` insists on), the PreToolUse hook, GitHub secret scanning + push protection.
 - An unfixed vulnerability goes to a private advisory plus a neutral fix issue (`skills/cyber-check/SKILL.md` §5).
 - Prefer a `scripts/` script for a multi-step op; a new operator-heavy pattern becomes a new script plus a row below. Use absolute paths for captures when agents share a machine.
+- A Mac-side bridge that talks to the LAN runs from a terminal or as a LaunchAgent, never as an agent-harness service: macOS Local Network privacy gives that detached process tree `EHOSTUNREACH` for every non-Apple binary (Apple's `nc` still connects), and `mosquitto_pub` 2.x reports any connect failure as "Bad file descriptor" (#321).
 
 ## Now
 
@@ -23,7 +24,8 @@ Network, box access and deploy: GL-BE9300 router and SSIDs, HA Green and F8 acce
 | `scripts/f8-deploy.sh` | rsync `homeassistant/` + `sisu-nav/` (with `--secrets`, also `secrets.yaml`/`.env`) to the F8. TOS blocks `apt`/`git`, so the Mac builds and pushes |
 | `scripts/stack-drift.sh` | Mac vs HA Green / F8 drift (`green`/`f8`/`all`; exit 0 in sync, 1 drift, 2 unreachable). Ignores box runtime state; excludes must match `f8-deploy.sh` |
 | `scripts/secret_values.py` | Real secret values from the gitignored stores (main checkout, so worktrees are covered); `index` / `msg` / `range` / `text` print key names only |
-| `scripts/emaax_bridge.py` | Mac-side E-MAAX AT3 USB → MQTT `sisu/emaax/state` + `sisu/emaax/settings` (5 s state / 60 s settings; `--once --print` tests without publishing) |
+| `scripts/emaax_bridge.py` | Mac-side E-MAAX AT3 USB → MQTT `sisu/emaax/state` + `sisu/emaax/settings` (5 s state / 60 s settings; `--once --print` tests without publishing). Tests: `python3 scripts/test_emaax_bridge.py` |
+| `scripts/emaax-bridge-service.sh` | `install` / `uninstall` / `status` of the bridge as LaunchAgent `com.sisu.emaax-bridge` (log `~/Library/Logs/sisu-emaax-bridge.log`). First run: allow Python under Local Network (Input Monitoring too if the log reports the AT3 not found) |
 | `scripts/scan_public.py` | Audit everything GitHub publishes for real secret values; `--quick` skips the clone |
 
 ## Open (task → start here)

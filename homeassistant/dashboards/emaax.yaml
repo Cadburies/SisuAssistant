@@ -19,9 +19,16 @@ views:
             content: |
               ## E-MAAX AT3
               {% if is_state('binary_sensor.emaax_online', 'on') %}
-              **Online** · updated `{{ state_attr('sensor.emaax_state', 'updated') or '—' }}` · charge stage **{{ state_attr('sensor.emaax_state', 'scm_charging_stage') or '—' }}**
+              {% set st = state_attr('sensor.emaax_state', 'scm_status') | int(0) %}
+              {% set ttc = states('sensor.emaax_time_to_charge') %}
+              **Online** · updated `{{ state_attr('sensor.emaax_state', 'updated') or '—' }}` · charge stage **{{ state_attr('sensor.emaax_state', 'scm_charging_stage') or '—' }}**{% if ttc | is_number %} · time to charge **{{ (ttc | int) // 60 }}:{{ '%02d' | format((ttc | int) % 60) }}**{% endif %}
+              {% if st | bitwise_and(1024) %}
+              **Critical fault present**
+              {% elif st | bitwise_and(512) %}
+              **Warning fault present**
+              {% endif %}
               {% else %}
-              **Offline** — USB bridge `scripts/emaax_bridge.py` is not publishing to `sisu/emaax/#`.
+              **Offline** — the Mac bridge is not publishing to `sisu/emaax/#` (check `scripts/emaax-bridge-service.sh status`).
               {% if state_attr('sensor.emaax_state', 'error') %}
               Last error: `{{ state_attr('sensor.emaax_state', 'error') }}`
               {% endif %}
@@ -56,6 +63,16 @@ views:
             entity: sensor.emaax_charge_stage
             name: Charge stage
             icon: mdi:battery-charging
+          - type: conditional
+            conditions:
+              - condition: state
+                entity: sensor.emaax_time_to_charge
+                state_not: unavailable
+            card:
+              type: tile
+              entity: sensor.emaax_time_to_charge
+              name: Time to charge
+              icon: mdi:timer-sand
           - type: tile
             entity: sensor.emaax_system_field_control_limit
             name: Field control limit
@@ -76,6 +93,12 @@ views:
                 name: SCM warning
               - entity: binary_sensor.emaax_scm_fault
                 name: SCM fault
+              - entity: binary_sensor.emaax_scm_overvoltage
+                name: SCM system overvoltage
+              - entity: binary_sensor.emaax_scm_settings_fault
+                name: SCM settings fault
+              - entity: binary_sensor.emaax_scm_wiring_drop_fault
+                name: SCM wiring losses too large
               - entity: binary_sensor.emaax_bcm_warning
                 name: BCM warning
               - entity: binary_sensor.emaax_bcm_fault
@@ -124,7 +147,7 @@ views:
 
       # ─── Engines side by side ───────────────────────────────────────────
       - type: grid
-        title: Engine #1 — FCM #1 / Alt 1
+        title: "Engine #1 — FCM #1 / Alt 1"
         cards:
           - type: gauge
             entity: sensor.emaax_engine1_rpm
@@ -133,7 +156,7 @@ views:
             max: 4000
             needle: true
           - type: entities
-            title: Engine #1 values
+            title: "Engine #1 values"
             show_header_toggle: false
             entities:
               - entity: sensor.emaax_alternator1_current
@@ -145,25 +168,25 @@ views:
               - entity: sensor.emaax_engine1_bminus_voltage
                 name: B- voltage
               - entity: sensor.emaax_engine1_field1_selector
-                name: Field #1 selector
+                name: "Field #1 selector"
               - entity: sensor.emaax_engine1_field1_voltage
-                name: Field #1 output voltage
+                name: "Field #1 output voltage"
               - entity: sensor.emaax_engine1_field1_pct
-                name: Field #1 output
+                name: "Field #1 output"
               - entity: sensor.emaax_engine1_field2_selector
-                name: Field #2 selector
+                name: "Field #2 selector"
               - entity: sensor.emaax_engine1_field2_voltage
-                name: Field #2 output voltage
+                name: "Field #2 output voltage"
               - entity: sensor.emaax_engine1_field2_pct
-                name: Field #2 output
+                name: "Field #2 output"
               - entity: sensor.emaax_alt1_setpoint
-                name: SCM Alt #1 setpoint
+                name: "SCM Alt #1 setpoint"
               - entity: sensor.emaax_alt1_field_duty
-                name: SCM Alt #1 field control
+                name: "SCM Alt #1 field control"
               - entity: sensor.emaax_alt1_voltage_drop
-                name: SCM Alt #1 voltage drop
+                name: "SCM Alt #1 voltage drop"
               - entity: sensor.emaax_alt1_mode
-                name: Alt #1 mode
+                name: "Alt #1 mode"
               - entity: sensor.emaax_engine1_status
                 name: FCM status code
               - entity: sensor.emaax_engine1_status_lines
@@ -174,7 +197,7 @@ views:
                 name: FCM fault
 
       - type: grid
-        title: Engine #2 — FCM #2 / Alt 2
+        title: "Engine #2 — FCM #2 / Alt 2"
         cards:
           - type: gauge
             entity: sensor.emaax_engine2_rpm
@@ -183,7 +206,7 @@ views:
             max: 4000
             needle: true
           - type: entities
-            title: Engine #2 values
+            title: "Engine #2 values"
             show_header_toggle: false
             entities:
               - entity: sensor.emaax_alternator2_current
@@ -195,25 +218,25 @@ views:
               - entity: sensor.emaax_engine2_bminus_voltage
                 name: B- voltage
               - entity: sensor.emaax_engine2_field1_selector
-                name: Field #1 selector
+                name: "Field #1 selector"
               - entity: sensor.emaax_engine2_field1_voltage
-                name: Field #1 output voltage
+                name: "Field #1 output voltage"
               - entity: sensor.emaax_engine2_field1_pct
-                name: Field #1 output
+                name: "Field #1 output"
               - entity: sensor.emaax_engine2_field2_selector
-                name: Field #2 selector
+                name: "Field #2 selector"
               - entity: sensor.emaax_engine2_field2_voltage
-                name: Field #2 output voltage
+                name: "Field #2 output voltage"
               - entity: sensor.emaax_engine2_field2_pct
-                name: Field #2 output
+                name: "Field #2 output"
               - entity: sensor.emaax_alt2_setpoint
-                name: SCM Alt #2 setpoint
+                name: "SCM Alt #2 setpoint"
               - entity: sensor.emaax_alt2_field_duty
-                name: SCM Alt #2 field control
+                name: "SCM Alt #2 field control"
               - entity: sensor.emaax_alt2_voltage_drop
-                name: SCM Alt #2 voltage drop
+                name: "SCM Alt #2 voltage drop"
               - entity: sensor.emaax_alt2_mode
-                name: Alt #2 mode
+                name: "Alt #2 mode"
               - entity: sensor.emaax_engine2_status
                 name: FCM status code
               - entity: sensor.emaax_engine2_status_lines
@@ -238,21 +261,21 @@ views:
               - entity: sensor.emaax_system_field_control_limit
                 name: System field control limit
               - entity: sensor.emaax_alt1_setpoint
-                name: Alt #1 setpoint
+                name: "Alt #1 setpoint"
               - entity: sensor.emaax_alt1_field_duty
-                name: Alt #1 digital field control
+                name: "Alt #1 digital field control"
               - entity: sensor.emaax_alt1_voltage_drop
-                name: Alt #1 voltage drop
+                name: "Alt #1 voltage drop"
               - entity: sensor.emaax_alt1_mode
-                name: Alt #1 status
+                name: "Alt #1 status"
               - entity: sensor.emaax_alt2_setpoint
-                name: Alt #2 setpoint
+                name: "Alt #2 setpoint"
               - entity: sensor.emaax_alt2_field_duty
-                name: Alt #2 digital field control
+                name: "Alt #2 digital field control"
               - entity: sensor.emaax_alt2_voltage_drop
-                name: Alt #2 voltage drop
+                name: "Alt #2 voltage drop"
               - entity: sensor.emaax_alt2_mode
-                name: Alt #2 status
+                name: "Alt #2 status"
               - entity: sensor.emaax_scm_status
                 name: SCM status code
               - entity: sensor.emaax_scm_status_lines
@@ -261,6 +284,12 @@ views:
                 name: SCM warning
               - entity: binary_sensor.emaax_scm_fault
                 name: SCM fault
+              - entity: binary_sensor.emaax_scm_overvoltage
+                name: SCM system overvoltage
+              - entity: binary_sensor.emaax_scm_settings_fault
+                name: SCM settings fault
+              - entity: binary_sensor.emaax_scm_wiring_drop_fault
+                name: SCM wiring losses too large
           - type: entities
             title: Battery — BCM live values
             show_header_toggle: false
@@ -274,27 +303,29 @@ views:
               - entity: sensor.emaax_load_current
                 name: Load current
               - entity: sensor.emaax_alternator1_current
-                name: Alternator #1 current
+                name: "Alternator #1 current"
               - entity: sensor.emaax_alternator2_current
-                name: Alternator #2 current
+                name: "Alternator #2 current"
               - entity: sensor.emaax_battery1_temperature
-                name: Battery #1 temperature
+                name: "Battery #1 temperature"
               - entity: sensor.emaax_battery2_temperature
-                name: Battery #2 temperature
+                name: "Battery #2 temperature"
               - entity: sensor.emaax_battery3_temperature
-                name: Battery #3 temperature
+                name: "Battery #3 temperature"
               - entity: sensor.emaax_voltage_drop
                 name: Wiring voltage drop
+              - entity: sensor.emaax_battery_charge_from_soc
+                name: Battery charge (SOC × bank, as the app shows)
               - entity: sensor.emaax_battery_charge
-                name: Battery charge
+                name: Battery charge (BCM packet value)
               - entity: sensor.emaax_battery_soc
                 name: Battery SOC
               - entity: sensor.emaax_system_voltage
                 name: Detected system voltage
               - entity: binary_sensor.emaax_ss_output1
-                name: SS output #1
+                name: "SS output #1"
               - entity: binary_sensor.emaax_ss_output2
-                name: SS output #2
+                name: "SS output #2"
               - entity: binary_sensor.emaax_ss_input
                 name: SS input
               - entity: sensor.emaax_bcm_status
@@ -340,7 +371,7 @@ views:
               | `fcm2_{{ k }}` | {{ state_attr('sensor.emaax_state', 'fcm2_' ~ k) }} |
               {% endfor %}
               {% else %}
-              **No live state** — start `scripts/emaax_bridge.py` on the Mac with the AT3 on USB.
+              **No live state** — run the Mac bridge (`scripts/emaax-bridge-service.sh install`) with the AT3 on USB.
               {% endif %}
           - type: history-graph
             hours_to_show: 24
@@ -455,7 +486,7 @@ views:
 
       # ─── FCM #1 / #2 settings side by side ──────────────────────────────
       - type: grid
-        title: Engine #1 — FCM #1 settings
+        title: "Engine #1 — FCM #1 settings"
         cards:
           - type: markdown
             content: |
@@ -477,7 +508,7 @@ views:
               {% endif %}
 
       - type: grid
-        title: Engine #2 — FCM #2 settings
+        title: "Engine #2 — FCM #2 settings"
         cards:
           - type: markdown
             content: |

@@ -13,15 +13,17 @@ Credentials come from homeassistant/secrets.yaml (mqtt_broker, mqtt_username,
 mqtt_password); they are written to a 0600 temp mosquitto_pub options file and
 never appear on a command line or in output.
 
-macOS: the terminal/IDE process running this bridge needs Input Monitoring
-permission (System Settings -> Privacy & Security -> Input Monitoring),
-otherwise IOHIDManager returns kIOReturnNotPermitted and the emaax CLI reports
-the AT3 as not found even while it is on USB.
+macOS privacy: the app responsible for the bridge process (the terminal/IDE
+that started it, or Python itself under the LaunchAgent) needs Local Network in
+System Settings -> Privacy & Security (without it every connection to the
+broker fails with EHOSTUNREACH). If the emaax CLI reports the AT3 as not found
+while it is on USB, IOHIDManager was denied: allow Input Monitoring too.
 
 Usage:
   scripts/emaax_bridge.py                 # daemon: 5 s state, 60 s settings
   scripts/emaax_bridge.py --once          # one state + settings read and publish
   scripts/emaax_bridge.py --once --print  # print payloads, no MQTT (test)
+  scripts/emaax-bridge-service.sh install # run as a LaunchAgent (service)
 
 Environment overrides: EMAAX_BIN, EMAAX_TOPIC_PREFIX, EMAAX_STATE_INTERVAL,
 EMAAX_SETTINGS_INTERVAL, SISU_SECRETS.
@@ -30,10 +32,13 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import errno
 import json
 import os
 import re
 import shutil
+import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -45,6 +50,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SECRETS = ROOT / "homeassistant" / "secrets.yaml"
 DEFAULT_EMAAX = Path(__file__).resolve().parent.parent.parent / "emaax" / "target" / "release" / "emaax"
 DEFAULT_PREFIX = os.environ.get("EMAAX_TOPIC_PREFIX", "sisu/emaax")
+MQTT_PORT = 1883
 
 PROFILE_NAMES = ["FLA", "AGM", "GEL", "FireFly", "LiFePO4", "Custom #1", "Custom #2", "Custom #3"]
 TEMP_SENTINEL_KEYS = (
@@ -121,6 +127,24 @@ def _pct(raw: Any, denominator: float) -> int | None:
     return int(round(float(raw) * 100.0 / denominator))
 
 
+def _time_to_charge_min(out: dict[str, Any]) -> int | None:
+    """System Outline "Time to charge H:M" (emaax src/ui.rs draw_outline_tab), in minutes.
+
+    The app shows it only while charging (stage != 0) with more than 2 A into the
+    battery, a charge figure and SOC 1..100. Its minutes are the fraction of an
+    hour x 59, as EM3U.exe prints them.
+    """
+    stage = out.get("scm_charge_stage")
+    current = out.get("bcm_battery_current")
+    charge = out.get("bcm_battery_charge_ah")
+    soc = out.get("bcm_soc")
+    if None in (stage, current, charge, soc) or stage == 0 or current <= 2 or charge <= 0 or not 1 <= soc <= 100:
+        return None
+    frac = soc / 100.0
+    hours = (1.0 - frac) * charge / frac / current
+    return int(hours) * 60 + int((hours - int(hours)) * 59)
+
+
 def normalize_state(raw: dict[str, Any]) -> dict[str, Any]:
     """Flatten emaax --at3-read-state JSON and add UI-derived fields."""
     out: dict[str, Any] = {}
@@ -151,6 +175,11 @@ def normalize_state(raw: dict[str, Any]) -> dict[str, Any]:
     out["bcm_status_hex"] = f"0x{bcm_status:04X}"
     out["bcm_warning"] = bool(bcm_status & 0x0AAA)
     out["bcm_fault"] = bool(bcm_status & 0x0555)
+    # The app's BCM tab shows battery charge as SOC x bank size, not the packet's
+    # charge field (emaax src/model.rs BcmState::user_grid_values).
+    soc, bank = out.get("bcm_soc"), out.get("bcm_bank_size")
+    out["bcm_battery_charge_from_soc_ah"] = round(soc * bank / 100.0, 2) if soc is not None and bank is not None else None
+    out["bcm_time_to_charge_min"] = _time_to_charge_min(out)
 
     for module in ("fcm1", "fcm2"):
         status = int(out.get(f"{module}_status") or 0)
@@ -214,7 +243,7 @@ class MqttPublisher:
             return
         env = os.environ.copy()
         env["XDG_CONFIG_HOME"] = self.tmp_dir or ""
-        cmd = [self.bin, "-h", self.broker, "-p", "1883", "-q", "1", "-t", full_topic, "-m", text]
+        cmd = [self.bin, "-h", self.broker, "-p", str(MQTT_PORT), "-q", "1", "-t", full_topic, "-m", text]
         if retain:
             cmd.append("-r")
         try:
@@ -222,13 +251,57 @@ class MqttPublisher:
         except subprocess.TimeoutExpired as exc:
             raise BridgeError(f"MQTT publish {full_topic} timed out") from exc
         if proc.returncode != 0:
-            detail = (proc.stderr or proc.stdout or "").strip().splitlines()
-            raise BridgeError(f"MQTT publish {full_topic} failed: {detail[-1][:180] if detail else proc.returncode}")
+            lines = (proc.stderr or proc.stdout or "").strip().splitlines()
+            reason = self._broker_unreachable() or (lines[-1][:180] if lines else f"exit {proc.returncode}")
+            raise BridgeError(f"MQTT publish {full_topic} failed: {reason}")
+
+    def _broker_unreachable(self) -> str | None:
+        """mosquitto_pub 2.x prints "Bad file descriptor" for every connect failure,
+        so probe the broker once to report the real socket error."""
+        try:
+            socket.create_connection((self.broker, MQTT_PORT), timeout=3).close()
+        except OSError as exc:
+            reason = f"broker {self.broker}:{MQTT_PORT} unreachable: {exc.strerror or exc}"
+            if exc.errno == errno.EHOSTUNREACH and sys.platform == "darwin":
+                reason += (" (on the boat LAN this is macOS Local Network privacy: allow the app that runs"
+                           " the bridge in System Settings > Privacy & Security > Local Network)")
+            return reason
+        return None
 
     def close(self) -> None:
         if self.tmp_dir:
             shutil.rmtree(self.tmp_dir, ignore_errors=True)
             self.tmp_dir = None
+
+
+_warned: dict[str, str] = {}
+
+
+def _warn(key: str, msg: str | None) -> None:
+    """Log a failure once per change and once on recovery (msg None), so the
+    service log does not repeat the same line every poll."""
+    if _warned.get(key) == msg:
+        return
+    if msg is None:
+        print(f"{_now()} emaax-bridge: {key} recovered", file=sys.stderr)
+        del _warned[key]
+    else:
+        print(f"{_now()} emaax-bridge: {key} failed: {msg}", file=sys.stderr)
+        _warned[key] = msg
+
+
+def _publish_offline(publisher: MqttPublisher, topic: str, last: dict[str, Any], exc: BridgeError) -> str:
+    """Publish the last values marked offline; return the message to log."""
+    offline = dict(last)
+    offline["online"] = False
+    offline["updated"] = _now()
+    offline["error"] = str(exc)
+    try:
+        publisher.publish(topic, offline)
+    except BridgeError as pub_exc:
+        if str(pub_exc) != str(exc):
+            return f"{exc}; offline publish: {pub_exc}"
+    return str(exc)
 
 
 def poll_state(emaax_bin: Path, publisher: MqttPublisher, last: dict[str, Any]) -> bool:
@@ -238,17 +311,10 @@ def poll_state(emaax_bin: Path, publisher: MqttPublisher, last: dict[str, Any]) 
         last.clear()
         last.update(state)
         publisher.publish("state", state)
+        _warn("state", None)
         return True
     except BridgeError as exc:
-        offline = dict(last)
-        offline["online"] = False
-        offline["updated"] = _now()
-        offline["error"] = str(exc)
-        try:
-            publisher.publish("state", offline)
-        except BridgeError as pub_exc:
-            print(f"emaax-bridge: {pub_exc}", file=sys.stderr)
-        print(f"emaax-bridge: state read failed: {exc}", file=sys.stderr)
+        _warn("state", _publish_offline(publisher, "state", last, exc))
         return False
 
 
@@ -259,21 +325,21 @@ def poll_settings(emaax_bin: Path, publisher: MqttPublisher, last: dict[str, Any
         last.clear()
         last.update(settings)
         publisher.publish("settings", settings)
+        _warn("settings", None)
         return True
     except BridgeError as exc:
-        offline = dict(last)
-        offline["online"] = False
-        offline["updated"] = _now()
-        offline["error"] = str(exc)
-        try:
-            publisher.publish("settings", offline)
-        except BridgeError as pub_exc:
-            print(f"emaax-bridge: {pub_exc}", file=sys.stderr)
-        print(f"emaax-bridge: settings read failed: {exc}", file=sys.stderr)
+        _warn("settings", _publish_offline(publisher, "settings", last, exc))
         return False
 
 
+def _stop(signum: int, frame: Any) -> None:
+    raise KeyboardInterrupt
+
+
 def main(argv: list[str] | None = None) -> int:
+    # launchd stops the service with SIGTERM: exit as on Ctrl-C, so the offline
+    # state is published and the credentials dir is removed.
+    signal.signal(signal.SIGTERM, _stop)
     parser = argparse.ArgumentParser(description="Bridge E-MAAX AT3 USB state/settings to HA MQTT")
     parser.add_argument("--once", action="store_true", help="read state + settings once, then exit")
     parser.add_argument("--print", dest="dry_run", action="store_true", help="print payloads instead of publishing")

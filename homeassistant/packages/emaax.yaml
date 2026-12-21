@@ -132,6 +132,27 @@ template:
         state: "{{ state_attr('sensor.emaax_state', 'bcm_battery_charge_ah') }}"
         availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_battery_charge_ah') is not none }}"
 
+      # The emaax app's BCM tab shows battery charge as SOC x bank size
+      # (bridge field bcm_battery_charge_from_soc_ah), not the packet value above.
+      - default_entity_id: sensor.emaax_battery_charge_from_soc
+        name: "EMAAX Battery Charge From SOC"
+        unique_id: emaax_battery_charge_from_soc
+        unit_of_measurement: Ah
+        icon: mdi:battery-plus
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_battery_charge_from_soc_ah') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_battery_charge_from_soc_ah') is not none }}"
+
+      # System Outline "Time to charge"; unavailable whenever the app hides it
+      # (not charging, <= 2 A into the battery, no charge figure, SOC outside 1..100).
+      - default_entity_id: sensor.emaax_time_to_charge
+        name: "EMAAX Time To Charge"
+        unique_id: emaax_time_to_charge
+        unit_of_measurement: min
+        device_class: duration
+        icon: mdi:timer-sand
+        state: "{{ state_attr('sensor.emaax_state', 'bcm_time_to_charge_min') }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') and state_attr('sensor.emaax_state', 'bcm_time_to_charge_min') is not none }}"
+
       - default_entity_id: sensor.emaax_voltage_drop
         name: "EMAAX Wiring Voltage Drop"
         unique_id: emaax_voltage_drop
@@ -605,6 +626,27 @@ template:
         unique_id: emaax_scm_fault
         device_class: problem
         state: "{{ state_attr('sensor.emaax_state', 'scm_fault') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_scm_overvoltage
+        name: "EMAAX SCM System Overvoltage"
+        unique_id: emaax_scm_overvoltage
+        device_class: problem
+        state: "{{ state_attr('sensor.emaax_state', 'scm_overvoltage') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_scm_settings_fault
+        name: "EMAAX SCM Settings Fault"
+        unique_id: emaax_scm_settings_fault
+        device_class: problem
+        state: "{{ state_attr('sensor.emaax_state', 'scm_settings_fault') | default(false) }}"
+        availability: "{{ is_state('sensor.emaax_state', 'online') }}"
+
+      - default_entity_id: binary_sensor.emaax_scm_wiring_drop_fault
+        name: "EMAAX SCM Wiring Losses Too Large"
+        unique_id: emaax_scm_wiring_drop_fault
+        device_class: problem
+        state: "{{ state_attr('sensor.emaax_state', 'scm_wiring_drop_fault') | default(false) }}"
         availability: "{{ is_state('sensor.emaax_state', 'online') }}"
 
       - default_entity_id: binary_sensor.emaax_bcm_warning

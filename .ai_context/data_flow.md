@@ -12,7 +12,9 @@ Cross-file pipeline only. No full entity inventory — grep source for names.
 | Freezer / fridge | **Sisu Marine Board** (LilyGo S3 AMOLED = display) | HA: Freezer Temperature / Thermostat |
 | Spectra Newport 400c | Spectra controller **192.168.0.25:9000** | HA: `python_scripts/spectra_ws.py` + `packages/spectra_newport.yaml` |
 | NMEA 2000 instruments | **YDWG-02** `.10.30` (primary) → **DataHub** `.10.31` (failover) | Kernel ingest → MQTT `sisu/v1`; SK subscribes via `signalk-mqtt-sensors` (#48). SK keeps YDWG TCP for AIS / oil / anything the kernel does not own; DataHub SK pipe is off. |
-| E-MAAX AT3 legacy regulator | AT3 v6 on the Mac's USB (VID `04D8` / PID `EB28`) | Mac `scripts/emaax_bridge.py` → MQTT `sisu/emaax/state` + `sisu/emaax/settings` → HA `sensor.emaax_state` / `sensor.emaax_settings` + template sensors (`packages/emaax.yaml`); dashboard `/lovelace-emaax` |
+| E-MAAX AT3 legacy regulator | AT3 v6 on the Mac's USB (VID `04D8` / PID `EB28`) | Mac `scripts/emaax_bridge.py` (LaunchAgent, `scripts/emaax-bridge-service.sh`) → MQTT `sisu/emaax/state` + `sisu/emaax/settings` → HA `sensor.emaax_state` / `sensor.emaax_settings` + template sensors (`packages/emaax.yaml`); dashboard `/lovelace-emaax` |
+
+**E-MAAX AT3 ingress (#321, #322):** the bridge runs on the Mac as a LaunchAgent until the AT3 USB moves to HA Green as a local add-on publishing the same topics (no HA change), because the Mac is not always aboard or awake. Rejected: ESPHome USB host (no HID support, C++ protocol port for a regulator the Marine Board replaces), AT3 Wi-Fi scrape (never associated, live values only), NMEA 2000 only (AT3 output off, no status or settings, kernel ingest parses 0183 only), a custom integration (USB HID inside the Core container).
 
 Naming authority: `.ai_context/naming.md`. Combined helpers: `packages/alternator_helpers.yaml`.
 
