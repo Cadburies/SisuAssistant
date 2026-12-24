@@ -126,6 +126,8 @@ Rules 3.2 and 3.9. CIN and COUT are supposed to be X5R or better and still great
 
 Replace C4 and C8 with a larger-case X5R or X7R, general or industrial grade, whose own bias curve still shows more than 10 µF at the DC voltage on that pin. C4 only has to survive 3.3 V. C8 has to survive 5 V. Do not fit another 0402 22 µF and call it derated.
 
+v2.0 resolution (#243): C4 and C8 are Samsung CL31A226KAHNNNE, 22 µF 25 V X5R 1206, which keeps 17.5 µF at 3.3 V and 13.6 µF at 5 V in Samsung's DC-bias data; see `Technical Specs.md` *3.3 V buck passives*.
+
 ### The 3.3 V inductor
 
 Rule 3.9. The app note wants DCR under 30 mΩ where the efficiency curves are the goal, and about 40% ripple at maximum load, with saturation current above the peak.

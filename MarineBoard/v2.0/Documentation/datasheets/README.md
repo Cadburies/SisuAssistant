@@ -13,7 +13,7 @@ Local manufacturer PDFs. The schematic `Datasheet` field should still point at t
 | `Murata-BLM21PG121SN1D.pdf` | BLM21 ferrite |
 | `Murata-DFE252012F.pdf` | DFE252012F (3.3 V rail now Coilcraft XGL4020-102MEC, #243) |
 | `Murata-GJM1555C1H6R8BB01D.pdf` | GJM155 C0G 6.8 pF |
-| `Murata-GRM158R61A226ME15D.pdf` | GRM15 22 µF |
+| `Murata-GRM158R61A226ME15D.pdf` | GRM15 22 µF (C4/C8 now Samsung CL31A226KAHNNNE, #243) |
 | `Murata-GRM21BR61H106KE43L.pdf` | GRM21 10 µF |
 | `Murata-GRM31CR61E476ME44L.pdf` | GRM31 47 µF |
 | `Panasonic-10SVPE220M.pdf` | 10SVPE220M polymer |

@@ -2714,7 +2714,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uF 16V X7R"
+		(property "Value" "22uF 25V X5R"
 			(at 142.24 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2725,7 +2725,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 140.97 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -2736,7 +2736,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL31A226KAHNNN.do"
 			(at 140.97 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -2747,7 +2747,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "22 uF +/-10% 25 V X5R 1206"
 			(at 140.97 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -2756,6 +2756,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 142.24 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "CL31A226KAHNNNE"
+			(at 142.24 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(pin "1"
@@ -3368,7 +3392,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 16V X7R"
+		(property "Value" "22uF 25V X5R"
 			(at 38.1 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3379,7 +3403,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 40.64 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -3390,7 +3414,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL31A226KAHNNN.do"
 			(at 40.64 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -3401,7 +3425,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "22 uF +/-10% 25 V X5R 1206"
 			(at 40.64 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -3410,6 +3434,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 38.1 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL31A226KAHNNNE"
+			(at 38.1 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
