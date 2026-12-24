@@ -41,7 +41,7 @@ The motherboard carries power and protection, the ESP32-S3, CAN, the battery mon
 | `rail_3v3`        | SY8089 3.3 V buck with L1 XGL4020-102MEC, C4/C8 CL31A226KAHNNNE 1206, R8 22.1 k, C6 22 pF (#243); outlet PPTCs F5 (`+3V3_OUT`), F6 (`+3V3_DTR`), F7 (`+5V_DTR`) (#246)                                                                                                                                                                                                                                                                                                                             |
 | `esp32`           | ESP32-S3, USB-C `J2` with VBUS TVS D22 (#242), Reset/Flash, WS2812 D5, buzzer with Q3 MMBT5551 (#239), UART0 pads TP8/TP9 (#247). **No separate power LED:** `D16`/`R33` were deleted in Dec 2026 and the WS2812 `D5` carries both the status and the power indication                                                                                                                                                                                                                                                                                                                                                                   |
 | `can`             | SN65HVD230, choke, PESD1CAN, JP4 termination, U7                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `battery_monitor` | INA226 U2, shunt terminal U4, solder jumpers JP2 (`+12V BAT` to `SH+`) and JP3 (`SH+` to `SH-`): close both to read the U5 battery-inlet voltage with no shunt wired (D6); open both when U4 is wired                                                                                                                                                                                                                                                                                        |
+| `battery_monitor` | INA226 U2 with its Alert on GPIO16 (`INA_ALERT`, R75 10 kΩ pull-up, #19), shunt terminal U4, solder jumpers JP2 (`+12V BAT` to `SH+`) and JP3 (`SH+` to `SH-`): close both to read the U5 battery-inlet voltage with no shunt wired (D6); open both when U4 is wired                                                                                                                                                                                                                         |
 | `io`              | I²C series resistors, pull-ups and ESD, Qwiic CN3, 1-Wire U13 (now +3V3_OUT / TMP1 / GND). The aux power port U9 and its F8 PPTC are removed (#301)                                                                                                                                                                                                                                                                                                                                                                         |
 | `daughter`        | J1 2×10 daughter connector per [`daughter-interface.md`](daughter-interface.md), 220 Ω series resistors and ESD on every signal, TPS3813K33-Q1 window watchdog U50 on GPIO21 (D4; WDT to VDD gives the 2.5 s typical timeout, WDR to GND). U51 (74LVC1G175) latches `DAUGHTER_EN`: TPS3813 `RESET` is only a 25 ms pulse, so it clears the latch; the next heartbeat rising edge sets it. Power-up and a missed window therefore hold `DAUGHTER_EN` low until firmware is beating again. U51 drives `DAUGHTER_EN` through a rise delay: R72 33 kΩ / C54 10 µF into U52 (74LVC1G17 Schmitt), with D72 and R73 100 Ω discharging C54 when U51 clears, so a latch set shorter than 120 ms (counting the charge C54 keeps between resets) never reaches a daughter (#285) |
 
@@ -115,6 +115,7 @@ Use **GPIO numbers** in firmware, not module pin numbers, unless debugging hardw
 | **5**  | 5          | `CAN_TX`       | Output                | To CAN transceiver TXD (moved off GPIO43/U0TXD in 1.9: ROM boot log would hit the bus)                                                     |
 | **6**  | 6          | `CAN_RX`       | Input                 | From CAN transceiver RXD (moved off GPIO44/U0RXD in 1.9)                                                                                   |
 | **15** | 8          | `TMP1_GPIO`    | Input / 1-Wire        | `TMP1` on U13 — intended **DS18B20**; 4.7 kΩ pull-up (R15) + 12 pF ESD (D9)                                                                |
+| **16** | 9          | `INA_ALERT`    | Input (open drain)    | U2 INA226 `~Alert` (pin 3), active low; R75 10 kΩ to 3.3 V. Fast path for one alternator limit, firmware with #274. NC on v1.9 (#19)       |
 | **19** | 13         | `USB_D−`       | USB                   | Native USB; programming / CDC                                                                                                              |
 | **20** | 14         | `USB_D+`       | USB                   | Native USB                                                                                                                                 |
 | **21** | 23         | `WD_HEARTBEAT` | Output                | Watchdog heartbeat: U50 WDI and U51 CLK; R50 100 kΩ pull-down, so a dead ESP reads as no heartbeat (§ *Main board and daughter boards*)   |
@@ -154,7 +155,7 @@ The loop INA226s and their calibration are in the levels daughter spec and `home
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | GPIO33–37        | Octal flash + PSRAM (module internal)                                                                                    |
 | GPIO3            | **NC.** JTAG-source strap with no internal pull (ESP32-S3-WROOM-2 datasheet §4.4); a future use needs an external ~10 kΩ pull |
-| GPIO16, 17       | **NC.** Spare module pads                                                                                                |
+| GPIO17           | **NC.** Spare module pad                                                                                                 |
 | GPIO39, 42       | **NC.** JTAG-shared; usable, no JTAG needed                                                                              |
 | GPIO45, 46       | **NC.** Strapping pins (VDD_SPI select, boot mode / ROM log); leave unconnected                                          |
 | GPIO47, 48       | **NC.** 1.8 V domain on N32R16V (octal PSRAM); needs a level shifter for any 3.3 V use                                   |
@@ -412,7 +413,7 @@ F1 and F2 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade 
 
 ### BOM part numbers
 
-`python3 MarineBoard/v2.0/mpn_coverage.py` counts the parts that carry both `MPN` and `Manufacturer`, one row per reference. **390 of 391** in-BOM parts are filled (#283). An MPN is copied from the v1.9 order BOM only when the value *and* the footprint match: the v1.9 board put several parts in other packages, and a value-only match ordered an 0402 resistor onto an 0805 pad. The rest come from `Documentation/datasheets/` or from the part this spec names. A part with no datasheet, no order record, or no MPN in the footprint's package stays empty rather than guessed.
+`python3 MarineBoard/v2.0/mpn_coverage.py` counts the parts that carry both `MPN` and `Manufacturer`, one row per reference. **391 of 392** in-BOM parts are filled (#283). An MPN is copied from the v1.9 order BOM only when the value *and* the footprint match: the v1.9 board put several parts in other packages, and a value-only match ordered an 0402 resistor onto an 0805 pad. The rest come from `Documentation/datasheets/` or from the part this spec names. A part with no datasheet, no order record, or no MPN in the footprint's package stays empty rather than guessed.
 
 Holes, bare test pads, solder jumpers and the light-pipe holes carry `in_bom no`: they are not bought parts, and they were polluting the fab BOM.
 
@@ -509,6 +510,7 @@ CAN_RX       = GPIO6
 I2C_SDA      = GPIO40
 I2C_SCL      = GPIO41
 TMP1         = GPIO15
+INA_ALERT    = GPIO16  # U2 INA226 Alert: open drain, active low, R75 10 k pull-up (#19)
 WD_HEARTBEAT = GPIO21  # U50 WDI + U51 CLK; DAUGHTER_EN
 LED          = GPIO1   # v1.9+: WS2812B-2020 data (esp32_rmt_led_strip, GRB); v1.8: plain LED
 BUZZER       = GPIO2
@@ -795,6 +797,16 @@ Only the 1206 parts stay above 10 µF at 5 V with tolerance counted; the two 080
 
 **Not covered.** Any DC above about 6.3 V on VBUS (6 V plus the D1 drop) exceeds the SY8089 absolute maximum. D22 only starts conducting at 6.4–7.2 V and is not a DC clamp; a high-current broken charger then overheats it. Only a load switch with OVP fixes that, and option a rejected one. Inrush is not limited either. C1 + C7 + D22 is 10.1 µF on the VBUS side of D1, but D1 conducts forward at plug-in, so the host also charges C8 and sees about 32 µF. **Bench (open on #242):** measure plug-in inrush, and run an ESD strike or accept the calculation above.
 
+### INA226 Alert to GPIO16 (#19)
+
+**Wiring.** U2 pin 3 (`~Alert`, open drain) drives `INA_ALERT` to ESP32 GPIO16, with R75 10 kΩ to `+3.3V` on the `battery_monitor` sheet. The pin is active low by default (APOL = 0). The INA226 pulls it to 0.4 V or less at 3 mA (SBOS547C, VOL), and R75 draws 0.33 mA. On v1.9, U2 pin 3 is not connected.
+
+**Why GPIO16.** It was a spare pad that is neither a strap nor a JTAG pin, and it works at 3.3 V. *Pins not routed on U8* gives the reasons the other spares were passed over; GPIO47 and GPIO48, for example, run at 1.8 V on the N32R16V (ESP32-S3-WROOM-2 datasheet v1.7, pin table note 2). GPIO17 is still free.
+
+**For the firmware.** The INA226 has one Alert Limit Register and watches one function at a time: shunt over- or under-limit, bus over- or under-limit, or power over-limit. If several are enabled, the highest bit wins (SBOS547C §6.3.1.2). The fast path therefore covers one quantity, such as a shunt over-limit for alternator current, and the 250 ms loop keeps the other ceilings. The chip compares after every conversion of that quantity, not after averaging, so the conversion time sets the delay. With Alert Latch Enable (LEN) set, the pin stays asserted until firmware reads Mask/Enable or writes the Configuration register, so a component setup or an I²C re-init also clears it. The path stays off by default and is turned on only in a v2.0 board's config, because GPIO16 floats on v1.9. The flag, the fast path and the latch handling come with the v2.0 bring-up firmware (#274); they are the open boxes on #19.
+
+**Levels daughter.** U18 and U19 leave Alert unconnected. The tank loops need no fast path, and TI allows the pin to float when unused (SBOS547C §6.3.1.2).
+
 ## Known limitations
 
 - USB-C does **not** power any daughter load; each daughter load has its own 12 V terminal
@@ -901,6 +913,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | 2.0  | Dec 2026 | **Enclosure fitted to the v2.0 stack (#305).** Box 96.7 × 121.9 × 47.0 mm for the 52.25 × 67.5 mm motherboard plus one daughter 11 mm above; bosses on H1–H4, light pipe over the new D5 through the daughter's LP1; connectors moved to the west and south walls opposite U13/U7/U5/U4, relay hole dropped; alternator daughter terminal positions suggested. |
 | 2.0  | Dec 2026 | **3.3 V buck capacitors (#243).** C4/C8 → Samsung **CL31A226KAHNNNE**, 22 µF ±10 % 25 V X5R 1206: 17.5 µF at 3.3 V and 13.6 µF at 5 V in Samsung's numeric DC-bias data, with TDK's 1206 data agreeing; neither 0805 checked keeps 10 µF at 5 V after tolerance. Footprint 0805 → 1206, so the layout needs Update PCB from Schematic. |
 | 2.0  | Dec 2026 | **Input filter damping (#314).** C15 → TDK **C3225X7R1H226M250AC**, 22 µF 50 V X7R 1210 (14.2 µF at 12 V, n ≈ 2), and R11 0.2 Ω 0201 → **1.8 Ω** Vishay **RCS12061R80FKEA** 1206 anti-surge. The drawn 47 µF 35 V 1206 does not exist, and the 25 V part with 0.2 Ω failed Middlebrook's condition at low line. Worst-corner margin is now 7 dB or more at the 1.1 A budget, and a hot plug at 15.5 V peaks near 22 V on `VIN_BUCK` (26 V to 50 V as drawn, depending on how far L2 saturates). Both footprints change, so the layout needs Update PCB from Schematic. |
+| 2.0  | Dec 2026 | **INA226 Alert wired (#19).** U2 Alert → GPIO16 (`INA_ALERT`) with R75 10 kΩ to `+3.3V` (UNI-ROYAL 0402WGF1002TCE). GPIO47/48 were ruled out because they run at 1.8 V on the N32R16V. The firmware fast path comes with the v2.0 bring-up (#274). R75 is a new part, so the layout needs Update PCB from Schematic. |
 
 ---
 

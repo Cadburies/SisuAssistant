@@ -958,9 +958,77 @@
 		(color 0 0 0 0)
 		(uuid "a01f5888-1ee2-44a1-a3a0-ab55c2a3880c")
 	)
-	(no_connect
-		(at 180.34 82.55)
-		(uuid "1030cbfd-a062-5019-ba77-1d8308b0dd55")
+	(junction
+		(at 181.61 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "46abf7db-ff57-4c0c-b8b7-e36893d662a8")
+	)
+	(wire
+		(pts
+			(xy 180.34 82.55) (xy 182.88 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6caaf05e-259a-4043-b61d-9b2890c58dc9")
+	)
+	(wire
+		(pts
+			(xy 181.61 90.17) (xy 181.61 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b513e133-24c4-4c36-ad68-b02da7062a51")
+	)
+	(global_label "INA_ALERT"
+		(shape bidirectional)
+		(at 182.88 82.55 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "71f2840f-57cc-4a5d-b7a7-9246610b334a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 182.88 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "+3.3V"
+		(shape bidirectional)
+		(at 181.61 92.71 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b612819d-02fd-43b4-a82a-e23edceb5e81")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 181.61 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -1905,6 +1973,111 @@
 			(project "motherboard"
 				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/1dc6dbc5-87e8-5bda-9134-e457e732b966"
 					(reference "JP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 181.61 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "491ffe92-595c-4400-ab7e-9148e3d91159")
+		(property "Reference" "R75"
+			(at 183.642 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 183.642 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 181.61 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 181.61 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "10 kohm +/-1% 0402"
+			(at 181.61 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 183.642 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 183.642 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "43ba8fec-b4a7-4b9e-ba88-e8e38d247865")
+		)
+		(pin "2"
+			(uuid "d105000c-c903-4c00-a716-94386cb04454")
+		)
+		(instances
+			(project "motherboard"
+				(path "/b64a79a8-4f4a-4acb-9115-e844dceb0e9d/1dc6dbc5-87e8-5bda-9134-e457e732b966"
+					(reference "R75")
 					(unit 1)
 				)
 			)

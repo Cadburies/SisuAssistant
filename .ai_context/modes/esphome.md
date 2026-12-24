@@ -14,7 +14,7 @@ ESPHome firmware for the ESP32 devices on SisuIoT: alternator control, tank leve
 - Freezer runs manually. Firmware **#221** is full speed or stop (coil off = 3,500 rpm on U12 NC); NC wiring is for a board flashed with #221. Do not OTA.
 - Alt shadow **#11** waits for the v1.9 boards; RPM pulse bench check joins #11. Then **#2** tank cal → **#8** Spectra 95% once a levels board exists. No T8 lab board.
 - Watermaker phases **#202–#204** (manual flush → Marine Board flush → own sensors in shadow), plan `MarineBoard/v2.0/Documentation/Spectra-Replacement-Plan.md`.
-- Saloon display `.45` is live. Parked: **#19** INA226 Alert pin (needs a hardware rev), **#34** load cell in transit. Device auth **#208/#222** is human-gated.
+- Saloon display `.45` is live. Parked: **#19** INA226 Alert fast path (v2.0 wires U2 Alert to GPIO16; the code waits for a built v2.0 board, #274), **#34** load cell in transit. Device auth **#208/#222** is human-gated.
 
 ## Open (task → start here)
 
