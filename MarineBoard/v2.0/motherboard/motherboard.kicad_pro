@@ -746,6 +746,10 @@
         "pattern": "/esp32/VBUS"
       },
       {
+        "netclass": "RAIL_5V_2A",
+        "pattern": "/esp32/VBUS_FUSED"
+      },
+      {
         "netclass": "SW_5V_2A",
         "pattern": "/rail_3v3/SW_3V3"
       },

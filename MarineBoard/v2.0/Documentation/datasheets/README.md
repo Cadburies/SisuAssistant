@@ -22,6 +22,7 @@ Local manufacturer PDFs. The schematic `Datasheet` field should still point at t
 | `Samsung-CL31A106KBHNNNE.pdf` | Samsung 10 µF 1206 |
 | `Silergy-SY8089A1AAC.pdf` | SY8089 3.3 V buck |
 | `Sumida-CDRH104RNP-150NC.pdf` | Sumida 15 µH |
+| `TI-TPS2596.pdf` | TPS2596 eFuse, U54 USB inrush limiter (#242) |
 | `TPS5430DDA.pdf` | TI TPS5430 5 V buck |
 | `UniRoyal-Thick-Film-Chip.pdf` | UniRoyal 0402 resistors |
 | `XFCN-XF-506P.pdf` | XF-506P fuse holder |
