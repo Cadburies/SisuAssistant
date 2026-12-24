@@ -28,6 +28,7 @@ Marine Board hardware: KiCad schematic and PCB, BOM, fab package, enclosure, dau
 | Watermaker controller (Spectra board failing) | `MarineBoard/v2.0/Documentation/Spectra-Replacement-Plan.md` | `Technical Specs.md` (board I/O) |
 | Weekender freezer panel | `MarineBoard/v2.0/Documentation/Freezer-Replacement-Plan.md` | `Technical Specs.md` (relay, ENBL, TMP1) |
 | Radar / sonar / Axiom takeover | `MarineBoard/v2.0/Documentation/Axiom-Replacement-Plan.md` | software side → `sisu-nav` mode |
+| Dinghy tracker (research, no build) | `MarineBoard/v2.0/Documentation/Dinghy-Tracker-Investigation.md` | #319 comments |
 | ENBL, field drive, limits | `.ai_context/safety.md` § Hard fail-safes | `homeassistant/docs/ALTERNATOR_LIMITS.md` |
 | Layout rules | `MarineBoard/v2.0/best-practices.md` | — |
 | Fab package, BOM, order | — | `MarineBoard/v2.0/fab_package.py`; `MarineBoard/production/` is the v1.9 order package |
