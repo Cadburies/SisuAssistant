@@ -37,7 +37,7 @@ The motherboard carries power and protection, the ESP32-S3, CAN, the battery mon
 
 | Sheet             | Contents                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `power`           | U5 battery inlet (CN1 on v1.9), inlet TVS D50 (#239), D14, F1, D6, 12 V filter, TPS5430 5 V buck with ENA floating and TP7 on it (#299), F2 2 A. The unused `+12V` rail (L4, C13, C14, TP2) is deleted (#281)                                                                                                                                                                                                                                                                                                                                                           |
+| `power`           | U5 battery inlet (CN1 on v1.9), inlet TVS D50 (#239), D14, F1, D6, 12 V filter damped by C15/R11 (#314), TPS5430 5 V buck with ENA floating and TP7 on it (#299), F2 2 A. The unused `+12V` rail (L4, C13, C14, TP2) is deleted (#281)                                                                                                                                                                                                                                                                                                                         |
 | `rail_3v3`        | SY8089 3.3 V buck with L1 XGL4020-102MEC, C4/C8 CL31A226KAHNNNE 1206, R8 22.1 k, C6 22 pF (#243); outlet PPTCs F5 (`+3V3_OUT`), F6 (`+3V3_DTR`), F7 (`+5V_DTR`) (#246)                                                                                                                                                                                                                                                                                                                             |
 | `esp32`           | ESP32-S3, USB-C `J2` with VBUS TVS D22 (#242), Reset/Flash, WS2812 D5, buzzer with Q3 MMBT5551 (#239), UART0 pads TP8/TP9 (#247). **No separate power LED:** `D16`/`R33` were deleted in Dec 2026 and the WS2812 `D5` carries both the status and the power indication                                                                                                                                                                                                                                                                                                                                                                   |
 | `can`             | SN65HVD230, choke, PESD1CAN, JP4 termination, U7                                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -412,11 +412,11 @@ F1 and F2 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade 
 
 ### BOM part numbers
 
-`python3 MarineBoard/v2.0/mpn_coverage.py` counts the parts that carry both `MPN` and `Manufacturer`, one row per reference. **389 of 391** in-BOM parts are filled (#283). An MPN is copied from the v1.9 order BOM only when the value *and* the footprint match: the v1.9 board put several parts in other packages, and a value-only match ordered an 0402 resistor onto an 0805 pad. The rest come from `Documentation/datasheets/` or from the part this spec names. A part with no datasheet, no order record, or no MPN in the footprint's package stays empty rather than guessed.
+`python3 MarineBoard/v2.0/mpn_coverage.py` counts the parts that carry both `MPN` and `Manufacturer`, one row per reference. **390 of 391** in-BOM parts are filled (#283). An MPN is copied from the v1.9 order BOM only when the value *and* the footprint match: the v1.9 board put several parts in other packages, and a value-only match ordered an 0402 resistor onto an 0805 pad. The rest come from `Documentation/datasheets/` or from the part this spec names. A part with no datasheet, no order record, or no MPN in the footprint's package stays empty rather than guessed.
 
 Holes, bare test pads, solder jumpers and the light-pipe holes carry `in_bom no`: they are not bought parts, and they were polluting the fab BOM.
 
-Still open, each waiting on a decision recorded elsewhere: `C15` 47 µF 35 V (no MLCC of that value and voltage exists in 1206, #314) and the fridge `R16` 1 kΩ 1206 (its value is M4). The watermaker optocouplers `U12`–`U14`, `U27` moved from `SOP-4_3.8x4.1mm` (a CPC1017N land no PC817 fits) to the `SOP-4_L6.5-W4.6-P2.54-LS10.3-TL` land and `PC817C-S` the other daughters use; Update PCB from Schematic picks up the new footprint.
+Still open: the fridge `R16` 1 kΩ 1206, whose value waits on M4. The watermaker optocouplers `U12`–`U14`, `U27` moved from `SOP-4_3.8x4.1mm` (a CPC1017N land no PC817 fits) to the `SOP-4_L6.5-W4.6-P2.54-LS10.3-TL` land and `PC817C-S` the other daughters use; Update PCB from Schematic picks up the new footprint.
 
 ## Enclosure
 
@@ -540,6 +540,8 @@ Smoke test: turn **Buzzer** on from the device page; you should hear a tone.
 - TX **GPIO5**, RX **GPIO6** (off UART0 since v1.9; the console is native USB, UART0 is on TP8/TP9)
 
 ### Bring-up order
+
+On the first built board, run the power checks before step 1: the hot plug in *Input filter damping (#314)* and the load step in *3.3 V buck passives (#243)*.
 
 1. USB-C flash (Boot + Reset)
 2. Status LED (RGB on v1.9+) / buzzer smoke test (turn **Buzzer** on from the device web UI — see **Buzzer** above)
@@ -704,6 +706,52 @@ A datasheet-legal battery UVLO would be an open-drain supervisor on ENA, for exa
 
 **Clamp tolerance.** Nothing on ENA sees `VIN_FUSED`, so the 29.2 V inlet clamp cannot reach the 7 V ENA absolute maximum.
 
+### Input filter damping (#314)
+
+**Circuit.** `VIN_FUSED` → L2 22 µH (±30 %, 54 mΩ typical / 73 mΩ maximum DCR) → `VIN_FILT` → L3 bead → `VIN_BUCK`, where C16 (4.7 µF 50 V X7R) and C17 (10 µF 50 V X5R) sit at the TPS5430 input. C15 in series with R11 runs from `VIN_FILT` to GND. That is the parallel Rd–Cd damping leg from the input-filter chapter of Erickson & Maksimović, *Fundamentals of Power Electronics*: with n = Cd/C and R0 = √(L/C), the optimum Rd is R0·√((2+n)(4+3n)/(2n²(4+n))), and the peak output impedance at that optimum is ‖Zo‖ = R0·√(2(2+n))/n.
+
+**Why the drawn part failed twice.** 47 µF 35 V does not exist in 1206; TDK and Samsung stop at 25 V. The 25 V part v1.9 carries keeps about 5.9 µF at 12 V (TDK's data for its own 1206 47 µF 25 V, standing in for the Murata part), so n ≈ 0.84 and the optimum Rd is about 2.9 Ω. R11 = 0.2 Ω is 15 times too small. The filter then peaks at 9.0 Ω at 7 V and 12.1 Ω at 9 V (with the losses of the nominal column below), above the converter's input impedance at the 1.1 A budget (7.1 Ω and 11.7 Ω), so Middlebrook's condition fails at low line even with nominal parts.
+
+**Decision.** C15 = **TDK C3225X7R1H226M250AC**, 22 µF ±20 % 50 V X7R **1210**. R11 = **Vishay RCS12061R80FKEA**, 1.8 Ω ±1 % anti-surge thick film, **1206**. Both footprints change (C15 1206 → 1210, R11 0201 → 1206), so the layout needs Update PCB from Schematic.
+
+Capacitance after DC bias, from the makers' numeric data the way *C4/C8 DC bias* reads it (Samsung for C16/C17, TDK for C15), with L at 22 µH. The last two columns are the lossless formulas above:
+
+| Vin    | C16 + C17 | C15     | n = C15/C | R0 = √(L/C) | f0       | Optimum Rd | Peak ‖Zo‖ at optimum |
+| ------ | --------- | ------- | --------- | ----------- | -------- | ---------- | -------------------- |
+| 7.0 V  | 10.0 µF   | 18.5 µF | 1.85      | 1.48 Ω      | 10.7 kHz | 1.42 Ω     | 2.22 Ω               |
+| 9.0 V  | 8.55 µF   | 16.8 µF | 1.97      | 1.60 Ω      | 11.6 kHz | 1.48 Ω     | 2.30 Ω               |
+| 12.0 V | 7.11 µF   | 14.2 µF | 2.00      | 1.76 Ω      | 12.7 kHz | 1.61 Ω     | 2.49 Ω               |
+| 14.4 V | 6.10 µF   | 12.3 µF | 2.01      | 1.90 Ω      | 13.7 kHz | 1.73 Ω     | 2.67 Ω               |
+| 15.5 V | 5.72 µF   | 11.5 µF | 2.00      | 1.96 Ω      | 14.2 kHz | 1.79 Ω     | 2.77 Ω               |
+
+The optimum Rd moves from 1.42 Ω to 1.79 Ω across the battery range, and up to 2.04 Ω with L at +30 %. 1.8 Ω sits inside that spread.
+
+**Against the converter.** Inside its loop (about 18 kHz crossover in TI's design example for this L5/C20) the TPS5430 draws constant power, which looks like a negative resistance of ‖Zin‖ = Vin²/Pin, with Pin = 5.37 V × I / 0.85. I is 1.1 A, the F2 budget (*12 V line current*), and 2 A, the F2 rating, as a stress case. Peak ‖Zo‖ with R11 = 1.8 Ω, at nominal parts and at the worst corner found (L +30 %, C16/C17 +10 %, C15 −20 %, L2 resistance set to zero; C16/C17 at −20 % was also run and is milder). The nominal column keeps L2's 54 mΩ typical resistance, 10 mΩ ESR on C16/C17, 7.5 mΩ on C15, and L3 as 0.3 µH:
+
+| Vin    | Peak ‖Zo‖, nominal | Peak ‖Zo‖, worst corner | ‖Zin‖ at 1.1 A | Margin  | ‖Zin‖ at 2 A | Margin  |
+| ------ | ------------------ | ----------------------- | -------------- | ------- | ------------ | ------- |
+| 7.0 V  | 2.17 Ω             | 3.12 Ω                  | 7.05 Ω         | 7.1 dB  | 3.88 Ω       | 1.9 dB  |
+| 9.0 V  | 2.23 Ω             | 3.24 Ω                  | 11.7 Ω         | 11.1 dB | 6.41 Ω       | 5.9 dB  |
+| 12.0 V | 2.37 Ω             | 3.56 Ω                  | 20.7 Ω         | 15.3 dB | 11.4 Ω       | 10.1 dB |
+| 14.4 V | 2.53 Ω             | 3.91 Ω                  | 29.8 Ω         | 17.7 dB | 16.4 Ω       | 12.5 dB |
+| 15.5 V | 2.62 Ω             | 4.10 Ω                  | 34.6 Ω         | 18.5 dB | 19.0 Ω       | 13.3 dB |
+
+7 V is the lowest point that matters. Below about 6.5 V the TPS5430 sits at its 87 % maximum duty, stops regulating 5.37 V and stops drawing constant power. At the 1.1 A budget the margin is 7 dB or more everywhere; only the 2 A stress case at 7 V falls to 1.9 dB.
+
+**Hot plug.** Closing the battery switch steps `VIN_FUSED`, and L2 rings into ceramics that lose capacitance as they charge. A time-step model of the input gives the `VIN_BUCK` peaks below. It uses 1 µH and 50 mΩ of wiring, 40 mΩ for F1 and its holder, D14 as 0.35 V plus 30 mΩ that blocks reverse current, C19 0.1 µF, D6 as a 20 V knee with 0.5 Ω, L2's 54 mΩ, L3 as 0.3 µH, the ESRs and bias curves of the *Against the converter* model, and the TPS5430 still off. Above 25 V, where TDK's data for the drawn 25 V part stops, its curve continues on the log slope of its last segment. L2's datasheet curve stops at 4 A (12 µH, from 21.5 µH at zero current), while a hot plug drives 10 A to 40 A through it, so the model runs twice: once with L2 linear at 22 µH, once with L2 saturating as L = 21.5 µH / (1 + (I / 4.29 A)^3.33), fitted to the datasheet points. The real part lies between the two.
+
+| Bus at hot plug | As drawn, linear L2 | As drawn, saturating L2 | Fitted, linear L2 | Fitted, saturating L2 | R11 energy (fitted) |
+| --------------- | ------------------- | ----------------------- | ----------------- | --------------------- | ------------------- |
+| 12.8 V          | 36.1 V              | 21.4 V                  | 18.1 V            | 17.5 V                | 1.8–2.0 mJ          |
+| 14.4 V          | 43.9 V              | 24.2 V                  | 20.4 V            | 20.3 V                | 2.2–2.5 mJ          |
+| 15.5 V          | 49.8 V              | 26.3 V                  | 22.0 V            | 22.3 V                | 2.5–2.9 mJ          |
+
+With a linear L2 the drawn filter would pass the TPS5430's 40 V VIN absolute maximum on a hot plug at charging voltage; with L2 saturating it stays near 26 V. The fitted filter peaks at 22 V to 23 V in both models. Setting L2's resistance and D14's drop to zero and moving D6's knee to its 22.1 V maximum raises that to about 28 V, and 31 V at the worst corner below, still clear of 40 V.
+
+The worst R11 pulse found (C15 +20 %, C16/C17 +10 %, 0.5 µH and 20 mΩ of wiring, 15.5 V) is 3.5 mJ at 124 W peak, about 28 µs wide, with a linear L2, or 2.9 mJ at 213 W, about 14 µs wide, with L2 saturating. Vishay's single-pulse curve for RCS1206 e3 allows about 238 W at 28 µs and 277 W at 14 µs (read from the vector plot in the datasheet), a margin of 1.3× to 1.9×. With L2's resistance and D14's drop set to zero as well, the saturating case reaches 368 W at about 10 µs, above the curve's 298 W there. That bound stacks a lossless L2, an ideal diode and an L2 that keeps collapsing past 4 A without the floor a real core has. The curve holds for fewer than 1000 pulses (a hot plug a day for almost three years), and it is a drift limit (the resistance change of 8000 h at rated power), not the failure point. The same plot gives Vishay's anti-surge 0402 only about 13 W at 28 µs, so the 0201 had to go. Steady ripple in R11 is a few milliwatts; the hot plug sizes it. **Bring-up:** on the first built board, scope `VIN_BUCK` and the voltage across R11 through a hot plug at 14.4 V. If R11 sees more than about 250 W, Vishay's CRCW12101R80FKEAHP (1210, pulse proof) allows about 490 W at 14 µs and 570 W at 10 µs on its single-pulse curve.
+
+**Rejected.** A 22 µF 35 V 1206 (TDK C3216X5R1V226M160AC) keeps the footprint but holds only 5.2 µF at 12 V (n ≈ 0.74). At its best Rd, 2.7 Ω, the worst-corner margin is 2.3 dB at 7 V and 1.1 A, and negative at 2 A. A 47 µF aluminium electrolytic with its ESR as Rd would give n of 5 to 7, but its ESR rises several-fold when cold, its electrolyte dries out in a box that reaches 65 °C, and the can takes several times the board area.
+
 ### 3.3 V buck passives (#243)
 
 **On v1.9.** L1 is a Murata DFE252012F-1R0M (1008), 40 mΩ maximum DCR against the SY8089 app note's under-30 mΩ. C4/C8 are 22 µF X5R **0402** with no published DC-bias curve. R8/C6 were 22 k / 6.8 pF in the first findings report.
@@ -852,6 +900,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | 2.0  | Dec 2026 | **Alternator gate-drive rail (#304).** `+12V` for U23 now comes from CN2.1 through F4 0.1 A PTC, D22 SMBJ18A and U25 LM317L (12.33 V max); D21 is a BZT52C15 15 V zener instead of the P6SMB16CA. EE sign-off stays on #298. |
 | 2.0  | Dec 2026 | **Enclosure fitted to the v2.0 stack (#305).** Box 96.7 × 121.9 × 47.0 mm for the 52.25 × 67.5 mm motherboard plus one daughter 11 mm above; bosses on H1–H4, light pipe over the new D5 through the daughter's LP1; connectors moved to the west and south walls opposite U13/U7/U5/U4, relay hole dropped; alternator daughter terminal positions suggested. |
 | 2.0  | Dec 2026 | **3.3 V buck capacitors (#243).** C4/C8 → Samsung **CL31A226KAHNNNE**, 22 µF ±10 % 25 V X5R 1206: 17.5 µF at 3.3 V and 13.6 µF at 5 V in Samsung's numeric DC-bias data, with TDK's 1206 data agreeing; neither 0805 checked keeps 10 µF at 5 V after tolerance. Footprint 0805 → 1206, so the layout needs Update PCB from Schematic. |
+| 2.0  | Dec 2026 | **Input filter damping (#314).** C15 → TDK **C3225X7R1H226M250AC**, 22 µF 50 V X7R 1210 (14.2 µF at 12 V, n ≈ 2), and R11 0.2 Ω 0201 → **1.8 Ω** Vishay **RCS12061R80FKEA** 1206 anti-surge. The drawn 47 µF 35 V 1206 does not exist, and the 25 V part with 0.2 Ω failed Middlebrook's condition at low line. Worst-corner margin is now 7 dB or more at the 1.1 A budget, and a hot plug at 15.5 V peaks near 22 V on `VIN_BUCK` (26 V to 50 V as drawn, depending on how far L2 saturates). Both footprints change, so the layout needs Update PCB from Schematic. |
 
 ---
 

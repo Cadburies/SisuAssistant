@@ -15,7 +15,7 @@ Local manufacturer PDFs. The schematic `Datasheet` field should still point at t
 | `Murata-GJM1555C1H6R8BB01D.pdf` | GJM155 C0G 6.8 pF |
 | `Murata-GRM158R61A226ME15D.pdf` | GRM15 22 µF (C4/C8 now Samsung CL31A226KAHNNNE, #243) |
 | `Murata-GRM21BR61H106KE43L.pdf` | GRM21 10 µF |
-| `Murata-GRM31CR61E476ME44L.pdf` | GRM31 47 µF |
+| `Murata-GRM31CR61E476ME44L.pdf` | GRM31 47 µF (C15 now TDK C3225X7R1H226M250AC, #314) |
 | `Panasonic-10SVPE220M.pdf` | 10SVPE220M polymer |
 | `Samsung-CL05A106MQ5NUNC.pdf` | Samsung 10 µF 0402 |
 | `Samsung-CL05A106MQ5NUNC-characteristics.pdf` | same, DC bias |
