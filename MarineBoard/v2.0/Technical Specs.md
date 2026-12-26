@@ -37,7 +37,7 @@ The motherboard carries power and protection, the ESP32-S3, CAN, the battery mon
 
 | Sheet             | Contents                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `power`           | U5 battery inlet (CN1 on v1.9), inlet TVS D50 (#239), D14, F1, D6, 12 V filter damped by C15/R11 (#314), TPS5430 5 V buck with ENA floating and TP7 on it (#299), F2 2 A. The unused `+12V` rail (L4, C13, C14, TP2) is deleted (#281)                                                                                                                                                                                                                                                                                                                         |
+| `power`           | U5 battery inlet (CN1 on v1.9), inlet TVS D50 (#239), D14, F1, D6, 12 V filter damped by C15/R11 (#314), TPS5430 5 V buck with ENA floating and TP7 on it (#299), F2 2 A. The unused `+12V` rail (L4, C13, C14, TP2) is deleted (#281). USB-C PD 15 V input (#324): J3, D73 SMBJ20A, U55 CH224A (R80 56 kΩ asks for 15 V), U56 TPS26600 eFuse held off by Q4 until U55 reports power good and then on only inside its UVLO/OVP window (10.9 V / 17.4 V typical), D74 SS34 from `VIN_PD` into `VIN_RP` |
 | `rail_3v3`        | SY8089 3.3 V buck with L1 XGL4020-102MEC, C4/C8 CL31A226KAHNNNE 1206, R8 22.1 k, C6 22 pF (#243); outlet PPTCs F5 (`+3V3_OUT`), F6 (`+3V3_DTR`), F7 (`+5V_DTR`) (#246)                                                                                                                                                                                                                                                                                                                             |
 | `esp32`           | ESP32-S3, USB-C `J2` with VBUS TVS D22 and eFuse U54 (#242), Reset/Flash, WS2812 D5, buzzer with Q3 MMBT5551 (#239), UART0 pads TP8/TP9 (#247). **No separate power LED:** `D16`/`R33` were deleted in Dec 2026 and the WS2812 `D5` carries both the status and the power indication                                                                                                                                                                                                                                                                                                                                                                   |
 | `can`             | SN65HVD230, choke, PESD1CAN, JP4 termination, U7                                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -45,7 +45,7 @@ The motherboard carries power and protection, the ESP32-S3, CAN, the battery mon
 | `io`              | I²C series resistors, pull-ups and ESD, Qwiic CN3, 1-Wire U13 (now +3V3_OUT / TMP1 / GND). The aux power port U9 and its F8 PPTC are removed (#301)                                                                                                                                                                                                                                                                                                                                                                         |
 | `daughter`        | J1 2×10 daughter connector per [`daughter-interface.md`](daughter-interface.md), 220 Ω series resistors and ESD on every signal, TPS3813K33-Q1 window watchdog U50 on GPIO21 (D4; WDT to VDD gives the 2.5 s typical timeout, WDR to GND). U51 (74LVC1G175) latches `DAUGHTER_EN`: TPS3813 `RESET` is only a 25 ms pulse, so it clears the latch; the next heartbeat rising edge sets it. Power-up and a missed window therefore hold `DAUGHTER_EN` low until firmware is beating again. U51 drives `DAUGHTER_EN` through a rise delay: R72 33 kΩ / C54 10 µF into U52 (74LVC1G17 Schmitt), with D72 and R73 100 Ω discharging C54 when U51 clears, so a latch set shorter than 120 ms (counting the charge C54 keeps between resets) never reaches a daughter (#285) |
 
-Settled since the first draft: the D50 footprint is assigned (`LCSC:DO-218AB`) and every part on every sheet has a resolving footprint. #244 CAN isolation is decided below: non-isolated, with a documented single-point ground. The #243 3.3 V buck passives are all fitted (*3.3 V buck passives*). Still open: the #242 plug-in inrush and ESD bench checks (the VBUS TVS D22 and the U54 eFuse are fitted, *USB VBUS protection*). ESD diodes (D9/D11/D13 and the daughter clamps) have the anode on GND and the cathode on the signal.
+Settled since the first draft: the D50 footprint is assigned (`LCSC:DO-218AB`) and every part on every sheet has a resolving footprint. #244 CAN isolation is decided below: non-isolated, with a documented single-point ground. The #243 3.3 V buck passives are all fitted (*3.3 V buck passives*). Still open: the #242 plug-in inrush and ESD bench checks (the VBUS TVS D22 and the U54 eFuse are fitted, *USB VBUS protection*), and the #324 bench check of the USB-C PD input (fitted, *USB-C PD 15 V input*). ESD diodes (D9/D11/D13 and the daughter clamps) have the anode on GND and the cathode on the signal.
 
 | Fault                                              | `DAUGHTER_EN`         | Why                                                                                        |
 | -------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------ |
@@ -64,7 +64,7 @@ Built around **ESP32-S3-WROOM-2-N32R16V**, optimised for:
 - One role per board, set by the daughter fitted to `J1`
 - A watchdog-gated enable (`DAUGHTER_EN`) that daughters with outputs use to fail off
 
-ESD and series protection on every off-board signal, dual-source logic power (12 V battery + USB-C).
+ESD and series protection on every off-board signal, three power inputs (12 V battery, USB-C PD 15 V on `J3`, USB-C 5 V on `J2`).
 
 ---
 
@@ -72,7 +72,7 @@ ESD and series protection on every off-board signal, dual-source logic power (12
 
 - **Wireless:** Wi-Fi 802.11b/g/n + Bluetooth 5 (LE)
 - **Core:** Dual-core Xtensa LX7 @ up to 240 MHz
-- **Power:** 12 V battery with LC filtering **or** USB-C 5 V — diode-OR into 3.3 V rail
+- **Power:** 12 V battery or USB-C PD 15 V (`J3`, #324), diode-OR'd into the LC filter and 5 V buck, **or** USB-C 5 V (`J2`) diode-OR'd into the 5 V rail; one 3.3 V rail
 - **Interfaces:**
   - CAN bus (ISO 11898, 250 kbps, NMEA 2000 / SeaTalkNG compatible)
   - INA226 battery monitor (U2) on an external shunt
@@ -167,14 +167,16 @@ The loop INA226s and their calibration are in the levels daughter spec and `home
 ### Architecture
 
 ```text
-+12V Battery → protection/filter → TPS5430 (12V→5V) → diode ────┐
-                                                                ├── VCC5V → SY8089 (5V→3.3V) → +3.3V
-USB-C VBUS → U54 eFuse (inrush, 5.7 V clamp, 1 A) ─── diode ────┘
++12V Battery (U5, D50) → D14 ─────────────────────┐
+                                                  ├── VIN_RP → F1 → filter → TPS5430 (12V→5V) → D4 ───┐
+USB-C PD J3 → U55 (asks 15 V) → U56 eFuse → D74 ──┘                                                   ├── VCC5V → SY8089 (5V→3.3V) → +3.3V
+USB-C J2 VBUS → U54 eFuse (inrush, 5.7 V clamp, 1 A) → D1 ────────────────────────────────────────────┘
 ```
 
 | Rail      | Source             | Max (IC)       | Used by                                               |
 | --------- | ------------------ | -------------- | ----------------------------------------------------- |
 | +12 V BAT | Battery (filtered) | Fuse-limited (F1 2 A) | TPS5430 buck input + sensor/signal (heavy loads on daughters) |
+| VIN_RP    | U5 via D14, or `J3` PD 15 V via U56 and D74 (#324) | F1 2 A; PD branch 1.46 A (U56) | F1, input filter, TPS5430 buck input                  |
 | VCC5V     | TPS5430 or VBUS via U54 | F2 2 A (TPS5430 can give 3 A); USB path 1 A (U54) | SY8089 input, F7 daughter 5 V, status LED   |
 | +3.3 V    | SY8089             | ~2 A           | ESP32, CAN, INA226, logic; outlets F5 `+3V3_OUT` (U13, CN3) and F6 `+3V3_DTR` (`J1`) |
 
@@ -209,20 +211,24 @@ The 5 V rail is fused by **F2 = 2 A**, which caps the buck's 5 V output at 2 A (
 - Sensor/signal on the motherboard (1-Wire pull-up, no loops — they moved to the levels daughter) < 0.1 A
 - **Total ≈ 1.1 A worst case**
 
+From `J3` the same F2-capped load is ≈ 0.82 A at 15 V (#324), because `VIN_RP` then sits near 14.5 V.
+
 **Current components on the 12 V line:**
 
 - U5 battery-in: **DB125-3.5-2P**, 10 A / 300 V (the v1.9 CN1 was an MKDSN).
 - L2: Sumida **CDRH104RNP-220NC**, 22 µH shielded, 10.2 × 10.0 mm (the footprint is this series' land): 73 mΩ max, Isat 2.85 A, 40 K rise at 2.8 A. It carries the TPS5430 input (≈ 1.1 A) behind F1 2 A, which holds steady-state current under Isat and the 2.8 A heating limit. An overload saturates L2 only until F1 clears, which is harmless in an input filter. The v1.9 part (12.5 mm FC-DR1207) does not fit this land.
 - F1: **2 A** blade.
 - D14: SS56, 5 A Schottky.
+- D74: SS34, the OR diode from the USB-C PD branch into `VIN_RP` (#324).
 - D50: SM8S18CAHE3 load-dump TVS.
 - **Vessel feeder fuse: 5 A at the battery end** (#285). It must sit above F1 2 A with room for the two to coordinate (2.5×, so a downstream short blows F1 first), above the ≈ 1.1 A worst-case draw, and at or below the inlet copper (`BAT_15V_5A`, 5 A floor) and U5 (10 A). 5 A meets all of these; 3 A sits too close to F1 to coordinate. It also clears a shorted D50, which nothing on the board can. Wire the feeder for at least 5 A.
 - Net classes: `BAT_15V_5A` / `VIN_15V_2A` (see *Net classes* below).
 
 **TPS5430 buck (U3):** ENA (pin 5) floats on its internal pull-up, with **TP7** on it for a bench pull-down. The #240 divider is removed: SLVS632K wants ENA floating or open-drain, and current date codes fail to start with a load on ENA (*TPS5430 ENA and test point*, #299). Output filter L5 15 µH + C20 220 µF **OS-CON polymer (ESR ≤ 40 mΩ)**, which is TI's internal-compensation reference design (datasheet SLVS632 §7.2.1). The ceramic-cap add-on network (TI Fig 7-11, a 3.3 V / 100 µF ceramic design) has been **removed** (was C21/C22/R13/C23). Only add one back if C20 becomes ceramic, recalculated for 5 V per datasheet eq 17–23. Feedback node net is `VSENSE` (TP6). The divider R10 10 kΩ / R12 2.94 kΩ sets `5V_BUCK` to 5.37 V, so `+5V_VCC` after D4 (SS34, about 0.45 V at 1.6 A) is about 4.9 V; the SY8089 on that rail is rated 6 V absolute maximum (#285).
 
-USB-C: CC 5.1 kΩ sink, ESD on D±, VBUS TVS D22 ESDA7P120-1U1M, eFuse U54 TPS259621 (inrush slew, 5.7 V clamp, 1 A limit; #242), then Schottky D1 (no back-feed).  
-**Note:** USB-C powers logic/programming only. Every daughter load (field, relay, loops, pumps) runs from that daughter's own 12 V terminal.
+USB-C `J2`: CC 5.1 kΩ sink, ESD on D±, VBUS TVS D22 ESDA7P120-1U1M, eFuse U54 TPS259621 (inrush slew, 5.7 V clamp, 1 A limit; #242), then Schottky D1 (no back-feed).  
+USB-C PD `J3` (power only, no data): U55 CH224A asks the source for 15 V, and U56 TPS26600 switches it onto `VIN_RP` through D74 only after the contract (*USB-C PD 15 V input*, #324).  
+**Note:** neither USB-C port powers a daughter load. Every daughter load (field, relay, loops, pumps) runs from that daughter's own 12 V terminal.
 
 ---
 
@@ -277,7 +283,7 @@ On v1.9, U13 also carried ENBL and RPM; those inputs are on the alternator daugh
 | Power      | F6 0.35 A hold on `+3V3_DTR`, F7 0.5 A hold on `+5V_DTR`; budget 300 mA / 400 mA (interface §4). No 12 V                  |
 | Protection | 220 Ω series + ESD5Z3.3 on each GPIO and `DAUGHTER_EN`; SDA/SCL share the 120 Ω + ESD of the Qwiic side (interface §5)    |
 | Enable     | `DAUGHTER_EN` (pin 8) from the U50/U51 watchdog; failure table in § *Main board and daughter boards*                      |
-| Refdes     | `J1` on the motherboard and on every daughter, so both ends of the ribbon carry one name (#301). USB-C is `J2`             |
+| Refdes     | `J1` on the motherboard and on every daughter, so both ends of the ribbon carry one name (#301). The USB-C ports are `J2` (programming) and `J3` (PD power in, #324) |
 
 ### 4–20 mA levels (on the levels daughter)
 
@@ -310,6 +316,7 @@ The two tank loops are on [`daughter-levels/`](daughter-levels/technical%20spec.
 | **CN3** | Qwiic           | 1 GND, 2 `+3V3_OUT`, 3 SDA, 4 SCL                           |
 | **J1**  | Daughter        | 2×10 IDC — see *Daughter connector* above                   |
 | **J2**  | USB-C           | Program / serial / optional 5 V in                          |
+| **J3**  | USB-C PD        | 15 V power in only (PD sink, no data); U55 asks for 15 V    |
 
 The v1.9 field, relay, level-loop and display connectors (v1.9 refs CN2, U12, U5/U6, CN4) are on the daughters or gone; U5 is now the battery inlet. The v1.9 aux power port U9 is removed (#301).
 
@@ -325,7 +332,7 @@ Motherboard classes, IPC-2221 1 oz external 10 °C for `track_width`, 30 °C out
 | --- | --- | --- | --- |
 | `BAT_15V_5A` | `+12V BAT` | unfused inlet to F1 (vessel feeder) | 2.8 mm |
 | `GND_12A` | `GND` | board return; pour | 9.3 mm |
-| `VIN_15V_2A` | `/power/VIN_*` | F1 2 A | 0.8 mm |
+| `VIN_15V_2A` | `/power/VIN_*`, `/power/VBUS_PD` | F1 2 A; PD branch U56 1.46 A | 0.8 mm |
 | `SW_15V_3A` | `/power/SW_5V` | TPS5430 3 A, no pour | 1.4 mm |
 | `RAIL_5V_3A` | `/power/5V_BUCK`, `/power/5V_FILT` | U3 before F2 | 1.4 mm |
 | `RAIL_5V_2A` | `+5V_VCC`, `/esp32/VBUS`, `/esp32/VBUS_FUSED`, `/power/5V_FUSED` | F2 2 A OR USB (U54 1 A) | 0.8 mm |
@@ -351,6 +358,7 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | --- | --- | --- | --- | --- | --- | --- |
 | Motherboard | `+12V BAT` (U5) | `BAT_15V_5A` | ≈ 1.1 A | vessel feeder 5 A (#285); F1 2 A downstream; U5 10 A | class is the unfused inlet | power sheet |
 | Motherboard | `VIN_*` | `VIN_15V_2A` | ≈ 1 A | F1 2 A | ~2× | power sheet |
+| Motherboard | `VBUS_PD`, `VIN_PD` | `VIN_15V_2A` | ≈ 0.82 A at 15 V | U56 circuit breaker 1.46 A (about 1.32–1.58 A); PD source limit; F1 2 A after `VIN_RP` | ~1.8× | power sheet (#324) |
 | Motherboard | `SW_5V` | `SW_15V_3A` | inductor peak | U3 3 A | — | power sheet |
 | Motherboard | `5V_BUCK`, `5V_FILT` | `RAIL_5V_3A` | ≈ 1.1 A worst case | U3 3 A before F2 | ~2.7× | power sheet |
 | Motherboard | `5V_FUSED` | `RAIL_5V_2A` | ≈ 1.1 A worst case (all downstream holds) | F2 2 A | ~1.8× (#281, #301) | power sheet |
@@ -387,6 +395,7 @@ The v1.9 `CN1` was an `MKDSN 1,5/2-5,08` carrying the field through `CN2` plus F
 | Parameter     | Value                                                |
 | ------------- | ---------------------------------------------------- |
 | Battery input | 9–15 V DC nominal 12 V                               |
+| USB-C PD in   | 15 V contract on `J3`; window in *USB-C PD 15 V input* |
 | Logic         | 3.3 V only on ESP32 GPIOs — never 5 V                |
 | CAN           | 250 kbps                                             |
 | I²C           | 100 kHz recommended (400 kHz with stronger pull-ups) |
@@ -413,7 +422,7 @@ F1 and F2 BOM lines are the **XF-506P holder** (C492610). It takes a MINI blade 
 
 ### BOM part numbers
 
-`python3 MarineBoard/v2.0/mpn_coverage.py` counts the parts that carry both `MPN` and `Manufacturer`, one row per reference. **397 of 398** in-BOM parts are filled (#283). An MPN is copied from the v1.9 order BOM only when the value *and* the footprint match: the v1.9 board put several parts in other packages, and a value-only match ordered an 0402 resistor onto an 0805 pad. The rest come from `Documentation/datasheets/` or from the part this spec names. A part with no datasheet, no order record, or no MPN in the footprint's package stays empty rather than guessed.
+`python3 MarineBoard/v2.0/mpn_coverage.py` counts the parts that carry both `MPN` and `Manufacturer`, one row per reference. **413 of 414** in-BOM parts are filled (#283, #324). An MPN is copied from the v1.9 order BOM only when the value *and* the footprint match: the v1.9 board put several parts in other packages, and a value-only match ordered an 0402 resistor onto an 0805 pad. The rest come from `Documentation/datasheets/` or from the part this spec names. A part with no datasheet, no order record, or no MPN in the footprint's package stays empty rather than guessed.
 
 Holes, bare test pads, solder jumpers and the light-pipe holes carry `in_bom no`: they are not bought parts, and they were polluting the fab BOM.
 
@@ -811,7 +820,7 @@ R79 sets about 1 A rather than U54's 2 A maximum. USB powers logic and flashing 
 
 **The ramp.** U54 then charges what sits behind D1 at its set slew: C8, the three 0.1 µF parts and C53 on `+5V_DTR`. That is 23.3 µF nominal, or 25.6 µF with no bias loss and +10 %. At the fastest slew it draws 30 mA, against the 114 mA that the rule's 44 Ω load draws at 5 V. Each 10 µF a daughter adds on `+5V_DTR` costs 12 mA more. About 3 ms in, the SY8089 passes its 2.5 V UVLO and runs its own 1 ms soft start (`tSS`), charging the ≈52 µF on the 3.3 V side (`+3.3V`, `ESP_3V3`, `+3V3_DTR` and daughter decoupling). That draws roughly 0.1–0.2 A for about 1 ms, with or without U54, because the soft start is the SY8089's own limiter. U54 dissipates about 0.5 W at most during it, and TI's thermal-shutdown plot (Figure 55) shows no trip at 1.14 W and 85 °C.
 
-**Overvoltage.** The clamp closes the DC gap that option a left open. For any VBUS up to 19 V (21 V absolute maximum), U54 holds OUT at 5.28–5.61 V, so the SY8089 sees at most 5.61 V less the D1 drop, inside its 6 V absolute maximum. D22 still conducts from 6.4–7.2 V and is not a DC clamp. A high-current broken charger heats it and may destroy it, but the fault no longer reaches the SY8089. While clamping, U54 dissipates (VIN − 5.45 V) × the load current and cycles on thermal shutdown if the fault stays. Above 21 V U54 is out of its own rating; a USB source only goes above 5 V after a PD or QC handshake, which this board never makes.
+**Overvoltage.** The clamp closes the DC gap that option a left open. For any VBUS up to 19 V (21 V absolute maximum), U54 holds OUT at 5.28–5.61 V, so the SY8089 sees at most 5.61 V less the D1 drop, inside its 6 V absolute maximum. D22 still conducts from 6.4–7.2 V and is not a DC clamp. A high-current broken charger heats it and may destroy it, but the fault no longer reaches the SY8089. While clamping, U54 dissipates (VIN − 5.45 V) × the load current and cycles on thermal shutdown if the fault stays. Above 21 V U54 is out of its own rating; a USB source only goes above 5 V after a PD or QC handshake, which `J2` never makes (5.1 kΩ Rd only; PD is on `J3`, #324).
 
 **ESD strike.** No TVS can stay off at 5.5 V and also clamp below 6 V, so D22 limits the receptacle and C1 holds the node. An IEC 61000-4-2 8 kV contact discharge is 150 pF × 8 kV = **1.2 µC**. All of it on C1 at its 5 V value (6.4 µF, 5.8 µF at −10 %) is **0.21 V** at most, so a 5.25 V host gives 5.46 V, under U54's 5.54 V clamp threshold. The receptacle itself peaks far higher for the first few nanoseconds (AN4871 shows the sibling ESDA7P60 at 18.5 V before it settles to 7.5 V); 7.7 V is D22's value at 30 ns, and U54's IN pin is rated 21 V. The SY8089 now sits behind U54, D1 and C8. Place D22 within a few millimetres of J2, ahead of C1, with its own ground via.
 
@@ -831,9 +840,66 @@ R79 sets about 1 A rather than U54's 2 A maximum. USB powers logic and flashing 
 
 **Levels daughter.** U18 and U19 leave Alert unconnected. The tank loops need no fast path, and TI allows the pin to float when unused (SBOS547C §6.3.1.2).
 
+### USB-C PD 15 V input (#324)
+
+**Why.** A USB PD charger or power bank on `J3` runs the whole board through the 12 V chain (F1, the input filter, the TPS5430 and the full 2 A 5 V budget) on the bench, with no 12 V supply. `J2` stays the 5 V programming port (#242). Not on v1.9.
+
+**Why 15 V.** Every PD source above 27 W must offer a fixed 15 V in both PD R3.1 and R3.2, and R3.2 allows extra fixed voltages only below 9 V, so fixed 12 V is going away (TI SLYPA55). After U56 and D74, `VIN_RP` sits near 14.5 V, inside the 9–15 V battery range the 12 V chain is built for.
+
+**Path.** `J3` VBUS → D73, C58, C59 (`VBUS_PD`) → **U56** → `VIN_PD` → **D74** → `/power/VIN_RP` → F1 and the rest of the 12 V chain. D74 joins after D14 and before F1, the way D1 and D4 share `+5V_VCC`. With a battery on U5 as well, the higher source carries the load: D14 keeps USB out of the bank, and D74 plus U56's reverse-current blocking keep the battery out of `VBUS_PD`.
+
+**Not on `+12V BAT`.** That net is the house bank: U5, D50 and, through JP2, the INA226 bus input. USB there would back-feed the bank, and a 15 V reading there would trip the 14.4 V `HOUSE_V_CEIL` ceiling, which latches the alternator field off (`marine_alternator.yaml`). After D14 the bank and its reading are untouched, so this change does not touch the hard ceilings.
+
+| Part            | Value                      | Sets                                                                                                                                                                                                                                |
+| --------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| U55             | WCH CH224A, ESSOP-10       | PD sink. VHV, VBUS, CC and PG are rated 32 V (WCH CH224 V2.1 §8.1.1); it runs from VHV 3.3–30 V at 1.8 mA typical. CC1/CC2 go straight to the chip, as in WCH's §6.1.1 reference schematic                                          |
+| R80             | 56 kΩ on CFG1              | Asks for 15 V (Table 5-1: 6.8 k 9 V, 24 k 12 V, 56 k 15 V, 120 k 20 V). CFG2/CFG3 float on their pull-ups, so I²C stays unused. DP/DM are open, so only PD can raise VBUS                                                           |
+| U56             | TI TPS26600PWPR, HTSSOP-16 | eFuse, 4.2–60 V, back-to-back FETs with reverse-current blocking, 150 mΩ typical (SLVSDG2G)                                                                                                                                         |
+| Q4, R81         | MMBT5551, 1 MΩ             | Hold `SHDN` low until U55's PG (open drain, active low) pulls the base down. The base gets 4.35 µA at 5 V against the 10 µA that `SHDN` sources (I(SHDN)), so Q4 saturates. PG sinks 15 µA at most and never sees more than one VBE |
+| R82, R83, R84   | 887 k, 41.2 k, 68.1 k      | UVLO and OVP taps from `VBUS_PD` to RTN (window below)                                                                                                                                                                              |
+| R85             | 8.06 kΩ on ILIM            | I(OL) = 12/R = 1.49 A (Equation 3); circuit-breaker threshold I(CB) = 12/R − 0.03 = 1.46 A (Equation 4)                                                                                                                             |
+| C60             | 47 nF on dVdT              | 2.46 V/ms typical, 1.84–3.32 V/ms over I(dVdT), gain and ±10 % (Equation 1): 0 to 15 V in 6.1 ms (4.5–8.2 ms)                                                                                                                       |
+| MODE, FLT, IMON | open                       | MODE open is the circuit breaker with auto-retry; nothing reads FLT or IMON                                                                                                                                                         |
+| C58             | Murata GRM21BR71H105KA12L  | 1 µF 50 V X7R 0805 on VHV: 0.99 µF at 5 V and 0.82 µF at 15 V on Murata's DC-bias data. GRM155R61H105KE05 (0.16 µF at 15 V) and GRM188R61H105KAAL (0.31 µF) lose too much                                                           |
+| C59, C61        | 0.1 µF 50 V X7R 0402       | U56 IN and OUT bypass (SLVSDG2G §9.3.5.5)                                                                                                                                                                                           |
+| D73             | SMBJ20A                    | TVS at `J3` (below)                                                                                                                                                                                                                 |
+| D74             | SS34                       | OR diode into `VIN_RP`                                                                                                                                                                                                              |
+
+**Off until the contract.** U56 conducts only when two independent conditions hold. First, Q4 holds `SHDN` low until U55 pulls PG low to report power good. WCH defines PG only as a "PowerGood indication, active low" (V2.1 Table 4-1), so the second condition does not depend on it: U56 conducts only inside its UVLO/OVP window, set by R82–R84 with 1 % parts and TI's threshold limits:
+
+| Threshold          | Typical | Worst case    |
+| ------------------ | ------- | ------------- |
+| UVLO rising (on)   | 10.85 V | 10.52–11.37 V |
+| UVLO falling (off) | 10.03 V | 9.67–10.44 V  |
+| OVP rising (off)   | 17.41 V | 16.80–18.26 V |
+| OVP falling (on)   | 16.09 V | 15.58–16.77 V |
+
+5 V and 9 V sit under 10.52 V, so neither reaches `VIN_RP` even with PG low. A 20 V fault trips OVP by 18.26 V, which keeps it off D6 (SMBJ18A, 18 V standoff) and the 12 V chain. A 15 V contract (14.25–15.75 V at ±5 %) clears both edges by 1 V or more. Both taps stay above TI's 0.24 V select threshold (V(SEL_UVLO), V(SEL_OVP)) once `VBUS_PD` passes 3.5 V, so U56 uses these external thresholds and never its factory 14.9 V UVLO. With D73 clamping at 32.4 V, the OVP pin sees 2.2 V, inside its 5 V rating.
+
+**Current limit.** The 1.46 A breaker threshold (TI's table gives about ±9 % at 5.36 kΩ, so about 1.32–1.58 A) sits above the ≈ 0.82 A load and below the 1.8 A that a 27 W source's 15 V PDO must supply. An overload above I(CB) runs for tCB = 4 ms, then U56 opens and retries every 540 ms (§9.3.5.1.2). A load past the fast-trip level, 1.87 × I(OL) + 0.015 = 2.8 A, is cut within 250 ns and then held at I(OL) until the timer ends (§9.3.5.2), so the source sees more than 1.8 A for 4 ms at most. F1 still fuses everything after `VIN_RP`; ahead of it, U56 and the source's own current limit protect the branch, so `VBUS_PD` has no fuse. U56 dissipates about 0.1 W at 0.82 A.
+
+**Capacitance and inrush.** Before the contract `VBUS_PD` carries C58, C59 and D73: 1.2 µF with +10 % on both caps, inside the 10 µF a USB sink may show at attach (cSnkBulk). After the contract U56 connects the 36.8 µF on `VIN_RP` (C15, C17, C16, C19), inside the 100 µF cSnkBulkPd limit (TI E2E 1339647), and charges it at 91 mA typical, 122 mA at the fastest slew. The 6 ms ramp also means `J3` cannot hot-plug a step into the L2/C15 filter, unlike a battery (*Input filter damping*).
+
+**TVS D73.** SMBJ20A: VR 20 V, VBR 22.2–24.5 V at 1 mA, VC 32.4 V at its 18.6 A IPP (the SMBJ table in `Documentation/datasheets/Born-Semiconductor-SMBJ.pdf`). The 20 V standoff lets a faulty source's 20 V sit on `VBUS_PD` without D73 conducting it as DC, while U56's OVP keeps it off `VIN_RP`. VC is given at the full 18.6 A of a 10/1000 µs pulse; at lower current the clamp sits between VBR and VC. D73 clamps transients, not a DC fault.
+
+**ESD strike.** Use the pulse of the `J2` check: an IEC 61000-4-2 8 kV contact discharge, 150 pF × 8 kV = 1.2 µC. On C58 alone at 15 V (0.82 µF, 0.74 µF at −10 %) that is 1.6 V at most, so a 15 V bus settles near 16.6 V and a 15.75 V bus near 17.4 V. Both stay under D73's 22.2 V minimum breakdown and the CH224A's 32 V rating once C58 holds the charge; the first nanoseconds at the receptacle are D73's job, as they are D22's at `J2`. From a bus above about 15.2 V the bump can cross U56's 16.80 V minimum OVP trip. U56 then opens, and it turns back on with its 6 ms ramp once `VBUS_PD` falls below the OVP falling threshold (15.58–16.77 V); near the top of the contract range it can stay off until a replug. At worst the board browns out, and nothing is damaged.
+
+**Rejected.**
+
+- *PD on `J2`.* D22 breaks down at 6.4–7.2 V and U54 clamps at 5.7 V, so 15 V there would destroy D22 and leave U54 cycling on thermal shutdown while the ESP32 browns out.
+- *CH224K.* Its VBUS pin is rated 13.5 V and its pin 1 is a 3.6 V VDD (WCH V2.1 §7.1, §8.1.3), so a 15 V contract exceeds it; WCH recommends the CH224A in its place.
+- *An ungated diode from `J3` VBUS into `VIN_RP`.* 5 V at attach would reach `VIN_RP` under the TPS5430's 5.5 V minimum input, and a 20 V fault would reach D6 as DC.
+- *A switch with only an overvoltage cutoff.* It would pass 5 V before the contract and any fallback below 15 V. The switch has to stay off until a contract exists, so U56 adds the PG gate and the UVLO floor.
+- *Joining at `+12V BAT`.* Back-feeds the house bank and its INA226 reading (above).
+
+**Layout (owner, with Update PCB from Schematic).** Put J3, D73 and C58 at the board edge, D73 first after J3 with its own ground via, and U55 next to J3 with C58 at VHV. Put U56's PowerPAD and pin 8 on a local RTN copper island on top and bottom, joined by the footprint's vias, and never tie it to the GND pour: TI says RTN to GND disables its reverse-polarity block (SLVSDG2G §9.3.5.5). R82–R85 and C60 return to that island, and C59 sits at IN. `VBUS_PD` and `VIN_PD` are `VIN_15V_2A` (0.8 mm). The 16 parts are new, so the layout needs Update PCB from Schematic.
+
+**Bench (open on #324).** On a built v2.0 board with no battery, a 45 W PD charger on `J3` gives 15 V on `VBUS_PD`, and `VIN_PD` ramps over about 6 ms only after the contract (scope `VBUS_PD`, `U56_SHDN` and `VIN_PD`). A 5 V-only USB-C source leaves `VIN_PD` at 0 V. With a battery on U5 as well, the INA226 still reads the bank.
+
 ## Known limitations
 
 - USB-C does **not** power any daughter load; each daughter load has its own 12 V terminal
+- `J3` needs a USB PD source with a fixed 15 V PDO (every source above 27 W has one). WCH does not document the CH224A's fallback when 15 V is missing; U56's window keeps 5 V and 9 V off `VIN_RP` either way (*USB-C PD 15 V input*)
 - CAN termination (**JP4**) only at backbone ends
 - All ESP32 GPIOs are **3.3 V**; a daughter must level-shift or isolate anything higher (`daughter-interface.md` §5)
 - Shunt sense is mV-level — twisted Kelvin pair required
@@ -939,6 +1005,7 @@ The skills in [kicad-skills/README.md](kicad-skills/README.md) move a footprint 
 | 2.0  | Dec 2026 | **Input filter damping (#314).** C15 → TDK **C3225X7R1H226M250AC**, 22 µF 50 V X7R 1210 (14.2 µF at 12 V, n ≈ 2), and R11 0.2 Ω 0201 → **1.8 Ω** Vishay **RCS12061R80FKEA** 1206 anti-surge. The drawn 47 µF 35 V 1206 does not exist, and the 25 V part with 0.2 Ω failed Middlebrook's condition at low line. Worst-corner margin is now 7 dB or more at the 1.1 A budget, and a hot plug at 15.5 V peaks near 22 V on `VIN_BUCK` (26 V to 50 V as drawn, depending on how far L2 saturates). Both footprints change, so the layout needs Update PCB from Schematic. |
 | 2.0  | Dec 2026 | **INA226 Alert wired (#19).** U2 Alert → GPIO16 (`INA_ALERT`) with R75 10 kΩ to `+3.3V` (UNI-ROYAL 0402WGF1002TCE). GPIO47/48 were ruled out because they run at 1.8 V on the N32R16V. The firmware fast path comes with the v2.0 bring-up (#274). R75 is a new part, so the layout needs Update PCB from Schematic. |
 | 2.0  | Dec 2026 | **USB inrush limiter (#242).** U54 TI **TPS259621DDAR** eFuse between VBUS and D1 (new net `VBUS_FUSED`, class `RAIL_5V_2A`): C57 47 nF dV/dt for a 4–7 ms ramp, R78 402 kΩ OVCSEL for the 5.7 V clamp, R79 909 Ω for a 1 A limit, R76/R77 220 k/100 k on EN. The host now charges only C1/C7/D22, 9.4 µF-equivalent at 5.25 V on Murata's DC-bias data, and DC overvoltage no longer reaches the SY8089. Six new parts, so the layout needs Update PCB from Schematic. |
+| 2.0  | Dec 2026 | **USB-C PD 15 V input (#324).** New power-only USB-C `J3`: U55 WCH **CH224A** asks for 15 V (R80 56 kΩ), U56 TI **TPS26600PWPR** switches `VBUS_PD` to `VIN_PD` only after U55's PG (Q4 MMBT5551 holds `SHDN` low until then) and only inside a 10.9 V UVLO / 17.4 V OVP window (R82–R84), with a 1.46 A circuit breaker (R85 8.06 kΩ) and a 6 ms ramp (C60 47 nF); D74 SS34 joins `/power/VIN_RP` after D14, so `+12V BAT` and the 14.4 V ceiling reading are untouched. D73 SMBJ20A TVS, C58 1 µF, C59/C61 0.1 µF. `/power/VBUS_PD` joins `VIN_15V_2A`. CH224A symbol added to `Lib/Sisu.kicad_sym`. 16 new parts, so the layout needs Update PCB from Schematic. |
 
 ---
 

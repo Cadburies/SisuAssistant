@@ -23,8 +23,10 @@ Local manufacturer PDFs. The schematic `Datasheet` field should still point at t
 | `Silergy-SY8089A1AAC.pdf` | SY8089 3.3 V buck |
 | `Sumida-CDRH104RNP-150NC.pdf` | Sumida 15 µH |
 | `TI-TPS2596.pdf` | TPS2596 eFuse, U54 USB inrush limiter (#242) |
+| `TI-TPS2660.pdf` | TPS2660 eFuse, U56 USB PD input switch (#324) |
 | `TPS5430DDA.pdf` | TI TPS5430 5 V buck |
 | `UniRoyal-Thick-Film-Chip.pdf` | UniRoyal 0402 resistors |
+| `WCH-CH224.pdf` | CH224 USB PD sink family, U55 CH224A (#324) |
 | `XFCN-XF-506P.pdf` | XF-506P fuse holder |
 
 Missing MPNs and the rest of the v2.0 BOM are #283. Do not add a PDF unless it is the manufacturer's file.

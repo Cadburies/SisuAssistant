@@ -19,7 +19,7 @@ The board-to-board connection is a **2×10 polarized IDC ribbon cable** between 
 | Footprint  | Pad 1 at the origin, **pad 2 at +2.54 mm** on the same row, odd pins down one column. Do not use KiCad `PinSocket_2x10`, which mirrors pad 2 to −2.54 mm | Same footprint and pad grid. The schematic symbol alone assigns the pins |
 | Rating     | 2–3 A per contact                                                                                    | Same                                                                                                                                  |
 | Fixing     | Four M3 standoffs carry the daughter (§6); the connector carries no load; zip-tie strain relief       | Same                                                                                                                                  |
-| Refdes     | `J1` (USB-C is `J2`)                                                                                 | `J1`                                                                                                                                  |
+| Refdes     | `J1` (USB-C ports are `J2` and `J3`)                                                                 | `J1`                                                                                                                                  |
 
 The cable stays inside the enclosure and 150 mm or shorter. Current budget is in §4.
 

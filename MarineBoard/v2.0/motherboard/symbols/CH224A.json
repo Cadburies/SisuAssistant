@@ -1,0 +1,23 @@
+{
+ "name": "CH224A",
+ "reference": "U",
+ "value": "CH224A",
+ "description": "USB PD 3.2 sink controller, requests 5-30 V, VHV 3.3-30 V, ESSOP-10. Exposed pad (datasheet pin 0) is pad 11",
+ "datasheet": "https://www.wch-ic.com/products/CH224.html",
+ "footprint": "Package_SO:SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm",
+ "mpn": "CH224A",
+ "manufacturer": "WCH",
+ "pins": [
+  {"number": "1", "name": "VHV", "side": "top", "type": "power_in"},
+  {"number": "8", "name": "VBUS", "side": "top", "type": "passive"},
+  {"number": "7", "name": "CC1", "side": "left", "type": "bidirectional"},
+  {"number": "6", "name": "CC2", "side": "left", "type": "bidirectional"},
+  {"number": "4", "name": "DP", "side": "left", "type": "bidirectional"},
+  {"number": "5", "name": "DM", "side": "left", "type": "bidirectional"},
+  {"number": "10", "name": "PG", "side": "right", "type": "open_collector", "active_low": true},
+  {"number": "2", "name": "CFG2/SCL", "side": "right", "type": "bidirectional"},
+  {"number": "3", "name": "CFG3/SDA", "side": "right", "type": "bidirectional"},
+  {"number": "9", "name": "CFG1", "side": "right", "type": "passive"},
+  {"number": "11", "name": "GND", "side": "bottom", "type": "power_in"}
+ ]
+}

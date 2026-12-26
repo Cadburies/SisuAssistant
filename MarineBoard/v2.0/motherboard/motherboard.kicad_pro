@@ -726,6 +726,10 @@
         "pattern": "/power/VIN_*"
       },
       {
+        "netclass": "VIN_15V_2A",
+        "pattern": "/power/VBUS_PD"
+      },
+      {
         "netclass": "SW_15V_3A",
         "pattern": "/power/SW_5V"
       },
