@@ -1,7 +1,7 @@
 """STALE - DO NOT REGENERATE.
 The .kicad_sch beside this file has been hand-edited in KiCad (sheet grouping,
-added parts, refdes changes). Running draft_sch.py over it would overwrite that
-work. Per the convention below, the .kicad_sch is now the source.
+added parts, refdes changes), so draft_sch.py refuses to run over it (#327).
+Per the convention below, the .kicad_sch is now the source.
 Kept only as a readable net table. Delete it when it stops being useful.
 
 Net table for the watermaker daughter board (#270).

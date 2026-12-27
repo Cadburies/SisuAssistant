@@ -7,7 +7,7 @@ description: Draw the first draft of a new Sisu board's KiCad 10 schematic from 
 
 KiCad 10 cannot place symbols from a script, and the schematic editor has no API. So the first draft is written as text: a net table in Python, and [`draft_sch.py`](../scripts/draft_sch.py) turns it into a `.kicad_sch` and checks the result. The binary, library nicknames and lock-file rules are in the [folder README](../README.md).
 
-This is for the **first draft only**. The script overwrites the whole sheet. Once the owner edits the schematic by hand, the `.kicad_sch` is the source and the table is deleted.
+This is for the **first draft only**. The script overwrites the whole sheet. Once the owner edits the schematic by hand, the `.kicad_sch` is the source and the table is deleted. The script stamps each sheet it writes `(generator "draft_sch.py")`. KiCad rewrites that to `eeschema` when it saves, and the script refuses to overwrite a sheet with parts whose generator is anything else. An edit made as text, outside KiCad, keeps the stamp; deleting the table (§5) is then the only guard.
 
 ## 1. Parts first
 
