@@ -295,7 +295,7 @@ A 20 A / 75 mV shunt in the Danfoss + cable, wired to U4, lets U2 measure compre
 
 ### 6.9 Protection and isolation
 
-- The loop side is `DANFOSS_PLUS`, `DANFOSS_D`, `DANFOSS_C`, `DANFOSS_P`, `DANFOSS_T` and the `LOOP_*` nets between the resistors. The logic side is everything on CN4.
+- The loop side is `DANFOSS_PLUS`, `DANFOSS_D`, `DANFOSS_C`, `DANFOSS_P`, `DANFOSS_T`, the `LOOP_*` nets between the resistors, and `FLT_A`, the U1 LED anode after R16. The logic side is everything on CN4.
 - Only K1 to K4 and U1 cross between them.
 - `daughter-fridge.kicad_dru` holds the rule: 1.5 mm from any loop net to anything else. No ground pour under the loop side.
 - This is functional isolation. Both sides end up on the same 12 V battery. The gap keeps the module's common away from the Marine Board ground.
@@ -500,7 +500,7 @@ Not planned: a simple backup thermostat on this board that takes over when the E
 |---|---|
 | `technical spec.md` | This file |
 | [`README.md`](README.md) | Short index and the check commands |
-| `daughter-fridge.kicad_pro` | Project. Board Setup minimums copied from the Marine Board. Net classes `LOOP_30V_0A1` (`/DANFOSS_*`, `/LOOP_*`), `RAIL_3V3_1A` (`/+3.3V`, `/WDOG_OK`, `/PROBE_3V3`) and `GND_1A` |
+| `daughter-fridge.kicad_pro` | Project. Board Setup minimums copied from the Marine Board. Net classes `LOOP_30V_0A1` (`/DANFOSS_*`, `/LOOP_*`, `/FLT_A`), `RAIL_3V3_1A` (`/+3.3V`, `/WDOG_OK`, `/PROBE_3V3`) and `GND_1A` |
 | `daughter-fridge.kicad_sch` | Schematic. Hand-edited in KiCad, so it is the source. Owner review pending |
 | `draft_nets.py` | Net table of the last generated draft. Marked STALE; never regenerate the sheet from it |
 | `docs/daughter-fridge-schematic.pdf` | PDF of the current sheet, written by `kicad_sym.py pdf`; `verify.sh` fails when it falls behind |

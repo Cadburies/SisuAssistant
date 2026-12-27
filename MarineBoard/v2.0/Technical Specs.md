@@ -340,7 +340,7 @@ Motherboard classes, IPC-2221 1 oz external 10 °C for `track_width`, 30 °C out
 | `RAIL_3V3_2A` | `+3.3V`, `/esp32/ESP_3V3` | SY8089 2 A | 0.8 mm |
 | `OUT_5V_1A` | `+3V3_OUT`, `+3V3_DTR`, `+5V_DTR` | F5/F6/F7 PPTC | 0.35 mm |
 
-Dead v1.9 `FIELD_15V_10A`, `RELAY_15V_10A` and `GATE_15V_1A5` are gone from the motherboard. Field/gate classes live on [`daughter-alternator/`](daughter-alternator/technical%20spec.md); 15 A inlet/load classes on [`daughter-watermaker/`](daughter-watermaker/technical%20spec.md); 1 A inlet on [`daughter-levels/`](daughter-levels/technical%20spec.md); fridge `LOOP_30V_0A1` patterns are `/DANFOSS_*` and `/LOOP_*`.
+Dead v1.9 `FIELD_15V_10A`, `RELAY_15V_10A` and `GATE_15V_1A5` are gone from the motherboard. Field/gate classes live on [`daughter-alternator/`](daughter-alternator/technical%20spec.md); 15 A inlet/load classes on [`daughter-watermaker/`](daughter-watermaker/technical%20spec.md); 1 A inlet on [`daughter-levels/`](daughter-levels/technical%20spec.md); fridge `LOOP_30V_0A1` patterns are `/DANFOSS_*`, `/LOOP_*` and `/FLT_A`.
 
 | What                                             | Where                                                                                                                              |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -372,7 +372,7 @@ Actual vs safety for every power net, as-built. "Safety" is the fuse or connecto
 | Alternator | `PWM_GATE`, `+12V`, `VIN_GATE` | `GATE_15V_1A5` | < 50 mA | F4 0.1 A PTC ahead of the U25 regulator (#304) | — | #304 |
 | Levels | `VIN_12`, `VIN_F`, `+12V` | `VIN_15V_1A` | 40 mA | F7 1 A, then D27 reverse block | ~25× | #273 §4, #293 |
 | Levels | `LVL1` / `LVL2`, `_PROT`, `_FILT`, `_SENSE` | `LOOP_15V_1A` | 4–20 mA per loop | F5/F6 100 mA PPTC; F7 1 A until they trip | ~5× | #273 §2, #293 |
-| Fridge | `/DANFOSS_*`, `/LOOP_*` | `LOOP_30V_0A1` | 2–5 mA | relay contacts; 1.5 mm isolation | signal only | #271 §1, §6.9 |
+| Fridge | `/DANFOSS_*`, `/LOOP_*`, `/FLT_A` | `LOOP_30V_0A1` | 2–5 mA | relay contacts; R16 1 kΩ holds `/FLT_A` to 15 mA; 1.5 mm isolation | signal only | #271 §1, §6.9, #326 |
 | Fridge | `/+3.3V`, `/WDOG_OK` | `RAIL_3V3_1A` | < 30 mA | motherboard F6 0.35 A (not fridge F1) | — | #271 §4 |
 | Watermaker | `/VIN_12`, `/VIN_F`, `/VIN_PROT` | `VIN_15V_15A` | **unmeasured** | F1 15 A | unknown until measured | #270 §7 |
 | Watermaker | `/BP_OUT`, `/OUT1`–`/OUT5` | `LOAD_15V_15A` | **unmeasured** | F1 15 A shared, no per-output fuse; CN3/CN4–CN8 MKDS 3, 24 A (≈ 23 A at 65 °C, #313) | pour | #270 §7 |

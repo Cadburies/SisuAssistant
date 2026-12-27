@@ -608,6 +608,10 @@
         "pattern": "/LOOP_*"
       },
       {
+        "netclass": "LOOP_30V_0A1",
+        "pattern": "/FLT_A"
+      },
+      {
         "netclass": "RAIL_3V3_1A",
         "pattern": "/+3.3V"
       },
