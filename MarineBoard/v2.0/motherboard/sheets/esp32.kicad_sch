@@ -326,7 +326,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
+		(symbol "Sisu:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
 			)
@@ -9698,7 +9698,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
+		(lib_id "Sisu:USB_C_Receptacle_USB2.0_16P")
 		(at 175.26 130.81 0)
 		(mirror y)
 		(unit 1)

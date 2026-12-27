@@ -18575,7 +18575,7 @@
 			)
 		)
 	)
-	(footprint "Relay_SMD:Relay_DPDT_Omron_G6K-2F"
+	(footprint "LCSC:Relay_DPDT_Omron_G6K-2F"
 		(layer "F.Cu")
 		(uuid "68c2c5a1-9c33-473d-9fbb-6d55508ee881")
 		(at 180.75 117.35 180)
@@ -27614,7 +27614,7 @@
 			)
 		)
 	)
-	(footprint "Relay_SMD:Relay_DPDT_Omron_G6K-2F"
+	(footprint "LCSC:Relay_DPDT_Omron_G6K-2F"
 		(layer "F.Cu")
 		(uuid "9e3e6382-bdc7-4327-8556-5d722985c211")
 		(at 151 63.5 180)
@@ -28368,7 +28368,7 @@
 			)
 		)
 	)
-	(footprint "Relay_SMD:Relay_DPDT_Omron_G6K-2F"
+	(footprint "LCSC:Relay_DPDT_Omron_G6K-2F"
 		(layer "F.Cu")
 		(uuid "ac6cff0c-d81c-4850-82f2-51be4b6a3e32")
 		(at 180.7 106.53 180)
@@ -38457,7 +38457,7 @@
 			)
 		)
 	)
-	(footprint "Relay_SMD:Relay_DPDT_Omron_G6K-2F"
+	(footprint "LCSC:Relay_DPDT_Omron_G6K-2F"
 		(layer "F.Cu")
 		(uuid "e4fc6486-7208-4348-b341-9cc8ff8b5dd7")
 		(at 180.8 128.2 180)

@@ -7618,7 +7618,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Relay:G6K-2"
+		(symbol "Sisu:G6K-2"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -21230,7 +21230,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Relay:G6K-2")
+		(lib_id "Sisu:G6K-2")
 		(at 469.9 60.96 0)
 		(unit 1)
 		(body_style 1)
@@ -21260,7 +21260,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Relay_SMD:Relay_DPDT_Omron_G6K-2F"
+		(property "Footprint" "LCSC:Relay_DPDT_Omron_G6K-2F"
 			(at 469.9 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -25004,7 +25004,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Relay:G6K-2")
+		(lib_id "Sisu:G6K-2")
 		(at 596.9 60.96 0)
 		(unit 1)
 		(body_style 1)
@@ -25034,7 +25034,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Relay_SMD:Relay_DPDT_Omron_G6K-2F"
+		(property "Footprint" "LCSC:Relay_DPDT_Omron_G6K-2F"
 			(at 596.9 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -28605,7 +28605,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Relay:G6K-2")
+		(lib_id "Sisu:G6K-2")
 		(at 533.4 60.96 0)
 		(unit 1)
 		(body_style 1)
@@ -28635,7 +28635,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Relay_SMD:Relay_DPDT_Omron_G6K-2F"
+		(property "Footprint" "LCSC:Relay_DPDT_Omron_G6K-2F"
 			(at 533.4 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -34651,7 +34651,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Relay:G6K-2")
+		(lib_id "Sisu:G6K-2")
 		(at 469.9 246.38 0)
 		(unit 1)
 		(body_style 1)
@@ -34681,7 +34681,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Relay_SMD:Relay_DPDT_Omron_G6K-2F"
+		(property "Footprint" "LCSC:Relay_DPDT_Omron_G6K-2F"
 			(at 469.9 246.38 0)
 			(hide yes)
 			(show_name no)

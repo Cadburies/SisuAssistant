@@ -437,10 +437,10 @@ Code-first tools such as SKiDL, atopile and tscircuit were considered. They prod
 
 ### What was checked on this machine
 
-- KiCad 10.0.1 is installed. `kicad-cli sch` has `erc`, `export` and `upgrade`. `kicad-cli pcb` has `drc`, `export`, `import`, `render` and `upgrade`.
-- The bundled Python imports `pcbnew` 10.0.1. It wrote the skeleton board in this folder. KiCad's documentation calls these bindings deprecated, so do not build a long-lived tool on them.
+- KiCad 10.0.9 is installed (10.0.1 until #330). `kicad-cli sch` has `erc`, `export` and `upgrade`. `kicad-cli pcb` has `drc`, `export`, `import`, `render` and `upgrade`.
+- The bundled Python imports `pcbnew` 10.0.9. Under 10.0.1 it wrote the skeleton board in this folder. KiCad's documentation calls these bindings deprecated, so do not build a long-lived tool on them.
 - `kipy`, the IPC API client, is not installed.
-- CADCraft 0.20.1 and SolidCraft 0.42.0 are installed. SolidCraft ships `solidcraft-cli`.
+- CADCraft 0.21.0 and SolidCraft 0.66.0 are installed (checked 27 Dec 2026). SolidCraft ships `solidcraft-cli`.
 - The skeleton project passes `kicad-cli sch erc` and `kicad-cli pcb drc --schematic-parity` with 0 violations.
 
 ---

@@ -2961,7 +2961,7 @@
 		)
 		(embedded_fonts no)
 	)
-		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
+		(symbol "Sisu:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
 			)
@@ -9167,7 +9167,7 @@
 		(uuid "db3a8573-1f1e-41f7-87da-82ff936dd88c")
 	)
 	(symbol
-		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
+		(lib_id "Sisu:USB_C_Receptacle_USB2.0_16P")
 		(at 30.48 50.8 0)
 		(unit 1)
 		(body_style 1)

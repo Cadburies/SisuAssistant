@@ -47,7 +47,7 @@ root sheet: block diagram + sheet symbols
 
 ### 1.3 Generated outputs
 
-One script per project, run with `kicad-cli` 10.0.1 (`/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`). Outputs go to `<project>/docs/`, are generated only, and are never hand-edited:
+One script per project, run with `kicad-cli` 10.0.9 (`/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`). Outputs go to `<project>/docs/`, are generated only, and are never hand-edited:
 
 | Output                                       | Command                                                    | Replaces                            |
 | -------------------------------------------- | ---------------------------------------------------------- | ----------------------------------- |

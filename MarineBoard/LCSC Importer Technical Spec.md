@@ -6,7 +6,7 @@
 **Author:** Grok (team analysis)  
 **Scope:** Self-contained Python CLI tool for importing LCSC parts into KiCad 10 libraries with exact PCBWay field ordering and comprehensive component handling.
 
-**Symbol pins:** this importer writes order-code fields onto `Lib/EasyEDA.kicad_sym`. It does not draw a pinout you can place. KiCad 10.0.1 has no `kicad-cli sym check`. A new symbol is drawn with [kicad-skills/README.md](v2.0/kicad-skills/README.md). Check pins with `show` and `match` before placing an imported part.
+**Symbol pins:** this importer writes order-code fields onto `Lib/EasyEDA.kicad_sym`. It does not draw a pinout you can place. KiCad 10.0.9 has no `kicad-cli sym check`. A new symbol is drawn with [kicad-skills/README.md](v2.0/kicad-skills/README.md). Check pins with `show` and `match` before placing an imported part.
 
 ### KiCAD version
 
