@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Find, build, and check KiCad 10 schematic symbols for the Sisu boards.
+"""Find, build, and check KiCad 10 schematic symbols for the Sisu boards, and
+export each board's schematic PDF.
 
 The pin grid, pin length, and property names live here so a skill does not
 restate them. Usage is in MarineBoard/v2.0/kicad-skills/README.md.
@@ -1307,6 +1308,64 @@ def cmd_project_check(sch: Path, pcb: Path | None) -> None:
         raise SystemExit(1)
 
 
+def board_root(sch: Path) -> Path:
+    """A sub-sheet (<project>/sheets/x.kicad_sch) stands for its project's root sheet."""
+    sch = sch.resolve()
+    if sch.parent.name == "sheets":
+        project = sch.parent.parent
+        return project / f"{project.name}.kicad_sch"
+    return sch
+
+
+def schematic_pdf_path(sch: Path) -> Path:
+    return sch.parent / "docs" / f"{sch.stem}-schematic.pdf"
+
+
+def export_pdf(sch: Path, out: Path) -> None:
+    """The one schematic PDF export: every sheet, kicad-cli defaults, bookmarked."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    proc = kicad("sch", "export", "pdf", "-o", str(out), str(sch))
+    if proc.returncode != 0 or not out.is_file():
+        die(f"kicad-cli sch export pdf failed on {sch}:\n{proc.stdout}{proc.stderr}".rstrip())
+
+
+# kicad-cli stamps each export with /CreationDate. Two exports of one sheet differ
+# only there, so a moved wire still shows once the stamp is masked.
+PDF_STAMP = re.compile(rb"/CreationDate \(D:[^)]*\)")
+
+
+def pdf_body(pdf: Path) -> bytes:
+    return PDF_STAMP.sub(b"", pdf.read_bytes())
+
+
+def repo_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def cmd_pdf(sch: Path, check: bool) -> None:
+    sch = board_root(sch)
+    if not sch.is_file():
+        die(f"no schematic {sch}")
+    out = schematic_pdf_path(sch)
+    if not check:
+        refuse_write(out)
+        export_pdf(sch, out)
+        print(f"wrote {repo_path(out)}")
+        return
+    fix = f"python3 {repo_path(Path(__file__))} pdf {repo_path(sch)}"
+    if not out.is_file():
+        die(f"{repo_path(out)} is missing. Run: {fix}")
+    with tempfile.TemporaryDirectory(prefix="kicad-pdf-") as tmp:
+        fresh = Path(tmp) / out.name
+        export_pdf(sch, fresh)
+        if pdf_body(fresh) != pdf_body(out):
+            die(f"{repo_path(out)} does not match {repo_path(sch)}. Run: {fix}")
+    print(f"{repo_path(out)} matches {repo_path(sch)}")
+
+
 def assert_grid(lib: Path, name: str) -> None:
     tree = parse(lib.read_text(encoding="utf-8"))
     sym = find_symbol(tree, name)
@@ -1632,6 +1691,10 @@ def main() -> None:
     project.add_argument("schematic", type=Path)
     project.add_argument("--pcb", type=Path)
 
+    pdf = sub.add_parser("pdf", help="write <board>/docs/<board>-schematic.pdf; --check compares it with a fresh export")
+    pdf.add_argument("schematic", type=Path)
+    pdf.add_argument("--check", action="store_true")
+
     sub.add_parser("selftest", help="build a throwaway symbol and run it through kicad-cli")
 
     args = parser.parse_args()
@@ -1651,6 +1714,8 @@ def main() -> None:
         cmd_place(args.lib, args.name, args.sch, args.at)
     elif args.cmd == "project-check":
         cmd_project_check(args.schematic, args.pcb)
+    elif args.cmd == "pdf":
+        cmd_pdf(args.schematic, args.check)
     elif args.cmd == "selftest":
         cmd_selftest()
 

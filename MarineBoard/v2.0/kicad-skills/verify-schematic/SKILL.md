@@ -1,6 +1,6 @@
 ---
 name: verify-schematic
-description: Check a KiCad 10 symbol, schematic, or board with kicad-cli after a Sisu schematic change. Use when a .kicad_sym, .kicad_sch, or .kicad_pcb was edited.
+description: Check a KiCad 10 symbol, schematic, or board with kicad-cli after a Sisu schematic change, and re-export the schematic PDF. Use when a .kicad_sym, .kicad_sch, or .kicad_pcb was edited.
 ---
 
 # Check a KiCad schematic
@@ -28,3 +28,13 @@ Exit 0 means ERC and DRC reported nothing at error or warning level, and every r
 An ERC warning is a question. `pin_to_pin` on a pin tied to ground on purpose is not a reason to delete that tie.
 
 Close KiCad first when the script exits 2 because of a `~` lock file. A save from the open session writes the file it has in memory back over a script edit.
+
+## The PDF
+
+Every board keeps `docs/<board>-schematic.pdf`. After a sheet edit passes, write it again from the root sheet:
+
+```bash
+python3 MarineBoard/v2.0/kicad-skills/scripts/kicad_sym.py pdf path/to/board.kicad_sch
+```
+
+Commit it with the sheet and list it in the issue's Touches; it is binary, so stage it by path. `verify.sh` exports a fresh PDF whenever a v2.0 schematic or schematic PDF changes and compares it with the committed file byte for byte, apart from the export timestamp, so a moved wire counts too. A stale or missing PDF fails, and the message gives this command. `pdf --check` runs the same comparison by hand.

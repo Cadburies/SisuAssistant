@@ -7,7 +7,7 @@ Marine Board hardware: KiCad schematic and PCB, BOM, fab package, enclosure, dau
 - **Revisions.** Five **v1.9** boards are in production, not yet aboard. The current design is **v2.0** (working folder `MarineBoard/v2.0/`: motherboard + daughters, no board yet); v1.9 design archived (`MarineBoard/v1.9/`); v1.00 prototype retired (`MarineBoard/v1.00/`, U3 burnt, #218). Its spec's Next spin is not fitted. The version bumps only after a board spin (`scripts/marineboard-version-bump.py`), never for a docs, issue or firmware change.
 - **Temp fixes (rule 18).** Every fault that can break or damage a v1.9 board gets a row in `MarineBoard/temp-fix-v1.9.md`: a solderless patch or temp fix (inline fuse/PTC, external clamp, wiring change, firmware/config). No solderless fix → record the risk and the operating mitigation. Same change as the issue or the fix.
 - **Decisions** that are expensive to reverse (pinout, fuse values, hardware role) record the why and the rejected option in `Technical Specs.md` § Design decisions since v1.9 or `MarineBoard/v2.0/Documentation/`.
-- **KiCad procedures:** `MarineBoard/v2.0/kicad-skills/README.md`. ERC baseline: `scripts/verify.sh` §7.
+- **KiCad procedures:** `MarineBoard/v2.0/kicad-skills/README.md`. ERC baseline: `scripts/verify.sh` §7; schematic PDF check: §7b.
 
 ## Now
 

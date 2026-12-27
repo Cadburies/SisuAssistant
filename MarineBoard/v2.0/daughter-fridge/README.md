@@ -19,20 +19,20 @@ A dead ESP32 still leaves the compressor running at 3,500 rpm.
 |---|---|
 | [technical spec.md](technical%20spec.md) | The plan: gaps, connector, circuit blocks, tools, phases, decisions |
 | `daughter-fridge.kicad_pro` | KiCad 10 project |
-| `daughter-fridge.kicad_sch` | Schematic, draft 0.1, generated from `draft_nets.py` |
-| [`draft_nets.py`](draft_nets.py) | Net table for the draft. Regenerate with the [draft-schematic](../kicad-skills/draft-schematic/SKILL.md) skill. Deleted at the first hand edit |
-| [`docs/daughter-fridge-schematic.pdf`](docs/daughter-fridge-schematic.pdf) | PDF of the draft |
-| `daughter-fridge.kicad_pcb` | Board, two layers, proposed outline only |
+| `daughter-fridge.kicad_sch` | Schematic, draft 0.1. Hand-edited in KiCad, so it is the source |
+| [`draft_nets.py`](draft_nets.py) | Net table of the last generated draft. Stale: never regenerate the sheet from it |
+| [`docs/daughter-fridge-schematic.pdf`](docs/daughter-fridge-schematic.pdf) | PDF of the current sheet |
+| `daughter-fridge.kicad_pcb` | Board, two layers, parts placed for routing (#318). Routing is the owner's (#271) |
 | `daughter-fridge.kicad_dru` | Isolation rule and PCBWay rules |
 | `sym-lib-table`, `fp-lib-table` | Point at [`../Lib`](../Lib), shared with the Marine Board |
 
 ## Checks
 
-Run from the repo root, with KiCad closed:
+Run from the repo root:
 
 ```bash
-python3 -I MarineBoard/v2.0/kicad-skills/scripts/draft_sch.py MarineBoard/v2.0/daughter-fridge/daughter-fridge.kicad_pro MarineBoard/v2.0/daughter-fridge/draft_nets.py
 python3 MarineBoard/v2.0/kicad-skills/scripts/kicad_sym.py project-check MarineBoard/v2.0/daughter-fridge/daughter-fridge.kicad_sch --pcb MarineBoard/v2.0/daughter-fridge/daughter-fridge.kicad_pcb
+python3 MarineBoard/v2.0/kicad-skills/scripts/kicad_sym.py pdf MarineBoard/v2.0/daughter-fridge/daughter-fridge.kicad_sch
 ```
 
-The first regenerates the sheet, runs ERC, checks the netlist against the table and writes the PDF. It reports 0 ERC violations and 97 pins on 29 nets with 0 problems. The second reports `missing_footprint` for every part until the PCB is updated from the schematic. That is expected for the draft.
+The first runs ERC and DRC. ERC is clean. DRC fails until the layout is finished (#271) and lists more than unrouted connections, but `project-check` prints only the first 20 items. For the full list, use the DRC dialog in KiCad or `kicad-cli pcb drc --severity-all --schematic-parity -o drc.rpt MarineBoard/v2.0/daughter-fridge/daughter-fridge.kicad_pcb`. The second rewrites the PDF after a sheet edit.

@@ -936,6 +936,8 @@ The script refuses the motherboard board file, a motherboard schematic that `dra
 
 `./scripts/verify.sh` runs `kicad-cli sch erc` on every `MarineBoard/**/*.kicad_sch` in the change set. A changed sub-sheet (`<project>/sheets/*.kicad_sch`) is checked through its project's root schematic. Every project must have 0 errors. The motherboard and the fridge daughter must also have 0 warnings; the alternator, levels and watermaker daughters carry a library-hygiene warning baseline (`ERC_EXPECT` in `scripts/verify.sh`, explained in each board's spec), and any warning tag outside it fails. A machine without `kicad-cli` skips the check and says so; the Mac run is the gate, and CI does not install KiCad.
 
+The same run checks each changed board's schematic PDF against its sheets and fails on a stale one. The procedure is in [verify-schematic](kicad-skills/verify-schematic/SKILL.md).
+
 The v2.0 motherboard draft reaches zero warnings because every part uses a symbol with typed pins: bundled KiCad symbols, or `Sisu` symbols built from the pin tables in [`motherboard/symbols/`](motherboard/symbols/). The LCSC import symbols with `Unspecified` pins are not used on it.
 
 `PWR_FLAG` on GND drives the ground net for ERC. It is schematic-only and adds no copper.

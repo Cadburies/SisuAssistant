@@ -47,7 +47,7 @@ Exit 0 means all of these passed:
 | Build | A table pin the symbol lacks, a symbol pin the table forgot |
 | `kicad-cli sch erc` | Any violation, warnings included. A footprint library that doesn't resolve shows up here |
 | Netlist vs table | A pin on the wrong net, a pin the table doesn't list, a net with one pin |
-| PDF | Written to `<board>/docs/<board>-schematic.pdf` |
+| PDF | `kicad-cli` cannot export it. The file is `<board>/docs/<board>-schematic.pdf`, written by the same export as `kicad_sym.py pdf` |
 
 What the netlist check proves: the drawing says what the table says. It cannot prove the table is right. Both come from the same file, so a wrong net in the table passes. The design itself is checked by a person reading the PDF against the spec.
 
@@ -59,4 +59,4 @@ Then run [verify-schematic](../verify-schematic/SKILL.md) `project-check` on the
 
 ## 5. Hand over
 
-The owner opens the sheet in KiCad, replaces labels with wires where that reads better, and reviews it. Delete `draft_nets.py` in the same commit as the first hand edit, so nobody regenerates over that work.
+The owner opens the sheet in KiCad, replaces labels with wires where that reads better, and reviews it. Delete `draft_nets.py` in the same commit as the first hand edit, so nobody regenerates over that work. From then on `kicad_sym.py pdf` rewrites the PDF ([verify-schematic](../verify-schematic/SKILL.md)).

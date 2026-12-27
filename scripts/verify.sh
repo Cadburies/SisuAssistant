@@ -133,6 +133,8 @@ for m in $(matching 'sisu-nav/api/*.mjs'); do run "node --check $m" node --check
 # 7. Marine Board ERC (Technical Specs.md §ERC gate) — every project must have
 #    0 errors and 0 warnings. A changed sub-sheet (<project>/sheets/*.kicad_sch)
 #    is checked through its project's root schematic.
+cli="${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}"
+[[ -x "$cli" ]] || cli=$(command -v kicad-cli 2>/dev/null || true)
 erc_roots=$(for f in $(matching 'MarineBoard/*.kicad_sch'); do
   case "$f" in
     (*/sheets/*) p=$(dirname "$(dirname "$f")"); r="$p/$(basename "$p").kicad_sch"; [[ -f "$r" ]] && echo "$r" ;;
@@ -161,8 +163,6 @@ for sch in $erc_roots; do
       ERC_EXPECT='pin_to_pin=6' ;;
     (*) ERC_EXPECT='' ;;
   esac
-  cli="${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}"
-  [[ -x "$cli" ]] || cli=$(command -v kicad-cli 2>/dev/null || true)
   if [[ -x "$cli" ]]; then
     rpt=$(mktemp "${TMPDIR:-/tmp}/mb-erc.XXXXXX")
     if "$cli" sch erc --severity-all --format report -o "$rpt" "$sch" >/dev/null 2>&1 && [[ -s "$rpt" ]] && grep -q 'ERC messages' "$rpt"; then
@@ -205,6 +205,25 @@ for sch in $erc_roots; do
     rm -f "$rpt"
   else
     skip "ERC $sch (kicad-cli not installed; run the Mac gate)"
+  fi
+done
+
+# 7b. Schematic PDFs (#325) — each v2.0 board's docs/<board>-schematic.pdf must
+#     show its schematic. A changed v2.0 schematic or schematic PDF exports a fresh
+#     PDF to a temp file and compares the bytes, apart from the export timestamp.
+pdf_roots=$( { printf '%s\n' "$erc_roots"
+  for f in "${files[@]}"; do
+    [[ "$f" == MarineBoard/v2.0/*/docs/*-schematic.pdf ]] || continue
+    p=$(dirname "$(dirname "$f")"); echo "$p/$(basename "$p").kicad_sch"
+  done; } | grep '^MarineBoard/v2\.0/' | sort -u)
+for sch in $pdf_roots; do
+  [[ -f "$sch" && -f "${sch%.kicad_sch}.kicad_pro" ]] || continue
+  pdf="$(dirname "$sch")/docs/$(basename "$sch" .kicad_sch)-schematic.pdf"
+  if [[ -x "$cli" ]]; then
+    run "PDF $pdf vs its schematic" env KICAD_CLI="$cli" \
+      python3 MarineBoard/v2.0/kicad-skills/scripts/kicad_sym.py pdf --check "$sch"
+  else
+    skip "PDF $pdf (kicad-cli not installed; run the Mac gate)"
   fi
 done
 

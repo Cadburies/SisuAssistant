@@ -503,7 +503,7 @@ Not planned: a simple backup thermostat on this board that takes over when the E
 | `daughter-fridge.kicad_pro` | Project. Board Setup minimums copied from the Marine Board. Net classes `LOOP_30V_0A1` (`/DANFOSS_*`, `/LOOP_*`), `RAIL_3V3_1A` (`/+3.3V`, `/WDOG_OK`, `/PROBE_3V3`) and `GND_1A` |
 | `daughter-fridge.kicad_sch` | Schematic. Hand-edited in KiCad, so it is the source. Owner review pending |
 | `draft_nets.py` | Net table of the last generated draft. Marked STALE; never regenerate the sheet from it |
-| `docs/daughter-fridge-schematic.pdf` | PDF of the last generated draft (`a6045ce`), not of the current sheet |
+| `docs/daughter-fridge-schematic.pdf` | PDF of the current sheet, written by `kicad_sym.py pdf`; `verify.sh` fails when it falls behind |
 | `daughter-fridge.kicad_pcb` | Two-layer board: outline, H1–H4, LP1, J1 and the terminals (#311); every other part placed for routing (#318, §6.7). Routing is the owner's (#271) |
 | `daughter-fridge.kicad_dru` | The isolation rule and the PCBWay rules |
 | `sym-lib-table`, `fp-lib-table` | Point at `../Lib`, so both boards share one library |

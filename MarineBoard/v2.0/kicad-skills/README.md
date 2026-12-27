@@ -11,7 +11,7 @@ KiCad on this Mac is 10.0.1, at `/Applications/KiCad/KiCad.app`. The CLI is `Con
 | [draft-schematic](draft-schematic/SKILL.md) | A new board has an approved spec and an empty sheet. Write a net table, generate the first draft, check it pin by pin. |
 | [place-footprints](place-footprints/SKILL.md) | Move footprints that are already on the board. |
 | [check-board](check-board/SKILL.md) | Read positions, compare a placement table, and export copper pictures. |
-| [verify-schematic](verify-schematic/SKILL.md) | After a symbol or a sheet changes. ERC, DRC, and the mistakes ERC skips. |
+| [verify-schematic](verify-schematic/SKILL.md) | After a symbol or a sheet changes. ERC, DRC, the mistakes ERC skips, and the schematic PDF. |
 
 ## Why a pin table and a script
 
