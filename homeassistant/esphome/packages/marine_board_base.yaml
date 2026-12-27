@@ -63,7 +63,7 @@ light:
     internal: true
     pin: GPIO1
     num_leds: 1
-    rgb_order: GRB
+    channel_colors: GRB
     # D5 datasheet window is tighter than the ws2812 preset: T0H 220–380 ns,
     # T0L/T1H/T1L 580–1000 ns, cycle ≥ 1.25 µs, reset ≥ 280 µs.
     bit0_high: 300ns
