@@ -49,20 +49,20 @@ fi
 echo "==> ensuring remote dirs"
 "${SSH_RUN[@]}" "mkdir -p ${REMOTE_ROOT}/homeassistant/mqtt-explorer/{config,data,log} ${REMOTE_ROOT}/homeassistant/grafana ${REMOTE_ROOT}/homeassistant/influxdb ${REMOTE_ROOT}/sisu-nav/tiles/{manual,inbox,bathymetry,satellite,nautical} ${REMOTE_ROOT}/sisu-nav/api/data ${REMOTE_ROOT}/sisu-nav/state && chmod -R a+rwX ${REMOTE_ROOT}/sisu-nav/tiles ${REMOTE_ROOT}/sisu-nav/api/data ${REMOTE_ROOT}/sisu-nav/state"
 
-# Mac = source of truth (#181). Box runtime state is never pushed over: Signal K
-# serverState/applicationData/appstore-cache/security.json (admin-UI users,
-# saved KIP layouts) stay as the F8 wrote them. Keep excludes in sync with
-# scripts/stack-drift.sh.
+# Mac = source of truth (#181). Box runtime state stays as the F8 wrote it and
+# is never pushed over; the list is .ai_context/modes/ops.md § Rules (#332).
+# Keep excludes in sync with scripts/stack-drift.sh.
 # The two MQTT plugin configs hold the box's live broker credentials
 # (scripts/signalk-inject-mqtt-creds.sh); never overwrite them from the
 # credential-free Mac baseline.
 echo "==> syncing homeassistant/ config (excluding runtime/gitignored dirs)"
 rsync -az --delete -e "$RSYNC_SSH" \
   --exclude 'secrets.yaml' --exclude '.env' \
-  --exclude 'grafana/' --exclude 'influxdb/' --exclude 'mqtt-explorer/data/' --exclude 'mqtt-explorer/log/' \
+  --exclude 'grafana/' --exclude 'influxdb/' --exclude 'mqtt-explorer/' \
   --exclude 'esphome/.esphome/' --exclude '.DS_Store' \
   --exclude 'signalk/serverState/' --exclude 'signalk/applicationData/' --exclude 'signalk/appstore-cache/' \
   --exclude 'signalk/security.json' \
+  --exclude 'signalk/plugin-config-data/kip/' --exclude 'signalk/plugin-config-data/resources-provider/' \
   --exclude 'signalk/plugin-config-data/signalk-mqtt-bridge.json' \
   --exclude 'signalk/plugin-config-data/signalk-mqtt-sensors.json' \
   "${REPO_ROOT}/homeassistant/" "${USER}@${HOST}:${REMOTE_ROOT}/homeassistant/"
@@ -70,8 +70,8 @@ rsync -az --delete -e "$RSYNC_SSH" \
 # Signal K runs as `node` (uid 1000) and writes security-secret.key at startup;
 # rsync preserves the Mac uid, so restore write access to the mount point and
 # the plugin config directory. The whole plugin-config-data tree must be
-# node-owned: every Signal K plugin writes its own config there; the two
-# excluded MQTT files are already node-owned.
+# node-owned: every Signal K plugin writes its own config there; the excluded
+# entries are already node-owned.
 if ! "${SSH_RUN[@]}" "chown 1000:1000 '${REMOTE_ROOT}/homeassistant/signalk' && chown -R 1000:1000 '${REMOTE_ROOT}/homeassistant/signalk/plugin-config-data'"; then
   echo "WARN: could not restore signalk ownership; Signal K may not write security-secret.key" >&2
 fi

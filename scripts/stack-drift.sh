@@ -4,9 +4,8 @@
 #               that must be pulled into the Mac first — review before pushing)
 #   MAC-ONLY    on the Mac, missing on the box      -> push
 #   BOX-ONLY    on the box, not on the Mac          -> pull into the Mac or remove
-# Runtime state (HA .storage/db/logs, camera snapshots, ESPHome builds,
-# Signal K serverState/applicationData/security.json, Influx/Grafana data)
-# belongs to the box and is ignored.
+# Runtime state belongs to the box and is ignored; the list is
+# .ai_context/modes/ops.md § Rules.
 #
 # Deliberately box-owned: signalk/plugin-config-data/signalk-mqtt-{bridge,sensors}.json
 # (live broker credentials); excluded here and in f8-deploy.sh.
@@ -60,16 +59,21 @@ check_f8() {
   # Excludes must match scripts/f8-deploy.sh.
   if ! out=$(rsync -anci --delete -e "$rs" \
       --exclude 'secrets.yaml' --exclude '.env' --exclude 'grafana/' --exclude 'influxdb/' \
-      --exclude 'mqtt-explorer/data/' --exclude 'mqtt-explorer/log/' --exclude 'esphome/.esphome/' --exclude '.DS_Store' \
+      --exclude 'mqtt-explorer/' --exclude 'esphome/.esphome/' --exclude '.DS_Store' \
       --exclude 'signalk/serverState/' --exclude 'signalk/applicationData/' --exclude 'signalk/appstore-cache/' \
       --exclude 'signalk/security.json' \
+      --exclude 'signalk/plugin-config-data/kip/' --exclude 'signalk/plugin-config-data/resources-provider/' \
       --exclude 'signalk/plugin-config-data/signalk-mqtt-bridge.json' \
       --exclude 'signalk/plugin-config-data/signalk-mqtt-sensors.json' \
       homeassistant/ "$user@$host:/Volume1/docker/SisuAssistant/homeassistant/" 2>/dev/null); then
     echo "  unreachable"; return 2
   fi
-  out+=$'\n'$(rsync -anci --delete -e "$rs" --exclude 'node_modules/' --exclude 'dist/' --exclude 'tiles/' --exclude 'state/' --exclude '.DS_Store' \
-      sisu-nav/ "$user@$host:/Volume1/docker/SisuAssistant/sisu-nav/" 2>/dev/null | sed 's#^\([^ ]*\) #\1 sisu-nav/#')
+  local nav
+  if ! nav=$(rsync -anci --delete -e "$rs" --exclude 'node_modules/' --exclude 'dist/' --exclude 'tiles/' --exclude 'state/' --exclude '.DS_Store' \
+      sisu-nav/ "$user@$host:/Volume1/docker/SisuAssistant/sisu-nav/" 2>/dev/null); then
+    echo "  unreachable (sisu-nav)"; return 2
+  fi
+  out+=$'\n'$(printf '%s\n' "$nav" | sed 's#^\([^ ]*\) #\1 sisu-nav/#')
   # content changes / new files / deletions only (ignore dir + perm/time-only lines)
   local lines
   lines=$(echo "$out" | grep -E '^(<f[^ ]*c|<f\+\+\+|\*deleting)' \
