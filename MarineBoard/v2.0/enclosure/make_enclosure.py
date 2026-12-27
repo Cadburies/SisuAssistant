@@ -1,4 +1,4 @@
-# Marine Board enclosure — FreeCAD 1.0
+# Marine Board enclosure — FreeCAD 26.3
 #
 # Two printed parts, same split as the PCBWay box in
 # MarineBoard/v1.00/PCBWay delivery 2026-08-15/

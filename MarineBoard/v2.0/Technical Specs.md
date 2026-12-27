@@ -487,7 +487,7 @@ Holes on a wall are spaced so their nuts and flanges keep 1 mm apart (12G nut ab
 
 | File                                                                                 | What                                                                                        |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| [`make_enclosure.py`](enclosure/make_enclosure.py)                                   | Builds both sizes (FreeCAD 1.0): `freecadcmd MarineBoard/v2.0/enclosure/make_enclosure.py` |
+| [`make_enclosure.py`](enclosure/make_enclosure.py)                                   | Builds both sizes (FreeCAD 26.3): `freecadcmd MarineBoard/v2.0/enclosure/make_enclosure.py` |
 | [`fit_board.py`](enclosure/fit_board.py)                                             | Drops the KiCad motherboard and daughter STEPs into each box (export steps in its header). Daughters are separate objects so their visibility toggles |
 | `MarineBoard-enclosure-bottom.step` / `-body.stl`                                    | Standard bottom: geometry reference / print mesh (opening up) |
 | `MarineBoard-enclosure-top.step` / `-lid.stl`                                        | Standard lid: geometry reference / print mesh (already rotated for printing) |
