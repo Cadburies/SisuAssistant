@@ -8886,15 +8886,29 @@
 		)
 		(uuid "9d6792be-f211-4d1a-99f9-3378bfc2f1aa")
 	)
-	(label "U56_RTN"
+	(global_label "GND"
+		(shape bidirectional)
 		(at 152.4 60.96 270)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "b577b715-8921-4509-927b-f5415a6b45dd")
+		(uuid "72fc866f-60cb-4a5b-97b9-bca3dec95f29")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 152.4 68.927 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
 	(no_connect
 		(at 165.1 58.42)
@@ -8910,23 +8924,13 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 66.04) (xy 175.26 68.58)
+			(xy 175.26 66.04) (xy 180.34 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2c1db136-814d-43b4-9c84-708644cc00fb")
-	)
-	(label "U56_RTN"
-		(at 175.26 68.58 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "eb84cfda-80f0-4dc1-a8d2-5ecd7f133d02")
+		(uuid "cc5fa59f-57e2-4d71-9546-92653a96ad97")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -9048,15 +9052,29 @@
 		(color 0 0 0 0)
 		(uuid "827087ef-b49c-4bb9-bb00-becca0061fbe")
 	)
-	(label "U56_RTN"
+	(global_label "GND"
+		(shape bidirectional)
 		(at 222.25 63.5 270)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "b718523d-8bc3-4677-b6d9-2d91cbe4bfae")
+		(uuid "72ca3341-9e1d-49d1-bd34-c026b82c6f78")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 222.25 71.467 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
 	(wire
 		(pts
