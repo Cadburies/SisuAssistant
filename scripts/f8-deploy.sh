@@ -68,13 +68,16 @@ rsync -az --delete -e "$RSYNC_SSH" \
   --exclude 'signalk/plugin-config-data/signalk-mqtt-sensors.json' \
   "${REPO_ROOT}/homeassistant/" "${USER}@${HOST}:${REMOTE_ROOT}/homeassistant/"
 
-# Signal K runs as `node` (uid 1000) and writes security-secret.key at startup;
-# rsync preserves the Mac uid, so restore write access to the mount point and
-# the plugin config directory. The whole plugin-config-data tree must be
-# node-owned: every Signal K plugin writes its own config there; the excluded
-# entries are already node-owned.
-if ! "${SSH_RUN[@]}" "chown 1000:1000 '${REMOTE_ROOT}/homeassistant/signalk' && chown -R 1000:1000 '${REMOTE_ROOT}/homeassistant/signalk/plugin-config-data'"; then
-  echo "WARN: could not restore signalk ownership; Signal K may not write security-secret.key" >&2
+# Signal K runs as `node` (uid 1000). It saves its key, settings, plugin
+# configs, webapp data and unit preferences through a temp file in the same
+# directory, so every directory it writes must be node-owned. rsync preserves
+# the Mac uid (501), and the 2026-09 migration left the runtime dirs that
+# rsync now excludes as 501 too: Freeboard's POST /signalk/v1/applicationData
+# returned 500 with EACCES. So give back everything except node_modules,
+# which Signal K only reads (plugins come from this checkout, rule 12).
+SK="${REMOTE_ROOT}/homeassistant/signalk"
+if ! "${SSH_RUN[@]}" "chown 1000:1000 '$SK' && find '$SK' -mindepth 1 -maxdepth 1 ! -name node_modules -exec chown -R 1000:1000 {} +"; then
+  echo "WARN: could not restore signalk ownership; Signal K may fail to write its keys, settings and webapp data" >&2
 fi
 
 # Fresh box / new Signal K volume: the two MQTT plugin configs above are
