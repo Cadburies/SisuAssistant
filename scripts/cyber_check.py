@@ -132,16 +132,66 @@ def check_secrets(quick):
 
 
 # 2. Dependencies ---------------------------------------------------------------
+# f8-deploy.sh rsyncs this node_modules to the F8; other trees build from the lock.
+SHIPPED_NODE_MODULES = {"homeassistant/signalk"}
+
+
+def lock_drift(d):
+    """Why package-lock.json in `d` may not describe what ships (#339).
+
+    npm audit reads only the lock: a package.json dependency missing from the
+    lock root, or a node_modules installed from an older lock, goes unaudited."""
+    try:
+        pkg = json.loads(read(os.path.join(d, "package.json")))
+        lock = json.loads(read(os.path.join(d, "package-lock.json")))
+    except ValueError as e:
+        return ["package.json or package-lock.json is missing or not valid JSON (%s)" % e]
+    problems = []
+    root = (lock.get("packages") or {}).get("")
+    if root is None:
+        problems.append("package-lock.json has no root package entry (lockfileVersion < 2)")
+    else:
+        for sect in ("dependencies", "optionalDependencies"):
+            want, have = pkg.get(sect) or {}, root.get(sect) or {}
+            off = sorted(n for n in set(want) | set(have) if want.get(n) != have.get(n))
+            if off:
+                problems.append("%s in package.json and the lock differ: %s" % (sect, ", ".join(off)))
+    if d in SHIPPED_NODE_MODULES and os.path.isdir(os.path.join(ROOT, d, "node_modules")):
+        try:
+            hidden = json.loads(read(os.path.join(d, "node_modules", ".package-lock.json")))
+        except ValueError:
+            hidden = None
+        if hidden is None:
+            problems.append("node_modules has no readable .package-lock.json, so the shipped tree is unknown")
+        else:
+            def runtime(tree):
+                return {k: v.get("version") for k, v in (tree.get("packages") or {}).items() if k and not v.get("dev")}
+            locked, installed = runtime(lock), runtime(hidden)
+            off = sorted(k for k in set(locked) | set(installed) if locked.get(k) != installed.get(k))
+            if off:
+                problems.append("node_modules does not match the lock in %d package(s), e.g. %s"
+                                % (len(off), ", ".join(p.split("node_modules/")[-1] for p in off[:3])))
+    return problems
+
+
 def check_deps(quick, files):
     locks = sorted({os.path.dirname(f) for f in files if f.endswith("package-lock.json")})
     for d in locks:
+        for problem in lock_drift(d):
+            add("MED", "deps", d + "/package-lock.json",
+                "npm audit cannot vouch for what ships: %s. Run `npm install --package-lock=true --ignore-scripts` there" % problem)
         if quick:
             continue
-        rc, out, err = run(["npm", "audit", "--json", "--omit=dev"], cwd=os.path.join(ROOT, d), timeout=300)
+        # --package-lock=true: homeassistant/signalk/.npmrc sets package-lock=false,
+        # under which npm audits a fresh resolution instead of the locked tree (#339).
+        rc, out, err = run(["npm", "audit", "--json", "--omit=dev", "--package-lock=true"],
+                           cwd=os.path.join(ROOT, d), timeout=300)
         try:
             data = json.loads(out)
-            meta = data.get("metadata", {}).get("vulnerabilities", {})
-        except ValueError:
+            meta = data["metadata"]["vulnerabilities"]
+        except (ValueError, KeyError, TypeError):
+            # An npm error (registry unreachable, bad lock) is JSON without
+            # metadata: report it as not run, never as clean.
             unrun.append("npm audit %s: %s" % (d, (err or out)[-200:]))
             continue
         crit, high, mod = meta.get("critical", 0), meta.get("high", 0), meta.get("moderate", 0)
