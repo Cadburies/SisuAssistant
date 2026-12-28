@@ -63,6 +63,7 @@ check_f8() {
       --exclude 'signalk/serverState/' --exclude 'signalk/applicationData/' --exclude 'signalk/appstore-cache/' \
       --exclude 'signalk/security.json' \
       --exclude 'signalk/plugin-config-data/kip/' --exclude 'signalk/plugin-config-data/resources-provider/' \
+      --exclude 'signalk/plugin-config-data/freeboard-sk/' \
       --exclude 'signalk/plugin-config-data/signalk-mqtt-bridge.json' \
       --exclude 'signalk/plugin-config-data/signalk-mqtt-sensors.json' \
       homeassistant/ "$user@$host:/Volume1/docker/SisuAssistant/homeassistant/" 2>/dev/null); then

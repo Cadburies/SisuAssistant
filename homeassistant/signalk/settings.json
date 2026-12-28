@@ -65,7 +65,8 @@
       "charts": "resources-provider",
       "tracks": "resources-provider",
       "infolayers": "resources-provider",
-      "groups": "resources-provider"
+      "groups": "resources-provider",
+      "freeboardLayouts": "freeboard-sk"
     }
   },
   "courseApi": {

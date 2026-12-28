@@ -4,7 +4,7 @@ Network, box access and deploy: GL-BE9300 router and SSIDs, HA Green and F8 acce
 
 ## Rules
 
-- The Mac is the source of truth (rule 12). Box **runtime state** stays the box's and is never pushed over: HA `.storage`/databases/logs, camera snapshots, ESPHome build dirs + Device Builder state, Signal K `serverState/`/`applicationData/`/`appstore-cache/`/`security.json` and plugin data (`plugin-config-data/kip/` KIP history, `plugin-config-data/resources-provider/` routes and waypoints), Influx/Grafana data, MQTT Explorer's saved connections (`mqtt-explorer/`). `stack-drift.sh` ignores it.
+- The Mac is the source of truth (rule 12). Box **runtime state** stays the box's and is never pushed over: HA `.storage`/databases/logs, camera snapshots, ESPHome build dirs + Device Builder state, Signal K `serverState/`/`applicationData/`/`appstore-cache/`/`security.json` and plugin data (`plugin-config-data/kip/` KIP history, `plugin-config-data/resources-provider/` routes and waypoints, `plugin-config-data/freeboard-sk/` Freeboard saved layouts), Influx/Grafana data, MQTT Explorer's saved connections (`mqtt-explorer/`). `stack-drift.sh` ignores it.
 - Secret guards: `.githooks/` (pre-commit `scan_secrets.sh`, commit-msg, pre-push over every outgoing commit; `git config core.hooksPath .githooks`, which `scan_secrets.sh` insists on), the PreToolUse hook, GitHub secret scanning + push protection.
 - An unfixed vulnerability goes to a private advisory plus a neutral fix issue (`skills/cyber-check/SKILL.md` §5).
 - Prefer a `scripts/` script for a multi-step op; a new operator-heavy pattern becomes a new script plus a row below. Use absolute paths for captures when agents share a machine.
