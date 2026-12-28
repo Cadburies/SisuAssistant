@@ -1,8 +1,7 @@
 /**
  * Minimal MBTiles (spec 1.3, flat `tiles` table) writer on top of Node's
- * built-in `node:sqlite` — no native/npm sqlite dependency, no GDAL. Run
- * with `--experimental-sqlite` (see Dockerfile CMD); the module still
- * loads fine on Node versions where the flag is unnecessary.
+ * built-in `node:sqlite` — no native/npm sqlite dependency, no GDAL. Needs
+ * Node 22.13 or newer, where `node:sqlite` loads without a flag.
  *
  * openMbtiles() reuses an existing file (#83 fill) instead of always inserting
  * a fresh metadata table.

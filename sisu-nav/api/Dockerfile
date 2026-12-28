@@ -1,11 +1,11 @@
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS web
+FROM node:22.24.0-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS web
 WORKDIR /src
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
 COPY web/ ./
 RUN npm run build
 
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+FROM node:22.24.0-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
 WORKDIR /app
 COPY api/package.json api/package-lock.json ./
 RUN npm ci --omit=dev
@@ -38,6 +38,5 @@ ENV SISU_NAV_TLS_PORT=8443
 EXPOSE 8088 8443
 # Start as root so the entrypoint can chmod TOS bind-mounts (often root:root
 # 755 → EACCES for uid 1000), then su-exec node (#137).
-# --experimental-sqlite: node:sqlite (api/harvest/mbtiles.mjs) is still flagged on Node 22.
 ENTRYPOINT ["/entrypoint.sh"]
-CMD ["node", "--experimental-sqlite", "server.mjs"]
+CMD ["node", "server.mjs"]

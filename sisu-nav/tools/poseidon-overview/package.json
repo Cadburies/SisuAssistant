@@ -13,9 +13,8 @@
   },
   "dependencies": {
     "@mapbox/vector-tile": "3.0.0",
-    "@maplibre/geojson-vt": "6.3.0",
-    "@maplibre/vt-pbf": "4.3.3",
-    "pbf": "5.1.2",
+    "@maplibre/vt-pbf": "4.3.5",
+    "pbf": "5.2.1",
     "polygon-clipping": "^0.15.7"
   }
 }

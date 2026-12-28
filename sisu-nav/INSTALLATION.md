@@ -57,10 +57,7 @@ No separate `npm install` step is needed outside Docker — there is no
 bind-mount of source into the running container, so local `node_modules`
 only matter for editor tooling / `tsc --noEmit` during development.
 
-`CMD` runs `node --experimental-sqlite server.mjs` — the flag is required on
-Node 22 for `node:sqlite`, used by the tile harvester
-(`api/harvest/mbtiles.mjs`); it's baked into the image, not something you
-need to pass yourself.
+`CMD` runs `node server.mjs`. The tile harvester (`api/harvest/mbtiles.mjs`) uses `node:sqlite`, which loads without a flag from Node 22.13 on; the base image is pinned in `api/Dockerfile`.
 
 ## 3. Environment variables
 

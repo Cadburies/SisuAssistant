@@ -5,6 +5,6 @@
   "type": "module",
   "description": "sisu-nav-api's own deps (server.mjs itself stays dependency-free; this covers the #80 harvest module only).",
   "dependencies": {
-    "yaml": "^2.6.1"
+    "yaml": "^2.9.1"
   }
 }
