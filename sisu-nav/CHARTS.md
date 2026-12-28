@@ -217,12 +217,7 @@ is phase 5, not this change.
 
 ### Cache headers
 
-`tileserver/entrypoint.sh` writes `maxAge: 604800`; tileserver-gl v5.7.0 does
-not emit a `Cache-Control` header for `/data/...` tiles anyway (it emits
-`ETag`). The functional cache is MapLibre's source cache plus the revision-
-busting `?v=<mtimeMs>:<bytes>` URLs. Chart bundle style/sprite/outline fetches
-use the same revision and are cached; the browser's chart list/provider poll
-is cached for 30 s/60 s.
+`tileserver/entrypoint.sh` writes `maxAge: 604800`, but the tileserver-gl image pinned in `homeassistant/docker-compose.yml` sends no `Cache-Control` header for `/data/...` tiles anyway (it sends `ETag`); recheck this when that pin moves. The functional cache is MapLibre's source cache plus the revision-busting `?v=<mtimeMs>:<bytes>` URLs. Chart bundle style/sprite/outline fetches use the same revision and are cached; the browser's chart list/provider poll is cached for 30 s/60 s.
 
 ## Poseidon z0–8 overview (#256)
 

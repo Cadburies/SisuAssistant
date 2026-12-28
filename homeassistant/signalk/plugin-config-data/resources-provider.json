@@ -5,7 +5,8 @@
       "waypoints": true,
       "notes": true,
       "regions": true,
-      "charts": true
+      "charts": true,
+      "logentries": false
     },
     "custom": [
       {

@@ -60,8 +60,8 @@
     "defaultProviders": {
       "routes": "resources-provider",
       "waypoints": "resources-provider",
-      "notes": "resources-provider",
       "regions": "resources-provider",
+      "notes": "resources-provider",
       "charts": "resources-provider",
       "tracks": "resources-provider",
       "infolayers": "resources-provider",
@@ -80,5 +80,13 @@
   "sslport": 3443,
   "pruneContextsMinutes": 60,
   "keepMostRecentLogsOnly": true,
-  "logCountToKeep": 24
+  "logCountToKeep": 24,
+  "bleApi": {
+    "localBluetoothManaged": false,
+    "localAdapters": [],
+    "localMaxGATTSlots": 3
+  },
+  "historyApi": {
+    "defaultProvider": "kip"
+  }
 }

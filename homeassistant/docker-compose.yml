@@ -8,7 +8,7 @@
 services:
   signalk:
     container_name: signalk-server
-    image: "signalk/signalk-server@sha256:90528a4e71f6fa277a5dd61eb834dd4c56d1f115338409ad95eb7233a8483449" # v2.37.0
+    image: "signalk/signalk-server@sha256:a1344cf2f42f8374a9949d1d0d4d98bca2435d4b152743b242552c6be11dd0b1" # v2.38.2
     volumes:
       - ./signalk:/home/node/.signalk
       - /etc/localtime:/etc/localtime:ro
@@ -32,7 +32,7 @@ services:
     # Point the saved connection at HA Green 192.168.0.20:1883 (core_mosquitto).
   influxdb:
     container_name: influxdb
-    image: "influxdb@sha256:33f4eef7ca7859f3c24021c5fa20a4ca7d1d34f049bb011c32787a35cf096b85" # 2.10.1
+    image: "influxdb@sha256:31744e294887be53884d2f1dc4b933d652c6be0517f3334171ca3be2d945b065" # 2.10.3
     volumes:
       - ./influxdb:/var/lib/influxdb2
       - /etc/localtime:/etc/localtime:ro
@@ -54,7 +54,7 @@ services:
     # port (network_mode: host): 8086
   grafana:
     container_name: grafana
-    image: "grafana/grafana@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf" # 13.3.1
+    image: "grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7" # 13.4.1
     volumes:
       - ./grafana:/var/lib/grafana
       - ./grafana-provisioning:/etc/grafana/provisioning:ro
@@ -80,10 +80,10 @@ services:
       # Org-wide home dashboard (WeatherTWD).
       - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/provisioning/dashboards/sisu-weather-twd.json
       # Business Charts (ECharts) — the stacked wind roses on WeatherTWD /
-      # WeatherAWA (#35, #261). Same pin as the Mac compose. Grafana core has
-      # no polar panel. First start needs outbound HTTPS to grafana.com; the
-      # download then lives on ./grafana (gitignored runtime dir).
-      - GF_PLUGINS_PREINSTALL=volkovlabs-echarts-panel@7.2.5
+      # WeatherAWA (#35, #261). Grafana core has no polar panel. First start
+      # needs outbound HTTPS to grafana.com; the download then lives on
+      # ./grafana (gitignored runtime dir).
+      - GF_PLUGINS_PREINSTALL=volkovlabs-echarts-panel@7.3.0
     depends_on:
       - influxdb
   # NMEA ingest is sisu-nmea-ingest on HA Green (ha-kernel-mqtt.sh), not F8.
@@ -147,7 +147,7 @@ services:
     # port (network_mode: host): 8088
   tileserver-gl:
     container_name: tileserver-gl
-    image: "maptiler/tileserver-gl@sha256:24d0364e1d40da0ae3fb3269f617c26e36a883ad4b7454e5c4064a8795bfc807" # v5.7.0
+    image: "maptiler/tileserver-gl@sha256:927d17fd850e406a837dfb7ea9028c92ab25acc84a6a9d300a6d2c0fddd32102" # v5.8.0
     volumes:
       - ../sisu-nav/tiles:/data
       - ../sisu-nav/tileserver/entrypoint.sh:/sisu-entrypoint.sh:ro
