@@ -101,7 +101,7 @@ YDWG-02 :1456 + DataHub :11102   dual-listen; liveness = sentences, not TCP-open
 
 **Where it runs:** Supervisor local add-on `local_sisu_nmea_ingest` (`./scripts/ha-kernel-mqtt.sh`). Not a raw `docker run`, not Mac/F8 compose. Green already routes to `192.168.10.30` / `.31`. Recreate/rebuild after changing `nmea_wind_daemon.py` or MQTT secrets.
 
-**Restart:** add-on `boot: auto` + per-socket mute reconnect (`CONNECTION_STALE_SECONDS`) + process exit if both mute (`STALE_RESTART_SECONDS`) + paho reconnect. Logs: Settings → Add-ons → Sisu NMEA ingest → Log (or `ha addons logs local_sisu_nmea_ingest`). Expect `MQTT connected` and `connected to ydwg` / `datahub`.
+**Restart:** add-on `boot: auto` + Supervisor `watchdog:` + per-socket mute reconnect (`CONNECTION_STALE_SECONDS`) + paho reconnect. The process exits for a restart only when no gateway streams and one has accepted TCP but stayed silent for `STALE_RESTART_SECONDS`, or a reader thread died (`stall_reason()`). An unreachable gateway is retried in-process: exiting through a long outage trips Supervisor's restart limit and leaves the add-on in `error` (#341). Once no gateway has streamed for `STALE_RESTART_SECONDS`, it stops publishing quantities, because Signal K maps `value`/`value_si` and ignores `stale_s`. Only `meta/*`, `gateway_active` (`none`), `last_fresh_age_s` and the heartbeat continue. Logs: Settings → Add-ons → Sisu NMEA ingest → Log (or `ha addons logs local_sisu_nmea_ingest`). Expect `MQTT connected` and `connected to ydwg` / `datahub`.
 
 `expire_after: 30` on the HA mqtt sensors is deliberate: if ingest dies, entities go `unavailable` instead of freezing.
 

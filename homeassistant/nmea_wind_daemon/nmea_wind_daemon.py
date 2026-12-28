@@ -34,8 +34,16 @@ one source of truth, no drift between the two pipelines.
   retrying YDWG and never reached DataHub. Each socket here has its own
   CONNECTION_STALE_SECONDS mute rotate (reconnect that socket). There is
   no whole-process failback-via-tcp_open — that was the flap vector, and
-  dual-listen makes it unnecessary. Outer STALE_RESTART_SECONDS still
-  exits if *both* gateways are mute, so Docker can take a clean slate.
+  dual-listen makes it unnecessary. The outer STALE_RESTART_SECONDS exit
+  fires only when no gateway streams and one has accepted TCP but stayed
+  silent that long (see stall_reason).
+
+#341 (do not undo)
+  An unreachable gateway (connect fails) never exits the process. Exiting
+  every minute through a long outage (instruments off) tripped Supervisor's
+  restart limit (10 in 30 min) and left the add-on in `error`, so nothing
+  reconnected when the gateways came back. The readers retry in-process
+  with backoff and the watchdog listener stays up.
 
 True wind direction (twd) comes straight from the instrument's own MWD
 (or DataHub DHXDR MWD rad), not a heading+AWA approximation.
@@ -44,7 +52,8 @@ Restart safeguards:
   1. Docker `restart: unless-stopped`
   2. Per-gateway reconnect loop with backoff
   3. Per-connection mute detector (CONNECTION_STALE_SECONDS)
-  4. Stall watchdog (STALE_RESTART_SECONDS) if nothing from either gateway
+  4. Stall exit (STALE_RESTART_SECONDS): a gateway accepts TCP but stays
+     silent while none streams, or a reader thread died
   5. paho-mqtt automatic reconnect
   6. Heartbeat file for Docker healthcheck
 
@@ -58,7 +67,7 @@ Env vars (defaults match docker-compose.yml):
   GUST_WINDOW_SECONDS        (default 5.0)
   FIELD_FRESH_SECONDS        (default 5 -- YDWG field still wins inside this)
   CONNECTION_STALE_SECONDS   (default 15 -- per-socket mute)
-  STALE_RESTART_SECONDS      (default 60 -- both mute)
+  STALE_RESTART_SECONDS      (default 60 -- accepted TCP, silent, none streaming)
   HEARTBEAT_FILE
 """
 from __future__ import annotations
@@ -108,8 +117,8 @@ STALE_RESTART_SECONDS = float(os.environ.get("STALE_RESTART_SECONDS", "60"))
 HEARTBEAT_FILE = Path(os.environ.get("HEARTBEAT_FILE", "/tmp/nmea_wind_daemon.heartbeat"))
 
 # Supervisor container-restart watchdog (#64) — distinct from the
-# STALE_RESTART_SECONDS *data* stall watchdog above (that one makes this
-# process exit cleanly when NMEA data goes stale; this one is what actually
+# STALE_RESTART_SECONDS stall exit above (that one makes this process exit
+# when a gateway accepts TCP but sends nothing; this one is what actually
 # gets it running again). Supervisor's app-manifest `watchdog:` field only
 # accepts an active tcp://[HOST]:port probe, not a plain restart-on-exit
 # flag (confirmed against its own validate.py) - this process has no
@@ -250,28 +259,43 @@ class FieldStore:
 
 
 class SharedClock:
-    """Last NMEA line time, any source / per source. Liveness = sentences."""
+    """Last NMEA line time, any source / per source. Liveness = sentences.
+
+    silent_since[gw]: gw's last sentence, or its first TCP accept after it
+    was unreachable. A failed connect clears it, so only a reachable-but-mute
+    gateway accumulates silence (#341).
+    """
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
-        now = time.time()
-        self.last_any = now
+        self.last_any = 0.0
         self.last_line = {gw["id"]: 0.0 for gw in GATEWAYS}
         self.last_error = {gw["id"]: "" for gw in GATEWAYS}
+        self.silent_since: dict[str, float] = {}
 
     def mark(self, source: str, ts: float) -> None:
         with self._lock:
             self.last_any = ts
             self.last_line[source] = ts
             self.last_error[source] = ""
+            self.silent_since[source] = ts
+
+    def mark_connected(self, source: str, ts: float) -> None:
+        with self._lock:
+            self.silent_since.setdefault(source, ts)
+
+    def mark_unreachable(self, source: str, msg: str) -> None:
+        with self._lock:
+            self.last_error[source] = (msg or "")[:160]
+            self.silent_since.pop(source, None)
 
     def mark_error(self, source: str, msg: str) -> None:
         with self._lock:
             self.last_error[source] = (msg or "")[:160]
 
-    def snapshot(self) -> tuple[float, dict[str, float], dict[str, str]]:
+    def snapshot(self) -> tuple[float, dict[str, float], dict[str, str], dict[str, float]]:
         with self._lock:
-            return self.last_any, dict(self.last_line), dict(self.last_error)
+            return self.last_any, dict(self.last_line), dict(self.last_error), dict(self.silent_since)
 
 
 # ---------------------------------------------------------------------------
@@ -405,6 +429,7 @@ def gateway_reader(
             sock = connect(gateway)
             buf = b""
             conn_data_time = time.time()
+            clock.mark_connected(gw_id, conn_data_time)
             backoff = 1.0
             log.info("connected to %s (%s:%s)", gw_id, gateway["host"], gateway["port"])
             while not stop.is_set():
@@ -442,7 +467,7 @@ def gateway_reader(
                 "connect to %s (%s:%s) failed: %s -- retrying in %.1fs",
                 gw_id, gateway["host"], gateway["port"], exc, backoff,
             )
-            clock.mark_error(gw_id, str(exc))
+            clock.mark_unreachable(gw_id, str(exc))
         finally:
             if sock is not None:
                 try:
@@ -485,6 +510,31 @@ def watchdog_listener(port: int, stop: threading.Event) -> None:
 
 
 # ---------------------------------------------------------------------------
+# Stall exit (#49, #341)
+# ---------------------------------------------------------------------------
+
+
+def stall_reason(now: float, last_any: float, silent_since: dict[str, float], readers_alive: bool) -> str | None:
+    """Why the process should exit for a Supervisor restart, or None.
+
+    Exit only for a real stall: no sentence from any gateway while one has
+    accepted TCP and stayed silent for STALE_RESTART_SECONDS, or a reader
+    thread died. An unreachable gateway is an outage, never a reason (#341).
+    """
+    if not readers_alive:
+        return "a gateway reader thread died"
+    if now - last_any <= STALE_RESTART_SECONDS:
+        return None
+    mute = sorted(gw for gw, since in silent_since.items() if now - since > STALE_RESTART_SECONDS)
+    if not mute:
+        return None
+    return (
+        f"{', '.join(mute)} accepted TCP but sent no NMEA for over "
+        f"{STALE_RESTART_SECONDS:.0f}s and no gateway is streaming"
+    )
+
+
+# ---------------------------------------------------------------------------
 # Publish loop
 # ---------------------------------------------------------------------------
 
@@ -511,7 +561,7 @@ def run() -> None:
         FIELD_FRESH_SECONDS, CONNECTION_STALE_SECONDS, STALE_RESTART_SECONDS,
     )
 
-    threads = [
+    readers = [
         threading.Thread(
             target=gateway_reader,
             name=f"nmea-{gw['id']}",
@@ -520,33 +570,24 @@ def run() -> None:
         )
         for gw in GATEWAYS
     ]
-    threads.append(
-        threading.Thread(
-            target=watchdog_listener,
-            name="nmea-watchdog",
-            args=(SUPERVISOR_WATCHDOG_PORT, stop),
-            daemon=True,
-        )
+    watchdog = threading.Thread(
+        target=watchdog_listener,
+        name="nmea-watchdog",
+        args=(SUPERVISOR_WATCHDOG_PORT, stop),
+        daemon=True,
     )
-    for t in threads:
+    for t in (*readers, watchdog):
         t.start()
 
     last_publish = 0.0
     try:
         while True:
             now = time.time()
-            last_any, last_line, last_error = clock.snapshot()
+            last_any, last_line, last_error, silent_since = clock.snapshot()
 
-            # Outer watchdog: nothing from *either* gateway. Dual-listen
-            # already keeps each socket reconnecting on its own mute; this
-            # is the last resort when both are dead (#49 leftover, still
-            # useful if the process itself wedges).
-            if now - last_any > STALE_RESTART_SECONDS:
-                log.error(
-                    "no NMEA data from any gateway for %.0fs "
-                    "(> STALE_RESTART_SECONDS=%.0fs) -- exiting for Docker restart",
-                    now - last_any, STALE_RESTART_SECONDS,
-                )
+            reason = stall_reason(now, last_any, silent_since, all(t.is_alive() for t in readers))
+            if reason:
+                log.error("%s -- exiting for Supervisor restart", reason)
                 stop.set()
                 sys.exit(1)
 
@@ -554,8 +595,12 @@ def run() -> None:
                 last_publish = now
                 wind_source = "none"
                 picked: dict[str, tuple[float, str, float]] = {}
+                # Quantities only while a gateway streams. Through a total
+                # outage the store keeps its last values, and Signal K maps
+                # value/value_si without looking at stale_s (#341).
+                streaming = now - last_any <= STALE_RESTART_SECONDS
                 for store_key, path, ydwg_only in KERNEL_MAP:
-                    hit = store.pick(store_key, now, ydwg_only=ydwg_only)
+                    hit = store.pick(store_key, now, ydwg_only=ydwg_only) if streaming else None
                     if hit is None:
                         continue
                     val, src, stale = hit
@@ -626,8 +671,8 @@ def run() -> None:
                 # #49 detection aliases: which source actually fed wind, and
                 # seconds since the last genuinely fresh NMEA line (any gw).
                 publish_alias_str(mqtt_client, "gateway_active", wind_source)
-                last_fresh = last_any
-                publish_alias(mqtt_client, "last_fresh_age_s", round(now - last_fresh, 1))
+                if last_any:
+                    publish_alias(mqtt_client, "last_fresh_age_s", round(now - last_any, 1))
 
                 try:
                     HEARTBEAT_FILE.write_text(str(now))
