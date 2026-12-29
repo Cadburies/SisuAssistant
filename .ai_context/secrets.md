@@ -25,6 +25,7 @@ Template: `homeassistant/secrets.yaml.example`.
 |-----|------|---------|
 | `wifi_ssid` / `wifi_password` | **SisuIoT** | All ESP32 |
 | `sisu_wifi_*` / `ha_wifi_*` | **Sisu** main Wi‑Fi | Docs / rare non-ESP clients |
+| `GL_iNetUSR` / `GL_iNetPWD` | GL-BE9300 router admin (`http://192.168.0.1`) | Read-only router diagnostics over `/rpc`, which logs in as `root` (#344) |
 | `ap_password` | ESP fallback AP | ESPHome `ap:` |
 | `ota_password` | Shared OTA (rotated 2026-11-05, #223) | Marine Boards (`packages/marine_board_base.yaml`), `bench_marine_board.yaml` |
 | `api_encryption_key` | Shared HA API encryption | Bench / marine packages as wired |

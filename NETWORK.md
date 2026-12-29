@@ -98,9 +98,15 @@ Admin UI is typically `http://192.168.8.1` on stock firmware, or your LAN IP onc
 |--------|---------|
 | Main / LAN Wi‑Fi | SSID **`Sisu`**, password per `secrets.yaml` (`sisu_wifi_*`) |
 | Bands for Sisu | Enable Wi‑Fi 7 / multi-band as desired for phones/laptops |
-| IoT Wi‑Fi | SSID **`SisuIoT`**, **2.4 GHz only** (or primary 2.4), password `wifi_*` |
+| IoT Wi‑Fi | SSID **`SisuIoT`**, exactly `wifi_ssid` in `secrets.yaml`. **2.4 GHz only**, WPA2-PSK (not WPA3-only), not hidden, channel 1–11, 802.11b/g/n allowed. Password `wifi_password`. GL firmware 4.10 lists it as the IoT network (`iot2g`) |
 | Guest | SSID **`Sisu-Guest`** — isolation **ON**, no access to LAN/IoT |
 | SisuIoT isolation | **OFF** (or custom rules allowing HA + F8 only) |
+
+**Renaming the SisuIoT SSID takes every IoT client offline (#344).** Each client stores the name: the ESPHome builds compile in `wifi_ssid`, and the YDWG-02 and DataHub keep the network they were set up on. A client skips a network with any other name, so the router logs nothing from it. The SSID was `Sisu-IoT` until NMEA stopped at 07:43 UTC on 15 Dec 2026. On 28 Dec the router's IoT SSID was `SisuIoT`; the owner kept that name, and the YDWG, saloon display and Victron GX were moved over (the DataHub was switched off).
+
+To change the SSID, update `wifi_ssid` first, then move each client while it is still on the old name. ESPHome devices: OTA the rebuilt build, which keeps their `manual_ip`. DataHub: Settings → Wi‑Fi, or afterwards through its own hotspot (below). YDWG-02 last: **Wi‑Fi Client** page, new name and password, **Connect!**. It switches at once, so rename the router straight after. If the router was renamed first, set it back to the old name for the switch-over: every client rejoins at its usual address. If the YDWG rejoins but port 1456 stays silent, reboot it (Firmware Update page, or power): on 28 Dec it sent NMEA again only after a reboot.
+
+Last resorts, once a client has lost the network: an ESPHome device's fallback hotspot (`ap_password`) accepts `http://192.168.4.1/wifisave?ssid=<SSID>&psk=<password>`, but the device then runs on DHCP (its address is in the router's client list) until the rebuilt build is installed. The DataHub keeps its own `PW-Hub-…` hotspot (`http://10.10.10.1` → Settings → Wi‑Fi). The YDWG-02 has no fallback hotspot; only a settings reset (paperclip) gets back in, and it wipes all its settings.
 
 ### 4.2 IP / DHCP (match vessel plan)
 
