@@ -19,7 +19,7 @@ COPY nmea_wind_daemon.py .
 # receiving data" in `docker ps`/`docker compose ps`. 90s = generous margin
 # above the default 1Hz publish rate plus reconnect/backoff slack; does not
 # by itself trigger a restart (plain `docker compose`, not Swarm) — actual
-# restart-safety is the stall watchdog inside the script (STALE_RESTART_SECONDS)
+# restart-safety is the stall exit inside the script (READER_STALL_SECONDS)
 # exiting non-zero, which `restart: unless-stopped` then acts on.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD python3 -c "import time,sys,pathlib,os; p=pathlib.Path(os.environ.get('HEARTBEAT_FILE','/tmp/nmea_wind_daemon.heartbeat')); sys.exit(0 if p.exists() and time.time()-float(p.read_text())<90 else 1)"

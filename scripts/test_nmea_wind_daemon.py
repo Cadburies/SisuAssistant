@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for homeassistant/nmea_wind_daemon/nmea_wind_daemon.py restart rules (#341).
+"""Tests for homeassistant/nmea_wind_daemon/nmea_wind_daemon.py restart rules (#341, #345).
 
 Runs the real daemon against fake TCP gateways on localhost. A stub paho
 module records publishes to a file, so no broker is needed. Stdlib only.
@@ -23,7 +23,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 DAEMON = REPO / "homeassistant" / "nmea_wind_daemon" / "nmea_wind_daemon.py"
 PARSER_DIR = REPO / "homeassistant" / "python_scripts"
-STALE = 2  # STALE_RESTART_SECONDS for every test
+STALE = 2  # STREAM_STALE_SECONDS for every test
+READER_STALL = 3  # READER_STALL_SECONDS for every test
 
 FAKE_PAHO = '''
 import json, os
@@ -120,8 +121,9 @@ class DaemonRun:
             YDWG_PORT=str(ydwg_port),
             DATAHUB_HOST="127.0.0.1",
             DATAHUB_PORT=str(datahub_port),
-            STALE_RESTART_SECONDS=str(STALE),
+            STREAM_STALE_SECONDS=str(STALE),
             CONNECTION_STALE_SECONDS="1",
+            READER_STALL_SECONDS=str(READER_STALL),
             PUBLISH_HZ="5",
             SUPERVISOR_WATCHDOG_PORT=str(self.watchdog_port),
             HEARTBEAT_FILE=str(tmp / "heartbeat"),
@@ -215,12 +217,38 @@ class RestartRules(unittest.TestCase):
         self.assertEqual(len(run.published("sisu/v1/wind/aws")), before, "last wind value is still published during the outage")
         self.assertIsNone(run.proc.poll(), f"daemon exited during the outage:\n{run.log()}")
 
-    def test_connected_but_silent_gateway_exits_for_restart(self) -> None:
+    def test_connected_but_silent_gateway_keeps_running_and_resumes(self) -> None:
+        # #345: a gateway that accepts TCP but sends nothing is a gateway fault a
+        # restart cannot fix, and every exit spends Supervisor's restart budget.
+        # The reader keeps reconnecting that socket instead. 15 stale windows is
+        # 15 minutes at the default 60 s.
         ydwg_port = free_port()
-        self.gateway(ydwg_port, talk=False)
+        gw = self.gateway(ydwg_port, talk=False)
         run = self.start(ydwg_port, free_port())
-        self.assertTrue(wait_until(lambda: run.proc.poll() is not None, STALE + 6), f"mute gateway did not trigger the restart path:\n{run.log()}")
+        time.sleep(15 * STALE)
+        self.assertIsNone(run.proc.poll(), f"daemon exited for a mute gateway:\n{run.log()}")
+        self.assertTrue(run.watchdog_accepts(), "Supervisor watchdog port is down while the gateway is mute")
+        self.assertGreaterEqual(run.log().count("produced no data"), 5, f"the mute socket was not reconnected:\n{run.log()}")
+
+        gw.talk = True
+        self.assertTrue(
+            wait_until(lambda: any(p.get("source") == "ydwg" for p in run.published("sisu/v1/wind/aws")), 20),
+            f"no sisu/v1/wind/aws from ydwg after the mute gateway started talking:\n{run.log()}",
+        )
+        self.assertIsNone(run.proc.poll())
+
+    def test_stuck_reader_exits_for_restart(self) -> None:
+        # The process itself is wedged: a reader stops looping (here the parser
+        # hangs). That is the one stall a Supervisor restart can clear (#49).
+        hung = self.tmp / "hung_parser"
+        hung.mkdir()
+        (hung / "nmea_gateways.py").write_text("import time\n\ndef parse_nmea(lines):\n    time.sleep(3600)\n")
+        ydwg_port = free_port()
+        self.gateway(ydwg_port, talk=True)
+        run = self.start(ydwg_port, free_port(), parser_dir=hung)
+        self.assertTrue(wait_until(lambda: run.proc.poll() is not None, READER_STALL + 8), f"a stuck reader did not trigger the restart path:\n{run.log()}")
         self.assertEqual(run.proc.returncode, 1)
+        self.assertIn("reader ydwg stuck", run.log())
 
     def test_mute_gateway_does_not_exit_while_other_streams(self) -> None:
         ydwg_port, datahub_port = free_port(), free_port()

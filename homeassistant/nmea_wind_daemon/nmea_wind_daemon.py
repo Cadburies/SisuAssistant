@@ -34,9 +34,8 @@ one source of truth, no drift between the two pipelines.
   retrying YDWG and never reached DataHub. Each socket here has its own
   CONNECTION_STALE_SECONDS mute rotate (reconnect that socket). There is
   no whole-process failback-via-tcp_open — that was the flap vector, and
-  dual-listen makes it unnecessary. The outer STALE_RESTART_SECONDS exit
-  fires only when no gateway streams and one has accepted TCP but stayed
-  silent that long (see stall_reason).
+  dual-listen makes it unnecessary. A mute socket is the gateway's fault
+  and never exits the process (#345).
 
 #341 (do not undo)
   An unreachable gateway (connect fails) never exits the process. Exiting
@@ -45,6 +44,14 @@ one source of truth, no drift between the two pipelines.
   reconnected when the gateways came back. The readers retry in-process
   with backoff and the watchdog listener stays up.
 
+#345 (do not undo)
+  A gateway that accepts TCP but sends nothing never exits the process
+  either. A restart cannot fix the gateway, and the exit storm through a
+  quiet spell (instruments off, or a stuck YDWG) left the add-on in
+  `error` again. The process exits only when it is wedged itself: a
+  reader thread died, or one is READER_STALL_SECONDS past the time it
+  promised to loop again (a hung parser, say).
+
 True wind direction (twd) comes straight from the instrument's own MWD
 (or DataHub DHXDR MWD rad), not a heading+AWA approximation.
 
@@ -52,8 +59,8 @@ Restart safeguards:
   1. Docker `restart: unless-stopped`
   2. Per-gateway reconnect loop with backoff
   3. Per-connection mute detector (CONNECTION_STALE_SECONDS)
-  4. Stall exit (STALE_RESTART_SECONDS): a gateway accepts TCP but stays
-     silent while none streams, or a reader thread died
+  4. Stall exit (READER_STALL_SECONDS): a reader thread died or stopped
+     looping
   5. paho-mqtt automatic reconnect
   6. Heartbeat file for Docker healthcheck
 
@@ -67,7 +74,8 @@ Env vars (defaults match docker-compose.yml):
   GUST_WINDOW_SECONDS        (default 5.0)
   FIELD_FRESH_SECONDS        (default 5 -- YDWG field still wins inside this)
   CONNECTION_STALE_SECONDS   (default 15 -- per-socket mute)
-  STALE_RESTART_SECONDS      (default 60 -- accepted TCP, silent, none streaming)
+  STREAM_STALE_SECONDS       (default 60 -- no sentence from any gateway: stop publishing quantities)
+  READER_STALL_SECONDS       (default 120 -- a reader that stops looping exits the process)
   HEARTBEAT_FILE
 """
 from __future__ import annotations
@@ -113,13 +121,18 @@ PUBLISH_HZ = float(os.environ.get("PUBLISH_HZ", "1.0"))
 GUST_WINDOW_SECONDS = float(os.environ.get("GUST_WINDOW_SECONDS", "5.0"))
 FIELD_FRESH_SECONDS = float(os.environ.get("FIELD_FRESH_SECONDS", "5"))
 CONNECTION_STALE_SECONDS = float(os.environ.get("CONNECTION_STALE_SECONDS", "15"))
-STALE_RESTART_SECONDS = float(os.environ.get("STALE_RESTART_SECONDS", "60"))
+STREAM_STALE_SECONDS = float(os.environ.get("STREAM_STALE_SECONDS", "60"))
+READER_STALL_SECONDS = float(os.environ.get("READER_STALL_SECONDS", "120"))
 HEARTBEAT_FILE = Path(os.environ.get("HEARTBEAT_FILE", "/tmp/nmea_wind_daemon.heartbeat"))
 
+CONNECT_TIMEOUT_S = 5.0
+RECV_TIMEOUT_S = 2.0
+BACKOFF_MAX_S = 10.0
+
 # Supervisor container-restart watchdog (#64) — distinct from the
-# STALE_RESTART_SECONDS stall exit above (that one makes this process exit
-# when a gateway accepts TCP but sends nothing; this one is what actually
-# gets it running again). Supervisor's app-manifest `watchdog:` field only
+# READER_STALL_SECONDS stall exit above (that one makes this process exit
+# when it is wedged; this one is what actually gets it running again).
+# Supervisor's app-manifest `watchdog:` field only
 # accepts an active tcp://[HOST]:port probe, not a plain restart-on-exit
 # flag (confirmed against its own validate.py) - this process has no
 # listening port otherwise (pure outbound MQTT/gateway client), so
@@ -261,9 +274,10 @@ class FieldStore:
 class SharedClock:
     """Last NMEA line time, any source / per source. Liveness = sentences.
 
-    silent_since[gw]: gw's last sentence, or its first TCP accept after it
-    was unreachable. A failed connect clears it, so only a reachable-but-mute
-    gateway accumulates silence (#341).
+    due[gw]: when gw's reader promised to loop again, on the monotonic clock
+    (now + the longest wait it is about to block on), so a wall-clock step
+    cannot fake a stall. A reader past due by READER_STALL_SECONDS is stuck;
+    a quiet gateway never is (#345).
     """
 
     def __init__(self) -> None:
@@ -271,31 +285,25 @@ class SharedClock:
         self.last_any = 0.0
         self.last_line = {gw["id"]: 0.0 for gw in GATEWAYS}
         self.last_error = {gw["id"]: "" for gw in GATEWAYS}
-        self.silent_since: dict[str, float] = {}
+        self.due: dict[str, float] = {}
 
     def mark(self, source: str, ts: float) -> None:
         with self._lock:
             self.last_any = ts
             self.last_line[source] = ts
             self.last_error[source] = ""
-            self.silent_since[source] = ts
-
-    def mark_connected(self, source: str, ts: float) -> None:
-        with self._lock:
-            self.silent_since.setdefault(source, ts)
-
-    def mark_unreachable(self, source: str, msg: str) -> None:
-        with self._lock:
-            self.last_error[source] = (msg or "")[:160]
-            self.silent_since.pop(source, None)
 
     def mark_error(self, source: str, msg: str) -> None:
         with self._lock:
             self.last_error[source] = (msg or "")[:160]
 
+    def beat(self, source: str, due: float) -> None:
+        with self._lock:
+            self.due[source] = due
+
     def snapshot(self) -> tuple[float, dict[str, float], dict[str, str], dict[str, float]]:
         with self._lock:
-            return self.last_any, dict(self.last_line), dict(self.last_error), dict(self.silent_since)
+            return self.last_any, dict(self.last_line), dict(self.last_error), dict(self.due)
 
 
 # ---------------------------------------------------------------------------
@@ -384,8 +392,8 @@ def publish_kernel(client, path: str, value: float, source: str, stale_s: float)
 
 
 def connect(gateway: dict) -> socket.socket:
-    sock = socket.create_connection((gateway["host"], gateway["port"]), timeout=5)
-    sock.settimeout(2.0)
+    sock = socket.create_connection((gateway["host"], gateway["port"]), timeout=CONNECT_TIMEOUT_S)
+    sock.settimeout(RECV_TIMEOUT_S)
     return sock
 
 
@@ -418,10 +426,13 @@ def gateway_reader(
 
     Independent of the other gateway — that is the #45 dual-listen + the #49
     lesson (do not restart the whole process back onto a zombie primary).
+    Beats the clock before each blocking step, so a hung reader can be told
+    apart from a quiet gateway.
     """
     gw_id = gateway["id"]
     backoff = 1.0
     while not stop.is_set():
+        clock.beat(gw_id, time.monotonic() + CONNECT_TIMEOUT_S)
         sock: socket.socket | None = None
         buf = b""
         conn_data_time = time.time()
@@ -429,11 +440,11 @@ def gateway_reader(
             sock = connect(gateway)
             buf = b""
             conn_data_time = time.time()
-            clock.mark_connected(gw_id, conn_data_time)
             backoff = 1.0
             log.info("connected to %s (%s:%s)", gw_id, gateway["host"], gateway["port"])
             while not stop.is_set():
                 now = time.time()
+                clock.beat(gw_id, time.monotonic() + RECV_TIMEOUT_S)
                 if now - conn_data_time > CONNECTION_STALE_SECONDS:
                     log.warning(
                         "%s (%s:%s) accepted the connection but produced no data for %.0fs -- "
@@ -467,16 +478,17 @@ def gateway_reader(
                 "connect to %s (%s:%s) failed: %s -- retrying in %.1fs",
                 gw_id, gateway["host"], gateway["port"], exc, backoff,
             )
-            clock.mark_unreachable(gw_id, str(exc))
+            clock.mark_error(gw_id, str(exc))
         finally:
             if sock is not None:
                 try:
                     sock.close()
                 except OSError:
                     pass
+        clock.beat(gw_id, time.monotonic() + backoff)
         if stop.wait(backoff):
             return
-        backoff = min(backoff * 2, 10.0)
+        backoff = min(backoff * 2, BACKOFF_MAX_S)
 
 
 # ---------------------------------------------------------------------------
@@ -510,28 +522,25 @@ def watchdog_listener(port: int, stop: threading.Event) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Stall exit (#49, #341)
+# Stall exit (#49, #341, #345)
 # ---------------------------------------------------------------------------
 
 
-def stall_reason(now: float, last_any: float, silent_since: dict[str, float], readers_alive: bool) -> str | None:
+def stall_reason(mono_now: float, due: dict[str, float], readers_alive: bool) -> str | None:
     """Why the process should exit for a Supervisor restart, or None.
 
-    Exit only for a real stall: no sentence from any gateway while one has
-    accepted TCP and stayed silent for STALE_RESTART_SECONDS, or a reader
-    thread died. An unreachable gateway is an outage, never a reason (#341).
+    Only the process being wedged is a reason: a reader thread died, or one
+    is more than READER_STALL_SECONDS past the time it promised to loop
+    again. A gateway that is unreachable (#341) or accepts TCP but stays
+    silent (#345) is handled by that reader's reconnect loop: a restart
+    cannot fix it, and each exit spends Supervisor's restart budget.
     """
     if not readers_alive:
         return "a gateway reader thread died"
-    if now - last_any <= STALE_RESTART_SECONDS:
-        return None
-    mute = sorted(gw for gw, since in silent_since.items() if now - since > STALE_RESTART_SECONDS)
-    if not mute:
-        return None
-    return (
-        f"{', '.join(mute)} accepted TCP but sent no NMEA for over "
-        f"{STALE_RESTART_SECONDS:.0f}s and no gateway is streaming"
-    )
+    stuck = sorted(gw for gw, when in due.items() if mono_now - when > READER_STALL_SECONDS)
+    if stuck:
+        return f"reader {', '.join(stuck)} stuck for over {READER_STALL_SECONDS:.0f}s"
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -555,10 +564,11 @@ def run() -> None:
     log.info(
         "starting kernel ingest: ydwg=%s:%s datahub=%s:%s mqtt=%s:%s "
         "kernel=%s alias=%s publish_hz=%s gust_window=%ss field_fresh=%ss "
-        "conn_stale=%ss stale_restart=%ss",
+        "conn_stale=%ss stream_stale=%ss reader_stall=%ss",
         YDWG_HOST, YDWG_PORT, DATAHUB_HOST, DATAHUB_PORT, MQTT_HOST, MQTT_PORT,
         MQTT_KERNEL_PREFIX, MQTT_TOPIC_PREFIX, PUBLISH_HZ, GUST_WINDOW_SECONDS,
-        FIELD_FRESH_SECONDS, CONNECTION_STALE_SECONDS, STALE_RESTART_SECONDS,
+        FIELD_FRESH_SECONDS, CONNECTION_STALE_SECONDS, STREAM_STALE_SECONDS,
+        READER_STALL_SECONDS,
     )
 
     readers = [
@@ -583,9 +593,9 @@ def run() -> None:
     try:
         while True:
             now = time.time()
-            last_any, last_line, last_error, silent_since = clock.snapshot()
+            last_any, last_line, last_error, due = clock.snapshot()
 
-            reason = stall_reason(now, last_any, silent_since, all(t.is_alive() for t in readers))
+            reason = stall_reason(time.monotonic(), due, all(t.is_alive() for t in readers))
             if reason:
                 log.error("%s -- exiting for Supervisor restart", reason)
                 stop.set()
@@ -598,7 +608,7 @@ def run() -> None:
                 # Quantities only while a gateway streams. Through a total
                 # outage the store keeps its last values, and Signal K maps
                 # value/value_si without looking at stale_s (#341).
-                streaming = now - last_any <= STALE_RESTART_SECONDS
+                streaming = now - last_any <= STREAM_STALE_SECONDS
                 for store_key, path, ydwg_only in KERNEL_MAP:
                     hit = store.pick(store_key, now, ydwg_only=ydwg_only) if streaming else None
                     if hit is None:
